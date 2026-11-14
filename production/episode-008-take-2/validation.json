@@ -1,0 +1,112 @@
+{
+  "duration": 119.05,
+  "schedule": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "at": 0.25,
+      "start": 0.25,
+      "duration": 5.84
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "at": 0.767,
+      "start": 7.9670000000000005,
+      "duration": 2.64
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "at": 19.433,
+      "start": 26.633,
+      "duration": 4.24
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "at": 33.233,
+      "start": 40.433,
+      "duration": 4.08
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "at": 38.117,
+      "start": 45.317,
+      "duration": 3.92
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "at": 48.55,
+      "start": 55.75,
+      "duration": 2.88
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "at": 56.233,
+      "start": 63.433,
+      "duration": 2.96
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "at": 63.417,
+      "start": 70.617,
+      "duration": 3.44
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "at": 76.433,
+      "start": 83.63300000000001,
+      "duration": 3.6
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "at": 85.567,
+      "start": 92.767,
+      "duration": 3.76
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "at": 94.5,
+      "start": 101.7,
+      "duration": 4.4
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "at": 0.25,
+      "start": 107.3,
+      "duration": 9.76
+    }
+  ],
+  "cameras": [
+    {
+      "id": "board",
+      "file": "board.mp4",
+      "offsetSeconds": 0,
+      "duration": 119.05,
+      "audio": false
+    }
+  ],
+  "music": null,
+  "effects": {
+    "file": "detonarium-effects.wav",
+    "volume": 1,
+    "duck": true,
+    "duration": 119.05
+  },
+  "sourceAudio": [
+    {
+      "id": "board",
+      "audio": false
+    }
+  ],
+  "credits": []
+}

@@ -1,0 +1,19 @@
+{
+  "provider": "detonarium",
+  "title": "Detonarium · Claude vs three Hunters",
+  "session": "data/detonarium-sessions/2026-11-04T08-01-19-704Z",
+  "games": [2],
+  "fps": 60,
+  "tps": 4,
+  "resolution": {"width": 3840, "height": 2160},
+  "narrationMode": "flow",
+  "soundEffects": true,
+  "castSprites": "cast-sprites.json",
+  "playerColors": ["#d97757", "#b99df0", "#f2c84b", "#6fc3e8"],
+  "cards": [
+    {"id": "opening", "beforeGame": 2, "title": "Detonarium", "body": "Claude and three Hunters", "image": "opening.png", "minimumSeconds": 5},
+    {"id": "ending", "afterGames": true, "title": "Final result", "body": "Thanks for watching", "image": "ending.png", "minimumSeconds": 12}
+  ],
+  "focus": {"2": [[62, 66], [226, 236], [249, 254]]},
+  "hardCuts": true
+}

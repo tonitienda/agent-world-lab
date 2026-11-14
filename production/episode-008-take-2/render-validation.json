@@ -1,0 +1,61 @@
+{
+  "file": "/Users/toni/Projects/agent-world-lab/production/output/episode-008-take-2.mp4",
+  "duration": 119.05,
+  "frames": 7143,
+  "width": 3840,
+  "height": 2160,
+  "fps": 60,
+  "audio": "aac",
+  "blackIntervals": [],
+  "decoded": true,
+  "narrationWindows": [
+    {
+      "line": 1,
+      "meanDb": -20.7
+    },
+    {
+      "line": 2,
+      "meanDb": -20.3
+    },
+    {
+      "line": 3,
+      "meanDb": -20.1
+    },
+    {
+      "line": 4,
+      "meanDb": -20.4
+    },
+    {
+      "line": 5,
+      "meanDb": -20.7
+    },
+    {
+      "line": 6,
+      "meanDb": -20.9
+    },
+    {
+      "line": 7,
+      "meanDb": -20.4
+    },
+    {
+      "line": 8,
+      "meanDb": -20.5
+    },
+    {
+      "line": 9,
+      "meanDb": -20.6
+    },
+    {
+      "line": 10,
+      "meanDb": -20.7
+    },
+    {
+      "line": 11,
+      "meanDb": -20.3
+    },
+    {
+      "line": 12,
+      "meanDb": -20.6
+    }
+  ]
+}

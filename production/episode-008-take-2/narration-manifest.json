@@ -1,0 +1,127 @@
+[
+  {
+    "card": "opening",
+    "voice": "presenter",
+    "text": "Claude against three Hunter bots. Eleven tiles across. Last one standing wins.",
+    "source": "Presenter script",
+    "line": 1,
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 2,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Bomb for the crates right and below.",
+    "source": "game-2/session/calls.json · call 1, tick 2",
+    "voice": "agent",
+    "line": 2,
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 64,
+    "voice": "presenter",
+    "role": "outcome",
+    "text": "Hunter One is caught by its own bomb. Three players left.",
+    "source": "Presenter script · replay tick 64 (eliminated by its own bomb)",
+    "line": 3,
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 109,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Centre of the board: most exits, last to fall.",
+    "source": "game-2/session/calls.json · call 59, tick 109",
+    "voice": "agent",
+    "line": 4,
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 125,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Hitching my bomb to their fuse, full row and column.",
+    "source": "game-2/session/calls.json · call 63, tick 125",
+    "voice": "agent",
+    "line": 5,
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 164,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "They're busy on the west side. Fine by me.",
+    "source": "game-2/session/calls.json · call 75, tick 164",
+    "voice": "agent",
+    "line": 6,
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 192,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Moving inward ahead of the collapse.",
+    "source": "game-2/session/calls.json · call 77, tick 192",
+    "voice": "agent",
+    "line": 7,
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 218,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Hunter 3 is in a dead end. Going to cork it.",
+    "source": "game-2/session/calls.json · call 89, tick 218",
+    "voice": "agent",
+    "line": 8,
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 234,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "My fuse ends now. Let's see if the door held.",
+    "source": "game-2/session/calls.json · call 102, tick 234",
+    "voice": "agent",
+    "line": 9,
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 243,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Toward the centre; whoever holds it last wins.",
+    "source": "game-2/session/calls.json · call 106, tick 243",
+    "voice": "agent",
+    "line": 10,
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "game": 2,
+    "tick": 250,
+    "speaker": "claude",
+    "role": "decision",
+    "text": "Second door shut: row 7 now has no way out.",
+    "source": "game-2/session/calls.json · call 113, tick 250",
+    "voice": "agent",
+    "line": 11,
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "card": "ending",
+    "voice": "presenter",
+    "text": "Hunter Two is caught between two blasts, one of them its own. Claude is the last one standing. Thanks for watching The Agent Terrarium.",
+    "source": "Presenter script · replay tick 254 (eliminated by Claude and itself)",
+    "line": 12,
+    "audio": "12_Chapter_1.wav"
+  }
+]
