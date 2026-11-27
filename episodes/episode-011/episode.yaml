@@ -1,0 +1,39 @@
+version: 1
+episode:
+  id: episode-011
+  title: One Day for a Diamond
+environment:
+  provider: minecraft
+  preset: survival
+  seed: "20261211"
+  minecraft:
+    version: "1.21.4"
+level_design:
+  harness: claude
+  model: configured-default
+  prompt_file: level-design.md
+goal:
+  # Edited between takes: the previous attempt's closing note is pasted into the
+  # "Notes from earlier attempts" section. The world and target stay frozen.
+  prompt_file: goal.md
+evaluation:
+  # The CLI can only score positions. This checks the return to the assay pad;
+  # the diamond itself is confirmed by hand from the trusted inventory events
+  # (see budget.md, "Scoring").
+  type: reach_location
+  target: assay-pad
+  radius: 2
+agents:
+  - id: ada
+    harness: claude
+    model: configured-default
+    character: ada
+recording:
+  cameras: [agent-pov, observer, follow]
+  # Hard stop for one attempt, and the token ceiling: one Minecraft day (20 min)
+  # plus startup and finalisation. Do not raise without re-reading budget.md.
+  max_duration_minutes: 24
+production:
+  renderer: motion-canvas
+  narration: manual
+  max_video_duration_minutes: 12
