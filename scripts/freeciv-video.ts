@@ -30,7 +30,8 @@ type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diar
   label?: string; text?: string; seconds: number; source?: string};
 
 const lines = (text: string) => text.split('\n').filter(Boolean);
-const timeline: Snapshot[] = lines(await readFile(join(dir, 'timeline.jsonl'), 'utf8')).map(l => JSON.parse(l));
+// One snapshot per turn (the runner takes an extra one at the very end): keep the latest.
+const timeline: Snapshot[] = [...new Map((lines(await readFile(join(dir, 'timeline.jsonl'), 'utf8')).map(l => JSON.parse(l)) as Snapshot[]).map(s => [s.turn, s])).values()];
 const events: Event[] = existsSync(join(dir, 'events.jsonl')) ? lines(await readFile(join(dir, 'events.jsonl'), 'utf8')).map(l => JSON.parse(l)) : [];
 const terrain = JSON.parse(await readFile(join(dir, 'terrain.json'), 'utf8')) as {width: number; height: number; tiles: [number, number, string][]};
 const scenario = JSON.parse(await readFile(join(dir, 'scenario.json'), 'utf8')) as {turns: number; seats: {leader: string; family: string}[]};
@@ -51,7 +52,7 @@ const playerName = (snap: Snapshot, id: number) => snap.players.find(p => p.id =
 
 // ---- the edit ---------------------------------------------------------------
 const words = (t: string) => t.split(/\s+/).length;
-const hold = (t: string) => Math.min(6.5, Math.max(2.6, 1.4 + words(t) * 0.3));
+const hold = (t: string) => Math.min(6, Math.max(2.4, 1.2 + words(t) * 0.27));
 const beats: Beat[] = [];
 const agents = scenario.seats.map(s => s.leader);
 beats.push({turn: timeline[0]!.turn, kind: 'title', seconds: 4,
@@ -63,7 +64,7 @@ const importance: Record<string, number> = {attack: 1, declare_war: 1, propose_t
 for (let i = 0; i < timeline.length; i++) {
   const snap = timeline[i]!, prev = timeline[i - 1];
   const turn = snap.turn;
-  if (turn > scenario.turns) break;
+  if (turn > scenario.turns + 1) break;
   const turnBeats: (Beat & {rank: number})[] = [];
   // Presenter cards from the trusted world state: captures and destroyed civilizations.
   if (prev) {
@@ -75,13 +76,14 @@ for (let i = 0; i < timeline.length; i++) {
   }
   // The agents' own words during the previous turn (events are stamped with the turn they were made in).
   for (const [n, e] of events.entries()) {
-    if (e.turn !== turn - 1 && !(i === 0 && e.turn === turn)) continue;
+    if (e.turn !== turn - 1) continue;
     const src = `events.jsonl#${n + 1}`;
     if (e.message && agents.includes(e.leader)) turnBeats.push({turn, kind: 'message', rank: 1, speaker: e.leader, to: e.message.to, text: e.message.text, seconds: hold(e.message.text), source: src});
-    if (e.diary) turnBeats.push({turn, kind: 'diary', rank: 1, speaker: e.leader, text: e.diary, seconds: hold(e.diary), source: src});
+    if (e.diary) turnBeats.push({turn, kind: 'diary', rank: 1.5, speaker: e.leader, text: e.diary, seconds: hold(e.diary), source: src});
     if (e.narration && importance[e.tool] !== undefined) {
       const ok = e.result?.ok !== false;
-      const outcome = e.tool === 'attack' && e.result?.result ? ` (${e.result.result})` : '';
+      // Older takes carry URL-encoded city names in results (fixed in the client).
+      const outcome = e.tool === 'attack' && e.result?.result ? ` (${String(e.result.result).replace(/(%[0-9A-F]{2})+/g, m => { try { return decodeURIComponent(m); } catch { return m; } })})` : '';
       if (ok || importance[e.tool]! <= 1) turnBeats.push({turn, kind: 'agent', rank: importance[e.tool]!, speaker: e.leader, label: e.tool.replace('_', ' '), text: e.narration + outcome, seconds: hold(e.narration + outcome), source: src});
     }
     if (e.reaction) turnBeats.push({turn, kind: 'agent', rank: 3, speaker: e.leader, label: 'end of turn', text: e.reaction, seconds: hold(e.reaction), source: src});
@@ -90,10 +92,21 @@ for (let i = 0; i < timeline.length; i++) {
   const keep = new Set([...turnBeats].map((b, k) => ({b, k})).sort((a, b) => a.b.rank - b.b.rank || a.k - b.k).slice(0, 4).map(x => x.k));
   const chosen = turnBeats.filter((_, k) => keep.has(k));
   if (!chosen.length) beats.push({turn, kind: 'map', seconds: 0.9});
-  else beats.push(...chosen.map(({rank, ...b}) => b));
+  else beats.push(...chosen);
 }
+// Fit the target length: drop the least important lines first (later turns keep ties, they carry the ending).
+const TARGET = Number(process.env.FREECIV_VIDEO_SECONDS ?? 300);
+const length = () => beats.reduce((sum, b) => sum + b.seconds, 0);
+while (length() > TARGET) {
+  const candidates = beats.map((b, i) => ({b: b as Beat & {rank?: number}, i})).filter(x => x.b.rank !== undefined && x.b.rank > 0);
+  if (!candidates.length) break;
+  const worst = candidates.sort((a, b) => b.b.rank! - a.b.rank! || a.b.turn - b.b.turn)[0]!;
+  const sameTurn = beats.filter(b => b.turn === worst.b.turn && b.kind !== 'map');
+  beats.splice(worst.i, 1, ...(sameTurn.length === 1 ? [{turn: worst.b.turn, kind: 'map' as const, seconds: 0.9}] : []));
+}
+for (const b of beats) delete (b as {rank?: number}).rank;
 const last = timeline.at(-1)!;
-beats.push({turn: last.turn, kind: 'result', seconds: 7, text: result ? `${result.winner} wins with ${result.standings[0].cities} cities.` : 'Final standings'});
+beats.push({turn: last.turn, kind: 'result', seconds: 8, text: result ? `${result.winner} wins with ${result.standings[0].cities} cities` : 'Final standings'});
 
 // ---- rendering -----------------------------------------------------------------
 const TILE = 40, W = terrain.width * TILE, H = terrain.height * TILE;
@@ -157,7 +170,10 @@ function page(beat: Beat): string {
   if (beat.kind === 'title') overlay = `<div class="card"><h1>${esc(beat.text!)}</h1><p class="sub">${esc(beat.label!)}</p><p>A Freeciv mini-war</p></div>`;
   if (beat.kind === 'rules') overlay = `<div class="card"><p>${esc(beat.text!)}</p></div>`;
   if (beat.kind === 'result') {
-    const rows = (result?.standings ?? []).map((s: any) => `${esc(s.name)}: ${s.cities} ${s.cities === 1 ? 'city' : 'cities'}`).join('<br>');
+    const score = new Map(last.players.map(p => [p.name, p.score]));
+    const tie = (result?.standings ?? []).filter((s: any) => s.cities === result.standings[0].cities).length > 1;
+    const rows = (result?.standings ?? []).map((s: any) => `${esc(s.name)}: ${s.cities} ${s.cities === 1 ? 'city' : 'cities'}${tie ? `, score ${score.get(s.name) ?? '?'}` : ''}`).join('<br>')
+      + (tie ? '<br><span class="sub">Tied on cities: the higher score wins</span>' : '');
     overlay = `<div class="card"><h1>${esc(beat.text!)}</h1><p>${rows}</p></div>`;
   }
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${base}${overlay}</body></html>`;

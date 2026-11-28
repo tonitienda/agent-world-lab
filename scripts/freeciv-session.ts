@@ -157,6 +157,7 @@ async function snapshot(match: FreecivMatch, withTerrain = false): Promise<void>
     if (kind === 'B') borders.push([+f[0]!, +f[1]!, +f[2]!]);
   }
   match.publicCityCounts = counts;
+  match.trustedScores = new Map(players.map((p: any) => [p.name as string, p.score as number]));
   // Relations between the agents and everyone they know, from the agents' own clients.
   const relations = clients.flatMap(c => [...c.diplstates.values()].filter(d => d.plr1 !== d.plr2)).map(d => [d.plr1, d.plr2, d.type]);
   const colors = Object.fromEntries([...clients[0]!.players.values()].map(p => [p.playerno, p.color]));

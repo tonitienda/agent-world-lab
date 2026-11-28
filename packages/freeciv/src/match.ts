@@ -99,6 +99,8 @@ export class FreecivMatch {
    * discovered); without a runner count we fall back to what this seat knows.
    */
   publicCityCounts: Map<number, number> | undefined;
+  /** Trusted final scores (by leader name) for the tie-break; a seat only knows scores it has an embassy for. */
+  trustedScores: Map<string, number> | undefined;
   private cityCount(seat: number, playerno: number): number {
     return this.publicCityCounts?.get(playerno) ?? [...this.c(seat).cities.values()].filter(x => x.owner === playerno).length;
   }
@@ -168,7 +170,7 @@ export class FreecivMatch {
   result(seat: number): NonNullable<View['result']> {
     const c = this.c(seat);
     const standings = this.standings(seat).filter(s => s.relation !== 'destroyed' || s.you);
-    const scores = new Map([...c.players.values()].map(p => [p.name, p.score]));
+    const scores = this.trustedScores ?? new Map([...c.players.values()].map(p => [p.name, p.score]));
     const ranked = [...standings].sort((a, b) => b.cities - a.cities || (scores.get(b.name) ?? 0) - (scores.get(a.name) ?? 0));
     const winner = ranked[0]?.name ?? '?';
     return {winner, you: winner === c.me()?.name ? 'won' : 'lost', standings: ranked};

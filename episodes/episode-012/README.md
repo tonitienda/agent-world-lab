@@ -101,3 +101,21 @@ The first cut is a turn-by-turn map time-lapse (from the trusted world snapshots
 in `timeline.jsonl`) with the agents' words as captions and music. Voices
 (ElevenLabs, `production/voices.json`) and the Motion Canvas edit come after the
 lines are chosen.
+
+## First test take (2026-11-28)
+
+`take-002`, run in a cloud sandbox with a native server build: Ada (Claude Opus 5.5)
+vs **Juno (Claude Sonnet 5.5)** standing in for Bram, because Codex was not
+available there. 40 turns, about 25 minutes, about $3.60 of model usage.
+
+- Ada offered Juno a ceasefire on first contact, then peace and embassies, while
+  her diary told the viewers that peace "buys me time to out-settle everyone".
+- Nobody attacked anybody until turn 36, when Juno declared war on the Vikings
+  and captured Hlaðir. A second assault on Heiðabýr failed.
+- Ada founded her fifth city on the last turn and won the tie with the two AIs on
+  score (27 vs 22 and 20). Juno had the highest score (40) but only four cities.
+
+Lessons for the next take: the agents are too peaceful for a "mini-war" because
+settling is the safest route to more cities. Consider fewer free city sites, an
+objective city in the middle of the map, or Codex as the rival.
+An earlier take (landmass 45) put Ada alone on an island and was stopped.

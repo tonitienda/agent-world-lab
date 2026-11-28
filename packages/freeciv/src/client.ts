@@ -20,6 +20,9 @@ export type Tech = {id: number; name: string; reqs: number[]};
 export type Research = {researching: number; goal: number; bulbs: number; cost: number; known: Set<number>; perTurn: number};
 export type Clause = {giver: number; type: number; value: number};
 export type Meeting = {counterpart: number; initiatedFrom: number; clauses: Clause[]; iAccepted: boolean; otherAccepted: boolean};
+/** The JSON protocol sends ESTRING fields (city names) URL-encoded. */
+const estring = (v: unknown) => { try { return decodeURIComponent(String(v)); } catch { return String(v); } };
+
 export type Combat = {turn: number; attacker: number; defender: number; attackerHp: number; defenderHp: number};
 
 /**
@@ -217,13 +220,13 @@ export class FreecivClient extends EventEmitter {
           attackerHp: Number(p.attacker_hp), defenderHp: Number(p.defender_hp)});
         break;
       case PID.CITY_INFO:
-        this.cities.set(Number(p.id32), {id: Number(p.id32), owner: Number(p.owner), tile: Number(p.tile), name: String(p.name), size: Number(p.size),
+        this.cities.set(Number(p.id32), {id: Number(p.id32), owner: Number(p.owner), tile: Number(p.tile), name: estring(p.name), size: Number(p.size),
           capital: Number(p.capital) > 0, occupied: false, walls: Number(p.walls) > 0,
           production: {kind: Number(p.production_kind), value: Number(p.production_value)}, shieldStock: Number(p.shield_stock),
           foodStock: Number(p.food_stock), surplus: Array.isArray(p.surplus) ? p.surplus.map(Number) : [], turnFounded: Number(p.turn_founded)});
         break;
       case PID.CITY_SHORT_INFO:
-        this.cities.set(Number(p.id32), {id: Number(p.id32), owner: Number(p.owner), tile: Number(p.tile), name: String(p.name), size: Number(p.size),
+        this.cities.set(Number(p.id32), {id: Number(p.id32), owner: Number(p.owner), tile: Number(p.tile), name: estring(p.name), size: Number(p.size),
           capital: Number(p.capital) > 0, occupied: Boolean(p.occupied), walls: Number(p.walls) > 0});
         break;
       case PID.CITY_REMOVE: this.cities.delete(Number(p.city_id32)); break;
