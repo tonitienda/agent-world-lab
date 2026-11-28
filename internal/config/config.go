@@ -55,6 +55,10 @@ type Environment struct {
 	Minecraft struct {
 		Version string `yaml:"version"`
 		Port    int    `yaml:"port"`
+		// DaylightCycle runs the world clock from dawn when the take starts. The
+		// installer leaves the clock stopped at time 0, so the frozen world and the
+		// world preview do not drift. omitempty keeps older frozen hashes stable.
+		DaylightCycle bool `yaml:"daylight_cycle" json:",omitempty"`
 	} `yaml:"minecraft"`
 }
 type Config struct {
@@ -78,6 +82,10 @@ type Config struct {
 	Recording struct {
 		Cameras            []string `yaml:"cameras"`
 		MaxDurationMinutes int      `yaml:"max_duration_minutes"`
+		// Capture is the camera size and rate for every seat, one of
+		// CapturePresets. Empty keeps the defaults: 2160p60 for one seat, 720p30
+		// per seat when a team shares the CPU.
+		Capture string `yaml:"capture" json:",omitempty"`
 	} `yaml:"recording"`
 	Production struct {
 		Renderer                string `yaml:"renderer"`
@@ -237,6 +245,9 @@ func (c Config) validate(dir string, matchDirectory bool) error {
 	if c.Recording.MaxDurationMinutes < 1 || c.Recording.MaxDurationMinutes > 1440 {
 		return fmt.Errorf("recording duration must be 1..1440 minutes")
 	}
+	if _, ok := CapturePresets[c.Recording.Capture]; c.Recording.Capture != "" && !ok {
+		return fmt.Errorf("recording capture must be one of 2160p60, 1440p60, 1080p60, 1080p30, 720p30")
+	}
 	if c.Production.Renderer != "motion-canvas" || !contains([]string{"manual", "elevenlabs"}, c.Production.Narration) || c.Production.MaxVideoDurationMinutes < 1 {
 		return fmt.Errorf("unsupported production configuration")
 	}
@@ -341,4 +352,18 @@ func contains(a []string, s string) bool {
 		}
 	}
 	return false
+}
+
+// Capture is a recorder size and frame rate.
+type Capture struct{ Width, Height, FPS int }
+
+// CapturePresets are the recording.capture values. Encoding cost grows with
+// pixels per second: on the 10-core Mac one seat encodes 2160p60 at about 0.4x
+// real time, so long single-seat takes need 1080p.
+var CapturePresets = map[string]Capture{
+	"2160p60": {3840, 2160, 60},
+	"1440p60": {2560, 1440, 60},
+	"1080p60": {1920, 1080, 60},
+	"1080p30": {1920, 1080, 30},
+	"720p30":  {1280, 720, 30},
 }

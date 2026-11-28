@@ -250,7 +250,8 @@ func (a *App) Pipeline(ctx context.Context, path string, o PipelineOptions) erro
 			}
 		}
 		fmt.Fprintf(a.Out, "\nSTEP 4 — Record %s, take %s (limit %d minutes).\nThe approved frozen start will be restored; the player receives only goal.md.\nCamera viewers become available during recording at http://127.0.0.1:3007, :3008 and :3009.\n", agent.ID, runOptions.Take, c.Recording.MaxDurationMinutes)
-		goal, e := c.Goal.Text(d)
+		// Show and pin exactly what the player receives: role brief and character voice included.
+		goal, e := c.AgentGoal(d, agent)
 		if e != nil {
 			return e
 		}

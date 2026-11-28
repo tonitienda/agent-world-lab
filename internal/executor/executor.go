@@ -20,6 +20,8 @@ type Request struct {
 	Stdin          io.Reader
 	Stdout, Stderr io.Writer
 	OnCancel       func()
+	// Grace overrides the runner's wait between OnCancel and SIGKILL.
+	Grace time.Duration
 }
 type Result struct {
 	ExitCode int
@@ -63,7 +65,10 @@ func (r OS) Run(ctx context.Context, q Request) (Result, error) {
 		} else {
 			_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGTERM)
 		}
-		grace := r.Grace
+		grace := q.Grace
+		if grace == 0 {
+			grace = r.Grace
+		}
 		if grace == 0 {
 			grace = 90 * time.Second
 		}

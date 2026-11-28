@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/tonitienda/agent-world-lab/internal/executor"
 	"github.com/tonitienda/agent-world-lab/internal/harness"
@@ -45,10 +46,15 @@ func (h *teamHarness) Run(_ context.Context, r harness.Request) (executor.Result
 }
 
 func teamFixture(t *testing.T) (*App, *fixtureRunner, string) {
+	return teamFixtureWith(t, func(y string) string { return y })
+}
+
+// teamFixtureWith edits the team episode.yaml before the freeze.
+func teamFixtureWith(t *testing.T, edit func(string) string) (*App, *fixtureRunner, string) {
 	t.Helper()
 	a, r, d := setup(t)
 	b, _ := os.ReadFile(filepath.Join(d, "episode.yaml"))
-	yaml := strings.Replace(string(b), "  - id: claude\n", "  - id: claude\n    goal_file: role-claude.md\n", 1)
+	yaml := strings.Replace(edit(string(b)), "  - id: claude\n", "  - id: claude\n    goal_file: role-claude.md\n", 1)
 	yaml = strings.Replace(yaml, "  - id: codex\n", "  - id: codex\n    goal_file: role-codex.md\n", 1)
 	yaml = strings.Replace(yaml, "recording:", "play: together\nrecording:", 1)
 	storage.Write(filepath.Join(d, "episode.yaml"), []byte(yaml))
@@ -176,5 +182,44 @@ func TestTeamObjective(t *testing.T) {
 				t.Fatalf("got %+v, want %s with evidence", got, tt.want)
 			}
 		})
+	}
+}
+
+// A running clock is started once, by the first seat, when the take begins.
+func TestDaylightCycleStartsTheClockFromTheFirstSeatOnly(t *testing.T) {
+	a, _, _ := teamFixtureWith(t, func(y string) string {
+		return strings.Replace(y, "    version: \"1.21.4\"\n", "    version: \"1.21.4\"\n    daylight_cycle: true\n", 1)
+	})
+	h := &teamHarness{positions: map[string]Point{"claude": {40, 80, 0}, "codex": {41, 80, 0}}, env: map[string]map[string]string{}, prompts: map[string]string{}}
+	a.Harness = h
+	if e := a.RunAgent(context.Background(), "episode-test", Options{Yes: true}); e != nil {
+		t.Fatal(e)
+	}
+	if h.env["claude"]["EMERGENCE_START_CLOCK"] != "1" || h.env["codex"]["EMERGENCE_START_CLOCK"] != "" {
+		t.Fatalf("clock starters: claude=%q codex=%q", h.env["claude"]["EMERGENCE_START_CLOCK"], h.env["codex"]["EMERGENCE_START_CLOCK"])
+	}
+}
+
+func TestClockStaysAsInstalledWithoutDaylightCycle(t *testing.T) {
+	a, _, _ := teamFixture(t)
+	h := &teamHarness{positions: map[string]Point{"claude": {40, 80, 0}, "codex": {41, 80, 0}}, env: map[string]map[string]string{}, prompts: map[string]string{}}
+	a.Harness = h
+	if e := a.RunAgent(context.Background(), "episode-test", Options{Yes: true}); e != nil {
+		t.Fatal(e)
+	}
+	for member, env := range h.env {
+		if _, ok := env["EMERGENCE_START_CLOCK"]; ok {
+			t.Fatalf("%s must not touch the clock", member)
+		}
+	}
+}
+
+// A stopped take keeps its cameras: finalizing grows with the recording, so the
+// kill grace scales with the time limit instead of a fixed 90 s.
+func TestFinalizeGraceScalesWithTheTimeLimit(t *testing.T) {
+	for minutes, want := range map[int]time.Duration{0: 90 * time.Second, 1: 90 * time.Second, 8: 8 * time.Minute, 24: 24 * time.Minute} {
+		if got := finalizeGrace(minutes); got != want {
+			t.Fatalf("%d minutes: grace %v, want %v", minutes, got, want)
+		}
 	}
 }

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "spawn": { "x": 0.5, "y": 96, "z": 0.5 },
+  "targets": {
+    "assay-pad": { "x": -7.5, "y": 96, "z": 0.5 }
+  },
+  "install": "implementation/install.mjs",
+  "verify": "implementation/verify.mjs",
+  "revision": "diamond-day-v1",
+  "required_capabilities": ["observe", "move_to", "mine", "place", "craft", "smelt"]
+}

@@ -4,6 +4,8 @@ import { serveHttp } from "./http.js";
 import { z } from "zod";
 import { dirname, resolve } from "node:path";
 import { writeFileSync, existsSync, readFileSync, unlinkSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { createWorld } from "../environments/index.js";
 import { requireCapability } from "../core/types.js";
 import { sessionLockPath } from "../session/lock.js";
@@ -403,6 +405,30 @@ server.registerTool(
   },
 );
 
+// The installer leaves the world clock stopped at dawn so the frozen world and
+// its preview do not drift. Start it once the player is verified, just before
+// the agent receives its tools, so the take begins at timeOfDay 0.
+async function startClock() {
+  const exec = promisify(execFile);
+  const root = resolve(import.meta.dirname, "../..");
+  for (const text of ["time set 0", "gamerule doDaylightCycle true"])
+    await exec("docker", ["compose", "exec", "-T", "--user", "1000", "minecraft", "mc-send-to-console", text], { cwd: root, timeout: 15000 });
+  // Time packets arrive once a second: wait for a dawn reading that advances.
+  const time = async () => ((await world.observe()) as { timeOfDay?: number }).timeOfDay;
+  const deadline = Date.now() + 15000;
+  let first: number | undefined;
+  let observed: unknown;
+  while (Date.now() < deadline) {
+    observed = await time();
+    if (typeof observed === "number" && observed < 600) {
+      if (first === undefined) first = observed;
+      else if (observed > first) return { timeOfDay: observed, daylightCycle: true };
+    }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  throw Error(`World clock did not start from dawn (timeOfDay ${String(observed)})`);
+}
+
 async function main() {
   if (process.env.SCENARIO_FILE) {
     scenario = readRavineManifest(resolve(process.env.SCENARIO_FILE), worldConfig as {seed?: string; verifiedAt?: string}, process.env.AGENT_ID ?? "explorer-1");
@@ -452,6 +478,7 @@ async function main() {
     verifyRavineStart(await world.observe() as Parameters<typeof verifyRavineStart>[0], initialInventory.data);
     events.add("scenario_ready", scenario);
   }
+  if (process.env.EMERGENCE_START_CLOCK === "1") events?.add("clock_started", await startClock());
   events?.add("recording_ready", { output: destination });
   // Containerized players (Codex) reach this trusted process over HTTP. Stdin
   // still belongs to the supervisor, so closing it ends the session in both modes.

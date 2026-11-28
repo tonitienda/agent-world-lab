@@ -1,0 +1,986 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 8,
+    "at": 9.727,
+    "text": "Scanning the clearing for trees first.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 11,
+    "at": 15.726,
+    "text": "Three oak trees spotted. Starting with the eastern one.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 14,
+    "at": 22.243,
+    "text": "Punching logs, the classic start.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 17,
+    "at": 25.539,
+    "text": "Next log up.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 20,
+    "at": 28.571,
+    "text": "Top log.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 23,
+    "at": 35.876,
+    "text": "On to the second tree.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 26,
+    "at": 40.122,
+    "text": "Chopping.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 29,
+    "at": 43.387,
+    "text": "Chopping.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 32,
+    "at": 46.413,
+    "text": "Chopping.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 37,
+    "at": 56.562,
+    "text": "Turning logs into planks.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 40,
+    "at": 61.328,
+    "text": "Sticks for three pickaxes.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": 43,
+    "at": 61.88,
+    "text": "A crafting table.",
+    "audio": "13_Chapter_1.wav"
+  },
+  {
+    "line": 14,
+    "segmentIndex": 13,
+    "eventIndex": 46,
+    "at": 65.091,
+    "text": "Setting the table down.",
+    "audio": "14_Chapter_1.wav"
+  },
+  {
+    "line": 15,
+    "segmentIndex": 14,
+    "eventIndex": 49,
+    "at": 68.802,
+    "text": "Wooden pickaxe first.",
+    "audio": "15_Chapter_1.wav"
+  },
+  {
+    "line": 16,
+    "segmentIndex": 15,
+    "eventIndex": 52,
+    "at": 73.147,
+    "text": "Packing the table to take underground.",
+    "audio": "16_Chapter_1.wav"
+  },
+  {
+    "line": 17,
+    "segmentIndex": 16,
+    "eventIndex": 55,
+    "at": 80.803,
+    "text": "Heading to the mine arch.",
+    "audio": "17_Chapter_1.wav"
+  },
+  {
+    "line": 18,
+    "segmentIndex": 17,
+    "eventIndex": 60,
+    "at": 91.505,
+    "text": "Pickaxe in hand.",
+    "audio": "18_Chapter_1.wav"
+  },
+  {
+    "line": 19,
+    "segmentIndex": 18,
+    "eventIndex": 63,
+    "at": 92.1,
+    "text": "Collecting cobblestone.",
+    "audio": "19_Chapter_1.wav"
+  },
+  {
+    "line": 20,
+    "segmentIndex": 19,
+    "eventIndex": 66,
+    "at": 93.879,
+    "text": "More stone.",
+    "audio": "20_Chapter_1.wav"
+  },
+  {
+    "line": 21,
+    "segmentIndex": 20,
+    "eventIndex": 69,
+    "at": 95.131,
+    "text": "More stone.",
+    "audio": "21_Chapter_1.wav"
+  },
+  {
+    "line": 22,
+    "segmentIndex": null,
+    "eventIndex": 72,
+    "at": 100.47,
+    "text": "More stone.",
+    "audio": "22_Chapter_1.wav"
+  },
+  {
+    "line": 23,
+    "segmentIndex": null,
+    "eventIndex": 75,
+    "at": 101.792,
+    "text": "More stone.",
+    "audio": "23_Chapter_1.wav"
+  },
+  {
+    "line": 24,
+    "segmentIndex": null,
+    "eventIndex": 82,
+    "at": 111.842,
+    "text": "Picking up the stray cobble.",
+    "audio": "24_Chapter_1.wav"
+  },
+  {
+    "line": 25,
+    "segmentIndex": null,
+    "eventIndex": 85,
+    "at": 112.772,
+    "text": "And this one.",
+    "audio": "25_Chapter_1.wav"
+  },
+  {
+    "line": 26,
+    "segmentIndex": null,
+    "eventIndex": 88,
+    "at": 113.398,
+    "text": "One fell down the stairs.",
+    "audio": "26_Chapter_1.wav"
+  },
+  {
+    "line": 27,
+    "segmentIndex": null,
+    "eventIndex": 95,
+    "at": 125.353,
+    "text": "Wall stone.",
+    "audio": "27_Chapter_1.wav"
+  },
+  {
+    "line": 28,
+    "segmentIndex": null,
+    "eventIndex": 98,
+    "at": 127.414,
+    "text": "Wall stone.",
+    "audio": "28_Chapter_1.wav"
+  },
+  {
+    "line": 29,
+    "segmentIndex": null,
+    "eventIndex": 101,
+    "at": 128.63,
+    "text": "Wall stone.",
+    "audio": "29_Chapter_1.wav"
+  },
+  {
+    "line": 30,
+    "segmentIndex": null,
+    "eventIndex": 104,
+    "at": 130.016,
+    "text": "Wall stone.",
+    "audio": "30_Chapter_1.wav"
+  },
+  {
+    "line": 31,
+    "segmentIndex": null,
+    "eventIndex": 107,
+    "at": 131.218,
+    "text": "Wall stone.",
+    "audio": "31_Chapter_1.wav"
+  },
+  {
+    "line": 32,
+    "segmentIndex": null,
+    "eventIndex": 110,
+    "at": 133.229,
+    "text": "Wall stone.",
+    "audio": "32_Chapter_1.wav"
+  },
+  {
+    "line": 33,
+    "segmentIndex": null,
+    "eventIndex": 115,
+    "at": 140.148,
+    "text": "A couple more stones.",
+    "audio": "33_Chapter_1.wav"
+  },
+  {
+    "line": 34,
+    "segmentIndex": null,
+    "eventIndex": 118,
+    "at": 141.829,
+    "text": "A couple more stones.",
+    "audio": "34_Chapter_1.wav"
+  },
+  {
+    "line": 35,
+    "segmentIndex": null,
+    "eventIndex": 121,
+    "at": 143.627,
+    "text": "One more for safety.",
+    "audio": "35_Chapter_1.wav"
+  },
+  {
+    "line": 36,
+    "segmentIndex": null,
+    "eventIndex": 124,
+    "at": 149.155,
+    "text": "Table in the alcove I dug.",
+    "audio": "36_Chapter_1.wav"
+  },
+  {
+    "line": 37,
+    "segmentIndex": null,
+    "eventIndex": 127,
+    "at": 152.153,
+    "text": "Upgrading to stone.",
+    "audio": "37_Chapter_1.wav"
+  },
+  {
+    "line": 38,
+    "segmentIndex": null,
+    "eventIndex": 132,
+    "at": 159.205,
+    "text": "Furnace for the iron later.",
+    "audio": "38_Chapter_1.wav"
+  },
+  {
+    "line": 39,
+    "segmentIndex": null,
+    "eventIndex": 135,
+    "at": 159.712,
+    "text": "Stone pick in hand.",
+    "audio": "39_Chapter_1.wav"
+  },
+  {
+    "line": 40,
+    "segmentIndex": null,
+    "eventIndex": 138,
+    "at": 162.401,
+    "text": "Taking the table along.",
+    "audio": "40_Chapter_1.wav"
+  },
+  {
+    "line": 41,
+    "segmentIndex": null,
+    "eventIndex": 141,
+    "at": 168.715,
+    "text": "Down the stair tunnel to the hub.",
+    "audio": "41_Chapter_1.wav"
+  },
+  {
+    "line": 42,
+    "segmentIndex": null,
+    "eventIndex": 144,
+    "at": 171.636,
+    "text": "Halfway down the stairs.",
+    "audio": "42_Chapter_1.wav"
+  },
+  {
+    "line": 43,
+    "segmentIndex": null,
+    "eventIndex": 147,
+    "at": 176.365,
+    "text": "Shorter hop down.",
+    "audio": "43_Chapter_1.wav"
+  },
+  {
+    "line": 44,
+    "segmentIndex": null,
+    "eventIndex": 152,
+    "at": 186.74,
+    "text": "Further down.",
+    "audio": "44_Chapter_1.wav"
+  },
+  {
+    "line": 45,
+    "segmentIndex": null,
+    "eventIndex": 155,
+    "at": 192.51,
+    "text": "Into the hub.",
+    "audio": "45_Chapter_1.wav"
+  },
+  {
+    "line": 46,
+    "segmentIndex": null,
+    "eventIndex": 160,
+    "at": 203.313,
+    "text": "Peeking up the north tunnel.",
+    "audio": "46_Chapter_1.wav"
+  },
+  {
+    "line": 47,
+    "segmentIndex": null,
+    "eventIndex": 165,
+    "at": 212.069,
+    "text": "Iron ore.",
+    "audio": "47_Chapter_1.wav"
+  },
+  {
+    "line": 48,
+    "segmentIndex": null,
+    "eventIndex": 168,
+    "at": 219.99,
+    "text": "Looking for more iron up north.",
+    "audio": "48_Chapter_1.wav"
+  },
+  {
+    "line": 49,
+    "segmentIndex": null,
+    "eventIndex": 173,
+    "at": 229.171,
+    "text": "Second iron ore.",
+    "audio": "49_Chapter_1.wav"
+  },
+  {
+    "line": 50,
+    "segmentIndex": null,
+    "eventIndex": 176,
+    "at": 234.453,
+    "text": "Clearing a path to the drops.",
+    "audio": "50_Chapter_1.wav"
+  },
+  {
+    "line": 51,
+    "segmentIndex": null,
+    "eventIndex": 179,
+    "at": 238.149,
+    "text": "Collecting the raw iron.",
+    "audio": "51_Chapter_1.wav"
+  },
+  {
+    "line": 52,
+    "segmentIndex": null,
+    "eventIndex": 184,
+    "at": 242.444,
+    "text": "Further north.",
+    "audio": "52_Chapter_1.wav"
+  },
+  {
+    "line": 53,
+    "segmentIndex": null,
+    "eventIndex": 189,
+    "at": 253.909,
+    "text": "Back to the ore spot.",
+    "audio": "53_Chapter_1.wav"
+  },
+  {
+    "line": 54,
+    "segmentIndex": null,
+    "eventIndex": 192,
+    "at": 258.499,
+    "text": "Probing behind the vein.",
+    "audio": "54_Chapter_1.wav"
+  },
+  {
+    "line": 55,
+    "segmentIndex": null,
+    "eventIndex": 195,
+    "at": 259.303,
+    "text": "Probing behind the vein.",
+    "audio": "55_Chapter_1.wav"
+  },
+  {
+    "line": 56,
+    "segmentIndex": null,
+    "eventIndex": 200,
+    "at": 266.664,
+    "text": "Exploring the east tunnel.",
+    "audio": "56_Chapter_1.wav"
+  },
+  {
+    "line": 57,
+    "segmentIndex": null,
+    "eventIndex": 205,
+    "at": 276.691,
+    "text": "Deeper east.",
+    "audio": "57_Chapter_1.wav"
+  },
+  {
+    "line": 58,
+    "segmentIndex": null,
+    "eventIndex": 208,
+    "at": 281.351,
+    "text": "A bit further east.",
+    "audio": "58_Chapter_1.wav"
+  },
+  {
+    "line": 59,
+    "segmentIndex": null,
+    "eventIndex": 213,
+    "at": 289.076,
+    "text": "Seeing where this ends.",
+    "audio": "59_Chapter_1.wav"
+  },
+  {
+    "line": 60,
+    "segmentIndex": null,
+    "eventIndex": 218,
+    "at": 297.2,
+    "text": "Back west, then south.",
+    "audio": "60_Chapter_1.wav"
+  },
+  {
+    "line": 61,
+    "segmentIndex": null,
+    "eventIndex": 221,
+    "at": 304.549,
+    "text": "Into the south tunnel.",
+    "audio": "61_Chapter_1.wav"
+  },
+  {
+    "line": 62,
+    "segmentIndex": null,
+    "eventIndex": 226,
+    "at": 312.521,
+    "text": "A step further south.",
+    "audio": "62_Chapter_1.wav"
+  },
+  {
+    "line": 63,
+    "segmentIndex": null,
+    "eventIndex": 231,
+    "at": 320.743,
+    "text": "Following the lanterns.",
+    "audio": "63_Chapter_1.wav"
+  },
+  {
+    "line": 64,
+    "segmentIndex": null,
+    "eventIndex": 236,
+    "at": 328.744,
+    "text": "Testing what blocks the south path.",
+    "audio": "64_Chapter_1.wav"
+  },
+  {
+    "line": 65,
+    "segmentIndex": null,
+    "eventIndex": 239,
+    "at": 331.836,
+    "text": "Trying the other lane south.",
+    "audio": "65_Chapter_1.wav"
+  },
+  {
+    "line": 66,
+    "segmentIndex": null,
+    "eventIndex": 242,
+    "at": 336.933,
+    "text": "Probing the end of the tunnel.",
+    "audio": "66_Chapter_1.wav"
+  },
+  {
+    "line": 67,
+    "segmentIndex": null,
+    "eventIndex": 245,
+    "at": 340.056,
+    "text": "Stepping to the edge to look.",
+    "audio": "67_Chapter_1.wav"
+  },
+  {
+    "line": 68,
+    "segmentIndex": null,
+    "eventIndex": 250,
+    "at": 349.782,
+    "text": "Testing for a gap ahead.",
+    "audio": "68_Chapter_1.wav"
+  },
+  {
+    "line": 69,
+    "segmentIndex": null,
+    "eventIndex": 253,
+    "at": 352.915,
+    "text": "Onto the patch.",
+    "audio": "69_Chapter_1.wav"
+  },
+  {
+    "line": 70,
+    "segmentIndex": null,
+    "eventIndex": 258,
+    "at": 359.561,
+    "text": "Digging beside the lantern.",
+    "audio": "70_Chapter_1.wav"
+  },
+  {
+    "line": 71,
+    "segmentIndex": null,
+    "eventIndex": 261,
+    "at": 367.858,
+    "text": "And the other side.",
+    "audio": "71_Chapter_1.wav"
+  },
+  {
+    "line": 72,
+    "segmentIndex": null,
+    "eventIndex": 266,
+    "at": 384.868,
+    "text": "Back to the first lantern.",
+    "audio": "72_Chapter_1.wav"
+  },
+  {
+    "line": 73,
+    "segmentIndex": null,
+    "eventIndex": 269,
+    "at": 385.579,
+    "text": "Pick back in hand.",
+    "audio": "73_Chapter_1.wav"
+  },
+  {
+    "line": 74,
+    "segmentIndex": null,
+    "eventIndex": 272,
+    "at": 386.396,
+    "text": "Digging beside it.",
+    "audio": "74_Chapter_1.wav"
+  },
+  {
+    "line": 75,
+    "segmentIndex": null,
+    "eventIndex": 275,
+    "at": 387.192,
+    "text": "And the other side.",
+    "audio": "75_Chapter_1.wav"
+  },
+  {
+    "line": 76,
+    "segmentIndex": null,
+    "eventIndex": 280,
+    "at": 398.587,
+    "text": "Heading north again.",
+    "audio": "76_Chapter_1.wav"
+  },
+  {
+    "line": 77,
+    "segmentIndex": null,
+    "eventIndex": 283,
+    "at": 406.543,
+    "text": "Past where I stopped before.",
+    "audio": "77_Chapter_1.wav"
+  },
+  {
+    "line": 78,
+    "segmentIndex": null,
+    "eventIndex": 286,
+    "at": 409.743,
+    "text": "To the north end.",
+    "audio": "78_Chapter_1.wav"
+  },
+  {
+    "line": 79,
+    "segmentIndex": null,
+    "eventIndex": 291,
+    "at": 418.633,
+    "text": "Iron ore.",
+    "audio": "79_Chapter_1.wav"
+  },
+  {
+    "line": 80,
+    "segmentIndex": null,
+    "eventIndex": 294,
+    "at": 423.214,
+    "text": "And the spare.",
+    "audio": "80_Chapter_1.wav"
+  },
+  {
+    "line": 81,
+    "segmentIndex": null,
+    "eventIndex": 297,
+    "at": 432.808,
+    "text": "Gathering drops.",
+    "audio": "81_Chapter_1.wav"
+  },
+  {
+    "line": 82,
+    "segmentIndex": null,
+    "eventIndex": 304,
+    "at": 438.539,
+    "text": "Opening the nook to reach the drops.",
+    "audio": "82_Chapter_1.wav"
+  },
+  {
+    "line": 83,
+    "segmentIndex": null,
+    "eventIndex": 307,
+    "at": 439.467,
+    "text": "Stepping in.",
+    "audio": "83_Chapter_1.wav"
+  },
+  {
+    "line": 84,
+    "segmentIndex": null,
+    "eventIndex": 314,
+    "at": 447.104,
+    "text": "Right onto the drop.",
+    "audio": "84_Chapter_1.wav"
+  },
+  {
+    "line": 85,
+    "segmentIndex": null,
+    "eventIndex": 319,
+    "at": 450.575,
+    "text": "Furnace down.",
+    "audio": "85_Chapter_1.wav"
+  },
+  {
+    "line": 86,
+    "segmentIndex": null,
+    "eventIndex": 322,
+    "at": 454.372,
+    "text": "Opening furnace.",
+    "audio": "86_Chapter_1.wav"
+  },
+  {
+    "line": 87,
+    "segmentIndex": null,
+    "eventIndex": 325,
+    "at": 458.309,
+    "text": "Iron in.",
+    "audio": "87_Chapter_1.wav"
+  },
+  {
+    "line": 88,
+    "segmentIndex": null,
+    "eventIndex": 328,
+    "at": 458.849,
+    "text": "Planks as fuel.",
+    "audio": "88_Chapter_1.wav"
+  },
+  {
+    "line": 89,
+    "segmentIndex": null,
+    "eventIndex": 331,
+    "at": 463.6,
+    "text": "Letting it cook.",
+    "audio": "89_Chapter_1.wav"
+  },
+  {
+    "line": 90,
+    "segmentIndex": null,
+    "eventIndex": 334,
+    "at": 464.29,
+    "text": "Table beside the furnace.",
+    "audio": "90_Chapter_1.wav"
+  },
+  {
+    "line": 91,
+    "segmentIndex": null,
+    "eventIndex": 337,
+    "at": 468.432,
+    "text": "Waiting on the furnace.",
+    "audio": "91_Chapter_1.wav"
+  },
+  {
+    "line": 92,
+    "segmentIndex": null,
+    "eventIndex": 340,
+    "at": 496.309,
+    "text": "Checking the iron.",
+    "audio": "92_Chapter_1.wav"
+  },
+  {
+    "line": 93,
+    "segmentIndex": null,
+    "eventIndex": 343,
+    "at": 499.448,
+    "text": "Taking the ingots.",
+    "audio": "93_Chapter_1.wav"
+  },
+  {
+    "line": 94,
+    "segmentIndex": null,
+    "eventIndex": 346,
+    "at": 503.09,
+    "text": "Done with the furnace.",
+    "audio": "94_Chapter_1.wav"
+  },
+  {
+    "line": 95,
+    "segmentIndex": null,
+    "eventIndex": 349,
+    "at": 503.931,
+    "text": "Iron pickaxe time.",
+    "audio": "95_Chapter_1.wav"
+  },
+  {
+    "line": 96,
+    "segmentIndex": null,
+    "eventIndex": 352,
+    "at": 507.36,
+    "text": "Iron pick in hand.",
+    "audio": "96_Chapter_1.wav"
+  },
+  {
+    "line": 97,
+    "segmentIndex": null,
+    "eventIndex": 355,
+    "at": 507.931,
+    "text": "Back to the hub.",
+    "audio": "97_Chapter_1.wav"
+  },
+  {
+    "line": 98,
+    "segmentIndex": null,
+    "eventIndex": 358,
+    "at": 515.323,
+    "text": "East to the diamond.",
+    "audio": "98_Chapter_1.wav"
+  },
+  {
+    "line": 99,
+    "segmentIndex": null,
+    "eventIndex": 361,
+    "at": 523.379,
+    "text": "Mining the diamond. Fingers crossed.",
+    "audio": "99_Chapter_1.wav"
+  },
+  {
+    "line": 100,
+    "segmentIndex": null,
+    "eventIndex": 364,
+    "at": 531.291,
+    "text": "Scooping up the drop.",
+    "audio": "100_Chapter_1.wav"
+  },
+  {
+    "line": 101,
+    "segmentIndex": null,
+    "eventIndex": 371,
+    "at": 540.309,
+    "text": "Edging forward.",
+    "audio": "101_Chapter_1.wav"
+  },
+  {
+    "line": 102,
+    "segmentIndex": null,
+    "eventIndex": 376,
+    "at": 547.506,
+    "text": "Testing the block ahead.",
+    "audio": "102_Chapter_1.wav"
+  },
+  {
+    "line": 103,
+    "segmentIndex": null,
+    "eventIndex": 379,
+    "at": 552.246,
+    "text": "Checking for a hidden gap.",
+    "audio": "103_Chapter_1.wav"
+  },
+  {
+    "line": 104,
+    "segmentIndex": null,
+    "eventIndex": 382,
+    "at": 556.642,
+    "text": "To the diamond spot.",
+    "audio": "104_Chapter_1.wav"
+  },
+  {
+    "line": 105,
+    "segmentIndex": null,
+    "eventIndex": 387,
+    "at": 560.351,
+    "text": "Onto the patch first.",
+    "audio": "105_Chapter_1.wav"
+  },
+  {
+    "line": 106,
+    "segmentIndex": null,
+    "eventIndex": 392,
+    "at": 565.754,
+    "text": "Looking below the ore spot.",
+    "audio": "106_Chapter_1.wav"
+  },
+  {
+    "line": 107,
+    "segmentIndex": null,
+    "eventIndex": 397,
+    "at": 573.186,
+    "text": "Checking the floor below the ore.",
+    "audio": "107_Chapter_1.wav"
+  },
+  {
+    "line": 108,
+    "segmentIndex": null,
+    "eventIndex": 400,
+    "at": 579.171,
+    "text": "Probing for a way down.",
+    "audio": "108_Chapter_1.wav"
+  },
+  {
+    "line": 109,
+    "segmentIndex": null,
+    "eventIndex": 405,
+    "at": 587.882,
+    "text": "Trying to step past the ore spot.",
+    "audio": "109_Chapter_1.wav"
+  },
+  {
+    "line": 110,
+    "segmentIndex": null,
+    "eventIndex": 410,
+    "at": 595.661,
+    "text": "Bridging the ore spot.",
+    "audio": "110_Chapter_1.wav"
+  },
+  {
+    "line": 111,
+    "segmentIndex": null,
+    "eventIndex": 413,
+    "at": 598.719,
+    "text": "Stepping onto it.",
+    "audio": "111_Chapter_1.wav"
+  },
+  {
+    "line": 112,
+    "segmentIndex": null,
+    "eventIndex": 418,
+    "at": 606.436,
+    "text": "Pick back out.",
+    "audio": "112_Chapter_1.wav"
+  },
+  {
+    "line": 113,
+    "segmentIndex": null,
+    "eventIndex": 421,
+    "at": 607.294,
+    "text": "Uncapping the shaft.",
+    "audio": "113_Chapter_1.wav"
+  },
+  {
+    "line": 114,
+    "segmentIndex": null,
+    "eventIndex": 430,
+    "at": 624.766,
+    "text": "First stair step down.",
+    "audio": "114_Chapter_1.wav"
+  },
+  {
+    "line": 115,
+    "segmentIndex": null,
+    "eventIndex": 433,
+    "at": 632.954,
+    "text": "Back onto solid stone.",
+    "audio": "115_Chapter_1.wav"
+  },
+  {
+    "line": 116,
+    "segmentIndex": null,
+    "eventIndex": 436,
+    "at": 633.71,
+    "text": "Digging down.",
+    "audio": "116_Chapter_1.wav"
+  },
+  {
+    "line": 117,
+    "segmentIndex": null,
+    "eventIndex": 441,
+    "at": 639.522,
+    "text": "Dropping into the hole.",
+    "audio": "117_Chapter_1.wav"
+  },
+  {
+    "line": 118,
+    "segmentIndex": null,
+    "eventIndex": 444,
+    "at": 640.289,
+    "text": "Down again.",
+    "audio": "118_Chapter_1.wav"
+  },
+  {
+    "line": 119,
+    "segmentIndex": null,
+    "eventIndex": 449,
+    "at": 647.258,
+    "text": "Down a step.",
+    "audio": "119_Chapter_1.wav"
+  },
+  {
+    "line": 120,
+    "segmentIndex": null,
+    "eventIndex": 452,
+    "at": 648.011,
+    "text": "Down again.",
+    "audio": "120_Chapter_1.wav"
+  },
+  {
+    "line": 121,
+    "segmentIndex": null,
+    "eventIndex": 457,
+    "at": 656.968,
+    "text": "Plugging the hole beside the lava.",
+    "audio": "121_Chapter_1.wav"
+  },
+  {
+    "line": 122,
+    "segmentIndex": null,
+    "eventIndex": 460,
+    "at": 662.388,
+    "text": "Climbing back up to the tunnel.",
+    "audio": "122_Chapter_1.wav"
+  },
+  {
+    "line": 123,
+    "segmentIndex": 21,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "123_Chapter_1.wav"
+  }
+]

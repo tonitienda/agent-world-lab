@@ -65,6 +65,8 @@ type Run struct {
 	Agent                string      `json:"agent"`
 	Harness              string      `json:"harness"`
 	Model                string      `json:"model"`
+	MaxDurationMinutes   int         `json:"max_duration_minutes,omitempty"`
+	Capture              string      `json:"capture,omitempty"`
 	Take                 string      `json:"take"`
 	Workflow             string      `json:"workflow"`
 	Infrastructure       string      `json:"infrastructure"`

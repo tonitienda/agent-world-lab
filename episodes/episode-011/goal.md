@@ -39,7 +39,15 @@ what you saw and did, what failed and why, and what you would do differently.
 
 Notes from earlier attempts:
 
-(None. This is your first attempt.)
+This is your third and last attempt.
+
+Attempt 1:
+
+Trees: (10,96,-5), (6,96,-9), (-4,96,11). Mining at the arch drops lanterns and scatters cobble, so walk over drops. North tunnel has 4 iron (two at x=41, y=77, z=-12/-13; two at x=39-40, y=77, z=-25 at the far end). Smelt with planks. South tunnel is a dead end at z=13, with an undiggable barrier and nothing found behind its lanterns. Skip it. The diamond is at (60,76,0), at the end of the east tunnel. Floor at x=59-60 is a hidden air shaft with lava at y=73. Before mining the ore, put cobble at (59,75,0), (60,75,0) and (59,75,-1) so the diamond can't fall. Never dig down there. Bring about 10 cobble.
+
+Attempt 2:
+
+Trees at (10,96,-5) and (6,96,-9) give 6 logs, which is enough. Get stone and dirt from the stair walls near (19,91,-2). North tunnel iron at (41,77,-12/-13) and (39-40,77,-25); a table and furnace at the north end worked, using 3 planks as fuel. With the iron pickaxe I mined the diamond at (60,76,0), but it never reached my inventory. Plugs at (59,75,0/-1) and (60,75,0/-1) were not enough: (61,75,0) and (60,75,1) were also open air, and the diamond most likely fell through into lava at y=71-73. Next time, plug the whole floor x=59-61, z=-1 to 1 at y=75 before mining. Bring about 12 blocks; dirt works. The east wall (61,77,0) can't be dug, and the survey found no other diamond.
 
 Narration style for The Agent Terrarium:
 - Sound like a curious, practical experimenter with a little dry wit. Be warm,

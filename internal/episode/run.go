@@ -34,6 +34,9 @@ type seat struct {
 	// cast is the take's EMERGENCE_CAST JSON (every seat's character, keyed by
 	// username), empty when nobody plays a roster character.
 	cast string
+	// startClock makes this seat's MCP server start the world clock at dawn
+	// (environment.minecraft.daylight_cycle). Only the first seat does it.
+	startClock bool
 }
 type seatResult struct {
 	exitCode       int
@@ -142,7 +145,7 @@ func (a *App) RunAgent(ctx context.Context, id string, o Options) (err error) {
 		return e
 	}
 	now := time.Now().UTC()
-	r := Run{Version: 1, Agent: players[0].ID, Harness: players[0].Harness, Model: players[0].Model, Take: filepath.Base(dest), Workflow: "running", Infrastructure: "running", Objective: Evaluation{Outcome: "unknown", Evidence: "run not yet evaluated"}, AgentReportedOutcome: "not reported", GoalPrompt: goal, GoalHash: goalHash, ScenarioHash: f.Hash, StartedAt: now, Artifacts: dest, ExitCode: -1}
+	r := Run{Version: 1, Agent: players[0].ID, Harness: players[0].Harness, Model: players[0].Model, MaxDurationMinutes: c.Recording.MaxDurationMinutes, Capture: c.Recording.Capture, Take: filepath.Base(dest), Workflow: "running", Infrastructure: "running", Objective: Evaluation{Outcome: "unknown", Evidence: "run not yet evaluated"}, AgentReportedOutcome: "not reported", GoalPrompt: goal, GoalHash: goalHash, ScenarioHash: f.Hash, StartedAt: now, Artifacts: dest, ExitCode: -1}
 	if team {
 		r.Agent, r.Harness, r.Model = config.TogetherTake, "team", ""
 	}
@@ -203,6 +206,7 @@ func (a *App) RunAgent(ctx context.Context, id string, o Options) (err error) {
 			}
 		}
 	}
+	seats[0].startClock = c.Environment.Minecraft.DaylightCycle
 	cast, e := a.cast(seats)
 	if e != nil {
 		return e
@@ -362,6 +366,9 @@ func (a *App) play(ctx context.Context, c config.Config, version string, s seat)
 		mcpEnv["EMERGENCE_CONTROL_ID"] = s.control
 		mcpEnv["RECORD_VIEWER_PORT"] = fmt.Sprint(s.viewer)
 	}
+	if s.startClock {
+		mcpEnv["EMERGENCE_START_CLOCK"] = "1"
+	}
 	if s.cast != "" {
 		mcpEnv["EMERGENCE_CAST"] = s.cast
 	}
@@ -373,6 +380,9 @@ func (a *App) play(ctx context.Context, c config.Config, version string, s seat)
 		// seat's cameras never readied (episode-006 takes 001-003). 720p30 is the
 		// budget at which two seats can share the CPU.
 		mcpEnv["RECORD_WIDTH"], mcpEnv["RECORD_HEIGHT"], mcpEnv["RECORD_FPS"] = "1280", "720", "30"
+	}
+	if p, ok := config.CapturePresets[c.Recording.Capture]; ok {
+		mcpEnv["RECORD_WIDTH"], mcpEnv["RECORD_HEIGHT"], mcpEnv["RECORD_FPS"] = fmt.Sprint(p.Width), fmt.Sprint(p.Height), fmt.Sprint(p.FPS)
 	}
 	// Absolute npm prefix keeps the trusted MCP implementation in the repository,
 	// while the model's working directory contains no privileged episode artifacts.
@@ -401,13 +411,13 @@ func (a *App) play(ctx context.Context, c config.Config, version string, s seat)
 			_ = storage.JSON(request, map[string]string{"outcome": "stopped"})
 		}
 	}
-	result, runErr := a.Harness.Run(runctx, harness.Request{Harness: s.agent.Harness, Model: s.agent.Model, Player: true, Dir: work, Prompt: s.goal, MCPConfig: mcpath, Env: a.env("MCP_TIMEOUT=180000", "CLAUDE_CODE_MCP_STARTUP_WAIT_MS=180000"), Stdout: stdout, Stderr: stderr, OnCancel: requestStop})
+	result, runErr := a.Harness.Run(runctx, harness.Request{Harness: s.agent.Harness, Model: s.agent.Model, Player: true, Dir: work, Prompt: s.goal, MCPConfig: mcpath, Env: a.env("MCP_TIMEOUT=180000", "CLAUDE_CODE_MCP_STARTUP_WAIT_MS=180000"), Stdout: stdout, Stderr: stderr, OnCancel: requestStop, Grace: finalizeGrace(c.Recording.MaxDurationMinutes)})
 	res.exitCode = result.ExitCode
 	// A harness exit is not recording finalization. Request the existing lifecycle
 	// controller and wait independently of the expired run context before releasing.
 	if _, e = os.Stat(filepath.Join(s.dest, "mcp-session.json")); os.IsNotExist(e) {
 		requestStop()
-		deadline := time.Now().Add(90 * time.Second)
+		deadline := time.Now().Add(finalizeGrace(c.Recording.MaxDurationMinutes))
 		for time.Now().Before(deadline) {
 			if _, e = os.Stat(filepath.Join(s.dest, "mcp-session.json")); e == nil {
 				break
@@ -462,6 +472,15 @@ func (a *App) play(ctx context.Context, c config.Config, version string, s seat)
 	}
 	res.err = runErr
 	return res
+}
+
+// finalizeGrace is how long a stopped player may spend finalizing its cameras
+// before it is killed. Three 4K60 cameras took 63-84 s for 4-5 recorded
+// minutes (about 18 s per minute); a fixed 90 s lost every camera of an 8 minute
+// take to SIGKILL. At 1080p30, episode 011's take 003 spent 9 min finalizing
+// 12 recorded minutes. Allow a minute per minute of the limit, never under 90 s.
+func finalizeGrace(maxMinutes int) time.Duration {
+	return max(90*time.Second, time.Duration(maxMinutes)*time.Minute)
 }
 
 // worstInfrastructure reports a team take by its least healthy seat.

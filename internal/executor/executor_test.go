@@ -70,6 +70,21 @@ func TestCancellationAndTimeout(t *testing.T) {
 	}
 }
 
+// A request's own grace (a recording player finalizing its cameras) outlasts
+// the runner default instead of being killed by it.
+func TestRequestGraceOverridesRunnerGrace(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
+	defer cancel()
+	q := request("sleep")
+	q.OnCancel = func() {}
+	q.Grace = 600 * time.Millisecond
+	start := time.Now()
+	(OS{Grace: 20 * time.Millisecond}).Run(ctx, q)
+	if elapsed := time.Since(start); elapsed < 600*time.Millisecond {
+		t.Fatalf("killed after %v, before the request's grace", elapsed)
+	}
+}
+
 func TestSecretsNeverReachLogsAcrossWriteBoundaries(t *testing.T) {
 	out := new(bytes.Buffer)
 	w := newSecretWriter(out, []string{"OPENAI_API_KEY=secret-long-value", "EMERGENCE_LEASE=private-lease-token"})

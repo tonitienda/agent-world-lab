@@ -19,6 +19,8 @@ type Request struct {
 	Env                                            []string
 	Stdout, Stderr                                 io.Writer
 	OnCancel                                       func()
+	// Grace is how long a cancelled player may finalize before it is killed.
+	Grace time.Duration
 }
 type Harness interface {
 	Run(context.Context, Request) (executor.Result, error)
@@ -33,7 +35,7 @@ func ClaudeIsolationArgs() []string {
 }
 
 func Command(r Request) (executor.Request, error) {
-	q := executor.Request{Program: r.Harness, Dir: r.Dir, Env: r.Env, Stdin: strings.NewReader(r.Prompt), Stdout: r.Stdout, Stderr: r.Stderr, OnCancel: r.OnCancel}
+	q := executor.Request{Program: r.Harness, Dir: r.Dir, Env: r.Env, Stdin: strings.NewReader(r.Prompt), Stdout: r.Stdout, Stderr: r.Stderr, OnCancel: r.OnCancel, Grace: r.Grace}
 	switch r.Harness {
 	case "claude":
 		q.Args = append(ClaudeIsolationArgs(), "--print", "--no-session-persistence", "--permission-mode", "dontAsk", "--tools", "")

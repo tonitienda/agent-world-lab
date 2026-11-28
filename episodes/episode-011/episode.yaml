@@ -8,6 +8,8 @@ environment:
   seed: "20261211"
   minecraft:
     version: "1.21.4"
+    # The installer leaves the clock stopped at dawn; the take starts it.
+    daylight_cycle: true
 level_design:
   harness: claude
   model: configured-default
@@ -26,13 +28,20 @@ evaluation:
 agents:
   - id: ada
     harness: claude
+    # Take 001 was the Haiku pilot; real takes (002+) use the on-screen model.
+    # Model and time limit may change after the freeze (budget.md).
     model: configured-default
     character: ada
 recording:
   cameras: [agent-pov, observer, follow]
-  # Hard stop for one attempt, and the token ceiling: one Minecraft day (20 min)
-  # plus startup and finalisation. Do not raise without re-reading budget.md.
+  # Hard stop for one attempt, and the token ceiling. Pilot (take 001) was 8.
+  # Real takes: 24, one Minecraft day (20 min) plus about 3 min camera startup.
+  # Do not raise without re-reading budget.md.
   max_duration_minutes: 24
+  # Take 002 recorded 4K60, which encodes at ~0.4x real time: at the limit the
+  # cameras could not finish and the take lost its footage. 1080p30 encodes
+  # well ahead of real time (budget.md).
+  capture: 1080p30
 production:
   renderer: motion-canvas
   narration: manual

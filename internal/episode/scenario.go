@@ -29,7 +29,7 @@ type Frozen struct {
 }
 
 func strictJSON(b []byte, v any) error {
-	d := json.NewDecoder(bytes.NewReader(b))
+	d := json.NewDecoder(bytes.NewReader(unfence(b)))
 	d.DisallowUnknownFields()
 	if e := d.Decode(v); e != nil {
 		return e
@@ -38,6 +38,24 @@ func strictJSON(b []byte, v any) error {
 		return fmt.Errorf("expected exactly one JSON object")
 	}
 	return nil
+}
+
+// unfence removes one Markdown code fence wrapping the whole output, as models
+// sometimes add around a JSON-only answer. Anything else is left untouched.
+func unfence(b []byte) []byte {
+	t := bytes.TrimSpace(b)
+	if !bytes.HasPrefix(t, []byte("```")) || !bytes.HasSuffix(t, []byte("```")) || len(t) < 6 {
+		return b
+	}
+	body, _, ok := bytes.Cut(t[3:], []byte("\n"))
+	if !ok || bytes.Contains(bytes.TrimSpace(body), []byte(" ")) {
+		return b
+	}
+	inner := t[3+len(body)+1 : len(t)-3]
+	if bytes.Contains(inner, []byte("\n```")) {
+		return b
+	}
+	return inner
 }
 func manifest(dir string, c config.Config) (Manifest, string, error) {
 	var m Manifest
@@ -111,15 +129,40 @@ func configHash(c config.Config, d string) (string, error) {
 	}
 	return configInputsHash(c, level, goal)
 }
+
+// configInputsHash is the frozen scenario identity. Per-take settings are left
+// out so a frozen world can be replayed with them changed: casting, the player
+// model, the take's time limit (a cheap short pilot, then the real takes) and
+// the capture size. Each take records its model, limit and capture in run.json.
 func configInputsHash(c config.Config, level, goal string) (string, error) {
-	// Casting is presentation, not scenario identity: a frozen world may be
-	// replayed with different characters (and pre-casting freezes stay valid).
-	agents := make([]config.Agent, len(c.Agents))
-	for i, a := range c.Agents {
+	c.Agents = castless(c.Agents)
+	for i := range c.Agents {
+		c.Agents[i].Model = ""
+	}
+	c.Recording.MaxDurationMinutes = 0
+	c.Recording.Capture = ""
+	return inputsHash(c, level, goal)
+}
+
+// legacyConfigInputsHash is the identity frozen before model and time limit
+// became per-take settings; those freezes stay valid.
+func legacyConfigInputsHash(c config.Config, level, goal string) (string, error) {
+	c.Agents = castless(c.Agents)
+	return inputsHash(c, level, goal)
+}
+
+// castless copies agents without their characters: casting is presentation,
+// and pre-casting freezes stay valid because Character is omitempty.
+func castless(in []config.Agent) []config.Agent {
+	agents := make([]config.Agent, len(in))
+	for i, a := range in {
 		a.Character = ""
 		agents[i] = a
 	}
-	c.Agents = agents
+	return agents
+}
+
+func inputsHash(c config.Config, level, goal string) (string, error) {
 	b, e := json.Marshal([]any{c, level, goal})
 	if e != nil {
 		return "", e
@@ -180,6 +223,13 @@ func (a *App) Generate(ctx context.Context, id, bundle string, o Options) error 
 		defer cancel()
 		_, e = a.Harness.Run(timeout, harness.Request{Harness: c.LevelDesign.Harness, Model: c.LevelDesign.Model, Dir: work, Prompt: prompt, Output: output, Env: a.env(), Stdout: stdout, Stderr: errlog})
 		if e != nil {
+			// Claude reports authentication and API errors on stdout.
+			if out := strings.TrimSpace(stdout.String()); out != "" {
+				if len(out) > 2000 {
+					out = "…" + out[len(out)-2000:]
+				}
+				return fmt.Errorf("level designer failed; no world changed: %w\ndesigner output: %s", e, out)
+			}
 			return fmt.Errorf("level designer failed; no world changed: %w", e)
 		}
 		if c.LevelDesign.Harness == "codex" {
@@ -500,6 +550,11 @@ func (a *App) frozen(d string, c config.Config) (string, Frozen, error) {
 	ch, e := configInputsHash(current, level, string(goal))
 	if e != nil {
 		return "", f, e
+	}
+	if ch != f.ConfigHash {
+		if ch, e = legacyConfigInputsHash(current, level, string(goal)); e != nil {
+			return "", f, e
+		}
 	}
 	if ch != f.ConfigHash {
 		return "", f, fmt.Errorf("scenario configuration or level design changed after freeze; create a new episode for world/evaluation changes. Only the player goal may vary between takes")

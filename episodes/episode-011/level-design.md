@@ -18,7 +18,8 @@ player standing on floor y=95 has position y=96.
   terrain. Ring the camp clearing with steep natural-looking hills so the agent
   is not tempted to wander off.
 - Set time to 0 (dawn), clear weather, difficulty `easy`, and stop the weather
-  cycle. Keep the daylight cycle running: the day is the agent's clock.
+  cycle. Leave the daylight cycle stopped at 0: the take starts it at dawn
+  (`environment.minecraft.daylight_cycle`), and the day is the agent's clock.
 - No diamonds, diamond ore, iron, iron ore, iron tools, buckets, water or chests
   anywhere in the rebuilt volume except where listed below. Replace any natural
   ores in the volume with stone. No floating blocks, no unbreakable blocks.

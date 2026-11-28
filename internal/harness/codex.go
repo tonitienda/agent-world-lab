@@ -68,7 +68,7 @@ func codexPlayer(r Request, container, home, url string) executor.Request {
 		args = append(args, "--model", r.Model)
 	}
 	args = append(args, "-")
-	return executor.Request{Program: "docker", Args: args, Dir: r.Dir, Env: r.Env, Stdin: strings.NewReader(r.Prompt), Stdout: r.Stdout, Stderr: r.Stderr, OnCancel: r.OnCancel}
+	return executor.Request{Program: "docker", Args: args, Dir: r.Dir, Env: r.Env, Stdin: strings.NewReader(r.Prompt), Stdout: r.Stdout, Stderr: r.Stderr, OnCancel: r.OnCancel, Grace: r.Grace}
 }
 
 // mcpURL is where the container reaches a host port bound to 127.0.0.1.

@@ -59,6 +59,8 @@ type fixtureHarness struct {
 	fail  error
 	goal  string
 	calls int
+	// size is the expected width, height and fps; empty expects the 4K/60 default.
+	size []string
 }
 
 func (f *fixtureHarness) Run(_ context.Context, r harness.Request) (executor.Result, error) {
@@ -75,8 +77,12 @@ func (f *fixtureHarness) Run(_ context.Context, r harness.Request) (executor.Res
 		f.t.Fatal(e)
 	}
 	env := m.MCPServers["agent-world"].Env
-	if env["RECORD_WIDTH"] != "3840" || env["RECORD_HEIGHT"] != "2160" || env["RECORD_FPS"] != "60" {
-		f.t.Fatal("recorded takes must request provider-independent 4K/60 capture")
+	want := f.size
+	if want == nil {
+		want = []string{"3840", "2160", "60"}
+	}
+	if got := []string{env["RECORD_WIDTH"], env["RECORD_HEIGHT"], env["RECORD_FPS"]}; strings.Join(got, "x") != strings.Join(want, "x") {
+		f.t.Fatalf("capture %v, want %v", got, want)
 	}
 	if env["SCENARIO_FILE"] != "" {
 		f.t.Fatal("hidden scenario exposed")
@@ -411,6 +417,77 @@ func TestChangedGoalSourceIsAllowedButChangedEvaluationIsNot(t *testing.T) {
 	}
 	if len(runner.calls) != n {
 		t.Fatal("rejected configuration modified the world")
+	}
+}
+
+// A cheap short pilot and the real takes share one frozen world: the player
+// model and the time limit are per-take settings, recorded in run.json.
+func TestModelAndTimeLimitMayChangeBetweenTakes(t *testing.T) {
+	a, _, d := frozenFixture(t)
+	yamlPath := filepath.Join(d, "episode.yaml")
+	original, _ := os.ReadFile(yamlPath)
+	if !strings.Contains(string(original), "max_duration_minutes: 20") || !strings.Contains(string(original), "model: configured-default") {
+		t.Fatalf("fixture changed: %s", original)
+	}
+	pilot := strings.Replace(string(original), "max_duration_minutes: 20", "max_duration_minutes: 8", 1)
+	head, players, _ := strings.Cut(pilot, "agents:")
+	pilot = head + "agents:" + strings.ReplaceAll(players, "model: configured-default", "model: pilot-model")
+	os.WriteFile(yamlPath, []byte(pilot), 0600)
+	goal, _ := os.ReadFile(filepath.Join(d, "goal.md"))
+	a.Harness = &fixtureHarness{t: t, goal: string(goal)}
+	if e := a.RunAgent(context.Background(), "episode-test", Options{Agent: "claude", Take: "001", Yes: true}); e != nil {
+		t.Fatal(e)
+	}
+	var run Run
+	if e := storage.ReadJSON(filepath.Join(d, "runs/claude/take-001/run.json"), &run); e != nil {
+		t.Fatal(e)
+	}
+	if run.Model != "pilot-model" || run.MaxDurationMinutes != 8 {
+		t.Fatalf("take must record its own model and limit: %+v", run)
+	}
+}
+
+// A long single-seat take can drop to 1080p after the freeze: encoding 4K/60
+// falls behind real time and a stopped take then loses its footage.
+func TestCaptureMayChangeBetweenTakes(t *testing.T) {
+	a, _, d := frozenFixture(t)
+	yamlPath := filepath.Join(d, "episode.yaml")
+	original, _ := os.ReadFile(yamlPath)
+	os.WriteFile(yamlPath, []byte(strings.Replace(string(original), "max_duration_minutes: 20", "max_duration_minutes: 20\n  capture: 1080p30", 1)), 0600)
+	goal, _ := os.ReadFile(filepath.Join(d, "goal.md"))
+	a.Harness = &fixtureHarness{t: t, goal: string(goal), size: []string{"1920", "1080", "30"}}
+	if e := a.RunAgent(context.Background(), "episode-test", Options{Agent: "claude", Take: "001", Yes: true}); e != nil {
+		t.Fatal(e)
+	}
+	var run Run
+	if e := storage.ReadJSON(filepath.Join(d, "runs/claude/take-001/run.json"), &run); e != nil {
+		t.Fatal(e)
+	}
+	if run.Capture != "1080p30" {
+		t.Fatalf("take must record its capture: %+v", run)
+	}
+}
+
+// Worlds frozen while model and time limit were part of the identity still
+// restore with their original configuration.
+func TestLegacyFrozenConfigHashStillRestores(t *testing.T) {
+	a, _, d := frozenFixture(t)
+	c := mustConfig(t, d)
+	level, _ := c.LevelDesign.Text(d)
+	goal, _ := c.Goal.Text(d)
+	legacy, e := legacyConfigInputsHash(c, level, goal)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var f Frozen
+	storage.ReadJSON(filepath.Join(d, "frozen.json"), &f)
+	if f.ConfigHash == legacy {
+		t.Fatal("new freezes must use the take-neutral identity")
+	}
+	f.ConfigHash = legacy
+	storage.JSON(filepath.Join(d, "frozen.json"), f)
+	if e := a.RunAgent(context.Background(), "episode-test", Options{Agent: "claude", DryRun: true}); e != nil {
+		t.Fatal(e)
 	}
 }
 

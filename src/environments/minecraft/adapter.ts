@@ -9,9 +9,11 @@ import { readRavineManifest, verifyBotRavine } from "./ravine.js";
 import { readWorldConfig } from "./world-config.js";
 import { surveyLimits, surveySurroundings } from "./survey.js";
 import { acquireLock } from "../../session/lock.js";
+import { tolerateFloatingPointCollisions } from "./collision.js";
 import type { ActionResult, WorldAdapter } from "../../core/types.js";
 
 const { pathfinder, Movements, goals } = pathfinderModule;
+tolerateFloatingPointCollisions();
 const { GoalNear } = goals;
 const MAX_COORD = 30_000_000;
 function intAt(v: unknown, label: string): number {

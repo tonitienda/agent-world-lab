@@ -158,6 +158,35 @@ func TestPipelineReviewsRevisedGoalForNewTakeOnApprovedFrozenWorld(t *testing.T)
 		t.Fatal("goal edit regenerated or restored the world before approval")
 	}
 }
+
+// A cast player's prompt carries its character voice; the pipeline must pin
+// that exact prompt, or the take refuses to start after approval.
+func TestPipelinePinsTheCastPlayersWholePrompt(t *testing.T) {
+	a, _, d := frozenFixture(t)
+	s, e := state(d)
+	if e != nil {
+		t.Fatal(e)
+	}
+	storage.JSON(filepath.Join(d, ".pipeline/scenario-approval.json"), map[string]string{"hash": s.FrozenHash})
+	b, _ := os.ReadFile(filepath.Join(d, "episode.yaml"))
+	os.WriteFile(filepath.Join(d, "episode.yaml"), []byte(strings.Replace(string(b), "  - id: claude\n", "  - id: claude\n    character: ada\n", 1)), 0600)
+	c := mustConfig(t, d)
+	goal, e := c.AgentGoal(d, agentByID(c, "claude"))
+	if e != nil || !strings.Contains(goal, "On screen you are Ada") {
+		t.Fatal(e, goal)
+	}
+	a.Harness = &fixtureHarness{t: t, goal: goal}
+	var out bytes.Buffer
+	a.Out = &out
+	e = a.Pipeline(context.Background(), filepath.Join(d, "episode.yaml"), PipelineOptions{Designer: "claude", Player: "claude", Take: "002", Input: strings.NewReader("y\n")})
+	if e != nil && strings.Contains(e.Error(), "goal changed") {
+		t.Fatal(e)
+	}
+	if !strings.Contains(out.String(), promptHash(goal)) {
+		t.Fatal("pipeline did not show the cast player's prompt identity")
+	}
+}
+
 func TestPipelineDryRunDoesNotImportOrExecute(t *testing.T) {
 	a, r, d := setup(t)
 	if e := a.Pipeline(context.Background(), filepath.Join(d, "episode.yaml"), PipelineOptions{Designer: "codex", Player: "claude", DryRun: true}); e != nil {
