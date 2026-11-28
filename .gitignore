@@ -29,3 +29,4 @@ episodes/*/.pipeline/
 episodes/*/.preview-*.json
 # Local secrets written by `elevenlabs onboard`
 /.env.local
+scratch/

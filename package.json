@@ -49,6 +49,8 @@
     "freeciv:build": "docker build -t agent-world/freeciv:3.1.4-json packages/freeciv",
     "freeciv:spike": "node --import tsx scripts/freeciv-spike.ts",
     "freeciv:test": "node --import tsx --test packages/freeciv/test/*.test.ts",
+    "freeciv:session": "node --import tsx scripts/freeciv-session.ts",
+    "freeciv:mcp": "node --import tsx src/mcp/freeciv.ts",
     "hedgewars:build": "docker build -t agent-world/hedgewars:spike packages/hedgewars",
     "hedgewars:spike": "node --import tsx scripts/hedgewars-spike.ts",
     "hedgewars:session": "node --import tsx scripts/hedgewars-session.ts",
