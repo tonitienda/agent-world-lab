@@ -1,0 +1,321 @@
+{
+  "file": "/Users/toni/Projects/agent-world-lab/production/output/episode-011.mp4",
+  "duration": 568.5,
+  "frames": 17055,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "aac",
+  "blackIntervals": [],
+  "decoded": true,
+  "narrationWindows": [
+    {
+      "line": 1,
+      "meanDb": -21.1
+    },
+    {
+      "line": 2,
+      "meanDb": -20.6
+    },
+    {
+      "line": 3,
+      "meanDb": -21.2
+    },
+    {
+      "line": 4,
+      "meanDb": -20.8
+    },
+    {
+      "line": 5,
+      "meanDb": -21.5
+    },
+    {
+      "line": 6,
+      "meanDb": -21
+    },
+    {
+      "line": 7,
+      "meanDb": -20.8
+    },
+    {
+      "line": 8,
+      "meanDb": -21.1
+    },
+    {
+      "line": 9,
+      "meanDb": -20.5
+    },
+    {
+      "line": 10,
+      "meanDb": -20.5
+    },
+    {
+      "line": 11,
+      "meanDb": -20.7
+    },
+    {
+      "line": 12,
+      "meanDb": -21
+    },
+    {
+      "line": 13,
+      "meanDb": -20.7
+    },
+    {
+      "line": 14,
+      "meanDb": -20.5
+    },
+    {
+      "line": 15,
+      "meanDb": -20.8
+    },
+    {
+      "line": 16,
+      "meanDb": -21
+    },
+    {
+      "line": 17,
+      "meanDb": -21.1
+    },
+    {
+      "line": 18,
+      "meanDb": -21.1
+    },
+    {
+      "line": 19,
+      "meanDb": -21
+    },
+    {
+      "line": 20,
+      "meanDb": -21.9
+    },
+    {
+      "line": 21,
+      "meanDb": -21.1
+    },
+    {
+      "line": 22,
+      "meanDb": -21.1
+    },
+    {
+      "line": 23,
+      "meanDb": -20.9
+    },
+    {
+      "line": 24,
+      "meanDb": -20.6
+    },
+    {
+      "line": 25,
+      "meanDb": -20.7
+    },
+    {
+      "line": 26,
+      "meanDb": -20.9
+    },
+    {
+      "line": 27,
+      "meanDb": -21.2
+    },
+    {
+      "line": 28,
+      "meanDb": -21.3
+    },
+    {
+      "line": 29,
+      "meanDb": -21.3
+    },
+    {
+      "line": 30,
+      "meanDb": -21.5
+    },
+    {
+      "line": 31,
+      "meanDb": -20.5
+    },
+    {
+      "line": 32,
+      "meanDb": -21.4
+    },
+    {
+      "line": 33,
+      "meanDb": -19.8
+    },
+    {
+      "line": 34,
+      "meanDb": -21.6
+    },
+    {
+      "line": 35,
+      "meanDb": -20.4
+    },
+    {
+      "line": 36,
+      "meanDb": -20.9
+    },
+    {
+      "line": 37,
+      "meanDb": -20.8
+    },
+    {
+      "line": 38,
+      "meanDb": -21.4
+    },
+    {
+      "line": 39,
+      "meanDb": -20.7
+    },
+    {
+      "line": 40,
+      "meanDb": -22
+    },
+    {
+      "line": 41,
+      "meanDb": -21.1
+    },
+    {
+      "line": 42,
+      "meanDb": -21.6
+    },
+    {
+      "line": 43,
+      "meanDb": -21
+    },
+    {
+      "line": 44,
+      "meanDb": -21.3
+    },
+    {
+      "line": 45,
+      "meanDb": -20.7
+    },
+    {
+      "line": 46,
+      "meanDb": -20.5
+    },
+    {
+      "line": 47,
+      "meanDb": -20.2
+    },
+    {
+      "line": 48,
+      "meanDb": -20.6
+    },
+    {
+      "line": 49,
+      "meanDb": -21.3
+    },
+    {
+      "line": 50,
+      "meanDb": -20.9
+    },
+    {
+      "line": 51,
+      "meanDb": -21.3
+    },
+    {
+      "line": 52,
+      "meanDb": -21.2
+    },
+    {
+      "line": 53,
+      "meanDb": -20.8
+    },
+    {
+      "line": 54,
+      "meanDb": -21.2
+    },
+    {
+      "line": 55,
+      "meanDb": -20.8
+    },
+    {
+      "line": 56,
+      "meanDb": -20.3
+    },
+    {
+      "line": 57,
+      "meanDb": -21
+    },
+    {
+      "line": 58,
+      "meanDb": -21.5
+    },
+    {
+      "line": 59,
+      "meanDb": -20.5
+    },
+    {
+      "line": 60,
+      "meanDb": -20.7
+    },
+    {
+      "line": 61,
+      "meanDb": -20.4
+    },
+    {
+      "line": 62,
+      "meanDb": -21.5
+    },
+    {
+      "line": 63,
+      "meanDb": -20.8
+    },
+    {
+      "line": 64,
+      "meanDb": -20.4
+    },
+    {
+      "line": 65,
+      "meanDb": -20.9
+    },
+    {
+      "line": 66,
+      "meanDb": -20.9
+    },
+    {
+      "line": 67,
+      "meanDb": -21.2
+    },
+    {
+      "line": 68,
+      "meanDb": -20.1
+    },
+    {
+      "line": 69,
+      "meanDb": -21.1
+    },
+    {
+      "line": 70,
+      "meanDb": -20.8
+    },
+    {
+      "line": 71,
+      "meanDb": -20
+    },
+    {
+      "line": 72,
+      "meanDb": -20.2
+    },
+    {
+      "line": 73,
+      "meanDb": -21.5
+    },
+    {
+      "line": 74,
+      "meanDb": -20.4
+    },
+    {
+      "line": 75,
+      "meanDb": -21.1
+    },
+    {
+      "line": 76,
+      "meanDb": -20.1
+    },
+    {
+      "line": 77,
+      "meanDb": -21.6
+    }
+  ]
+}

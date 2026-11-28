@@ -1,4 +1,4 @@
-import {Circle, Rect, Txt} from '@motion-canvas/2d';
+import {Circle, Rect, Txt, type Node} from '@motion-canvas/2d';
 import {EpisodeVideo as Video} from './episode-video';
 import type {TitleCard, TitleCardFact, TitleCardMode} from './timeline';
 
@@ -21,7 +21,13 @@ const fact = (f: TitleCardFact,x: number,y: number,w: number,h: number, accent: 
  <>{box(x,y,w,h,panel,12,border)}{label(f.label,x+22,y+15,w-44,accent)}
   {copy(f.unit ? f.value+' '+f.unit : f.value,x+22,y+42,w-44,30,white,700)}</>;
 
+// The JSX runtime flattens children one level and Node.add() drops anything that is
+// not a Node, so fragments returned from .map() (facts, stats) must be flattened fully.
 export function titleCardView(card: TitleCard, background?: {src: string; time: number}) {
+ return [cardNodes(card, background)].flat(Infinity) as Node[];
+}
+
+function cardNodes(card: TitleCard, background?: {src: string; time: number}) {
  const accent = titleCardAccents[card.mode];
  const setup = card.layout==='opening' ? card.setup : undefined;
  return <>

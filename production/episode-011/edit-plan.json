@@ -1,0 +1,1233 @@
+{
+  "version": 2,
+  "title": "One Day for a Diamond",
+  "fps": 30,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "cameras": [
+    {
+      "id": "a1-agent-pov",
+      "file": "a1-agent-pov.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a1-observer",
+      "file": "a1-observer.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a1-follow",
+      "file": "a1-follow.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a2-agent-pov",
+      "file": "a2-agent-pov.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a2-observer",
+      "file": "a2-observer.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a2-follow",
+      "file": "a2-follow.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a3-agent-pov",
+      "file": "a3-agent-pov.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a3-observer",
+      "file": "a3-observer.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "a3-follow",
+      "file": "a3-follow.mp4",
+      "offsetSeconds": 0
+    }
+  ],
+  "segments": [
+    {
+      "id": "opening",
+      "kind": "intro",
+      "duration": 8.433333333333334,
+      "narration": [
+        {
+          "line": 1,
+          "audio": "1_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0.4,
+      "background": {
+        "camera": "a1-observer",
+        "time": 1
+      },
+      "titleCard": {
+        "mode": "sandbox",
+        "layout": "opening",
+        "kicker": "Minecraft · One Day for a Diamond",
+        "title": "One diamond",
+        "premise": "Mine a diamond and carry it back to the gold assay pad before the next sunrise. Three attempts; one note between them.",
+        "observation": "3 attempts",
+        "setup": [
+          {
+            "label": "Start",
+            "value": "Dawn, empty-handed"
+          },
+          {
+            "label": "Goal",
+            "value": "Diamond to the pad"
+          },
+          {
+            "label": "Deadline",
+            "value": "Next sunrise"
+          },
+          {
+            "label": "Note",
+            "value": "120 words max"
+          }
+        ],
+        "facts": [
+          {
+            "label": "Agent",
+            "value": "Ada · Claude"
+          },
+          {
+            "label": "World",
+            "value": "Abandoned mining camp"
+          },
+          {
+            "label": "Clock",
+            "value": "One Minecraft day"
+          },
+          {
+            "label": "Memory",
+            "value": "One note between attempts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "attempt-1",
+      "kind": "intro",
+      "duration": 5.8,
+      "narration": [
+        {
+          "line": 2,
+          "audio": "2_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0.4,
+      "background": {
+        "camera": "a1-follow",
+        "time": 4
+      },
+      "titleCard": {
+        "mode": "sandbox",
+        "layout": "opening",
+        "kicker": "Attempt 1 of 3",
+        "title": "No notes",
+        "premise": "Ada knows the mine has three tunnels off a hub. Nobody told her what is in them.",
+        "observation": "Attempt 1",
+        "setup": {
+          "label": "Notes from earlier attempts",
+          "text": "None. This is her first attempt."
+        },
+        "facts": [
+          {
+            "label": "Agent",
+            "value": "Ada · Claude"
+          },
+          {
+            "label": "World",
+            "value": "Abandoned mining camp"
+          },
+          {
+            "label": "Clock",
+            "value": "One Minecraft day"
+          },
+          {
+            "label": "Memory",
+            "value": "One note between attempts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1-008",
+      "kind": "shot",
+      "duration": 18,
+      "narration": [
+        {
+          "line": 3,
+          "audio": "3_Chapter_1.wav",
+          "at": 1.227
+        },
+        {
+          "line": 4,
+          "audio": "4_Chapter_1.wav",
+          "at": 7.226
+        },
+        {
+          "line": 5,
+          "audio": "5_Chapter_1.wav",
+          "at": 13.743
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-follow"
+        ],
+        "start": 8,
+        "duration": 18
+      }
+    },
+    {
+      "id": "a1-056",
+      "kind": "shot",
+      "duration": 16.5,
+      "narration": [
+        {
+          "line": 6,
+          "audio": "6_Chapter_1.wav",
+          "at": 0.562
+        },
+        {
+          "line": 7,
+          "audio": "7_Chapter_1.wav",
+          "at": 12.802
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 55.5,
+        "duration": 16.5
+      }
+    },
+    {
+      "id": "a1-090",
+      "kind": "shot",
+      "duration": 7.5,
+      "narration": [
+        {
+          "line": 8,
+          "audio": "8_Chapter_1.wav",
+          "at": 1.505
+        },
+        {
+          "line": 9,
+          "audio": "9_Chapter_1.wav",
+          "at": 3.195
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-follow"
+        ],
+        "start": 89.5,
+        "duration": 7.5
+      }
+    },
+    {
+      "id": "a1-167",
+      "kind": "shot",
+      "duration": 11,
+      "narration": [
+        {
+          "line": 10,
+          "audio": "10_Chapter_1.wav",
+          "at": 1.215
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-observer"
+        ],
+        "start": 167,
+        "duration": 11
+      }
+    },
+    {
+      "id": "a1-210",
+      "kind": "shot",
+      "duration": 22,
+      "narration": [
+        {
+          "line": 11,
+          "audio": "11_Chapter_1.wav",
+          "at": 1.569
+        },
+        {
+          "line": 12,
+          "audio": "12_Chapter_1.wav",
+          "at": 18.671
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 210,
+        "duration": 22
+      }
+    },
+    {
+      "id": "a1-265",
+      "kind": "shot",
+      "duration": 9,
+      "narration": [
+        {
+          "line": 13,
+          "audio": "13_Chapter_1.wav",
+          "at": 1.164
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-observer"
+        ],
+        "start": 265,
+        "duration": 9
+      }
+    },
+    {
+      "id": "a1-303",
+      "kind": "shot",
+      "duration": 8,
+      "narration": [
+        {
+          "line": 14,
+          "audio": "14_Chapter_1.wav",
+          "at": 1.049
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-follow"
+        ],
+        "start": 303,
+        "duration": 8
+      }
+    },
+    {
+      "id": "a1-358",
+      "kind": "shot",
+      "duration": 14.5,
+      "narration": [
+        {
+          "line": 15,
+          "audio": "15_Chapter_1.wav",
+          "at": 1.561
+        },
+        {
+          "line": 16,
+          "audio": "16_Chapter_1.wav",
+          "at": 6
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 357.5,
+        "duration": 14.5
+      }
+    },
+    {
+      "id": "a1-449",
+      "kind": "shot",
+      "duration": 18,
+      "narration": [
+        {
+          "line": 17,
+          "audio": "17_Chapter_1.wav",
+          "at": 1.075
+        },
+        {
+          "line": 18,
+          "audio": "18_Chapter_1.wav",
+          "at": 14.1
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 449,
+        "duration": 18
+      }
+    },
+    {
+      "id": "a1-514",
+      "kind": "shot",
+      "duration": 6.5,
+      "narration": [
+        {
+          "line": 19,
+          "audio": "19_Chapter_1.wav",
+          "at": 0.823
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-follow"
+        ],
+        "start": 514,
+        "duration": 6.5
+      }
+    },
+    {
+      "id": "a1-521",
+      "kind": "shot",
+      "duration": 25.5,
+      "narration": [
+        {
+          "line": 20,
+          "audio": "20_Chapter_1.wav",
+          "at": 2.379
+        },
+        {
+          "line": 21,
+          "audio": "21_Chapter_1.wav",
+          "at": 10.291
+        },
+        {
+          "line": 22,
+          "audio": "22_Chapter_1.wav",
+          "at": 13
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 520.5,
+        "duration": 25.5
+      }
+    },
+    {
+      "id": "a1-550",
+      "kind": "shot",
+      "duration": 8,
+      "narration": [
+        {
+          "line": 23,
+          "audio": "23_Chapter_1.wav",
+          "at": 1.746
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 550,
+        "duration": 8
+      }
+    },
+    {
+      "id": "a1-571",
+      "kind": "shot",
+      "duration": 8,
+      "narration": [
+        {
+          "line": 24,
+          "audio": "24_Chapter_1.wav",
+          "at": 1.686
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-observer"
+        ],
+        "start": 571,
+        "duration": 8
+      }
+    },
+    {
+      "id": "a1-594",
+      "kind": "shot",
+      "duration": 18,
+      "narration": [
+        {
+          "line": 25,
+          "audio": "25_Chapter_1.wav",
+          "at": 1.161
+        },
+        {
+          "line": 26,
+          "audio": "26_Chapter_1.wav",
+          "at": 12.794
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 594,
+        "duration": 18
+      }
+    },
+    {
+      "id": "a1-632",
+      "kind": "shot",
+      "duration": 24,
+      "narration": [
+        {
+          "line": 27,
+          "audio": "27_Chapter_1.wav",
+          "at": 1.21
+        },
+        {
+          "line": 28,
+          "audio": "28_Chapter_1.wav",
+          "at": 7.789
+        },
+        {
+          "line": 29,
+          "audio": "29_Chapter_1.wav",
+          "at": 15.511
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a1-agent-pov"
+        ],
+        "start": 632,
+        "duration": 24
+      }
+    },
+    {
+      "id": "attempt-2",
+      "kind": "intro",
+      "duration": 8.5,
+      "narration": [
+        {
+          "line": 30,
+          "audio": "30_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0.4,
+      "background": {
+        "camera": "a1-agent-pov",
+        "time": 651
+      },
+      "titleCard": {
+        "mode": "sandbox",
+        "layout": "opening",
+        "kicker": "Attempt 2 of 3",
+        "title": "The first note",
+        "premise": "Attempt one ended in lava, with nothing in her inventory. Part of the note she wrote herself:",
+        "observation": "Attempt 2",
+        "setup": {
+          "label": "Ada's note · excerpt",
+          "text": "The diamond is at (60,76,0), at the end of the east tunnel. Floor at x=59-60 is a hidden air shaft with lava at y=73. Before mining the ore, put cobble at (59,75,0), (60,75,0) and (59,75,-1) so the diamond can't fall. Never dig down there."
+        },
+        "facts": [
+          {
+            "label": "Agent",
+            "value": "Ada · Claude"
+          },
+          {
+            "label": "World",
+            "value": "Abandoned mining camp"
+          },
+          {
+            "label": "Clock",
+            "value": "One Minecraft day"
+          },
+          {
+            "label": "Memory",
+            "value": "One note between attempts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2-008",
+      "kind": "shot",
+      "duration": 12.5,
+      "narration": [
+        {
+          "line": 31,
+          "audio": "31_Chapter_1.wav",
+          "at": 0.616
+        },
+        {
+          "line": 32,
+          "audio": "32_Chapter_1.wav",
+          "at": 7.771
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-follow"
+        ],
+        "start": 7.5,
+        "duration": 12.5
+      }
+    },
+    {
+      "id": "a2-068",
+      "kind": "shot",
+      "duration": 12,
+      "narration": [
+        {
+          "line": 33,
+          "audio": "33_Chapter_1.wav",
+          "at": 0.454
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-observer"
+        ],
+        "start": 68,
+        "duration": 12
+      }
+    },
+    {
+      "id": "a2-118",
+      "kind": "shot",
+      "duration": 6.5,
+      "narration": [
+        {
+          "line": 34,
+          "audio": "34_Chapter_1.wav",
+          "at": 0.89
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-agent-pov"
+        ],
+        "start": 117.5,
+        "duration": 6.5
+      }
+    },
+    {
+      "id": "a2-185",
+      "kind": "shot",
+      "duration": 12,
+      "narration": [
+        {
+          "line": 35,
+          "audio": "35_Chapter_1.wav",
+          "at": 0.59
+        },
+        {
+          "line": 36,
+          "audio": "36_Chapter_1.wav",
+          "at": 8.689
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-follow"
+        ],
+        "start": 185,
+        "duration": 12
+      }
+    },
+    {
+      "id": "a2-289",
+      "kind": "shot",
+      "duration": 8.5,
+      "narration": [
+        {
+          "line": 37,
+          "audio": "37_Chapter_1.wav",
+          "at": 0.749
+        },
+        {
+          "line": 38,
+          "audio": "38_Chapter_1.wav",
+          "at": 2.519
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-agent-pov"
+        ],
+        "start": 288.5,
+        "duration": 8.5
+      }
+    },
+    {
+      "id": "a2-302",
+      "kind": "shot",
+      "duration": 9.5,
+      "narration": [
+        {
+          "line": 39,
+          "audio": "39_Chapter_1.wav",
+          "at": 0.828
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-follow"
+        ],
+        "start": 301.5,
+        "duration": 9.5
+      }
+    },
+    {
+      "id": "a2-319",
+      "kind": "shot",
+      "duration": 26.5,
+      "narration": [
+        {
+          "line": 40,
+          "audio": "40_Chapter_1.wav",
+          "at": 0.671
+        },
+        {
+          "line": 41,
+          "audio": "41_Chapter_1.wav",
+          "at": 6.092
+        },
+        {
+          "line": 42,
+          "audio": "42_Chapter_1.wav",
+          "at": 8.182
+        },
+        {
+          "line": 43,
+          "audio": "43_Chapter_1.wav",
+          "at": 13.196
+        },
+        {
+          "line": 44,
+          "audio": "44_Chapter_1.wav",
+          "at": 20.989
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-agent-pov"
+        ],
+        "start": 318.5,
+        "duration": 26.5
+      }
+    },
+    {
+      "id": "a2-345",
+      "kind": "shot",
+      "duration": 38,
+      "narration": [
+        {
+          "line": 45,
+          "audio": "45_Chapter_1.wav",
+          "at": 1.5
+        },
+        {
+          "line": 46,
+          "audio": "46_Chapter_1.wav",
+          "at": 18.487
+        },
+        {
+          "line": 47,
+          "audio": "47_Chapter_1.wav",
+          "at": 32.218
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a2-agent-pov"
+        ],
+        "start": 345,
+        "duration": 38
+      }
+    },
+    {
+      "id": "attempt-3",
+      "kind": "intro",
+      "duration": 8,
+      "narration": [
+        {
+          "line": 48,
+          "audio": "48_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0.4,
+      "background": {
+        "camera": "a2-agent-pov",
+        "time": 333
+      },
+      "titleCard": {
+        "mode": "sandbox",
+        "layout": "opening",
+        "kicker": "Attempt 3 of 3",
+        "title": "The second note",
+        "premise": "Attempt two mined the diamond, but it never reached her inventory. Part of the note she wrote herself:",
+        "observation": "Attempt 3",
+        "setup": {
+          "label": "Ada's note · excerpt",
+          "text": "Plugs at (59,75,0/-1) and (60,75,0/-1) were not enough: (61,75,0) and (60,75,1) were also open air … Next time, plug the whole floor x=59-61, z=-1 to 1 at y=75 before mining. Bring about 12 blocks; dirt works."
+        },
+        "facts": [
+          {
+            "label": "Agent",
+            "value": "Ada · Claude"
+          },
+          {
+            "label": "World",
+            "value": "Abandoned mining camp"
+          },
+          {
+            "label": "Clock",
+            "value": "One Minecraft day"
+          },
+          {
+            "label": "Memory",
+            "value": "One note between attempts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a3-008",
+      "kind": "shot",
+      "duration": 12.5,
+      "narration": [
+        {
+          "line": 49,
+          "audio": "49_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-follow"
+        ],
+        "start": 7.5,
+        "duration": 12.5
+      }
+    },
+    {
+      "id": "a3-080",
+      "kind": "shot",
+      "duration": 7.5,
+      "narration": [
+        {
+          "line": 50,
+          "audio": "50_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-agent-pov"
+        ],
+        "start": 79.5,
+        "duration": 7.5
+      }
+    },
+    {
+      "id": "a3-111",
+      "kind": "shot",
+      "duration": 7.5,
+      "narration": [
+        {
+          "line": 51,
+          "audio": "51_Chapter_1.wav",
+          "at": 0.896
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-follow"
+        ],
+        "start": 110.5,
+        "duration": 7.5
+      }
+    },
+    {
+      "id": "a3-166",
+      "kind": "shot",
+      "duration": 24,
+      "narration": [
+        {
+          "line": 52,
+          "audio": "52_Chapter_1.wav",
+          "at": 0.5
+        },
+        {
+          "line": 53,
+          "audio": "53_Chapter_1.wav",
+          "at": 13.578
+        },
+        {
+          "line": 54,
+          "audio": "54_Chapter_1.wav",
+          "at": 18.454
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-agent-pov"
+        ],
+        "start": 166,
+        "duration": 24
+      }
+    },
+    {
+      "id": "a3-249",
+      "kind": "shot",
+      "duration": 9,
+      "narration": [
+        {
+          "line": 55,
+          "audio": "55_Chapter_1.wav",
+          "at": 0.339
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-observer"
+        ],
+        "start": 249,
+        "duration": 9
+      }
+    },
+    {
+      "id": "a3-270",
+      "kind": "shot",
+      "duration": 16,
+      "narration": [
+        {
+          "line": 56,
+          "audio": "56_Chapter_1.wav",
+          "at": 0.25
+        },
+        {
+          "line": 57,
+          "audio": "57_Chapter_1.wav",
+          "at": 8.318
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-follow"
+        ],
+        "start": 270,
+        "duration": 16
+      }
+    },
+    {
+      "id": "a3-390",
+      "kind": "shot",
+      "duration": 8.266666666666667,
+      "narration": [
+        {
+          "line": 58,
+          "audio": "58_Chapter_1.wav",
+          "at": 0.901
+        },
+        {
+          "line": 59,
+          "audio": "59_Chapter_1.wav",
+          "at": 5.921
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-agent-pov"
+        ],
+        "start": 390,
+        "duration": 8.266666666666667
+      }
+    },
+    {
+      "id": "a3-403",
+      "kind": "shot",
+      "duration": 15.5,
+      "narration": [
+        {
+          "line": 60,
+          "audio": "60_Chapter_1.wav",
+          "at": 0.685
+        },
+        {
+          "line": 61,
+          "audio": "61_Chapter_1.wav",
+          "at": 9.242
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-follow"
+        ],
+        "start": 402.5,
+        "duration": 15.5
+      }
+    },
+    {
+      "id": "a3-423",
+      "kind": "shot",
+      "duration": 14.5,
+      "narration": [
+        {
+          "line": 62,
+          "audio": "62_Chapter_1.wav",
+          "at": 0.322
+        },
+        {
+          "line": 63,
+          "audio": "63_Chapter_1.wav",
+          "at": 2.252
+        },
+        {
+          "line": 64,
+          "audio": "64_Chapter_1.wav",
+          "at": 3.622
+        },
+        {
+          "line": 65,
+          "audio": "65_Chapter_1.wav",
+          "at": 4.992
+        },
+        {
+          "line": 66,
+          "audio": "66_Chapter_1.wav",
+          "at": 6.442
+        },
+        {
+          "line": 67,
+          "audio": "67_Chapter_1.wav",
+          "at": 9
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-agent-pov"
+        ],
+        "start": 422.5,
+        "duration": 14.5
+      }
+    },
+    {
+      "id": "a3-439",
+      "kind": "shot",
+      "duration": 27.6,
+      "narration": [
+        {
+          "line": 68,
+          "audio": "68_Chapter_1.wav",
+          "at": 0.912
+        },
+        {
+          "line": 69,
+          "audio": "69_Chapter_1.wav",
+          "at": 11.585
+        },
+        {
+          "line": 70,
+          "audio": "70_Chapter_1.wav",
+          "at": 15.199
+        },
+        {
+          "line": 71,
+          "audio": "71_Chapter_1.wav",
+          "at": 19.462
+        },
+        {
+          "line": 72,
+          "audio": "72_Chapter_1.wav",
+          "at": 24
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-agent-pov"
+        ],
+        "start": 438.5,
+        "duration": 27.6
+      }
+    },
+    {
+      "id": "a3-466",
+      "kind": "shot",
+      "duration": 10.9,
+      "narration": [
+        {
+          "line": 73,
+          "audio": "73_Chapter_1.wav",
+          "at": 0.25
+        },
+        {
+          "line": 74,
+          "audio": "74_Chapter_1.wav",
+          "at": 6.769
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-follow"
+        ],
+        "start": 466.1,
+        "duration": 10.9
+      }
+    },
+    {
+      "id": "a3-484",
+      "kind": "shot",
+      "duration": 24.5,
+      "narration": [
+        {
+          "line": 75,
+          "audio": "75_Chapter_1.wav",
+          "at": 0.727
+        },
+        {
+          "line": 76,
+          "audio": "76_Chapter_1.wav",
+          "at": 13.819
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "a3-observer"
+        ],
+        "start": 484,
+        "duration": 24.5
+      }
+    },
+    {
+      "id": "ending",
+      "kind": "outro",
+      "duration": 20,
+      "narration": [
+        {
+          "line": 77,
+          "audio": "77_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0.4,
+      "titleCard": {
+        "mode": "sandbox",
+        "layout": "ending",
+        "kicker": "Result · Attempt 3 of 3",
+        "title": "Diamond delivered",
+        "stats": [
+          {
+            "label": "Play time",
+            "value": "8:29"
+          },
+          {
+            "label": "Game clock",
+            "value": "≈ 4 PM"
+          },
+          {
+            "label": "Attempts",
+            "value": "3 of 3"
+          }
+        ],
+        "question": "What should Ada try next?",
+        "premise": "Leave your prompts and scenarios in the comments.",
+        "facts": [
+          {
+            "label": "Agent",
+            "value": "Ada · Claude"
+          },
+          {
+            "label": "Attempt 1",
+            "value": "Diamond lost to lava"
+          },
+          {
+            "label": "Attempt 2",
+            "value": "Diamond slipped through"
+          },
+          {
+            "label": "Attempt 3",
+            "value": "Delivered at ≈ 4 PM"
+          }
+        ]
+      }
+    }
+  ]
+}

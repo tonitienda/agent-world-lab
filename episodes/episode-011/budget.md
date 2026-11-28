@@ -233,8 +233,8 @@ inventory while she stood on the pad. Both scoring checks hold: `run.json` has
   all nine blocks of y=75, x=59–61, z=−1..1, from x=58. She mined the diamond
   at 15:54:45, and the drop stayed on the plugs. `move_to` onto x=60 had no
   path, but stepping to (59,76,0) picked it up at 15:55:03. She climbed
-  back to the pad by 15:55:45 (`timeOfDay` 10067, before noon). That is
-  8.3 minutes of play, the fastest attempt.
+  back to the pad by 15:55:45 (`timeOfDay` 10067, about 4 PM in game). That is
+  8.4 minutes of play.
 - **The stair fix is proven in a take.** The climb from the hub through the
   x=32 step to the arch took 25 s and did not stall.
 - **Footage.** There are three 1920x1080 at 30 fps mp4s of 8:28 each, and
