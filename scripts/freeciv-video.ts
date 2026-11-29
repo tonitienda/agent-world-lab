@@ -11,7 +11,7 @@
 import {readFile, mkdir, writeFile, rm} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {join, resolve} from 'node:path';
+import {basename, join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {characterLook, leaderLook, portraitSvg} from './freeciv-portraits.js';
 import {TILE, terrainLayer, bordersLayer, unitsLayer, cityArt, crownArt, combatArt, highlightArt, actionIcon} from './freeciv-art.js';
@@ -22,6 +22,10 @@ const {chromium} = createRequire(import.meta.url)('playwright') as {chromium: {l
 const dir = resolve(process.argv[2] ?? '');
 const musicArg = process.argv.indexOf('--music');
 const music = musicArg > 0 ? process.argv[musicArg + 1] : resolve('production/public/episode-003/music/clean-soul.mp3');
+// Final mode: the spoken script in production/<episode>/narration-manifest.json drives the edit,
+// each beat lasts as long as its measured ElevenLabs clip, and the output is 4K at 60 fps.
+const finalArg = process.argv.indexOf('--final');
+const production = finalArg > 0 ? resolve(process.argv[finalArg + 1]!) : undefined;
 if (!existsSync(join(dir, 'timeline.jsonl'))) throw new Error(`No timeline.jsonl in ${dir}`);
 
 type Snapshot = {turn: number; players: {id: number; name: string; cities: number; score: number; gold: number; alive: boolean}[];
@@ -29,12 +33,14 @@ type Snapshot = {turn: number; players: {id: number; name: string; cities: numbe
   units: {owner: number; id: number; type: string; x: number; y: number}[]; borders: [number, number, number][]; relations: [number, number, number][];
   crown?: {id: number; name: string; x: number; y: number; worth: number; holder?: number}};
 type Event = {turn: number; leader: string; tool: string; args: any; narration?: string; reaction?: string; diary?: string; message?: {to: string; text: string}; result: any};
-type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diary' | 'presenter' | 'map' | 'result'; speaker?: string; to?: string;
+type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diary' | 'presenter' | 'map' | 'result' | 'opening' | 'ending'; speaker?: string; to?: string;
   label?: string; text?: string; seconds: number; source?: string;
   /** Map tile the camera zooms to, and an optional clash to draw there. */
   focus?: {x: number; y: number}; clash?: {from?: {x: number; y: number}; to: {x: number; y: number}; won: boolean};
   /** A city that just changed hands or was founded: pulsed and labelled on the map. */
-  highlight?: {x: number; y: number; label: string; color: string; from?: string}};
+  highlight?: {x: number; y: number; label: string; color: string; from?: string};
+  /** Final mode: the narration clip spoken over this beat (master line number and file). */
+  clip?: {line: number; file?: string; duration: number}};
 
 const lines = (text: string) => text.split('\n').filter(Boolean);
 // One snapshot per turn (the runner takes an extra one at the very end): keep the latest.
@@ -139,6 +145,64 @@ for (const b of beats) delete (b as {rank?: number}).rank;
 const last = timeline.at(-1)!;
 beats.push({turn: last.turn, kind: 'result', seconds: 8, text: result ? `${result.winner} wins with ${result.standings[0].cities} cities` : 'Final standings'});
 
+type Line = {line: number; audio: string; speaker: string; voice: string; text: string; card?: string; turn?: number; kind?: string; tool?: string; source?: string};
+if (production) {
+  const manifest = JSON.parse(await readFile(join(production, 'narration-manifest.json'), 'utf8')) as Line[];
+  const audioDir = resolve('production/public', basename(production), 'audio');
+  const probe = (file: string) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], {encoding: 'utf8'}));
+  const missing = manifest.filter(l => !existsSync(join(audioDir, l.audio))).length;
+  if (missing) console.log(`${missing}/${manifest.length} narration clips missing in ${audioDir}: using estimated lengths and no voices (a timing draft).`);
+  const clipOf = (l: Line) => {
+    const file = join(audioDir, l.audio);
+    return existsSync(file) ? {line: l.line, file, duration: probe(file)} : {line: l.line, duration: 0.9 + words(l.text.replace(/\[[^\]]*\]/g, '')) * 0.36};
+  };
+  const snapAt = (turn: number) => [...timeline].reverse().find(s => s.turn <= turn) ?? timeline[0]!;
+  const placeOf = (e: Event): Pick<Beat, 'focus' | 'clash' | 'highlight'> => {
+    const then = snapAt(e.turn), after = snapAt(e.turn + 1), unit = then.units.find(u => u.id === e.args?.unit);
+    if (e.tool === 'attack' && Number.isFinite(e.args?.x)) {
+      const to = {x: e.args.x, y: e.args.y};
+      return {focus: to, clash: {from: unit && {x: unit.x, y: unit.y}, to, won: /won/i.test(String(e.result?.result ?? ''))}};
+    }
+    if (e.tool === 'found_city') {
+      const c = after.cities.find(c => c.name === e.args?.name) ?? (unit && {x: unit.x, y: unit.y});
+      return c ? {focus: {x: c.x, y: c.y}, highlight: {x: c.x, y: c.y, label: 'NEW CITY', color: colorOf.get(e.leader) ?? '#fff'}} : {};
+    }
+    if (e.tool === 'move' && Number.isFinite(e.args?.x)) return {focus: {x: e.args.x, y: e.args.y}};
+    return {};
+  };
+  const crownFocus = last.crown ? {x: last.crown.x, y: last.crown.y} : undefined;
+  const GAP = 0.75;
+  beats.length = 0;
+  let shownTurn = timeline[0]!.turn;
+  for (const l of manifest) {
+    const clip = clipOf(l);
+    if (l.card) {
+      const turn = l.card === 'result' || l.card === 'ending' ? last.turn : timeline[0]!.turn;
+      beats.push({turn, kind: l.card as Beat['kind'], text: l.text.replace(/\[[^\]]*\]\s*/g, ''), clip,
+        seconds: l.card === 'ending' ? Math.max(20, clip.duration + 2) : clip.duration + (l.card === 'opening' ? 1.6 : 1.2), source: `narration-manifest.json#${l.line}`});
+      continue;
+    }
+    const n = Number(/#(\d+)/.exec(l.source ?? '')?.[1]);
+    const e = Number.isFinite(n) ? events[n - 1] : undefined;
+    const turn = e ? e.turn + 1 : (l.turn ?? shownTurn);
+    // Let the map tick through the turns between two spoken lines.
+    for (let t = shownTurn + 1; t < turn; t++) beats.push({turn: t, kind: 'map', seconds: 0.45});
+    shownTurn = Math.max(shownTurn, turn);
+    const text = l.text.replace(/\[[^\]]*\]\s*/g, '');
+    if (!e) { beats.push({turn, kind: 'presenter', text, clip, seconds: clip.duration + GAP, focus: crownFocus, source: `narration-manifest.json#${l.line}`}); continue; }
+    const kind: Beat['kind'] = l.kind === 'diary' ? 'diary' : l.kind === 'message' ? 'message' : 'agent';
+    const label = l.kind === 'reaction' ? 'end of turn' : kind === 'agent' ? e.tool.replace('_', ' ') : undefined;
+    beats.push({turn, kind, speaker: e.leader, to: e.message?.to, label, text, clip, seconds: clip.duration + GAP, source: l.source, ...(l.kind === 'action' ? placeOf(e) : {})});
+  }
+  // Lines without a place of their own keep the camera where the nearest action is (in the same turn), else the Crown during the war.
+  for (let k = 0; k < beats.length; k++) {
+    const b = beats[k]!;
+    if (b.focus || ['map', 'opening', 'rules', 'result', 'ending'].includes(b.kind)) continue;
+    const near = beats.slice(Math.max(0, k - 3), k + 3).find(o => o.focus && o.turn === b.turn && !o.clash);
+    b.focus = near?.focus ?? (b.turn >= 22 ? crownFocus : undefined);
+  }
+}
+
 // ---- rendering -----------------------------------------------------------------
 const W = terrain.width * TILE, H = terrain.height * TILE;
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -154,14 +218,14 @@ function cameraFor(beat: Beat): Camera {
   return [x, y, w, h];
 }
 
-function mapSvg(snap: Snapshot, beat: Beat): string {
+function mapSvg(snap: Snapshot, beat: Beat, camera?: Camera, size = 'width="1280" height="800"'): string {
   const color = (id: number) => colorOf.get(playerName(snap, id)) ?? '#ccc';
   const cityTiles = new Set(snap.cities.map(c => `${c.x},${c.y}`));
   const cities = snap.cities.map(c => cityArt(c, color(c.owner), {walls: snap.crown?.id === c.id})).join('');
   const crown = snap.crown ? crownArt(snap.crown.x, snap.crown.y) : '';
   const clash = beat.clash ? combatArt(beat.clash.from, beat.clash.to, beat.clash.won) : '';
-  const [vx, vy, vw, vh] = cameraFor(beat);
-  return `<svg id="m" width="1280" height="800" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">`
+  const [vx, vy, vw, vh] = camera ?? cameraFor(beat);
+  return `<svg id="m" ${size} viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">`
     + `<rect x="-400" y="-400" width="${W + 800}" height="${H + 800}" fill="#1b3650"/>${terrainSvg}${bordersLayer(snap.borders, color)}`
     + `${unitsLayer(snap.units, cityTiles, color)}${cities}${crown}${clash}${beat.highlight ? highlightArt(beat.highlight) : ''}</svg>`;
 }
@@ -183,14 +247,19 @@ function standings(snap: Snapshot, beat: Beat): string {
 // characters/roster.json; other civilizations get a generated leader in their colour.
 const roster = JSON.parse(await readFile(resolve('characters/roster.json'), 'utf8')).characters as {id: string; hair_style: string; pattern: string; palette: Record<string, string>}[];
 const portraitCache = new Map<string, string>();
+function portraitLook(name: string) {
+  const color = colorOf.get(name) ?? '#888';
+  const seat = (scenario.seats as {leader: string; character?: string}[]).find(s => s.leader === name);
+  const character = seat && roster.find(c => c.id === (seat.character ?? seat.leader.toLowerCase()));
+  return character ? characterLook(character, color) : leaderLook(name, color, name === scenario.crown?.guardian);
+}
 function portrait(name: string | undefined, kind: string): string {
   if (!name) return `<div class="face herald">${actionIcon('report', 54)}</div>`;
   if (!portraitCache.has(name)) {
     const color = colorOf.get(name) ?? '#888';
     const seat = (scenario.seats as {leader: string; character?: string}[]).find(s => s.leader === name);
     const character = seat && roster.find(c => c.id === (seat.character ?? seat.leader.toLowerCase()));
-    const look = character ? characterLook(character, color) : leaderLook(name, color, name === scenario.crown?.guardian);
-    portraitCache.set(name, portraitSvg(look, 136, `p${portraitCache.size}`));
+    portraitCache.set(name, portraitSvg(portraitLook(name), 136, `p${portraitCache.size}`));
   }
   return `<div class="face">${portraitCache.get(name)}${kind === 'diary' ? '<div class="hush"></div>' : ''}</div>`;
 }
@@ -230,7 +299,77 @@ const CSS = `*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;ba
 .cap.presenter{background:#f0c75e}.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#141413ee;padding:120px}
 .card h1{font-size:96px;margin:0 0 30px}.card p{font-size:40px;line-height:1.4;max-width:1300px;color:#e8e4da}.card .sub{font-size:30px;color:#b0aea5}`;
 
+// ---- title screens in the Tycoon style (dark shell, mono labels, fact tiles) ----
+const ACCENT = '#E8B54A', PANEL = '#0E131B', BORDER = '#1E2633', MUTED = '#8B95A5', WHITE = '#E9EDF2';
+const CARD_CSS = `.shell{position:absolute;inset:0;background:#090C12;font-family:Inter,'DejaVu Sans',sans-serif;color:${WHITE}}
+.brand{position:absolute;left:112px;top:78px;display:flex;gap:14px;align-items:center}.lbl{font-family:'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;font-size:15px;font-weight:600;color:${MUTED}}
+.lbl.acc{color:${ACCENT}}.lbl.w{color:${WHITE}}.tr{position:absolute;right:112px;top:78px}
+.ttl{position:absolute;left:112px;font-weight:700}.fact{position:absolute;background:${PANEL};border:1px solid ${BORDER};border-radius:12px;padding:22px}
+.fact .v{font-size:30px;font-weight:700;margin-top:14px}.rule{position:absolute;left:112px;width:1696px;top:962px;height:1px;background:${BORDER}}
+.foot{position:absolute;top:986px}.foot .v{font-size:20px;margin-top:8px}
+.win{position:absolute;left:1068px;top:179px;width:740px;height:680px;border-radius:38px;border:1px solid ${BORDER};overflow:hidden;background:${PANEL}}
+.win .m{position:absolute;inset:0;opacity:.42}.win .wl{position:absolute;left:32px;top:30px}.win .wr{position:absolute;right:32px;top:30px}
+.duo{position:absolute;left:40px;right:40px;bottom:36px;display:flex;gap:20px}.duo .who{flex:1;background:#090C12dd;border:1px solid ${BORDER};border-radius:18px;padding:16px;display:flex;gap:16px;align-items:center}
+.duo .who .n{font-size:30px;font-weight:700}.st{position:absolute;left:112px;top:470px;width:860px}
+.st .r{display:flex;align-items:center;gap:18px;background:${PANEL};border:1px solid ${BORDER};border-radius:12px;padding:7px 18px;margin-bottom:9px}
+.st .r .nm{font-size:28px;font-weight:700;flex:1}.st .r .k{font-size:15px;color:${MUTED};font-family:'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.st .r .c{font-size:36px;font-weight:800;width:60px;text-align:right}.st .r .bar{height:10px;border-radius:5px}`;
+const brandHtml = (right: string) => `<div class="brand"><svg width="30" height="20" viewBox="115 77 32 26"><path d="M119 98V87a10 10 0 0 1 20 0v11m-24 3h28" fill="none" stroke="${ACCENT}" stroke-width="2"/></svg><span class="lbl w">The Agent Terrarium</span></div><div class="tr lbl acc">${right}</div>`;
+const fact = (x: number, y: number, w: number, k: string, v: string) => `<div class="fact" style="left:${x}px;top:${y}px;width:${w}px;height:112px"><div class="lbl acc">${esc(k)}</div><div class="v">${esc(v)}</div></div>`;
+const foot = (x: number, k: string, v: string) => `<div class="foot" style="left:${x}px"><div class="lbl">${esc(k)}</div><div class="v">${esc(v)}</div></div>`;
+const modelOf = (leader: string) => models[leader] ?? (scenario.seats.find(s => s.leader === leader)?.family === 'codex' ? 'Codex' : 'Claude');
+function titleCard(beat: Beat): string {
+  const first = timeline[0]!, agentsLine = scenario.seats.map(s => `${s.leader} · ${modelOf(s.leader)}`).join('  vs  ');
+  const footer = `<div class="rule"></div>${foot(112, 'Agents', scenario.seats.map(s => s.leader).join(' vs '))}${foot(537, 'World', 'Freeciv 3.1.4 · classic rules')}`
+    + `${foot(962, 'Deadline', `${scenario.turns} turns`)}${foot(1387, 'Victory', 'Most cities · one winner')}`;
+  if (beat.kind === 'opening' || beat.kind === 'rules') {
+    const opening = beat.kind === 'opening';
+    const crown = scenario.crown;
+    const window = `<div class="win"><div class="m">${mapSvg(first, {...beat, kind: 'map', clash: undefined, highlight: undefined}, opening || !last.crown ? undefined : cameraFor({turn: 1, kind: 'agent', seconds: 0, focus: {x: last.crown.x, y: last.crown.y}}), 'width="100%" height="100%"')}</div>`
+      + `<div class="wl lbl w">Observation window</div><div class="wr lbl acc">Turn 1 / ${scenario.turns}</div>`
+      + `<div class="duo">${scenario.seats.map(s => `<div class="who">${portrait(s.leader, 'agent')}<div><div class="n" style="color:${colorOf.get(s.leader)}">${esc(s.leader)}</div><div class="lbl">${esc(modelOf(s.leader))}</div></div></div>`).join('')}</div></div>`;
+    const body = opening
+      ? `<div class="ttl lbl acc" style="top:222px">Specimen · Freeciv mini-war</div><div class="ttl" style="top:258px;font-size:96px;line-height:1.05">One Continent,<br>One Winner</div>`
+        + `<div class="ttl" style="top:478px;font-size:29px;font-weight:400;color:#C4CAD5">Two AI agents, two computer rivals, one shared continent.</div>`
+        + fact(112, 555, 420, 'Civilizations', '4 + the Crown') + fact(551, 555, 420, 'Turns', String(scenario.turns))
+        + fact(112, 681, 420, 'Diplomacy', 'Talk · treaties · war') + fact(551, 681, 420, 'Winner', 'Most cities')
+      : `<div class="ttl lbl acc" style="top:222px">Rules</div><div class="ttl" style="top:258px;font-size:84px;line-height:1.05">Most cities<br>after ${scenario.turns} turns</div>`
+        + `<div class="ttl" style="top:478px;font-size:29px;font-weight:400;color:#C4CAD5;width:880px">${esc(agentsLine)}</div>`
+        + fact(112, 555, 420, crown?.name ?? 'Crown', `Worth ${crown?.worth ?? 3} cities`) + fact(551, 555, 420, 'Held by', `${crown?.guardian ?? 'a guardian'} · 2 Phalanxes`)
+        + fact(112, 681, 420, 'Ties', 'Higher score wins') + fact(551, 681, 420, 'Secrets', 'Diaries only you hear');
+    return `<div class="shell">${brandHtml('Strategy')}${body}${window}${footer}</div>`;
+  }
+  const standingsRows = (result?.standings ?? []).map((st: any) => {
+    const p = last.players.find(q => q.name === st.name), c = colorOf.get(st.name) ?? '#888';
+    const kind = agents.includes(st.name) ? `AI agent · ${modelOf(st.name)}` : st.name === scenario.crown?.guardian ? 'guardian' : 'computer';
+    return `<div class="r"><div style="width:64px;height:64px;border-radius:10px;overflow:hidden">${portraitSvg(portraitLook(st.name), 64, `s${p?.id ?? 0}`)}</div>`
+      + `<div style="flex:1"><div class="nm">${esc(st.name)} ${st.holdsCrown ? '👑' : ''}</div><div class="k">${esc(kind)} · score ${p?.score ?? '?'}</div>`
+      + `<div class="bar" style="width:${st.cities * 60}px;background:${c};margin-top:8px"></div></div><div class="c">${st.cities}</div></div>`;
+  }).join('');
+  if (beat.kind === 'result') {
+    const top = result?.standings?.[0], tie = (result?.standings ?? []).filter((x: any) => x.cities === top?.cities).length > 1;
+    return `<div class="shell">${brandHtml(`Result · Turn ${scenario.turns} / ${scenario.turns}`)}<div class="ttl lbl acc" style="top:222px">Final standings · cities</div>`
+      + `<div class="ttl" style="top:262px;font-size:84px">${esc(result?.winner ?? '?')} wins${tie ? ' on score' : ''}</div>`
+      + `<div class="ttl" style="top:380px;font-size:29px;font-weight:400;color:#C4CAD5">${tie ? `Tied at ${top.cities} cities, the higher Freeciv score breaks it.` : ''}</div>`
+      + `<div class="st" style="top:436px">${standingsRows}</div>`
+      + `<div class="win"><div class="m" style="opacity:.6">${mapSvg(last, {...beat, kind: 'map', clash: undefined, highlight: undefined}, undefined, 'width="100%" height="100%"')}</div><div class="wl lbl w">The continent at the end</div><div class="wr lbl acc">Turn ${scenario.turns}</div></div>${footer}</div>`;
+  }
+  // Ending: thanks, and room for two YouTube suggestions and a subscribe element (see production/templates/end-screen-guides.svg).
+  return `<div class="shell">${brandHtml('Thanks for watching')}<div class="ttl lbl acc" style="top:234px">One Continent, One Winner</div>`
+    + `<div class="ttl" style="top:270px;font-size:80px;line-height:1.05">The Crown<br>never fell.</div>`
+    + fact(112, 507, 260, 'Winner', result?.winner ?? '?') + fact(390, 507, 260, scenario.seats[0]!.leader, `${result?.standings?.find((x: any) => x.name === scenario.seats[0]!.leader)?.cities ?? '?'} cities`)
+    + fact(668, 507, 260, scenario.seats[1]!.leader, `${result?.standings?.find((x: any) => x.name === scenario.seats[1]!.leader)?.cities ?? '?'} cities`)
+    + `<div style="position:absolute;left:112px;top:658px;width:816px;height:1px;background:${BORDER}"></div>`
+    + `<div class="ttl" style="top:712px;font-size:41px">What should ${esc(agents.join(' and '))} try next?</div><div class="ttl" style="top:782px;font-size:27px;font-weight:400;color:#C4CAD5">Leave your challenges in the comments.</div>`
+    + `<div style="position:absolute;left:1048px;top:194px;width:760px;height:428px;border-radius:18px;background:${PANEL}"></div>`
+    + `<div style="position:absolute;left:1048px;top:652px;width:400px;height:225px;border-radius:18px;background:${PANEL}"></div>`
+    + `<div style="position:absolute;left:1539px;top:664px;width:198px;height:198px;border-radius:50%;background:${PANEL}"></div>`
+    + `<div class="rule"></div>${foot(112, 'The Agent Terrarium', 'Thanks for watching')}${foot(537, 'World', 'Freeciv 3.1.4')}</div>`;
+}
+
 function page(beat: Beat): string {
+  if (['opening', 'rules', 'result', 'ending'].includes(beat.kind) && production)
+    return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}${CARD_CSS}</style></head><body>${titleCard(beat)}</body></html>`;
   const snap = [...timeline].reverse().find(s => s.turn <= beat.turn) ?? timeline[0]!;
   const base = `<div class="top">Turn ${Math.min(snap.turn, scenario.turns)} of ${scenario.turns}<small>Freeciv mini-war</small></div><div class="map">${mapSvg(snap, beat)}<div class="vignette"></div></div>${standings(snap, beat)}`;
   let overlay = caption(beat);
@@ -251,21 +390,26 @@ await rm(join(outDir, 'frames'), {recursive: true, force: true});
 await mkdir(join(outDir, 'frames'), {recursive: true});
 await writeFile(join(outDir, 'beats.json'), JSON.stringify(beats, null, 1));
 const browser = await chromium.launch();
-const tab = await browser.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: 1});
+const tab = await browser.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: production ? 2 : 1});
 const list: string[] = [];
 // A camera move eases from the previous beat's view to this one over MOVE frames, then the beat holds.
-const MOVE = 12, FPS = 30;
+const FPS = production ? 60 : 30, MOVE = Math.round(FPS * 0.4);
+const starts: number[] = [];
+let elapsed = 0;
 const ease = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let camera = FULL, n = 0;
 const frame = async (seconds: number) => {
   const file = join(outDir, 'frames', `${String(n++).padStart(5, '0')}.png`);
   await tab.screenshot({path: file});
   list.push(`file '${file}'`, `duration ${seconds.toFixed(4)}`);
+  elapsed += seconds;
 };
 for (const beat of beats) {
+  starts.push(elapsed);
   await tab.setContent(page(beat));
+  await tab.evaluate('document.fonts.ready');
   const target = cameraFor(beat);
-  const moving = target.some((v, k) => Math.abs(v - camera[k]!) > 1) && !['title', 'rules', 'result'].includes(beat.kind);
+  const moving = target.some((v, k) => Math.abs(v - camera[k]!) > 1) && !['title', 'rules', 'result', 'opening', 'ending'].includes(beat.kind);
   if (moving) {
     for (let f = 1; f < MOVE; f++) {
       const t = ease(f / MOVE), box = camera.map((v, k) => v + (target[k]! - v) * t).join(' ');
@@ -277,8 +421,8 @@ for (const beat of beats) {
   // A city that changed hands pulses: two expanding rings once the camera has arrived.
   let pulsed = 0;
   if (beat.highlight) {
-    for (let f = 0; f < 18; f++) {
-      const t = f / 17, r1 = 22 + 70 * t, r2 = 22 + 70 * Math.max(0, t - 0.35) / 0.65;
+    for (let f = 0; f < Math.round(FPS * 0.6); f++) {
+      const t = f / (Math.round(FPS * 0.6) - 1), r1 = 22 + 70 * t, r2 = 22 + 70 * Math.max(0, t - 0.35) / 0.65;
       await tab.evaluate(`(() => { const a = document.getElementById('p1'), b = document.getElementById('p2'); if (!a || !b) return;
         a.setAttribute('r', '${r1}'); a.setAttribute('opacity', '${(1 - t).toFixed(3)}'); b.setAttribute('r', '${r2}'); b.setAttribute('opacity', '${t < 0.35 ? 0 : (1 - t).toFixed(3)}'); })()`);
       await frame(1 / FPS); pulsed += 1 / FPS;
@@ -290,9 +434,28 @@ for (const beat of beats) {
 list.push(list.at(-2)!);
 await browser.close();
 await writeFile(join(outDir, 'frames.txt'), list.join('\n'));
-const total = beats.reduce((s, b) => s + b.seconds, 0);
-const video = join(outDir, 'first-cut.mp4');
-const audio = existsSync(music) ? ['-stream_loop', '-1', '-i', music, '-filter_complex', `[1:a]volume=0.35,afade=t=out:st=${Math.max(0, total - 3).toFixed(1)}:d=3[a]`, '-map', '0:v', '-map', '[a]', '-shortest', '-c:a', 'aac', '-b:a', '160k'] : [];
-execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(outDir, 'frames.txt'), ...audio,
-  '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-movflags', '+faststart', video], {stdio: 'inherit'});
+const total = elapsed;
+const video = join(outDir, production ? 'final.mp4' : 'first-cut.mp4');
+if (production) {
+  // Speech: every clip starts shortly after its beat (after the camera has arrived). Music: a bed under
+  // the whole video, ducked by the speech, rising for the end screen, then fading out.
+  const voiced = beats.map((b, i) => ({b, at: starts[i]! + (['opening', 'rules', 'result', 'ending'].includes(b.kind) ? 0.6 : 0.45)})).filter(x => x.b.clip?.file);
+  const inputs = voiced.flatMap(x => ['-i', x.b.clip!.file!]);
+  const delays = voiced.map((x, k) => `[${k + 1}:a]aresample=48000,aformat=channel_layouts=mono,adelay=${Math.round(x.at * 1000)}:all=1[v${k}]`).join(';');
+  const endAt = starts[beats.findIndex(b => b.kind === 'ending')] ?? total - 20;
+  const speech = voiced.length ? `${delays};${voiced.map((_, k) => `[v${k}]`).join('')}amix=inputs=${voiced.length}:normalize=0:dropout_transition=0,apad,atrim=duration=${total.toFixed(3)},asplit=2[sp][key];` : '';
+  const musicIn = voiced.length + 1;
+  const bed = `[${musicIn}:a]aresample=48000,aformat=channel_layouts=stereo,volume='if(lt(t,${endAt.toFixed(2)}),0.30,0.55)':eval=frame,atrim=duration=${total.toFixed(3)},afade=t=out:st=${Math.max(0, total - 4).toFixed(2)}:d=4[bed];`;
+  const mix = voiced.length
+    ? `${speech}${bed}[bed][key]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[duck];[sp]pan=stereo|c0=c0|c1=c0,volume=1.6[spk];[duck][spk]amix=inputs=2:normalize=0:dropout_transition=0[mix]`
+    : `${bed.slice(0, -1).replace('[bed]', '[mix]')}`;
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(outDir, 'frames.txt'), ...inputs, '-stream_loop', '-1', '-i', music,
+    '-filter_complex', mix, '-map', '0:v', '-map', '[mix]', '-vf', `fps=${FPS},format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
+    '-c:a', 'aac', '-b:a', '256k', '-t', total.toFixed(3), '-movflags', '+faststart', video], {stdio: 'inherit'});
+  await writeFile(join(outDir, 'timing.json'), JSON.stringify(beats.map((b, i) => ({start: +starts[i]!.toFixed(3), seconds: b.seconds, kind: b.kind, turn: b.turn, speaker: b.speaker, line: b.clip?.line, source: b.source})), null, 1));
+} else {
+  const audio = existsSync(music) ? ['-stream_loop', '-1', '-i', music, '-filter_complex', `[1:a]volume=0.35,afade=t=out:st=${Math.max(0, total - 3).toFixed(1)}:d=3[a]`, '-map', '0:v', '-map', '[a]', '-shortest', '-c:a', 'aac', '-b:a', '160k'] : [];
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(outDir, 'frames.txt'), ...audio,
+    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-movflags', '+faststart', video], {stdio: 'inherit'});
+}
 console.log(`${beats.length} beats, ${total.toFixed(0)} s -> ${video}`);
