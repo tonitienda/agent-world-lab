@@ -6,7 +6,7 @@
 //
 //   node --import tsx scripts/freeciv-video.ts data/freeciv-sessions/<take> [--music path.mp3]
 //
-// Writes <take>/video/beats.json (the edit decision list, with every caption's
+// Writes <take>/video/beats.json and news.json (the edit decision list, with every caption's
 // source event), frames/*.png and <take>/video/first-cut.mp4.
 import {readFile, mkdir, writeFile, rm} from 'node:fs/promises';
 import {existsSync, readFileSync} from 'node:fs';
@@ -16,6 +16,7 @@ import {createRequire} from 'node:module';
 import {characterLook, leaderLook, portraitSvg} from './freeciv-portraits.js';
 import {TILE, terrainLayer, bordersLayer, unitsLayer, cityArt, crownArt, combatArt, highlightArt, actionIcon} from './freeciv-art.js';
 import {type Battle, type Callout, UNITS, unitsNamed, parseBattle, calloutsLayer, unitCards, battlePanel, EXPLAIN_CSS} from './freeciv-explain.js';
+import {type News, worldNews} from './freeciv-news.js';
 
 // Playwright is not a repository dependency: use the machine's install (NODE_PATH), as hedgewars-cut does.
 const {chromium} = createRequire(import.meta.url)('playwright') as {chromium: {launch(): Promise<any>}};
@@ -30,8 +31,8 @@ const production = finalArg > 0 ? resolve(process.argv[finalArg + 1]!) : undefin
 if (!existsSync(join(dir, 'timeline.jsonl'))) throw new Error(`No timeline.jsonl in ${dir}`);
 
 type Snapshot = {turn: number; players: {id: number; name: string; cities: number; score: number; gold: number; alive: boolean}[];
-  cities: {owner: number; id: number; name: string; x: number; y: number; size: number}[];
-  units: {owner: number; id: number; type: string; x: number; y: number}[]; borders: [number, number, number][]; relations: [number, number, number][];
+  cities: {owner: number; id: number; name: string; x: number; y: number; size: number; walls?: boolean}[];
+  units: {owner: number; id: number; type: string; x: number; y: number}[]; borders: [number, number, number][]; relations: number[][];
   crown?: {id: number; name: string; x: number; y: number; worth: number; holder?: number}};
 type Event = {turn: number; leader: string; tool: string; args: any; narration?: string; reaction?: string; diary?: string; message?: {to: string; text: string}; result: any};
 type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diary' | 'presenter' | 'map' | 'result' | 'opening' | 'ending'; speaker?: string; to?: string;
@@ -50,7 +51,7 @@ const lines = (text: string) => text.split('\n').filter(Boolean);
 const timeline: Snapshot[] = [...new Map((lines(await readFile(join(dir, 'timeline.jsonl'), 'utf8')).map(l => JSON.parse(l)) as Snapshot[]).map(s => [s.turn, s])).values()];
 const events: Event[] = existsSync(join(dir, 'events.jsonl')) ? lines(await readFile(join(dir, 'events.jsonl'), 'utf8')).map(l => JSON.parse(l)) : [];
 const terrain = JSON.parse(await readFile(join(dir, 'terrain.json'), 'utf8')) as {width: number; height: number; tiles: [number, number, string][]};
-const scenario = JSON.parse(await readFile(join(dir, 'scenario.json'), 'utf8')) as {turns: number; seats: {leader: string; family: string}[]; crown?: {name: string; worth: number; guardian: string}};
+const scenario = JSON.parse(await readFile(join(dir, 'scenario.json'), 'utf8')) as {turns: number; seats: {leader: string; family: string}[]; crown?: {name: string; worth: number; guardian: string; defenders?: string[]}};
 const result = existsSync(join(dir, 'result.json')) ? JSON.parse(await readFile(join(dir, 'result.json'), 'utf8')) : undefined;
 const MODEL_NAMES: Record<string, string> = {'claude-opus-5-5': 'Claude Opus 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5'};
 const models = existsSync(join(dir, 'models.json'))
@@ -68,6 +69,14 @@ const playerName = (snap: Snapshot, id: number) => snap.players.find(p => p.id =
 
 // ---- the edit ---------------------------------------------------------------
 const words = (t: string) => t.split(/\s+/).length;
+// What the Crown's guardian starts with, from the scenario (not from memory: episode 12 called it "walled" and it wasn't).
+const guardText = (() => {
+  const d = scenario.crown?.defenders ?? [];
+  return [...new Set(d)].map(t => { const n = d.filter(x => x === t).length; return `${n} ${n > 1 ? (t === 'Phalanx' ? 'Phalanxes' : t + 's') : t}`; }).join(' and ');
+})();
+// World news (every civilization, computer players included) from the trusted snapshots.
+const news: News[] = worldNews(timeline, {agents: scenario.seats.map(s => s.leader), guardian: scenario.crown?.guardian});
+const newsById = new Map(news.map(n => [n.id, n]));
 const hold = (t: string) => Math.min(6, Math.max(2.4, 1.2 + words(t) * 0.27));
 const beats: Beat[] = [];
 const agents = scenario.seats.map(s => s.leader);
@@ -76,7 +85,7 @@ beats.push({turn: timeline[0]!.turn, kind: 'title', seconds: 4,
 beats.push({turn: timeline[0]!.turn, kind: 'rules', seconds: 6.5,
   text: `Four civilizations share one small continent: two AI agents and two computer players. ${scenario.turns} turns. Most cities at the end wins, and there is only one winner.`});
 if (scenario.crown) beats.push({turn: timeline[0]!.turn, kind: 'rules', seconds: 6,
-  text: `In the middle of the map stands the ${scenario.crown.name}, a walled city held by the ${scenario.crown.guardian}. Whoever holds it at the end counts it as ${scenario.crown.worth} cities.`});
+  text: `In the middle of the map stands the ${scenario.crown.name}, a city held by the ${scenario.crown.guardian}${guardText ? ` with ${guardText}` : ''}. Whoever holds it at the end counts it as ${scenario.crown.worth} cities.`});
 
 const importance: Record<string, number> = {attack: 1, declare_war: 1, propose_treaty: 1, respond_treaty: 1, found_city: 2, move: 4, set_production: 4, set_research: 4, fortify: 5, automate: 5};
 for (let i = 0; i < timeline.length; i++) {
@@ -84,17 +93,18 @@ for (let i = 0; i < timeline.length; i++) {
   const turn = snap.turn;
   if (turn > scenario.turns + 1) break;
   const turnBeats: (Beat & {rank: number})[] = [];
-  // Presenter cards from the trusted world state: captures and destroyed civilizations.
-  if (prev) {
-    for (const city of snap.cities) {
-      const before = prev.cities.find(c => c.id === city.id);
-      const isCrown = snap.crown?.id === city.id;
-      if (before && before.owner !== city.owner) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: isCrown ? 5 : 4, source: 'timeline', focus: {x: city.x, y: city.y},
-        highlight: {x: city.x, y: city.y, label: isCrown ? 'CROWN TAKEN' : 'CAPTURED', color: colorOf.get(playerName(snap, city.owner)) ?? '#fff', from: colorOf.get(playerName(prev, before.owner))},
-        text: isCrown ? `${playerName(snap, city.owner)} takes the ${city.name} from ${playerName(prev, before.owner)}. It counts as ${snap.crown!.worth} cities.`
-          : `${playerName(snap, city.owner)} captures ${city.name} from ${playerName(prev, before.owner)}.`});
-    }
-    for (const p of snap.players) if (!p.alive && prev.players.find(q => q.id === p.id)?.alive) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: 3.5, text: `${p.name} has lost every city.`, source: 'timeline'});
+  // Game reports from the world news: captures and eliminations always; what the computer players did
+  // (new cities, wars, treaties, taking the lead) so the viewers follow them too. Agent-to-agent treaties
+  // and the agents' own new cities are left to the agents' own lines.
+  const laterNews: (Beat & {rank: number})[] = [];
+  const NEWS_RANK: Partial<Record<News['kind'], number>> = {crown: 0, captured: 0, destroyed: 0, eliminated: 0, war: 1, alliance: 1.5, lead: 1.5, founded: 1.5, peace: 2, ceasefire: 2.5};
+  for (const n of news) {
+    if (n.turn !== turn || NEWS_RANK[n.kind] === undefined) continue;
+    const always = NEWS_RANK[n.kind] === 0;
+    if (!always && !n.cpu) continue;
+    // Captures lead the turn; what the computer players did comes after the agents' words ("Meanwhile, ...").
+    (always ? turnBeats : laterNews).push({turn, kind: 'presenter', rank: NEWS_RANK[n.kind]!, seconds: always ? 4 : 3.2, source: `news ${n.id} (${n.source})`, text: n.text, focus: n.focus,
+      highlight: n.highlight && {x: n.highlight.x, y: n.highlight.y, label: n.highlight.label, color: colorOf.get(n.highlight.owner) ?? '#fff', from: n.highlight.from && colorOf.get(n.highlight.from)}});
   }
   // The agents' own words during the previous turn (events are stamped with the turn they were made in).
   // Where an action happened, from the args and the world at the start of the turn it was made in.
@@ -126,9 +136,17 @@ for (let i = 0; i < timeline.length; i++) {
     }
     if (e.reaction) turnBeats.push({turn, kind: 'agent', rank: 3, speaker: e.leader, label: 'end of turn', text: e.reaction, seconds: hold(e.reaction), source: src});
   }
+  turnBeats.push(...laterNews);
   // Keep each turn short: the strongest few lines, in the order they happened.
-  const keep = new Set([...turnBeats].map((b, k) => ({b, k})).sort((a, b) => a.b.rank - b.b.rank || a.k - b.k).slice(0, 4).map(x => x.k));
+  // At most two lines per speaker in a turn, so one agent can't take every slot.
+  const perSpeaker = new Map<string, number>();
+  const ranked = [...turnBeats].map((b, k) => ({b, k})).sort((a, b) => a.b.rank - b.b.rank || a.k - b.k)
+    .filter(({b}) => { const who = b.speaker ?? 'report'; perSpeaker.set(who, (perSpeaker.get(who) ?? 0) + 1); return perSpeaker.get(who)! <= 2; });
+  const keep = new Set(ranked.slice(0, 4).map(x => x.k));
   const chosen = turnBeats.filter((_, k) => keep.has(k));
+  // A computer player's news right after the agents spoke: "Meanwhile, ...".
+  for (let k = 1; k < chosen.length; k++) if (chosen[k]!.kind === 'presenter' && chosen[k - 1]!.speaker && chosen[k]!.text && !chosen[k]!.text!.includes(chosen[k - 1]!.speaker!) && !/^Meanwhile/.test(chosen[k]!.text!))
+    chosen[k]!.text = `Meanwhile, ${chosen[k]!.text}`;
   // Words without a place of their own (messages, diary, reactions) keep the camera where the turn's action is.
   for (let k = 0; k < chosen.length; k++) if (!chosen[k]!.focus) chosen[k]!.focus = chosen.slice(0, k).reverse().find(b => b.focus)?.focus ?? chosen.slice(k + 1).find(b => b.focus && !b.clash)?.focus;
   if (!chosen.length) beats.push({turn, kind: 'map', seconds: 0.9});
@@ -144,11 +162,26 @@ while (length() > TARGET) {
   const sameTurn = beats.filter(b => b.turn === worst.b.turn && b.kind !== 'map');
   beats.splice(worst.i, 1, ...(sameTurn.length === 1 ? [{turn: worst.b.turn, kind: 'map' as const, seconds: 0.9}] : []));
 }
+// Balance: neither agent may have more than 15% more spoken words than the other. Drop the
+// least important lines (never attacks or declarations of war) of whoever talks more.
+const airtime = () => new Map(agents.map(a => [a, beats.filter(b => b.speaker === a).reduce((n, b) => n + words(b.text ?? ''), 0)]));
+for (;;) {
+  const t = airtime(), [a, b] = agents.map(x => t.get(x) ?? 0) as [number, number];
+  if (Math.max(a, b) <= 1.15 * Math.min(a, b) || Math.min(a, b) === 0) break;
+  const loud = a > b ? agents[0] : agents[1];
+  const drop = beats.map((x, i) => ({x: x as Beat & {rank?: number}, i})).filter(({x}) => x.speaker === loud && (x.rank ?? 0) >= 1 && !['attack', 'declare war'].includes(x.label ?? ''))
+    .sort((p, q) => q.x.rank! - p.x.rank! || words(q.x.text ?? '') - words(p.x.text ?? ''))[0];
+  if (!drop) break;
+  beats.splice(drop.i, 1);
+}
+console.log(`airtime (words): ${[...airtime()].map(([k, v]) => `${k} ${v}`).join(', ')}`);
 for (const b of beats) delete (b as {rank?: number}).rank;
 const last = timeline.at(-1)!;
 beats.push({turn: last.turn, kind: 'result', seconds: 8, text: result ? `${result.winner} wins with ${result.standings[0].cities} cities` : 'Final standings'});
 
-type Line = {line: number; audio: string; speaker: string; voice: string; text: string; card?: string; turn?: number; kind?: string; tool?: string; source?: string};
+type Line = {line: number; audio: string; speaker: string; voice: string; text: string; card?: string; turn?: number; kind?: string; tool?: string; source?: string;
+  /** A presenter line read from the world news: the item id in video/news.json (its turn, place and city highlight). */
+  news?: string};
 if (production) {
   const manifest = JSON.parse(await readFile(join(production, 'narration-manifest.json'), 'utf8')) as Line[];
   const audioDir = resolve('production/public', basename(production), 'audio');
@@ -185,13 +218,22 @@ if (production) {
         seconds: l.card === 'ending' ? Math.max(20, clip.duration + 2) : clip.duration + (l.card === 'opening' ? 1.6 : 1.2), source: `narration-manifest.json#${l.line}`});
       continue;
     }
+    const item = l.news ? newsById.get(l.news) : undefined;
+    if (l.news && !item) throw new Error(`narration line ${l.line}: no news item ${l.news}`);
+    // A news line may be reworded, but it must name everyone the fact is about.
+    if (item) for (const who of item.actors) if (!l.text.includes(who.split(' ').at(-1)!)) console.log(`news check: line ${l.line} (${item.id}) does not name ${who}: "${item.text}"`);
     const n = Number(/#(\d+)/.exec(l.source ?? '')?.[1]);
-    const e = Number.isFinite(n) ? events[n - 1] : undefined;
-    const turn = e ? e.turn + 1 : (l.turn ?? shownTurn);
+    const e = item ? undefined : Number.isFinite(n) ? events[n - 1] : undefined;
+    const turn = e ? e.turn + 1 : item ? item.turn : (l.turn ?? shownTurn);
     // Let the map tick through the turns between two spoken lines.
     for (let t = shownTurn + 1; t < turn; t++) beats.push({turn: t, kind: 'map', seconds: 0.45});
     shownTurn = Math.max(shownTurn, turn);
     const text = l.text.replace(/\[[^\]]*\]\s*/g, '');
+    if (item) {
+      beats.push({turn, kind: 'presenter', text, clip, seconds: clip.duration + GAP, focus: item.focus ?? crownFocus, source: `news ${item.id} (${item.source})`,
+        highlight: item.highlight && {x: item.highlight.x, y: item.highlight.y, label: item.highlight.label, color: colorOf.get(item.highlight.owner) ?? '#fff', from: item.highlight.from && colorOf.get(item.highlight.from)}});
+      continue;
+    }
     if (!e) { beats.push({turn, kind: 'presenter', text, clip, seconds: clip.duration + GAP, focus: crownFocus, source: `narration-manifest.json#${l.line}`}); continue; }
     const kind: Beat['kind'] = l.kind === 'diary' ? 'diary' : l.kind === 'message' ? 'message' : 'agent';
     const label = l.kind === 'reaction' ? 'end of turn' : kind === 'agent' ? e.tool.replace('_', ' ') : undefined;
@@ -302,7 +344,7 @@ function cameraFor(beat: Beat): Camera {
 function mapSvg(snap: Snapshot, beat: Beat, camera?: Camera, size = 'width="1280" height="800"'): string {
   const color = (id: number) => colorOf.get(playerName(snap, id)) ?? '#ccc';
   const cityTiles = new Set(snap.cities.map(c => `${c.x},${c.y}`));
-  const cities = snap.cities.map(c => cityArt(c, color(c.owner), {walls: snap.crown?.id === c.id})).join('');
+  const cities = snap.cities.map(c => cityArt(c, color(c.owner), {walls: !!c.walls})).join('');
   const crown = snap.crown ? crownArt(snap.crown.x, snap.crown.y) : '';
   const clash = beat.clash ? combatArt(beat.clash.from, beat.clash.to, beat.clash.won) : '';
   const [vx, vy, vw, vh] = camera ?? cameraFor(beat);
@@ -417,7 +459,7 @@ function titleCard(beat: Beat): string {
         + fact(112, 681, 420, 'Diplomacy', 'Talk · treaties · war') + fact(551, 681, 420, 'Winner', 'Most cities')
       : `<div class="ttl lbl acc" style="top:222px">Rules</div><div class="ttl" style="top:258px;font-size:84px;line-height:1.05">Most cities<br>after ${scenario.turns} turns</div>`
         + `<div class="ttl" style="top:478px;font-size:29px;font-weight:400;color:#C4CAD5;width:880px">${esc(agentsLine)}</div>`
-        + fact(112, 555, 420, crown?.name ?? 'Crown', `Worth ${crown?.worth ?? 3} cities`) + fact(551, 555, 420, 'Held by', `${crown?.guardian ?? 'a guardian'} · 2 Phalanxes`)
+        + fact(112, 555, 420, crown?.name ?? 'Crown', `Worth ${crown?.worth ?? 3} cities`) + fact(551, 555, 420, 'Held by', `${crown?.guardian ?? 'a guardian'}${guardText ? ` · ${guardText}` : ''}`)
         + fact(112, 681, 420, 'Ties', 'Higher score wins') + fact(551, 681, 420, 'Secrets', 'Diaries only you hear');
     return `<div class="shell">${brandHtml('Strategy')}${body}${window}${footer}</div>`;
   }
@@ -473,6 +515,14 @@ const outDir = join(dir, 'video');
 await rm(join(outDir, 'frames'), {recursive: true, force: true});
 await mkdir(join(outDir, 'frames'), {recursive: true});
 await writeFile(join(outDir, 'beats.json'), JSON.stringify(beats, null, 1));
+await writeFile(join(outDir, 'news.json'), JSON.stringify(news, null, 1));
+{
+  // Who is heard, in spoken words: the two agents should be within about 15% of each other.
+  const heard = new Map<string, number>();
+  for (const b of beats) if (b.text && b.kind !== 'map') heard.set(b.speaker ?? 'presenter', (heard.get(b.speaker ?? 'presenter') ?? 0) + words(b.text));
+  const [a, b] = agents.map(x => heard.get(x) ?? 0) as [number, number];
+  console.log(`spoken words: ${[...heard].map(([k, v]) => `${k} ${v}`).join(', ')}${Math.max(a, b) > 1.15 * Math.min(a, b) ? `  <- ${a > b ? agents[0] : agents[1]} is heard much more; rebalance the script` : ''}`);
+}
 const browser = await chromium.launch();
 const tab = await browser.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: production ? 2 : 1});
 const list: string[] = [];

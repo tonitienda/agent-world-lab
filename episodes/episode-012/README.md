@@ -145,3 +145,27 @@ Lessons: the Crown made the agents fight, together, which is a better story than
 take-002. It may be too hard to take (Phalanxes behind walls at the start of the tech
 tree); one Phalanx, or worth 2, would make capture plausible. Consider fewer or
 weaker computer players so an agent can win.
+
+## For the next Freeciv episode (2026-11-29)
+
+Toni's notes after the episode 12 release: follow what the computer players do, and hear Bram about as much as Ada.
+
+- **World news.** `scripts/freeciv-news.ts` turns the trusted snapshots into news items for every
+  civilization: new cities, captures, destroyed cities, eliminations, first contact, war, ceasefire,
+  peace, alliance and a new leader on city count (run it on a take to print them; it writes
+  `video/news.json`). The first cut reads the computer players' news as "Game report" lines
+  ("Meanwhile, Kan Ek' founds Pa' Chan."). In the final script a presenter line can carry
+  `"news": "<id>"` to take that item's turn, map focus and city highlight; the render warns if the line
+  doesn't name everyone the fact is about.
+- **Balanced airtime.** The first cut keeps at most two lines per speaker in a turn and then drops the
+  least important lines of whichever agent has more than 15% more spoken words. Both cuts print the
+  spoken words per speaker. On take-003 the first cut went from Ada 523 / Bram 307 to 335 / 296; the
+  hand-picked episode 12 script was 390 / 129.
+- **Fuller lines.** The brief asks both agents for one or two full spoken sentences per action and reaction
+  (Codex wrote half as much as Claude in take-003, often in shorthand like "Offer checked.").
+- **Facts only.** Snapshots now record city walls, and the map draws walls only where they exist. The rules
+  text and title card describe the Crown's guard from the scenario. Episode 12 called the Crown "walled"
+  and it had no walls. Relations rows now record which client saw them, so news about two computer
+  players isn't thrown off by a stale report.
+- Take-003 already had computer-player stories (Kan Ek' and Madison at war on turn 19, both offering
+  Ada alliances), but Novice AIs never attacked anyone. Stronger AIs are needed for captures.

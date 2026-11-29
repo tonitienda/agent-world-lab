@@ -191,7 +191,9 @@ async function setupCrown(crown: NonNullable<Scenario['crown']>): Promise<NonNul
 async function snapshot(match: FreecivMatch, withTerrain = false): Promise<void> {
   const rows = await server.lua(
     'for p in players_iterate() do print(string.format("@@P|%d|%s|%d|%d|%d|%s", p.id, p.name, p:num_cities(), server.civilization_score(p), p:gold(), tostring(p.is_alive))) '
-    + 'for c in p:cities_iterate() do print(string.format("@@C|%d|%d|%s|%d|%d|%d", p.id, c.id, c.name, c.tile.x, c.tile.y, c.size)) end '
+    + 'local walls = find.building_type("City Walls") '
+    + 'for c in p:cities_iterate() do local ok, w = pcall(function() return walls and c:has_building(walls) end) '
+    + 'print(string.format("@@C|%d|%d|%s|%d|%d|%d|%s", p.id, c.id, c.name, c.tile.x, c.tile.y, c.size, tostring(ok and w == true))) end '
     + 'for u in p:units_iterate() do print(string.format("@@U|%d|%d|%s|%d|%d", p.id, u.id, u.utype:rule_name(), u.tile.x, u.tile.y)) end end '
     + 'for t in whole_map_iterate() do local o = t.owner if o then print(string.format("@@B|%d|%d|%d", t.x, t.y, o.id)) end end');
   const turn = clients[0]!.turn;
@@ -200,7 +202,7 @@ async function snapshot(match: FreecivMatch, withTerrain = false): Promise<void>
   for (const row of rows) {
     const [kind, ...f] = row.split('|');
     if (kind === 'P') { players.push({id: +f[0]!, name: f[1], cities: +f[2]!, score: +f[3]!, gold: +f[4]!, alive: f[5] === 'true'}); counts.set(+f[0]!, +f[2]!); }
-    if (kind === 'C') cities.push({owner: +f[0]!, id: +f[1]!, name: f[2], x: +f[3]!, y: +f[4]!, size: +f[5]!});
+    if (kind === 'C') cities.push({owner: +f[0]!, id: +f[1]!, name: f[2], x: +f[3]!, y: +f[4]!, size: +f[5]!, walls: f[6] === 'true'});
     if (kind === 'U') units.push({owner: +f[0]!, id: +f[1]!, type: f[2], x: +f[3]!, y: +f[4]!});
     if (kind === 'B') borders.push([+f[0]!, +f[1]!, +f[2]!]);
   }
@@ -212,8 +214,9 @@ async function snapshot(match: FreecivMatch, withTerrain = false): Promise<void>
   }
   match.publicCityCounts = counts;
   match.trustedScores = new Map(players.map((p: any) => [p.name as string, p.score as number]));
-  // Relations between the agents and everyone they know, from the agents' own clients.
-  const relations = clients.flatMap(c => [...c.diplstates.values()].filter(d => d.plr1 !== d.plr2)).map(d => [d.plr1, d.plr2, d.type]);
+  // Relations between every pair of civilizations as the agents' clients see them, with the
+  // client that saw each (a client that is party to a pair knows it best; see freeciv-news.ts).
+  const relations = clients.flatMap(c => [...c.diplstates.values()].filter(d => d.plr1 !== d.plr2).map(d => [d.plr1, d.plr2, d.type, c.playerno]));
   const colors = Object.fromEntries([...clients[0]!.players.values()].map(p => [p.playerno, p.color]));
   await appendFile(join(out, 'timeline.jsonl'), JSON.stringify({turn, at: new Date().toISOString(), players, colors, cities, units, borders, relations, crown: match.crown}) + '\n');
   if (withTerrain) {
@@ -352,9 +355,10 @@ function goal(seat: number): string {
     + `Settlers found new cities (found_city), but free land is scarce; cities need defending.You start at peace with nobody and know nobody: `
     + `you meet other civilizations when your units come near theirs, and first contact starts at WAR until someone agrees a ceasefire. Other leaders read your messages; you may negotiate, promise, bluff or betray. `
     + `Treaty proposals to you show up under diplomacy; answer them with respond_treaty.\n\n`
-    + `This is a show. Give every action one short, characterful narration line for the viewers (what you are doing and why, in your own voice). `
-    + `At every end_turn give a one-line reaction to the turn, and often a diary line: your private aside to the viewers only, which the other leaders never see `
-    + `(what you really think of them and what you are scheming). Keep messages to other leaders in character too. Be decisive and keep your thinking brief; `
+    + `This is a show, and your lines are read aloud by a voice actor. Give every action a narration line for the viewers: one or two full spoken sentences `
+    + `(about 12 to 25 words) saying what you are doing and why, in your own voice, never shorthand like "Offer checked." `
+    + `At every end_turn give a reaction to the turn (one or two full sentences), and often a diary line: your private aside to the viewers only, which the other leaders never see `
+    + `(what you really think of them and what you are scheming). Talk about the computer players too when they matter to you. Keep messages to other leaders in character too. Be decisive and keep your thinking brief; `
     + `do not re-read the map every action. Play all ${scenario.turns} turns: keep calling end_turn / wait_for_turn until the status is "over", then say one closing line and stop.`;
 }
 
