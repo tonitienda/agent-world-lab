@@ -39,9 +39,14 @@ The machine-readable scenario is `DEFAULT_SCENARIO` in
 [packages/freeciv/src/scenario.ts](../../packages/freeciv/src/scenario.ts); each
 take writes the exact one it used to `scenario.json`.
 
-- Freeciv 3.1.4, classic ruleset, flat 32×20 map, seed 11, landmass 60. Seed 11
-  produces a single continent for all four start positions; check this again if
-  the seed or map size changes (a first take on landmass 45 put Ada alone on an island).
+- Freeciv 3.1.4, classic ruleset, flat 32×20 map, seed 15, landmass 50 (take-002
+  used seed 11, landmass 60). The runner checks that every start position shares one
+  continent and stops otherwise (a first take on landmass 45 put Ada alone on an island).
+- **The Crown**: a city on the land tile nearest the map centre (at least four tiles
+  from every start), held by a guardian seat (the Keepers) with two Phalanxes. It
+  counts as 3 cities for whoever holds it at the end. The guardian is an unconnected
+  human seat, so it never moves or attacks (it does keep building) and nobody waits
+  for it (`turnblock` off); it can't win. A mid-game AI seat would stall turn 1.
 - Start units: 2 Settlers, Workers, Explorer, a defender and a Horsemen.
 - No huts, no barbarians, no other victory conditions, no autosaves.
 - Turns end when both agents call `end_turn` (AIs don't wait). A turn also ends
@@ -56,7 +61,7 @@ research, foreign cities and units it can see, diplomacy and open proposals, new
 messages, the game's own reports (combat, growth, captures), and a text map of
 the tiles it has explored. Its knowledge is its own Freeciv client's fogged view.
 
-**Information choice (open for review):** city counts of every civilization are
+**Information choice (settled with Toni, standard Freeciv):** city counts of every civilization are
 public, because they are the scoreboard. Score and gold of another civilization
 are visible only with an embassy, which makes `embassy_exchange` worth asking for.
 This is `standings()` in `packages/freeciv/src/match.ts` and `rivalView()` in
@@ -119,3 +124,24 @@ Lessons for the next take: the agents are too peaceful for a "mini-war" because
 settling is the safest route to more cities. Consider fewer free city sites, an
 objective city in the middle of the map, or Codex as the rival.
 An earlier take (landmass 45) put Ada alone on an island and was stopped.
+
+## Second take: the Crown (2026-11-29)
+
+`take-003` (files in [takes/take-003](takes/take-003)), run on Toni's Mac so that
+Bram could be **Codex**; Ada was Claude Opus 5.5 (about $3.30). 40 turns in about
+9 minutes.
+
+- Ada and Bram offered each other a ceasefire on the same turn, signed peace on
+  turn 4 and an alliance on turn 22, with a deal to split the Crown "by who brings
+  more units". Ada's diary meanwhile planned to let Bram bleed first.
+- Assaults on turns 24, 28 and 38: a dozen archers, bows and horses died at the gate.
+  The Phalanx was promoted to hardened ("we're feeding it veterancy"). On turn 39 a
+  wounded Warrior survived Bram's last bow and the Crown held.
+- The two computer players kept settling and finished 5-5 (Kan Ek' won on score);
+  Ada 4, Bram 3. Ada's last diary: "Bram and I threw a dozen units at one gate while
+  the AIs simply built towns."
+
+Lessons: the Crown made the agents fight, together, which is a better story than
+take-002. It may be too hard to take (Phalanxes behind walls at the start of the tech
+tree); one Phalanx, or worth 2, would make capture plausible. Consider fewer or
+weaker computer players so an agent can win.
