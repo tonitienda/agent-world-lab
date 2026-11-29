@@ -9,6 +9,12 @@ export type ServerOptions = {
   /** Host directory mounted as the server's save/mapimg directory. */
   outDir: string;
   name?: string;
+  /**
+   * Path to a locally built `freeciv-server` (same pinned version and JSON
+   * patch as the Dockerfile). Defaults to $FREECIV_SERVER_BIN; without either,
+   * the server runs in Docker.
+   */
+  binary?: string;
   onLine?: (line: string) => void;
 };
 
@@ -26,8 +32,10 @@ export class FreecivServer {
   constructor(readonly options: ServerOptions) {}
 
   async start(): Promise<void> {
-    const {port, outDir, name = `freeciv-spike-${port}`} = this.options;
-    this.process = spawn('docker', ['run', '--rm', '-i', '--name', name,
+    const {port, outDir, name = `freeciv-spike-${port}`, binary = process.env.FREECIV_SERVER_BIN} = this.options;
+    this.process = binary
+      ? spawn('stdbuf', ['-oL', '-eL', binary, '--port', String(port), '--bind', '127.0.0.1', '--saves', outDir], {cwd: outDir, stdio: 'pipe'})
+      : spawn('docker', ['run', '--rm', '-i', '--name', name,
       '-p', `127.0.0.1:${port}:5556`, '-v', `${outDir}:/home/civ/out`, '-w', '/home/civ/out',
       '--entrypoint', 'stdbuf', IMAGE, '-oL', '-eL', '/opt/freeciv/bin/freeciv-server', '--port', '5556', '--saves', '/home/civ/out'], {stdio: 'pipe'});
     for (const stream of [this.process.stdout, this.process.stderr]) {

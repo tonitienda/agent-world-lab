@@ -19,7 +19,10 @@ export type RivalView = {playerno: number; name: string; relation: string} & Rec
  */
 export function parseChat(message: string): {from: string; text: string; private: boolean} | undefined {
   const plain = message.replace(/\[\/?[a-z]+[^\]]*\]/g, '').trim();
-  const whisper = /^\*([^*]+)\*\s*(.*)$/s.exec(plain);
+  // "->{To} text" / "->*to* text" is the server echoing our own private message back.
+  if (plain.startsWith('->')) return undefined;
+  // "*user* text" when addressed to a connection, "{Leader} text" when addressed to a player.
+  const whisper = /^\*([^*]+)\*\s*(.*)$/s.exec(plain) ?? /^\{([^}]+)\}\s*(.*)$/s.exec(plain);
   if (whisper) return {from: whisper[1]!, text: whisper[2]!, private: true};
   const publicMsg = /^<([^>]+)>\s*(.*)$/s.exec(plain);
   if (publicMsg) return {from: publicMsg[1]!, text: publicMsg[2]!, private: false};

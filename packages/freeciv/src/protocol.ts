@@ -9,6 +9,8 @@ export const MAX_PACKET = 0xffff;
 
 export const PID = {
   PROCESSING_STARTED: 0,
+  NATION_SELECT_REQ: 10,
+  ENDGAME_REPORT: 12,
   PROCESSING_FINISHED: 1,
   SERVER_JOIN_REQ: 4,
   SERVER_JOIN_REPLY: 5,
@@ -20,14 +22,20 @@ export const PID = {
   CHAT_MSG: 25,
   CHAT_MSG_REQ: 26,
   CITY_INFO: 31,
+  CITY_CHANGE: 35,
   CITY_SHORT_INFO: 32,
   CITY_REMOVE: 30,
   PLAYER_INFO: 51,
   PLAYER_PHASE_DONE: 52,
+  PLAYER_RESEARCH: 55,
+  PLAYER_TECH_GOAL: 56,
   PLAYER_DIPLSTATE: 59,
+  RESEARCH_INFO: 60,
   UNIT_REMOVE: 62,
   UNIT_INFO: 63,
   UNIT_SHORT_INFO: 64,
+  UNIT_COMBAT_INFO: 65,
+  UNIT_ORDERS: 73,
   UNIT_SERVER_SIDE_AGENT_SET: 74,
   UNIT_DO_ACTION: 84,
   CONN_PING: 88,
@@ -38,18 +46,39 @@ export const PID = {
   DIPLOMACY_CANCEL_MEETING: 98,
   DIPLOMACY_CREATE_CLAUSE_REQ: 99,
   DIPLOMACY_CREATE_CLAUSE: 100,
+  DIPLOMACY_REMOVE_CLAUSE: 102,
   DIPLOMACY_ACCEPT_TREATY_REQ: 103,
   DIPLOMACY_ACCEPT_TREATY: 104,
+  DIPLOMACY_CANCEL_PACT: 105,
   CONN_INFO: 115,
   START_PHASE: 126,
   NEW_YEAR: 127,
   BEGIN_TURN: 128,
   END_TURN: 129,
   RULESET_UNIT: 140,
+  RULESET_TECH: 144,
+  RULESET_TERRAIN_CONTROL: 146,
+  RULESET_NATION: 148,
+  RULESET_BUILDING: 150,
+  RULESET_TERRAIN: 151,
+  UNIT_CHANGE_ACTIVITY: 222,
 } as const;
 
-/** action_type values from common/actions.h (3.1). */
-export const ACTION = {ESTABLISH_EMBASSY_STAY: 1, FOUND_CITY: 27, JOIN_CITY: 28} as const;
+/** action_type values from common/actions.h (3.1, enum gen_action). */
+export const ACTION = {ESTABLISH_EMBASSY_STAY: 1, FOUND_CITY: 27, JOIN_CITY: 28, ATTACK: 45, CONQUER_CITY: 49, CONQUER_CITY2: 50,
+  FORTIFY: 56, UNIT_MOVE: 99, UNIT_MOVE2: 100, UNIT_MOVE3: 101} as const;
+/** Sentinel for "no action" in unit orders (ACTION_NONE = ACTION_COUNT in 3.1). */
+export const ACTION_NONE = 106;
+/** unit_orders values from common/unit.h. */
+export const ORDER = {MOVE: 0, ACTIVITY: 1, FULL_MP: 2, ACTION_MOVE: 3, PERFORM_ACTION: 4} as const;
+/** unit_activity values from common/fc_types.h. */
+export const ACTIVITY = {IDLE: 0, FORTIFIED: 5, SENTRY: 7, GOTO: 10, EXPLORE: 11, FORTIFYING: 15} as const;
+/** direction8: index = dir, value = [dx, dy] on a non-iso map. */
+export const DIR8: ReadonlyArray<readonly [number, number]> = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
+/** universals_n kinds used by city production (common/fc_types.h). */
+export const VUT = {IMPROVEMENT: 3, UTYPE: 6} as const;
+/** known_type for TILE_INFO. */
+export const KNOWN = {UNKNOWN: 0, UNSEEN: 1, SEEN: 2} as const;
 /** server_side_agent values from common/unit.h. */
 export const SSA = {NONE: 0, AUTOWORKER: 1, AUTOEXPLORE: 2} as const;
 /** clause_type values from common/diptreaty.h. */
