@@ -82,7 +82,7 @@
   "turn": 7
  },
  {
-  "start": 65.393,
+  "start": 65.627,
   "seconds": 4.83,
   "kind": "diary",
   "turn": 8,
@@ -91,7 +91,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#76 (diary)"
  },
  {
-  "start": 70.223,
+  "start": 70.457,
   "seconds": 6.27,
   "kind": "agent",
   "turn": 8,
@@ -100,25 +100,25 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#75 (reaction)"
  },
  {
-  "start": 76.493,
+  "start": 76.727,
   "seconds": 0.45,
   "kind": "map",
   "turn": 9
  },
  {
-  "start": 76.943,
+  "start": 77.41,
   "seconds": 0.45,
   "kind": "map",
   "turn": 10
  },
  {
-  "start": 77.393,
+  "start": 77.86,
   "seconds": 0.45,
   "kind": "map",
   "turn": 11
  },
  {
-  "start": 77.843,
+  "start": 78.31,
   "seconds": 5.95,
   "kind": "agent",
   "turn": 12,
@@ -127,19 +127,19 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#94 (reaction)"
  },
  {
-  "start": 83.793,
+  "start": 84.26,
   "seconds": 0.45,
   "kind": "map",
   "turn": 13
  },
  {
-  "start": 84.243,
+  "start": 84.71,
   "seconds": 0.45,
   "kind": "map",
   "turn": 14
  },
  {
-  "start": 84.693,
+  "start": 85.16,
   "seconds": 6.03,
   "kind": "diary",
   "turn": 15,
@@ -148,25 +148,25 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#104 (diary)"
  },
  {
-  "start": 90.723,
+  "start": 91.19,
   "seconds": 0.45,
   "kind": "map",
   "turn": 16
  },
  {
-  "start": 91.173,
+  "start": 91.873,
   "seconds": 0.45,
   "kind": "map",
   "turn": 17
  },
  {
-  "start": 91.623,
+  "start": 92.323,
   "seconds": 0.45,
   "kind": "map",
   "turn": 18
  },
  {
-  "start": 92.073,
+  "start": 92.773,
   "seconds": 9.63,
   "kind": "diary",
   "turn": 19,
@@ -175,7 +175,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#134 (diary)"
  },
  {
-  "start": 101.703,
+  "start": 102.403,
   "seconds": 4.91,
   "kind": "diary",
   "turn": 20,
@@ -184,19 +184,19 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#140 (diary)"
  },
  {
-  "start": 106.613,
+  "start": 107.313,
   "seconds": 0.45,
   "kind": "map",
   "turn": 21
  },
  {
-  "start": 107.063,
+  "start": 107.997,
   "seconds": 0.45,
   "kind": "map",
   "turn": 22
  },
  {
-  "start": 107.513,
+  "start": 108.447,
   "seconds": 3.87,
   "kind": "diary",
   "turn": 23,
@@ -205,7 +205,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#156 (diary)"
  },
  {
-  "start": 111.383,
+  "start": 112.317,
   "seconds": 8.91,
   "kind": "diary",
   "turn": 23,
@@ -214,7 +214,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#155 (diary)"
  },
  {
-  "start": 120.293,
+  "start": 121.227,
   "seconds": 7.63,
   "kind": "agent",
   "turn": 24,
@@ -223,7 +223,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#158 (reaction)"
  },
  {
-  "start": 127.923,
+  "start": 128.857,
   "seconds": 6.91,
   "kind": "agent",
   "turn": 25,
@@ -232,7 +232,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#160 (narration)"
  },
  {
-  "start": 134.833,
+  "start": 135.767,
   "seconds": 7.55,
   "kind": "agent",
   "turn": 25,
@@ -241,7 +241,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#166 (reaction)"
  },
  {
-  "start": 142.383,
+  "start": 143.317,
   "seconds": 8.43,
   "kind": "diary",
   "turn": 25,
@@ -250,19 +250,19 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#166 (diary)"
  },
  {
-  "start": 150.813,
+  "start": 151.747,
   "seconds": 0.45,
   "kind": "map",
   "turn": 26
  },
  {
-  "start": 151.497,
+  "start": 152.43,
   "seconds": 0.45,
   "kind": "map",
   "turn": 27
  },
  {
-  "start": 151.947,
+  "start": 152.88,
   "seconds": 5.55,
   "kind": "agent",
   "turn": 28,
@@ -271,7 +271,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#179 (narration)"
  },
  {
-  "start": 157.497,
+  "start": 158.43,
   "seconds": 6.99,
   "kind": "agent",
   "turn": 29,
@@ -280,7 +280,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#185 (reaction)"
  },
  {
-  "start": 164.487,
+  "start": 165.42,
   "seconds": 4.99,
   "kind": "diary",
   "turn": 30,
@@ -289,7 +289,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#189 (diary)"
  },
  {
-  "start": 169.477,
+  "start": 170.41,
   "seconds": 12.51,
   "kind": "diary",
   "turn": 31,
@@ -298,25 +298,25 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#201 (diary)"
  },
  {
-  "start": 181.987,
+  "start": 182.92,
   "seconds": 0.45,
   "kind": "map",
   "turn": 32
  },
  {
-  "start": 182.67,
+  "start": 183.603,
   "seconds": 0.45,
   "kind": "map",
   "turn": 33
  },
  {
-  "start": 183.12,
+  "start": 184.053,
   "seconds": 0.45,
   "kind": "map",
   "turn": 34
  },
  {
-  "start": 183.57,
+  "start": 184.503,
   "seconds": 6.91,
   "kind": "agent",
   "turn": 35,
@@ -325,19 +325,19 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#223 (reaction)"
  },
  {
-  "start": 190.48,
+  "start": 191.413,
   "seconds": 0.45,
   "kind": "map",
   "turn": 36
  },
  {
-  "start": 191.163,
+  "start": 192.097,
   "seconds": 0.45,
   "kind": "map",
   "turn": 37
  },
  {
-  "start": 191.613,
+  "start": 192.547,
   "seconds": 3.79,
   "kind": "agent",
   "turn": 38,
@@ -346,7 +346,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#238 (reaction)"
  },
  {
-  "start": 195.403,
+  "start": 196.337,
   "seconds": 6.83,
   "kind": "presenter",
   "turn": 38,
@@ -354,7 +354,7 @@
   "source": "narration-manifest.json#27"
  },
  {
-  "start": 202.233,
+  "start": 203.167,
   "seconds": 4.029999999999999,
   "kind": "agent",
   "turn": 39,
@@ -363,7 +363,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#246 (narration)"
  },
  {
-  "start": 206.263,
+  "start": 207.197,
   "seconds": 8.83,
   "kind": "agent",
   "turn": 39,
@@ -372,7 +372,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#254 (narration)"
  },
  {
-  "start": 215.093,
+  "start": 216.027,
   "seconds": 4.83,
   "kind": "agent",
   "turn": 39,
@@ -381,7 +381,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#255 (narration)"
  },
  {
-  "start": 219.923,
+  "start": 220.857,
   "seconds": 8.51,
   "kind": "agent",
   "turn": 39,
@@ -390,7 +390,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#260 (reaction)"
  },
  {
-  "start": 228.433,
+  "start": 229.367,
   "seconds": 5.07,
   "kind": "diary",
   "turn": 39,
@@ -399,7 +399,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#259 (diary)"
  },
  {
-  "start": 233.503,
+  "start": 234.437,
   "seconds": 10.59,
   "kind": "diary",
   "turn": 39,
@@ -408,7 +408,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#260 (diary)"
  },
  {
-  "start": 244.093,
+  "start": 245.027,
   "seconds": 5.15,
   "kind": "diary",
   "turn": 40,
@@ -417,7 +417,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#267 (diary)"
  },
  {
-  "start": 249.243,
+  "start": 250.177,
   "seconds": 9.79,
   "kind": "diary",
   "turn": 41,
@@ -426,7 +426,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#270 (diary)"
  },
  {
-  "start": 259.033,
+  "start": 259.967,
   "seconds": 15.84,
   "kind": "result",
   "turn": 41,
@@ -434,7 +434,7 @@
   "source": "narration-manifest.json#36"
  },
  {
-  "start": 274.873,
+  "start": 275.807,
   "seconds": 5.23,
   "kind": "agent",
   "turn": 41,
@@ -443,7 +443,7 @@
   "source": "episodes/episode-012/takes/take-003/events.jsonl#271 (reaction)"
  },
  {
-  "start": 280.103,
+  "start": 281.037,
   "seconds": 20,
   "kind": "ending",
   "turn": 41,

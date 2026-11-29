@@ -9,12 +9,13 @@
 // Writes <take>/video/beats.json (the edit decision list, with every caption's
 // source event), frames/*.png and <take>/video/first-cut.mp4.
 import {readFile, mkdir, writeFile, rm} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {basename, join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
 import {characterLook, leaderLook, portraitSvg} from './freeciv-portraits.js';
 import {TILE, terrainLayer, bordersLayer, unitsLayer, cityArt, crownArt, combatArt, highlightArt, actionIcon} from './freeciv-art.js';
+import {type Battle, type Callout, UNITS, unitsNamed, parseBattle, calloutsLayer, unitCards, battlePanel, EXPLAIN_CSS} from './freeciv-explain.js';
 
 // Playwright is not a repository dependency: use the machine's install (NODE_PATH), as hedgewars-cut does.
 const {chromium} = createRequire(import.meta.url)('playwright') as {chromium: {launch(): Promise<any>}};
@@ -40,7 +41,9 @@ type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diar
   /** A city that just changed hands or was founded: pulsed and labelled on the map. */
   highlight?: {x: number; y: number; label: string; color: string; from?: string};
   /** Final mode: the narration clip spoken over this beat (master line number and file). */
-  clip?: {line: number; file?: string; duration: number}};
+  clip?: {line: number; file?: string; duration: number};
+  /** Final mode explainers: what the line points at, units named for the first time, the fight, and the Crown siege so far. */
+  span?: {w: number; h: number}; callouts?: Callout[]; cards?: string[]; battle?: Battle; siege?: {assaults: number; held: number}};
 
 const lines = (text: string) => text.split('\n').filter(Boolean);
 // One snapshot per turn (the runner takes an extra one at the very end): keep the latest.
@@ -201,6 +204,82 @@ if (production) {
     const near = beats.slice(Math.max(0, k - 3), k + 3).find(o => o.focus && o.turn === b.turn && !o.clash);
     b.focus = near?.focus ?? (b.turn >= 22 ? crownFocus : undefined);
   }
+  explain(manifest);
+  // The siege tally stays on screen between lines once the fighting has started.
+  let tally: Beat['siege'];
+  for (const b of beats) { if (b.siege) tally = b.siege; else if (tally && !['result', 'ending'].includes(b.kind)) b.siege = tally; }
+  // FREECIV_PREVIEW=12,18,29: render only those narration lines (a quick look at the explainers, not a cut).
+  const only = process.env.FREECIV_PREVIEW?.split(',').map(Number);
+  if (only) { const keep = beats.filter(b => b.clip && only.includes(b.clip.line)); beats.length = 0; beats.push(...keep); }
+}
+
+/** Final mode: resolve each line's callouts, unit cards, battle and siege tally (see production/<ep>/callouts.json). */
+function explain(manifest: Line[]) {
+  const file = join(production!, 'callouts.json');
+  const spec: Record<string, any[]> = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const snapAt = (turn: number) => [...timeline].reverse().find(s => s.turn <= turn) ?? timeline[0]!;
+  const crown = last.crown;
+  const terrainAt = new Map(terrain.tiles.map(([x, y, t]) => [`${x},${y}`, t]));
+  const isCrownAttack = (e: Event) => e.tool === 'attack' && crown && e.args?.x === crown.x && e.args?.y === crown.y;
+  const seen = new Set<string>();
+  let lastEvent = -1;
+  for (const b of beats) {
+    if (!b.clip || ['opening', 'rules', 'result', 'ending'].includes(b.kind)) continue;
+    const l = manifest.find(m => m.line === b.clip!.line)!;
+    const n = Number(/#(\d+)/.exec(l.source ?? '')?.[1]);
+    if (Number.isFinite(n)) lastEvent = n - 1;
+    const e = Number.isFinite(n) ? events[n - 1] : undefined;
+    const snap = snapAt(b.turn), name = (id: number) => playerName(snap, id), col = (who: string) => colorOf.get(who) ?? '#ccc';
+    // The siege so far: attacks on the Crown up to this line, and how many the guard won.
+    const fights = events.slice(0, lastEvent + 1).filter(isCrownAttack);
+    if (fights.length) b.siege = {assaults: fights.length, held: fights.filter(f => !/won/i.test(String(f.result?.result ?? ''))).length};
+    // The fight itself.
+    const news = e?.tool === 'attack' ? (e.result?.news ?? []).map(String).find((t: string) => /attacking/.test(t)) : undefined;
+    const fight = news && parseBattle(news);
+    if (fight && e) {
+      const before = snapAt(e.turn), at = `${e.args.x},${e.args.y}`;
+      const city = before.cities.find(c => c.x === e.args.x && c.y === e.args.y);
+      const defOwner = city ? name(city.owner) : name(before.units.find(u => u.x === e.args.x && u.y === e.args.y)?.owner ?? -1);
+      b.battle = {att: {...fight.att, owner: e.leader, color: col(e.leader)}, def: {...fight.def, owner: defOwner, color: col(defOwner)},
+        won: fight.won, terrain: terrainAt.get(at) ?? '', city: !!city};
+      seen.add(fight.att.type); seen.add(fight.def.type);
+    }
+    // Unit cards for units this line names for the first time.
+    const fresh = unitsNamed(b.text ?? '').filter(t => UNITS[t] && !seen.has(t)).slice(0, 2);
+    fresh.forEach(t => seen.add(t));
+    if (fresh.length && !b.battle) b.cards = fresh;
+    // Callouts.
+    const out: Callout[] = [];
+    for (const c of spec[String(l.line)] ?? []) {
+      if (c.crown && crown) {
+        const inside = snap.units.filter(u => u.x === crown.x && u.y === crown.y);
+        const count = (t: string) => inside.filter(u => u.type === t).length;
+        const guard = [...new Set(inside.map(u => u.type))].map(t => `${count(t)} ${t === 'Phalanx' && count(t) > 1 ? 'Phalanxes' : t}`).join(', ');
+        out.push({x: crown.x, y: crown.y, color: '#f5c542', label: c.label ?? `The Crown, held by ${guard}`});
+      } else if (c.city) {
+        const city = snap.cities.find(x => x.name === c.city);
+        if (city) out.push({x: city.x, y: city.y, color: col(name(city.owner)), label: c.label ?? city.name});
+        else console.log(`callouts: line ${l.line}: no city ${c.city} at turn ${snap.turn}`);
+      } else if (c.unit) {
+        const owner = snap.players.find(p => p.name === c.owner)?.id;
+        const target = crown ?? {x: 0, y: 0};
+        const unit = snap.units.filter(u => u.type === c.unit && u.owner === owner)
+          .sort((p, q) => Math.max(Math.abs(p.x - target.x), Math.abs(p.y - target.y)) - Math.max(Math.abs(q.x - target.x), Math.abs(q.y - target.y)))[0];
+        if (!unit) { console.log(`callouts: line ${l.line}: no ${c.owner} ${c.unit} at turn ${snap.turn}`); continue; }
+        const stack = snap.units.filter(u => u.x === unit.x && u.y === unit.y && u.owner === owner && u.type === c.unit).length;
+        out.push({x: unit.x, y: unit.y, color: col(c.owner), label: c.label ?? `${c.owner === 'James Madison' ? 'Madison' : c.owner}: ${stack} ${stack > 1 && c.unit === 'Phalanx' ? 'Phalanxes' : c.unit}`,
+          to: c.to === 'crown' && crown ? {x: crown.x, y: crown.y} : undefined});
+      }
+    }
+    if (out.length) {
+      b.callouts = out;
+      // Frame every callout: the camera centres on them (and on the action, if any).
+      const pts = [...out.flatMap(c => [c, ...(c.to ? [c.to] : [])]), ...(b.focus ? [b.focus] : [])];
+      const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+      b.focus = {x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2};
+      b.span = {w: Math.max(...xs) - Math.min(...xs) + 1, h: Math.max(...ys) - Math.min(...ys) + 1};
+    }
+  }
 }
 
 // ---- rendering -----------------------------------------------------------------
@@ -213,7 +292,9 @@ const FULL: Camera = [0, 0, W, H];
 const ZOOM = 0.42;
 function cameraFor(beat: Beat): Camera {
   if (!beat.focus || ['title', 'rules', 'result', 'map'].includes(beat.kind)) return FULL;
-  const w = W * ZOOM, h = H * ZOOM;
+  // Zoom in, but not so far that a line's callouts leave the frame (with two tiles of margin and room for the panels below).
+  const fit = beat.span ? Math.max((beat.span.w + 4) * TILE / W, (beat.span.h + 6) * TILE / H) : 0;
+  const z = Math.min(1, Math.max(ZOOM, fit)), w = W * z, h = H * z;
   const x = Math.max(0, Math.min(W - w, (beat.focus.x + 0.5) * TILE - w / 2)), y = Math.max(0, Math.min(H - h, (beat.focus.y + 0.5) * TILE - h / 2));
   return [x, y, w, h];
 }
@@ -227,7 +308,8 @@ function mapSvg(snap: Snapshot, beat: Beat, camera?: Camera, size = 'width="1280
   const [vx, vy, vw, vh] = camera ?? cameraFor(beat);
   return `<svg id="m" ${size} viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">`
     + `<rect x="-400" y="-400" width="${W + 800}" height="${H + 800}" fill="#1b3650"/>${terrainSvg}${bordersLayer(snap.borders, color)}`
-    + `${unitsLayer(snap.units, cityTiles, color)}${cities}${crown}${clash}${beat.highlight ? highlightArt(beat.highlight) : ''}</svg>`;
+    + `${unitsLayer(snap.units, cityTiles, color)}${cities}${crown}${clash}${beat.highlight ? highlightArt(beat.highlight) : ''}`
+    + `${calloutsLayer(beat.callouts ?? [], beat.clash ? [beat.clash.to] : [], W, H)}</svg>`;
 }
 
 const RELATION = ['armistice', 'war', 'ceasefire', 'peace', 'alliance', 'no contact', 'team'];
@@ -320,7 +402,7 @@ const foot = (x: number, k: string, v: string) => `<div class="foot" style="left
 const modelOf = (leader: string) => models[leader] ?? (scenario.seats.find(s => s.leader === leader)?.family === 'codex' ? 'Codex' : 'Claude');
 function titleCard(beat: Beat): string {
   const first = timeline[0]!, agentsLine = scenario.seats.map(s => `${s.leader} · ${modelOf(s.leader)}`).join('  vs  ');
-  const footer = `<div class="rule"></div>${foot(112, 'Agents', scenario.seats.map(s => s.leader).join(' vs '))}${foot(537, 'World', 'Freeciv 3.1.4 · classic rules')}`
+  const footer = `<div class="rule"></div>${foot(112, 'Agents', scenario.seats.map(s => s.leader).join(' vs '))}${foot(537, 'World', 'Freeciv 3.1.4 · civ2civ3 rules')}`
     + `${foot(962, 'Deadline', `${scenario.turns} turns`)}${foot(1387, 'Victory', 'Most cities · one winner')}`;
   if (beat.kind === 'opening' || beat.kind === 'rules') {
     const opening = beat.kind === 'opening';
@@ -372,7 +454,9 @@ function page(beat: Beat): string {
     return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}${CARD_CSS}</style></head><body>${titleCard(beat)}</body></html>`;
   const snap = [...timeline].reverse().find(s => s.turn <= beat.turn) ?? timeline[0]!;
   const base = `<div class="top">Turn ${Math.min(snap.turn, scenario.turns)} of ${scenario.turns}<small>Freeciv mini-war</small></div><div class="map">${mapSvg(snap, beat)}<div class="vignette"></div></div>${standings(snap, beat)}`;
-  let overlay = caption(beat);
+  let overlay = caption(beat)
+    + (beat.battle ? battlePanel(beat.battle) : beat.cards ? unitCards(beat.cards, beat.speaker ? colorOf.get(beat.speaker) ?? '#888' : '#888') : '')
+    + (beat.siege ? `<div class="siege">Crown assaults <b>${beat.siege.assaults}</b> · guard won <b>${beat.siege.held}</b></div>` : '');
   if (beat.kind === 'title') overlay = `<div class="card"><h1>${esc(beat.text!)}</h1><p class="sub">${esc(beat.label!)}</p><p>A Freeciv mini-war</p></div>`;
   if (beat.kind === 'rules') overlay = `<div class="card"><p>${esc(beat.text!)}</p></div>`;
   if (beat.kind === 'result') {
@@ -382,7 +466,7 @@ function page(beat: Beat): string {
       + (tie ? '<br><span class="sub">Tied on cities: the higher score wins</span>' : '');
     overlay = `<div class="card"><h1>${esc(beat.text!)}</h1><p>${rows}</p></div>`;
   }
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${base}${overlay}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}${EXPLAIN_CSS}</style></head><body>${base}${overlay}</body></html>`;
 }
 
 const outDir = join(dir, 'video');

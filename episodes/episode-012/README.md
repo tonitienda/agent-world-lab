@@ -39,7 +39,7 @@ The machine-readable scenario is `DEFAULT_SCENARIO` in
 [packages/freeciv/src/scenario.ts](../../packages/freeciv/src/scenario.ts); each
 take writes the exact one it used to `scenario.json`.
 
-- Freeciv 3.1.4, classic ruleset, flat 32×20 map, seed 15, landmass 50 (take-002
+- Freeciv 3.1.4, civ2civ3 ruleset (the server default; not classic), flat 32×20 map, seed 15, landmass 50 (take-002
   used seed 11, landmass 60). The runner checks that every start position shares one
   continent and stops otherwise (a first take on landmass 45 put Ada alone on an island).
 - **The Crown**: a city on the land tile nearest the map centre (at least four tiles

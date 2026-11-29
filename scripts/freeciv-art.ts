@@ -88,7 +88,7 @@ export function bordersLayer(borders: [number, number, number][], color: (owner:
 }
 
 /** A white glyph for a unit type, drawn in a 24x24 box centred on (0, 0). */
-function glyph(type: string): string {
+export function glyph(type: string): string {
   const s = 'stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   switch (type) {
     case 'Warriors': return `<path d="M-6 7L4 -3" ${s}/><ellipse cx="5" cy="-5" rx="3.5" ry="4.5" fill="#fff" transform="rotate(45 5 -5)"/>`;
