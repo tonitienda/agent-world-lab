@@ -13,7 +13,7 @@ export type NewsSnapshot = {turn: number; players: {id: number; name: string; ci
 
 export type News = {
   id: string; turn: number;
-  kind: 'founded' | 'captured' | 'crown' | 'destroyed' | 'eliminated' | 'contact' | 'war' | 'ceasefire' | 'peace' | 'alliance' | 'lead';
+  kind: 'founded' | 'captured' | 'crown' | 'destroyed' | 'eliminated' | 'contact' | 'war' | 'ceasefire' | 'peace' | 'alliance' | 'lead' | 'killed' | 'repelled';
   /** Civilizations involved, the one acting first. */
   actors: string[];
   /** True when a computer player is involved: the news the agents' own words don't cover. */
@@ -26,9 +26,34 @@ export type News = {
 };
 
 // Freeciv 3.1 enum diplstate_type.
+/** "Kan Ek'" -> "Kan Ek's", "Ada" -> "Ada's". */
+const poss = (name: string) => name.endsWith("'") ? `${name}s` : `${name}'s`;
+/** Unit names that are already plural (Horsemen, Workers) take no article. */
+const aUnit = (unit: string) => /(s|men)$/.test(unit) ? unit : `${/^[AEIOU]/.test(unit) ? 'an' : 'a'} ${unit}`;
+
 const DS = {armistice: 0, war: 1, ceasefire: 2, peace: 3, alliance: 4, noContact: 5, team: 6};
 
-export function worldNews(timeline: NewsSnapshot[], opts: {agents: string[]; guardian?: string}): News[] {
+/** A game report an agent's client received (events.jsonl `result.news`), stamped with the turn it arrived in. */
+export type Report = {turn: number; leader: string; text: string; source: string};
+
+/** The game's own reports from the agents' events: what happened to them between two snapshots. */
+export function reportsOf(events: {turn: number; leader: string; result?: any}[]): Report[] {
+  const out: Report[] = [], seen = new Set<string>();
+  events.forEach((e, n) => {
+    const lines = Array.isArray(e.result?.news) ? e.result.news as unknown[] : [];
+    for (const text of lines) {
+      if (typeof text !== 'string' || text.startsWith('(server prompt)')) continue;
+      // The same report shows up in end_turn and the next observe.
+      const key = `${e.leader}|${text}`;
+      if (seen.has(`${e.turn}|${key}`) || seen.has(`${e.turn - 1}|${key}`)) continue;
+      seen.add(`${e.turn}|${key}`);
+      out.push({turn: e.turn, leader: e.leader, text, source: `events.jsonl#${n + 1}`});
+    }
+  });
+  return out;
+}
+
+export function worldNews(timeline: NewsSnapshot[], opts: {agents: string[]; guardian?: string; reports?: Report[]}): News[] {
   const news: News[] = [];
   const add = (n: Omit<News, 'id'>) => news.push({id: `n${news.length + 1}`, ...n});
   const nameOf = (snap: NewsSnapshot, id: number) => snap.players.find(p => p.id === id)?.name ?? '?';
@@ -118,6 +143,48 @@ export function worldNews(timeline: NewsSnapshot[], opts: {agents: string[]; gua
       leader = top.name;
     }
   }
+  // Things the snapshots can miss (a city founded and razed within one turn) or can't see (units killed),
+  // from the game's own reports to the agents. Shown on the turn after the report, like the agents' lines.
+  const cityAt = (name: string, turn: number) => [...timeline].reverse().find(s => s.turn <= turn + 1 && s.cities.some(c => c.name === name))?.cities.find(c => c.name === name);
+  const nationOf = (adjective: string) => {
+    const contact = (opts.reports ?? []).map(r => /made contact with the (\w+), ruled by (.+)\./.exec(r.text)).find(m => m && adjective.slice(0, 4) === m[1]!.slice(0, 4));
+    return contact?.[2];
+  };
+  for (const r of opts.reports ?? []) {
+    const turn = r.turn + 1, src = `${r.source} (game report to ${r.leader})`;
+    let m = /^(.+) has been destroyed by (.+)\.$/.exec(r.text);
+    if (m) {
+      const [, city, by] = m as unknown as [string, string, string];
+      if (news.some(n => n.kind === 'destroyed' && n.text.startsWith(`${city},`) && Math.abs(n.turn - turn) <= 1)) continue;
+      const where = cityAt(city, r.turn);
+      add({turn, kind: 'destroyed', actors: [by, r.leader], cpu: isCpu(by), source: src, focus: where && {x: where.x, y: where.y},
+        text: `${by} razes ${poss(r.leader)} city ${city}.`});
+      continue;
+    }
+    m = /^Your (?:\w+ )?(\w[\w ]*?)\s+lost to an attack by the (\w+) (?:\w+ )?(\w[\w ]*?)\s*\.$/.exec(r.text);
+    if (m) {
+      const [, unit, adjective, attacker] = m as unknown as [string, string, string, string];
+      const by = nationOf(adjective);
+      add({turn, kind: 'killed', actors: [by ?? adjective, r.leader], cpu: by ? isCpu(by) : true, source: src,
+        text: `${r.leader} loses ${aUnit(unit)} to ${by ? poss(by) : `the ${adjective}`} ${attacker}.`});
+      continue;
+    }
+    m = /^Your (?:\w+ )?(\w[\w ]*?)\s+survived the pathetic attack from the (\w+) (?:\w+ )?(\w[\w ]*?)\s*\.$/.exec(r.text);
+    if (m) {
+      const [, unit, adjective, attacker] = m as unknown as [string, string, string, string];
+      const by = nationOf(adjective);
+      add({turn, kind: 'repelled', actors: [r.leader, by ?? adjective], cpu: by ? isCpu(by) : true, source: src,
+        text: `${poss(r.leader)} ${unit} holds off ${by ? poss(by) : `the ${adjective}`} ${attacker}.`});
+      continue;
+    }
+    m = /^You have founded (.+)\.$/.exec(r.text);
+    if (m && !news.some(n => n.kind === 'founded' && n.text.includes(` ${m![1]}.`) && n.actors[0] === r.leader && Math.abs(n.turn - turn) <= 1)) {
+      const where = cityAt(m[1]!, r.turn);
+      add({turn, kind: 'founded', actors: [r.leader], cpu: false, source: src, focus: where && {x: where.x, y: where.y}, text: `${r.leader} founds ${m[1]}.`});
+    }
+  }
+  news.sort((a, b) => a.turn - b.turn);
+  news.forEach((n, i) => { n.id = `n${i + 1}`; });
   return news;
 }
 
@@ -128,7 +195,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const timeline = [...new Map((await readFile(join(dir, 'timeline.jsonl'), 'utf8')).split('\n').filter(Boolean)
     .map(l => JSON.parse(l) as NewsSnapshot).map(s => [s.turn, s])).values()];
   const scenario = JSON.parse(await readFile(join(dir, 'scenario.json'), 'utf8'));
-  const news = worldNews(timeline, {agents: scenario.seats.map((s: {leader: string}) => s.leader), guardian: scenario.crown?.guardian});
+  const events = (await readFile(join(dir, 'events.jsonl'), 'utf8').catch(() => '')).split('\n').filter(Boolean).map(l => JSON.parse(l));
+  const news = worldNews(timeline, {agents: scenario.seats.map((s: {leader: string}) => s.leader), guardian: scenario.crown?.guardian, reports: reportsOf(events)});
   for (const n of news) console.log(`${n.id.padEnd(4)} turn ${String(n.turn).padStart(2)} ${n.cpu ? 'cpu  ' : 'agent'} ${n.kind.padEnd(10)} ${n.text}`);
   await mkdir(join(dir, 'video'), {recursive: true});
   await writeFile(join(dir, 'video', 'news.json'), JSON.stringify(news, null, 1));

@@ -16,7 +16,7 @@ import {createRequire} from 'node:module';
 import {characterLook, leaderLook, portraitSvg} from './freeciv-portraits.js';
 import {TILE, terrainLayer, bordersLayer, unitsLayer, cityArt, crownArt, combatArt, highlightArt, actionIcon} from './freeciv-art.js';
 import {type Battle, type Callout, UNITS, unitsNamed, parseBattle, calloutsLayer, unitCards, battlePanel, EXPLAIN_CSS} from './freeciv-explain.js';
-import {type News, worldNews} from './freeciv-news.js';
+import {type News, worldNews, reportsOf} from './freeciv-news.js';
 
 // Playwright is not a repository dependency: use the machine's install (NODE_PATH), as hedgewars-cut does.
 const {chromium} = createRequire(import.meta.url)('playwright') as {chromium: {launch(): Promise<any>}};
@@ -75,7 +75,7 @@ const guardText = (() => {
   return [...new Set(d)].map(t => { const n = d.filter(x => x === t).length; return `${n} ${n > 1 ? (t === 'Phalanx' ? 'Phalanxes' : t + 's') : t}`; }).join(' and ');
 })();
 // World news (every civilization, computer players included) from the trusted snapshots.
-const news: News[] = worldNews(timeline, {agents: scenario.seats.map(s => s.leader), guardian: scenario.crown?.guardian});
+const news: News[] = worldNews(timeline, {agents: scenario.seats.map(s => s.leader), guardian: scenario.crown?.guardian, reports: reportsOf(events)});
 const newsById = new Map(news.map(n => [n.id, n]));
 const hold = (t: string) => Math.min(6, Math.max(2.4, 1.2 + words(t) * 0.27));
 const beats: Beat[] = [];
@@ -97,7 +97,7 @@ for (let i = 0; i < timeline.length; i++) {
   // (new cities, wars, treaties, taking the lead) so the viewers follow them too. Agent-to-agent treaties
   // and the agents' own new cities are left to the agents' own lines.
   const laterNews: (Beat & {rank: number})[] = [];
-  const NEWS_RANK: Partial<Record<News['kind'], number>> = {crown: 0, captured: 0, destroyed: 0, eliminated: 0, war: 0.5, lead: 0.5, founded: 0.5, alliance: 1, peace: 1.5, ceasefire: 2.5};
+  const NEWS_RANK: Partial<Record<News['kind'], number>> = {crown: 0, captured: 0, destroyed: 0, eliminated: 0, war: 0.5, lead: 0.5, founded: 0.5, killed: 1, alliance: 1, repelled: 2, peace: 1.5, ceasefire: 2.5};
   for (const n of news) {
     if (n.turn !== turn || NEWS_RANK[n.kind] === undefined) continue;
     const always = NEWS_RANK[n.kind] === 0;

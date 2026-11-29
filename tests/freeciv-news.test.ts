@@ -23,3 +23,19 @@ test('computer players founding, capturing and fighting become news; stale relat
   assert.equal(texts.filter(t => t.includes('war')).length, 1);
   assert.ok(news.every(n => n.cpu));
 });
+
+test('game reports add what the snapshots miss: a city razed within a turn, units lost to computer players', async () => {
+  const {reportsOf} = await import('../scripts/freeciv-news.js');
+  const events = [
+    {turn: 1, leader: 'Ada', result: {news: ["You have made contact with the Mayas, ruled by Kan Ek'."]}},
+    {turn: 3, leader: 'Ada', result: {news: ['You have founded Ur.']}},
+    {turn: 3, leader: 'Ada', result: {news: ['Your green Workers  lost to an attack by the Mayan veteran Horsemen .', "Ur has been destroyed by Kan Ek'."]}},
+    {turn: 4, leader: 'Ada', result: {news: ["Ur has been destroyed by Kan Ek'."]}},
+  ];
+  const news = worldNews([snap(1, [city(0, 1, 'Babylon')]), snap(5, [city(0, 1, 'Babylon')])], {agents: ['Ada', 'Bram'], guardian: 'Keepers', reports: reportsOf(events)});
+  const texts = news.map(n => `${n.turn} ${n.text}`);
+  assert.ok(texts.includes("4 Kan Ek' razes Ada's city Ur."));
+  assert.ok(texts.includes("4 Ada loses Workers to Kan Ek's Horsemen."));
+  assert.ok(texts.includes('4 Ada founds Ur.'));
+  assert.equal(texts.filter(t => t.includes('razes')).length, 1);
+});
