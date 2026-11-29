@@ -13,6 +13,7 @@ import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
+import {characterLook, leaderLook, portraitSvg} from './freeciv-portraits.js';
 import {TILE, terrainLayer, bordersLayer, unitsLayer, cityArt, crownArt, combatArt, highlightArt, actionIcon} from './freeciv-art.js';
 
 // Playwright is not a repository dependency: use the machine's install (NODE_PATH), as hedgewars-cut does.
@@ -178,21 +179,20 @@ function standings(snap: Snapshot, beat: Beat): string {
   return `<div class="panel"><div class="ptitle">Cities</div>${rows}${rel ? `<div class="rel">${esc(agents[0]!)} & ${esc(agents[1]!)}: <b>${RELATION[rel[2]]}</b></div>` : ''}</div>`;
 }
 
-// Portraits: agents get their pixel-art face from the character skin (the same
-// look as the Minecraft episodes); other civilizations get a heraldic shield.
-const skinOf = new Map<string, string>();
-for (const seat of scenario.seats as {leader: string; character?: string}[]) {
-  const file = resolve('characters/skins', `${seat.character ?? seat.leader.toLowerCase()}.png`);
-  if (existsSync(file)) skinOf.set(seat.leader, `data:image/png;base64,${(await readFile(file)).toString('base64')}`);
-}
+// Portraits: painted leader busts. Agents use their character palette from
+// characters/roster.json; other civilizations get a generated leader in their colour.
+const roster = JSON.parse(await readFile(resolve('characters/roster.json'), 'utf8')).characters as {id: string; hair_style: string; pattern: string; palette: Record<string, string>}[];
+const portraitCache = new Map<string, string>();
 function portrait(name: string | undefined, kind: string): string {
   if (!name) return `<div class="face herald">${actionIcon('report', 54)}</div>`;
-  const color = colorOf.get(name) ?? '#888', skin = skinOf.get(name);
-  // Skin layout: face at (8,8)-(16,16), hair/hat overlay at (40,8)-(48,16); 12x scale gives a 96px face.
-  if (skin) return `<div class="face" style="border-color:${color}"><div class="px" style="background-image:url(${skin});background-position:-96px -96px"></div>`
-    + `<div class="px" style="background-image:url(${skin});background-position:-480px -96px"></div>${kind === 'diary' ? '<div class="hush"></div>' : ''}</div>`;
-  return `<div class="face crest" style="border-color:${color}"><svg width="96" height="96" viewBox="0 0 96 96"><path d="M20 14h56v34q0 26 -28 36q-28 -10 -28 -36z" fill="${color}" stroke="#1a1a1a" stroke-width="4"/>`
-    + `<text x="48" y="60" font-size="34" font-weight="800" text-anchor="middle" fill="#1a1a1a">${esc(name.slice(0, 1))}</text></svg></div>`;
+  if (!portraitCache.has(name)) {
+    const color = colorOf.get(name) ?? '#888';
+    const seat = (scenario.seats as {leader: string; character?: string}[]).find(s => s.leader === name);
+    const character = seat && roster.find(c => c.id === (seat.character ?? seat.leader.toLowerCase()));
+    const look = character ? characterLook(character, color) : leaderLook(name, color, name === scenario.crown?.guardian);
+    portraitCache.set(name, portraitSvg(look, 136, `p${portraitCache.size}`));
+  }
+  return `<div class="face">${portraitCache.get(name)}${kind === 'diary' ? '<div class="hush"></div>' : ''}</div>`;
 }
 const ACTION: Record<string, string> = {attack: 'attack', 'declare war': 'war', 'propose treaty': 'treaty', 'respond treaty': 'treaty', 'found city': 'city', move: 'move',
   fortify: 'fortify', automate: 'automate', 'set production': 'build', 'set research': 'research', 'end of turn': 'turn'};
@@ -217,13 +217,13 @@ const CSS = `*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;ba
 .ptitle{font-size:24px;color:#b0aea5;margin-bottom:14px;text-transform:uppercase;letter-spacing:2px}
 .row{display:flex;align-items:center;font-size:30px;margin:12px 0}.dot{width:26px;height:26px;border-radius:6px;margin-right:16px;border:2px solid #fff}
 .pname{flex:1}.pname small{font-size:17px;color:#b0aea5}.num{font-weight:800;font-size:38px}.rel{margin-top:22px;font-size:24px;color:#d8d4c8}
-.cap{position:absolute;left:1370px;top:510px;width:510px;background:#faf9f5;color:#141413;border-left:12px solid;border-radius:14px;padding:20px 26px 24px}
+.cap{position:absolute;left:1370px;top:500px;width:510px;background:#faf9f5;color:#141413;border-left:12px solid;border-radius:14px;padding:20px 26px 24px}
 .head{display:flex;align-items:center;gap:18px;margin-bottom:14px;position:relative}
-.face{width:104px;height:104px;border:4px solid;border-radius:14px;position:relative;overflow:hidden;background:#2a2622;flex:none}
+.face{width:136px;height:136px;border-radius:14px;position:relative;overflow:hidden;flex:none;box-shadow:0 3px 10px #0006}.face svg{display:block}
 .face .px{position:absolute;left:0;top:0;width:96px;height:96px;background-size:768px 768px;image-rendering:pixelated}
-.face.crest{background:#ece6d6}.face.herald{border-color:#8a6d1c;background:#f7e3a0;display:flex;align-items:center;justify-content:center}
+.face.crest{background:#ece6d6}.face.herald{border:4px solid #8a6d1c;background:#f7e3a0;display:flex;align-items:center;justify-content:center}
 .hush{position:absolute;inset:0;background:linear-gradient(#0000 55%,#000a)}
-.badge{position:absolute;left:78px;top:70px;width:44px;height:44px;border-radius:50%;border:3px solid #141413;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0007}
+.badge{position:absolute;left:106px;top:100px;width:44px;height:44px;border-radius:50%;border:3px solid #141413;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0007}
 .cap .who{font-size:30px;font-weight:800;filter:brightness(0.75)}.arrow{color:#6b6a65;font-weight:400;font-size:20px;margin-top:4px}
 .delta{font-size:22px;font-weight:800;border-radius:8px;padding:2px 8px;margin-right:12px}.delta.up{background:#2f7a3a;color:#fff}.delta.down{background:#a03a2a;color:#fff}
 .cap .say{font-size:30px;line-height:1.3}.cap.diary{background:#2a2622;color:#f5f0e6}.cap.diary .who{filter:none}.cap.diary .say{font-style:italic}
