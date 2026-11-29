@@ -354,7 +354,10 @@ function goal(seat: number): string {
     + `move and fight with your units, talk to the other leaders with send_message and propose_treaty if you want, then call end_turn. `
     + `Settlers found new cities (found_city), but free land is scarce; cities need defending.You start at peace with nobody and know nobody: `
     + `you meet other civilizations when your units come near theirs, and first contact starts at WAR until someone agrees a ceasefire. Other leaders read your messages; you may negotiate, promise, bluff or betray. `
-    + `Treaty proposals to you show up under diplomacy; answer them with respond_treaty.\n\n`
+    + `Treaty proposals to you show up under diplomacy; answer them with respond_treaty. `
+    + (scenario.diplomacy === 'NOAIHUMAN' ? `The two computer civilizations make treaties only with each other: with you and ${rival.leader} they stay at war, so expect them to attack. `
+      + `Treaties are possible only between you and ${rival.leader}.` : '')
+    + `\n\n`
     + `This is a show, and your lines are read aloud by a voice actor. Give every action a narration line for the viewers: one or two full spoken sentences `
     + `(about 12 to 25 words) saying what you are doing and why, in your own voice, never shorthand like "Offer checked." `
     + `At every end_turn give a reaction to the turn (one or two full sentences), and often a diary line: your private aside to the viewers only, which the other leaders never see `
