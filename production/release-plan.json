@@ -1,7 +1,7 @@
 {
   "timezone": "Europe/Madrid",
   "minimumSpacingDays": 5,
-  "updatedOn": "2026-11-14",
+  "updatedOn": "2026-11-29",
   "episodes": [
     {
       "id": "episode-007",
@@ -37,6 +37,13 @@
       "game": "minecraft",
       "title": "Claude Gets Three Tries to Mine a Diamond in Minecraft",
       "plannedReleaseDate": "2026-12-07",
+      "status": "proposed"
+    },
+    {
+      "id": "episode-012",
+      "game": "freeciv",
+      "title": "Claude vs Codex in Freeciv: 15 Attacks on One Gate",
+      "plannedReleaseDate": "2026-12-12",
       "status": "proposed"
     }
   ],
