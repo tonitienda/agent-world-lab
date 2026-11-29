@@ -97,7 +97,7 @@ for (let i = 0; i < timeline.length; i++) {
   // (new cities, wars, treaties, taking the lead) so the viewers follow them too. Agent-to-agent treaties
   // and the agents' own new cities are left to the agents' own lines.
   const laterNews: (Beat & {rank: number})[] = [];
-  const NEWS_RANK: Partial<Record<News['kind'], number>> = {crown: 0, captured: 0, destroyed: 0, eliminated: 0, war: 1, alliance: 1.5, lead: 1.5, founded: 1.5, peace: 2, ceasefire: 2.5};
+  const NEWS_RANK: Partial<Record<News['kind'], number>> = {crown: 0, captured: 0, destroyed: 0, eliminated: 0, war: 0.5, lead: 0.5, founded: 0.5, alliance: 1, peace: 1.5, ceasefire: 2.5};
   for (const n of news) {
     if (n.turn !== turn || NEWS_RANK[n.kind] === undefined) continue;
     const always = NEWS_RANK[n.kind] === 0;
