@@ -1,0 +1,51 @@
+{
+  "winner": "Kan Ek'",
+  "you": "lost",
+  "standings": [
+    {
+      "name": "Kan Ek'",
+      "you": false,
+      "agent": false,
+      "cities": 5,
+      "relation": "alliance",
+      "embassy": false
+    },
+    {
+      "name": "James Madison",
+      "you": false,
+      "agent": false,
+      "cities": 5,
+      "relation": "alliance",
+      "embassy": false
+    },
+    {
+      "name": "Ada",
+      "you": true,
+      "agent": true,
+      "cities": 4,
+      "relation": "you",
+      "embassy": true,
+      "score": 22,
+      "gold": 220
+    },
+    {
+      "name": "Bram",
+      "you": false,
+      "agent": true,
+      "cities": 3,
+      "relation": "alliance",
+      "embassy": true,
+      "score": 18,
+      "gold": 123
+    },
+    {
+      "name": "Keepers",
+      "you": false,
+      "agent": false,
+      "cities": 3,
+      "holdsCrown": true,
+      "relation": "war",
+      "embassy": false
+    }
+  ]
+}
