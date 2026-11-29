@@ -1,0 +1,51 @@
+{
+  "winner": "James Madison",
+  "you": "lost",
+  "standings": [
+    {
+      "name": "James Madison",
+      "you": false,
+      "agent": false,
+      "cities": 5,
+      "relation": "war",
+      "embassy": false
+    },
+    {
+      "name": "Ada",
+      "you": true,
+      "agent": true,
+      "cities": 4,
+      "relation": "you",
+      "embassy": true,
+      "score": 24,
+      "gold": 182
+    },
+    {
+      "name": "Bram",
+      "you": false,
+      "agent": true,
+      "cities": 3,
+      "relation": "peace",
+      "embassy": true,
+      "score": 16,
+      "gold": 153
+    },
+    {
+      "name": "Keepers",
+      "you": false,
+      "agent": false,
+      "cities": 3,
+      "holdsCrown": true,
+      "relation": "no-contact",
+      "embassy": false
+    },
+    {
+      "name": "Kan Ek'",
+      "you": false,
+      "agent": false,
+      "cities": 2,
+      "relation": "war",
+      "embassy": false
+    }
+  ]
+}
