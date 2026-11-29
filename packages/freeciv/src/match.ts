@@ -7,7 +7,9 @@ import {parseChat} from './briefing.js';
 export type Status = 'your_turn' | 'waiting' | 'over';
 type XY = {x: number; y: number};
 
-export type Standing = {name: string; you: boolean; agent: boolean; cities: number; relation: string; embassy: boolean; score?: number; gold?: number};
+export type Standing = {name: string; you: boolean; agent: boolean;
+  /** Cities held, with the Crown counted at its worth. */
+  cities: number; holdsCrown?: boolean; relation: string; embassy: boolean; score?: number; gold?: number};
 
 export type View = {
   status: Status;
@@ -17,6 +19,8 @@ export type View = {
   result?: {winner: string; you: 'won' | 'lost'; standings: Standing[]};
   you: {name: string; nation: string; gold: number; research: string};
   standings: Standing[];
+  /** The contested city that counts as several cities at the end. */
+  crown?: {name: string; x: number; y: number; worth: number; holder: string};
   cities: {id: number; name: string; x: number; y: number; size: number; building: string; progress: string; defenders: number}[];
   units: {id: number; type: string; x: number; y: number; hp: number; movesLeft: number; status: string}[];
   canBuild: {units: string[]; buildings: string[]};
@@ -88,6 +92,7 @@ export class FreecivMatch {
         const d = c.diplstate(me.playerno, p.playerno);
         const embassy = you || Boolean(me.embassy[p.playerno]);
         return {name: p.name, you, agent: agents.has(p.name), cities: this.cityCount(seat, p.playerno),
+          ...(this.crown?.holder === p.playerno ? {holdsCrown: true} : {}),
           relation: you ? 'you' : !p.is_alive ? 'destroyed' : d ? DIPLSTATE[d.type] ?? 'unknown' : 'no-contact', embassy,
           ...(embassy ? {score: p.score, gold: p.gold} : {})};
       });
@@ -99,10 +104,14 @@ export class FreecivMatch {
    * discovered); without a runner count we fall back to what this seat knows.
    */
   publicCityCounts: Map<number, number> | undefined;
+  /** The contested Crown city, set up by the trusted runner. Its holder is read from the seat's own client when visible. */
+  crown: {id: number; name: string; x: number; y: number; worth: number; holder?: number} | undefined;
   /** Trusted final scores (by leader name) for the tie-break; a seat only knows scores it has an embassy for. */
   trustedScores: Map<string, number> | undefined;
   private cityCount(seat: number, playerno: number): number {
-    return this.publicCityCounts?.get(playerno) ?? [...this.c(seat).cities.values()].filter(x => x.owner === playerno).length;
+    if (this.publicCityCounts) return this.publicCityCounts.get(playerno) ?? 0;
+    const owned = [...this.c(seat).cities.values()].filter(x => x.owner === playerno);
+    return owned.length + (this.crown && owned.some(x => x.id === this.crown!.id) ? this.crown.worth - 1 : 0);
   }
 
   view(seat: number): View {
@@ -140,6 +149,8 @@ export class FreecivMatch {
       status: this.status(seat), turn: c.turn, lastTurn: this.scenario.turns,
       you: {name: me.name, nation: (c.nations.get(me.nation)?.plural ?? '?').replace(/^\?plural:/, ''), gold: me.gold, research: researchText},
       standings: this.standings(seat),
+      ...(this.crown ? {crown: {name: this.crown.name, x: this.crown.x, y: this.crown.y, worth: this.crown.worth,
+        holder: this.crown.holder === undefined ? 'unknown' : this.nameOf(c, this.crown.holder)}} : {}),
       cities, units,
       canBuild: this.canBuild(c),
       canResearch: this.canResearch(c),
@@ -172,7 +183,9 @@ export class FreecivMatch {
     const standings = this.standings(seat).filter(s => s.relation !== 'destroyed' || s.you);
     const scores = this.trustedScores ?? new Map([...c.players.values()].map(p => [p.name, p.score]));
     const ranked = [...standings].sort((a, b) => b.cities - a.cities || (scores.get(b.name) ?? 0) - (scores.get(a.name) ?? 0));
-    const winner = ranked[0]?.name ?? '?';
+    // The Crown's guardian is scenery, not a contender.
+    const guardian = this.scenario.crown?.guardian;
+    const winner = ranked.find(s => s.name !== guardian)?.name ?? '?';
     return {winner, you: winner === c.me()?.name ? 'won' : 'lost', standings: ranked};
   }
 

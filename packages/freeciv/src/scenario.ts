@@ -26,16 +26,23 @@ export type Scenario = {
   /** Hard per-turn cap in seconds; the turn ends even if an agent never calls end_turn. 0 = wait forever. */
   turnTimeoutSeconds: number;
   seats: Seat[];
+  /**
+   * The contested objective: a city near the middle of the map, held at the
+   * start by a passive guardian civilization, that counts as `worth` cities for
+   * whoever holds it when the game ends.
+   */
+  crown?: {name: string; worth: number; guardian: string; guardianNation: string; defenders: string[]};
 };
 
 export const DEFAULT_SCENARIO: Scenario = {
-  seed: 11,
+  seed: 15,
   turns: 40,
-  map: {width: 32, height: 20, landmass: 60},
+  map: {width: 32, height: 20, landmass: 50},
   aiPlayers: 2,
   aiSkill: 'novice',
   startUnits: 'ccwxda',
   turnTimeoutSeconds: 900,
+  crown: {name: 'Crown', worth: 3, guardian: 'Keepers', guardianNation: 'Hittite', defenders: ['Phalanx', 'Phalanx']},
   seats: [
     {username: 'ada', leader: 'Ada', nation: 'Babylonian', family: 'claude', character: 'ada'},
     {username: 'bram', leader: 'Bram', nation: 'Carthaginian', family: 'codex', character: 'bram'},
@@ -55,7 +62,9 @@ export function scenarioCommands(s: Scenario): string[] {
     'set huts 0', 'set barbarians DISABLED', `set startunits ${s.startUnits}`, 'set dispersion 0',
     // The runner ends the game after `turns`; endturn is only a backstop.
     `set timeout ${s.turnTimeoutSeconds}`, `set endturn ${s.turns + 5}`, 'set victories ""',
-    'set autosaves ""', 'set diplomacy ALL', 'set contactturns 20',
+    'set autosaves ""', 'set diplomacy ALL',
+    // The Crown's guardian is an unconnected human seat: never wait for it.
+    'set turnblock DISABLED', 'set contactturns 20',
     // `novice` (etc.) with no argument sets every AI and the default for new ones.
     `set aifill ${s.seats.length + s.aiPlayers}`, s.aiSkill,
   ];

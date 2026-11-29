@@ -36,5 +36,6 @@ test('scenario sets a flat map before its size and adds the AIs last', () => {
   const commands = scenarioCommands(DEFAULT_SCENARIO);
   assert.ok(commands.indexOf('set topology ""') < commands.indexOf('set ysize 20'));
   assert.equal(commands.at(-2), 'set aifill 4');
+  assert.ok(DEFAULT_SCENARIO.crown && DEFAULT_SCENARIO.crown.worth > 1);
   assert.equal(commands.at(-1), 'novice');
 });
