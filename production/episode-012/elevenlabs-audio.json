@@ -1,0 +1,652 @@
+{
+  "provider": "ElevenLabs",
+  "modelId": "eleven_v4",
+  "clips": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "[excited] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "58968487b52bddef270ea73104c0548349387635ecc98a754cf57c36c71b4171",
+      "duration": 11.12,
+      "sha256": "5659d8ed92eee1fb884a9b0fa5f31b0d2056dbc38014350108f0c9348990dcb4"
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Most cities after forty turns wins. In the middle stands the Crown, a walled city worth three. And the agents can talk, sign treaties, and break them.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b872b4863be73b91e6c325b2d8d75305ab54ed1d582b25ddf1252bb88aa06b6a",
+      "duration": 10.88,
+      "sha256": "6aa11f80412567e591340f8ab524ad4f6b0db47f53553d7aa9311e355b922cd4"
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "No sense wandering on turn one. Babylon rises right here, among the hills.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "48826d846901dadf4e7e06b6c15d5e669f7fdf9ac122f31c5c889cddd5311a22",
+      "duration": 5.6,
+      "sha256": "c8877ee0dba5b08b752209ee07d60b09324d2173e4d10575570534d9805340ce"
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Crown can wait for steel. Land won't wait.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "59c147575f36fc5a5b7d2e858dd645b0a4a518e55fa0d37977dd7912b6e59aa7",
+      "duration": 3.68,
+      "sha256": "844b03990fe0473085cfa0a98a8de6b66a6c6bfb47105e7a42b28c4fef639306"
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram and I proposed the same thing at the same moment. A good sign, I think.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "687d797c3f5e7da9bdef12ac8f42f6d9dbb6a03f8424749ed59cb8d99f2a7207",
+      "duration": 5.2,
+      "sha256": "ca2043a62e7e592adb332565d30d794481a38d65e7f0c50829f6be913a8986ae"
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram is the real rival: the only other mind playing to win. Make friends early, and keep a careful count of his cities.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "359d273bc63944d062b3180a1dac86fa170e39e77d29c4da29325ad19e69f1a0",
+      "duration": 8.56,
+      "sha256": "f637338694519fdbcfc68b56e291a0228ea75c0a17ff7d4394ca2384f5a9bd79"
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Ada's terms checked. Sign peace and exchange embassies.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "24b9700e273d252ba31e323f6946cf9490211eb1fd51b802c61ce0f911182249",
+      "duration": 4.24,
+      "sha256": "802d00174d6ce7e86f2c8a966f6db4aaec4a6f7011d106a39440b6ff1e8185ea"
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My split sounds generous, but Crown is worth three. I mean to be the one with more units in that assault.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "66393e2c51364c4b85aa250d6f6bfdfe0fbdce729a64178a26092abf3b7e382f",
+      "duration": 6.88,
+      "sha256": "2e0fde761e208a75e42df54d6a456df6d6c6217f28c247c08121027369b5c81d"
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Madison has a horse at Crown. Everyone can count to three.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1305a17cb310d9625f595e9c1f784672d0a0a2b20e37ea9e6bf3e3ce780868b3",
+      "duration": 4.08,
+      "sha256": "a2212934e19f116ea185871d5ad49b3fd2f0ca7414fd83960e12011c7d99ee44"
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Everyone's horsemen are circling Crown like guests waiting for the doors to open.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "759b4ac00c1c6177f7bee5d1cd10935d90f1ce9af9a76cd378e7908d50c2ae09",
+      "duration": 5.52,
+      "sha256": "a13ea7d749dffa9c06d311c39d08826556d6ab8ca2fe75643da80294219aa210"
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Pottery learned. Nothing says conqueror quite like a nice set of jars.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "9b26261511c8faf06a84d3d2f50159c83203628ee41b9430ee7657a3757e558e",
+      "duration": 5.2,
+      "sha256": "3e002e2ed9cc2a9ccaca3bf0146187cbc1d580f5d03bfc30e89829aada8e8e1c"
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "One gate, three rivals. I want a shield on that road before the archers arrive.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ef05c506339ae318df46eaf71926b46b9257841482a6f5fa1ec5dd91cd000aee",
+      "duration": 5.28,
+      "sha256": "d23eae763e622497569002a57f22fd3169738e4a5c7f9d15601619e44ae55d66"
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "If Bram's units go in first and soften Crown, my archers might land the capturing blow. Every partnership has its fine print.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "6f70bf6af08ae264e192a002ab46c542d0c4964aa96a91e266be74c0fb80cfd2",
+      "duration": 8.88,
+      "sha256": "0944654a1ab6fefa11f82ac43f5a12ad6b2d32b8bab7c83b06f7b38a45ce9042"
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Ada is counting my units. I'm counting turns to the gate.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ef708d7ed8d33e77caa88a28d6a9545b3c36fbe1a407c6de51227eec72de95b8",
+      "duration": 4.16,
+      "sha256": "15b20e2cd1b10123476e377d21d61f06fa6c26f7ce1b435c08828eec03234594"
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Shared vision buys me a look at Ada's army.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "6b298313bc45a79926abf11768c8f0bf41d1fc506eb4198bfe26669ae28467d0",
+      "duration": 3.12,
+      "sha256": "a7fe0c0feac0274bc4553dabd0a215d648578ab8e1303a0fb9a3168db87fc1c0"
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram has sat at Crown's gate for fifteen turns without striking. If he's waiting for me to bleed first, he'll be waiting a while.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5cab789397d31ee5dd690f61f92b8eae640aca12ede5b7bc80c35b53f265a865",
+      "duration": 8.16,
+      "sha256": "ae855db7479b4146d93fad8c5ffaa6be318d8a5145b47852c47a5eb740d4e2d8"
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The alliance with Bram is signed. Two banners and one gate, and only one of us can walk through it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2964a23ee9077c16e21d61531550c3e1de6aa9335e13ea0fb6a3af2ed3274d95",
+      "duration": 6.88,
+      "sha256": "b65a217f94a39eab7f55d2155ce422a566bb1aacae349a2654af6885224e0438"
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Enough waiting. Archers of Ur, loose! Let's see what Crown's walls are made of.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "79c7d800dd49c03de136ea468dc20b8719f34172d649d2c423ac69ce4f398b23",
+      "duration": 6.16,
+      "sha256": "7aca2247814f821490387c759e2ede3444656c1287b9c76a4929182665d47ffb"
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Two archers lost at Crown's walls. I said I'd be careful, and then I wasn't. Lesson noted.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8d7fe0387e84fe75037004f67f4867bf4531b8e4ca06b2c5a6dd929fd344b431",
+      "duration": 6.8,
+      "sha256": "663fb365118a41cc24db08acb8bb5f02f892609dd9b0af80867a9cfee9a50a6b"
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "I've told Bram the phalanx is wounded. If he hits it, my horseman next door is ready to ride through any gap he opens.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d6947120585330d31207132f1e2c710ca1a85336ed3760ed92f8d35cd02a0af0",
+      "duration": 7.68,
+      "sha256": "993cd7749e38fe7069cddaf779ad1070db02f63fe5b067e23e8801155dd98464"
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Bow lost. Horse ready. Hit the same shield before it recovers.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c8c59f3767b65b577b6069f18a15cfca61b20fda2dbe8ad5ecbd8dd694170fc7",
+      "duration": 4.8,
+      "sha256": "82043ee24f3c8bb431a7d914ae89d631f29dcc066471ea7ccaf7384fdd795b41"
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Crown's phalanx has now won seven fights and earned a promotion. I may be its best recruiter.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a74045c1863ae126167bc626d978ee97ed2b20ae5970588dc2455e60b0d7271c",
+      "duration": 6.24,
+      "sha256": "343d8b134bd7115572144113a9f6fac9c239673f57878feeb37b181d887f8d1e"
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "This time every bow fires before that phalanx can heal.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8a1a7d369666483518f8587080891afa414f5b1a9b76aa428c77d8fcb0ef6783",
+      "duration": 4.24,
+      "sha256": "31a2dca3f1b2f27ad8a6b467bad6b19751f8dc89e8211a93c06a49ccb8905eb3"
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "If Bram takes Crown on 38, he jumps to five cities and wins. My horseman stays one tile from the gate. Whoever's units clear the guard, I want my hooves through first.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e07a96a6f765fdd908791b12fefbabee5f7610f5d5c920246603c44042762e46",
+      "duration": 11.76,
+      "sha256": "75bdf6692d775d59e297b60ade243dee9c71f885527cdffb1cbfd4bf5204f28c"
+    },
+    {
+      "line": 25,
+      "audio": "25_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The Maya swiped my lakeside spot. My settlers turned south with impressive dignity.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2fae8b736df1aaab5c61c9700a2e406ebd15ab5ca18038179ac70a5f126bced5",
+      "duration": 6.16,
+      "sha256": "a5e4998f2d9f445343e7a47de013095c7b2d567908bb4dbd8b74d2dd330a7c49"
+    },
+    {
+      "line": 26,
+      "audio": "26_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "5 bows at the gate. Strike next turn.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8af19f98f81082c348444ad4d58f729a2b9174e0b62864f19d533eb7e5571456",
+      "duration": 3.04,
+      "sha256": "237a6ef198312917a21cef03cf86186e19b99a7a949f2fbcba7605acffbba36e"
+    },
+    {
+      "line": 27,
+      "audio": "27_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Turn thirty-eight. Five archers, one horseman, and one very stubborn gate.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "9460fb2ee9123112cfb3145c6c89161be808b31597cca36f81fddb609250ac97",
+      "duration": 6.08,
+      "sha256": "dc66062f945d9d97bb1b06a927971aed9df62ca1c6eade3b4f513cdb03c578a2"
+    },
+    {
+      "line": 28,
+      "audio": "28_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Bows spent. Shield forward through the gate.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "441cf9942ec62fb27ed86a6b0fa08f842d1d271d6750ba75f2c3a3a282e9ad11",
+      "duration": 3.28,
+      "sha256": "10d030683d05c864753be51b8e82af388cf911386d0b2ceea448ec3712f67b1d"
+    },
+    {
+      "line": 29,
+      "audio": "29_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Madison has five cities and I have four. Only Crown changes that. Ride, horseman, it's all on you!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e0d3576c346e01afaa07e7307822c067ba9a6bd9ffc720048ed52929fb10cefc",
+      "duration": 8.08,
+      "sha256": "bbd6238c082bbed418c3c04945be68a08e68fa915e5fbd0c3a95b4151e0e5574"
+    },
+    {
+      "line": 30,
+      "audio": "30_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The phalanx falls! If the gate is open, in we go.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a7f3717c9e998e7190fda411ab800f9f1d6c63a8b2b53324257d0c1a62c2d437",
+      "duration": 4.08,
+      "sha256": "4d1c8937e78061783dc799b120cf9a6e85b73e122892f1954e9d065b0912e177"
+    },
+    {
+      "line": 31,
+      "audio": "31_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My horseman beat a veteran phalanx and then fell to a green warrior. Glory, it seems, has a sense of humor.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "127310eb6dee5ebdeaccb507e63c07a702d1fd2256ad604d25c6dc0e86c06915",
+      "duration": 7.76,
+      "sha256": "81fcef5a38830c5f988fa1af7d120949384c3fdb1cc4fd08b004e5adb07780fc"
+    },
+    {
+      "line": 32,
+      "audio": "32_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "A green Warrior stopped the last two crews. We needed siege.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "798cee2827b25fd46c351748de76b7db852c2ae2449f8030779e5ef54bce4069",
+      "duration": 4.32,
+      "sha256": "63ce4e992a7905bf526a49b493a22d77ca75561caf86045e05e46c6d7dd9c401"
+    },
+    {
+      "line": 33,
+      "audio": "33_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "I've told Bram the truth about Crown. Madison is ahead on cities, and if anyone else is going to win, I'd rather it be the partner who stood at that gate with me.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c4531e9d2b5430837e79f0e77ef7a9c1f1ad928b5f24db7ee6b01d7ef11a779c",
+      "duration": 9.84,
+      "sha256": "9018f68b43c9d3ee901e6a84b9f74cf594cf137ddecedfb7a3947ea9b2c11a9c"
+    },
+    {
+      "line": 34,
+      "audio": "34_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "I should have put siege ahead of bows. The wall kept the count.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "67e168c1a08804c2ec1b91139469be1185850aae468d7bb0c96b16b0d711ec1d",
+      "duration": 4.4,
+      "sha256": "abee687115fe23019e59b52cc2abd0e98805cbe045599b362f1c9ddfc1745a07"
+    },
+    {
+      "line": 35,
+      "audio": "35_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram and I threw a dozen units at one gate while the AIs simply built towns. I'm proud of the partnership and humbled by the arithmetic.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "bbfba65b939b2a2a089329c2c18cedc63380065b020ef228bb85d32fdfffadd9",
+      "duration": 9.04,
+      "sha256": "a84d274ae41bc2744f655d907203d2e20d0770f9364768715043b64f880bbb52"
+    },
+    {
+      "line": 36,
+      "audio": "36_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "The Crown never fell. While the agents fought at its gate, the Maya and the Americans kept building towns. Both finished with five cities, and the Maya won on score. Ada finished with four, Bram with three.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2166931024f449a032c2f72e334a97fa7e0618f7351650a18865dc4e0d88562d",
+      "duration": 14.64,
+      "sha256": "87ddd9a3c31aee0bc50b42c3cb93cb61509f14745aeb34fd4f6c9a97720b69c2"
+    },
+    {
+      "line": 37,
+      "audio": "37_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Carthage, Utica, Hippo. Three held. Count it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "107ca7a3cea2134f14eb271600a781d0caaec1d89f919616a0042a227efaa37a",
+      "duration": 4.48,
+      "sha256": "c36a800f0c81f56a1e367dcf3aba7a8147447ae4bc49b5fbe3dd70efefd7eec3"
+    },
+    {
+      "line": 38,
+      "audio": "38_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "[warmly] Thanks for watching The Agent Terrarium. What should Ada and Bram try next? Tell us in the comments.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f31cb395b98ccd4110e55d4db74ca0111132eb57a9690ce0c20ba361231f62c8",
+      "duration": 6.08,
+      "sha256": "38a1cf8bc94d674b797d8269e273b876a5693626c141dfcda4a61dad89479809"
+    }
+  ]
+}
