@@ -447,7 +447,7 @@ if (production) {
   const musicIn = voiced.length + 1;
   const bed = `[${musicIn}:a]aresample=48000,aformat=channel_layouts=stereo,volume='if(lt(t,${endAt.toFixed(2)}),0.30,0.55)':eval=frame,atrim=duration=${total.toFixed(3)},afade=t=out:st=${Math.max(0, total - 4).toFixed(2)}:d=4[bed];`;
   const mix = voiced.length
-    ? `${speech}${bed}[bed][key]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[duck];[sp]pan=stereo|c0=c0|c1=c0,volume=1.6[spk];[duck][spk]amix=inputs=2:normalize=0:dropout_transition=0[mix]`
+    ? `${speech}${bed}[bed][key]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400[duck];[sp]pan=stereo|c0=c0|c1=c0,volume=1.4[spk];[duck][spk]amix=inputs=2:normalize=0:dropout_transition=0,alimiter=limit=0.89:level=disabled[mix]`
     : `${bed.slice(0, -1).replace('[bed]', '[mix]')}`;
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(outDir, 'frames.txt'), ...inputs, '-stream_loop', '-1', '-i', music,
     '-filter_complex', mix, '-map', '0:v', '-map', '[mix]', '-vf', `fps=${FPS},format=yuv420p`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',

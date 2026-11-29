@@ -1,0 +1,453 @@
+[
+ {
+  "start": 0,
+  "seconds": 12.719999999999999,
+  "kind": "opening",
+  "turn": 1,
+  "line": 1,
+  "source": "narration-manifest.json#1"
+ },
+ {
+  "start": 12.72,
+  "seconds": 12.08,
+  "kind": "rules",
+  "turn": 1,
+  "line": 2,
+  "source": "narration-manifest.json#2"
+ },
+ {
+  "start": 24.8,
+  "seconds": 6.35,
+  "kind": "agent",
+  "turn": 2,
+  "speaker": "Ada",
+  "line": 3,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#3 (narration)"
+ },
+ {
+  "start": 31.15,
+  "seconds": 4.43,
+  "kind": "diary",
+  "turn": 2,
+  "speaker": "Bram",
+  "line": 4,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#27 (diary)"
+ },
+ {
+  "start": 35.58,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 3
+ },
+ {
+  "start": 36.263,
+  "seconds": 5.95,
+  "kind": "agent",
+  "turn": 4,
+  "speaker": "Ada",
+  "line": 5,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#45 (narration)"
+ },
+ {
+  "start": 42.213,
+  "seconds": 9.31,
+  "kind": "diary",
+  "turn": 4,
+  "speaker": "Ada",
+  "line": 6,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#49 (diary)"
+ },
+ {
+  "start": 51.523,
+  "seconds": 4.99,
+  "kind": "agent",
+  "turn": 5,
+  "speaker": "Bram",
+  "line": 7,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#51 (narration)"
+ },
+ {
+  "start": 56.513,
+  "seconds": 7.63,
+  "kind": "diary",
+  "turn": 6,
+  "speaker": "Ada",
+  "line": 8,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#64 (diary)"
+ },
+ {
+  "start": 64.143,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 7
+ },
+ {
+  "start": 64.593,
+  "seconds": 4.83,
+  "kind": "diary",
+  "turn": 8,
+  "speaker": "Bram",
+  "line": 9,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#76 (diary)"
+ },
+ {
+  "start": 69.423,
+  "seconds": 6.27,
+  "kind": "agent",
+  "turn": 8,
+  "speaker": "Ada",
+  "line": 10,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#75 (reaction)"
+ },
+ {
+  "start": 75.693,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 9
+ },
+ {
+  "start": 76.143,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 10
+ },
+ {
+  "start": 76.593,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 11
+ },
+ {
+  "start": 77.043,
+  "seconds": 5.95,
+  "kind": "agent",
+  "turn": 12,
+  "speaker": "Ada",
+  "line": 11,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#94 (reaction)"
+ },
+ {
+  "start": 82.993,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 13
+ },
+ {
+  "start": 83.443,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 14
+ },
+ {
+  "start": 83.893,
+  "seconds": 6.03,
+  "kind": "diary",
+  "turn": 15,
+  "speaker": "Bram",
+  "line": 12,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#104 (diary)"
+ },
+ {
+  "start": 89.923,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 16
+ },
+ {
+  "start": 90.373,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 17
+ },
+ {
+  "start": 90.823,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 18
+ },
+ {
+  "start": 91.273,
+  "seconds": 9.63,
+  "kind": "diary",
+  "turn": 19,
+  "speaker": "Ada",
+  "line": 13,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#134 (diary)"
+ },
+ {
+  "start": 100.903,
+  "seconds": 4.91,
+  "kind": "diary",
+  "turn": 20,
+  "speaker": "Bram",
+  "line": 14,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#140 (diary)"
+ },
+ {
+  "start": 105.813,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 21
+ },
+ {
+  "start": 106.263,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 22
+ },
+ {
+  "start": 106.713,
+  "seconds": 3.87,
+  "kind": "diary",
+  "turn": 23,
+  "speaker": "Bram",
+  "line": 15,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#156 (diary)"
+ },
+ {
+  "start": 110.583,
+  "seconds": 8.91,
+  "kind": "diary",
+  "turn": 23,
+  "speaker": "Ada",
+  "line": 16,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#155 (diary)"
+ },
+ {
+  "start": 119.493,
+  "seconds": 7.63,
+  "kind": "agent",
+  "turn": 24,
+  "speaker": "Ada",
+  "line": 17,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#158 (reaction)"
+ },
+ {
+  "start": 127.123,
+  "seconds": 6.91,
+  "kind": "agent",
+  "turn": 25,
+  "speaker": "Ada",
+  "line": 18,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#160 (narration)"
+ },
+ {
+  "start": 134.033,
+  "seconds": 7.55,
+  "kind": "agent",
+  "turn": 25,
+  "speaker": "Ada",
+  "line": 19,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#166 (reaction)"
+ },
+ {
+  "start": 141.583,
+  "seconds": 8.43,
+  "kind": "diary",
+  "turn": 25,
+  "speaker": "Ada",
+  "line": 20,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#166 (diary)"
+ },
+ {
+  "start": 150.013,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 26
+ },
+ {
+  "start": 150.697,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 27
+ },
+ {
+  "start": 151.147,
+  "seconds": 5.55,
+  "kind": "agent",
+  "turn": 28,
+  "speaker": "Bram",
+  "line": 21,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#179 (narration)"
+ },
+ {
+  "start": 156.697,
+  "seconds": 6.99,
+  "kind": "agent",
+  "turn": 29,
+  "speaker": "Ada",
+  "line": 22,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#185 (reaction)"
+ },
+ {
+  "start": 163.687,
+  "seconds": 4.99,
+  "kind": "diary",
+  "turn": 30,
+  "speaker": "Bram",
+  "line": 23,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#189 (diary)"
+ },
+ {
+  "start": 168.677,
+  "seconds": 12.51,
+  "kind": "diary",
+  "turn": 31,
+  "speaker": "Ada",
+  "line": 24,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#201 (diary)"
+ },
+ {
+  "start": 181.187,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 32
+ },
+ {
+  "start": 181.87,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 33
+ },
+ {
+  "start": 182.32,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 34
+ },
+ {
+  "start": 182.77,
+  "seconds": 6.91,
+  "kind": "agent",
+  "turn": 35,
+  "speaker": "Ada",
+  "line": 25,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#223 (reaction)"
+ },
+ {
+  "start": 189.68,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 36
+ },
+ {
+  "start": 190.363,
+  "seconds": 0.45,
+  "kind": "map",
+  "turn": 37
+ },
+ {
+  "start": 190.813,
+  "seconds": 3.79,
+  "kind": "agent",
+  "turn": 38,
+  "speaker": "Bram",
+  "line": 26,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#238 (reaction)"
+ },
+ {
+  "start": 194.603,
+  "seconds": 6.83,
+  "kind": "presenter",
+  "turn": 38,
+  "line": 27,
+  "source": "narration-manifest.json#27"
+ },
+ {
+  "start": 201.433,
+  "seconds": 4.029999999999999,
+  "kind": "agent",
+  "turn": 39,
+  "speaker": "Bram",
+  "line": 28,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#246 (narration)"
+ },
+ {
+  "start": 205.463,
+  "seconds": 8.83,
+  "kind": "agent",
+  "turn": 39,
+  "speaker": "Ada",
+  "line": 29,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#254 (narration)"
+ },
+ {
+  "start": 214.293,
+  "seconds": 4.83,
+  "kind": "agent",
+  "turn": 39,
+  "speaker": "Ada",
+  "line": 30,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#255 (narration)"
+ },
+ {
+  "start": 219.123,
+  "seconds": 8.51,
+  "kind": "agent",
+  "turn": 39,
+  "speaker": "Ada",
+  "line": 31,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#260 (reaction)"
+ },
+ {
+  "start": 227.633,
+  "seconds": 5.07,
+  "kind": "diary",
+  "turn": 39,
+  "speaker": "Bram",
+  "line": 32,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#259 (diary)"
+ },
+ {
+  "start": 232.703,
+  "seconds": 10.59,
+  "kind": "diary",
+  "turn": 39,
+  "speaker": "Ada",
+  "line": 33,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#260 (diary)"
+ },
+ {
+  "start": 243.293,
+  "seconds": 5.15,
+  "kind": "diary",
+  "turn": 40,
+  "speaker": "Bram",
+  "line": 34,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#267 (diary)"
+ },
+ {
+  "start": 248.443,
+  "seconds": 9.79,
+  "kind": "diary",
+  "turn": 41,
+  "speaker": "Ada",
+  "line": 35,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#270 (diary)"
+ },
+ {
+  "start": 258.233,
+  "seconds": 15.84,
+  "kind": "result",
+  "turn": 41,
+  "line": 36,
+  "source": "narration-manifest.json#36"
+ },
+ {
+  "start": 274.073,
+  "seconds": 5.23,
+  "kind": "agent",
+  "turn": 41,
+  "speaker": "Bram",
+  "line": 37,
+  "source": "episodes/episode-012/takes/take-003/events.jsonl#271 (reaction)"
+ },
+ {
+  "start": 279.303,
+  "seconds": 20,
+  "kind": "ending",
+  "turn": 41,
+  "line": 38,
+  "source": "narration-manifest.json#38"
+ }
+]
