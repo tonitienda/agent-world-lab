@@ -30,3 +30,4 @@ episodes/*/.preview-*.json
 # Local secrets written by `elevenlabs onboard`
 /.env.local
 scratch/
+episodes/*/takes/*/video/
