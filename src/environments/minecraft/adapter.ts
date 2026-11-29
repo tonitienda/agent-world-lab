@@ -8,6 +8,7 @@ import type { Item } from "prismarine-item";
 import { readRavineManifest, verifyBotRavine } from "./ravine.js";
 import { readWorldConfig } from "./world-config.js";
 import { surveyLimits, surveySurroundings } from "./survey.js";
+import { canSee } from "./visibility.js";
 import { acquireLock } from "../../session/lock.js";
 import { tolerateFloatingPointCollisions } from "./collision.js";
 import type { ActionResult, WorldAdapter } from "../../core/types.js";
@@ -262,7 +263,7 @@ export class MinecraftAdapter implements WorldAdapter {
         /^(air|cave_air|void_air)$/.test(block.name))
     )
       throw Error("Block unavailable");
-    if (!bot.canSeeBlock(block)) throw Error("Block is not visible");
+    if (!canSee(bot, block)) throw Error("Block is not visible");
     return block;
   }
 
@@ -345,7 +346,8 @@ export class MinecraftAdapter implements WorldAdapter {
       .filter((e) => {
         const eye = p.offset(0, bot.entity.height, 0);
         const delta = e.position.offset(0, (e.height || 1) / 2, 0).minus(eye);
-        return !bot.world.raycast(eye, delta.normalize(), delta.norm());
+        const range = delta.norm(); // normalize() mutates delta
+        return !bot.world.raycast(eye, delta.normalize(), range);
       })
       .sort((a, b) => a.position.distanceTo(p) - b.position.distanceTo(p))
       .slice(0, 32);
@@ -366,7 +368,7 @@ export class MinecraftAdapter implements WorldAdapter {
         gameMode: bot.game.gameMode,
       },
       nearbyBlocks: nearbyBlocks
-        .filter((b) => bot.canSeeBlock(bot.blockAt(new Vec3(b.x, b.y, b.z))!))
+        .filter((b) => canSee(bot, bot.blockAt(new Vec3(b.x, b.y, b.z))!))
         .slice(0, 128),
       nearbyEntities: entities.map((e) => ({
         id: e.id,
@@ -726,7 +728,8 @@ export class MinecraftAdapter implements WorldAdapter {
         const delta = entity.position
           .offset(0, (entity.height || 1) / 2, 0)
           .minus(eye);
-        if (bot.world.raycast(eye, delta.normalize(), delta.norm()))
+        const range = delta.norm(); // normalize() mutates delta
+        if (bot.world.raycast(eye, delta.normalize(), range))
           throw Error("Entity is not visible");
         await bot.lookAt(
           entity.position.offset(0, (entity.height || 1) / 2, 0),

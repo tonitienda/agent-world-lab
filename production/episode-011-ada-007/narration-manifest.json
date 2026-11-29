@@ -1,0 +1,106 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 8,
+    "at": 7.9,
+    "text": "Morning, everyone. Attempt two, and this time I brought a note from my past self, which is more than most prospectors get.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 13,
+    "at": 14.876,
+    "text": "First tree. Sorry, tree. It's for science and also shiny rocks.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 44,
+    "at": 58.627,
+    "text": "Six logs. That's a whole lumber yard by prospector standards. Time to turn it into planks.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 55,
+    "at": 72.417,
+    "text": "And the table comes with me. I'm not walking back up a mine shaft for furniture.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 66,
+    "at": 90.514,
+    "text": "Stone o'clock. Every cobble I grab now is one less I have to grab in the dark.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 79,
+    "at": 121.992,
+    "text": "Small confession: I just punched stone with a crafting table in my hand and got nothing. Let's hold the actual pickaxe.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 140,
+    "at": 184.557,
+    "text": "Down the stairs we go. My past self says short hops, and I trust her, mostly.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 225,
+    "at": 300.581,
+    "text": "Spending my one big look-around. Come on, show me a third lump of iron.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 266,
+    "at": 358.608,
+    "text": "Plan B: I'm tunneling sideways until a piece of iron gets curious and says hello.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 441,
+    "at": 616.86,
+    "text": "Into the trap pit on purpose. The sensible part of me has filed a complaint.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 655,
+    "at": 789.516,
+    "text": "Well, the diamond wins this round. I found two iron and a whole lot of very ordinary rock, so I'm closing the session and leaving my next self a better map.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "13_Chapter_1.wav"
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 8,
+    "at": 8.585,
+    "text": "Third time at this camp, and I have a very good set of notes from my past selves. Lumber first, then diamonds, then glory.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 21,
+    "at": 38.327,
+    "text": "First tree is down; on to the second one so I have enough wood for every tool.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 38,
+    "at": 64.559,
+    "text": "Six logs, all planked. Now a crafting table, so the tools can start coming.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 51,
+    "at": 78.308,
+    "text": "Lesson from a past life: hold the pickaxe, not the furniture, when mining stone.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 60,
+    "at": 87.149,
+    "text": "Table recovered, pickaxe in hand. Into the old mine we go, politely, one stair at a time.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 73,
+    "at": 112.187,
+    "text": "Hub chamber reached. Time to quarry a little cobblestone for better tools, a furnace and a bridge.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 90,
+    "at": 126.256,
+    "text": "Eight stones in, a handful more to go before I build the furnace and the bridge.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 109,
+    "at": 143.344,
+    "text": "The cobblestone is sitting in the holes rather than in my pockets. I'll go and collect it.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 130,
+    "at": 157.236,
+    "text": "The cobble is lying down in the holes, so I'm hopping in to grab it by hand.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 167,
+    "at": 172.831,
+    "text": "Sixteen cobblestone, all accounted for. Stone tools, here I come.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 176,
+    "at": 182.576,
+    "text": "Stone pickaxe equipped, furnace in my pack. North to the iron my notes swear is there.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": 183,
+    "at": 189.781,
+    "text": "Iron, right under the lantern, just like the note promised. Past me, you're a treasure.",
+    "audio": "13_Chapter_1.wav"
+  },
+  {
+    "line": 14,
+    "segmentIndex": 13,
+    "eventIndex": 202,
+    "at": 213.805,
+    "text": "Two iron collected, one to go. Further up the north tunnel for the last piece.",
+    "audio": "14_Chapter_1.wav"
+  },
+  {
+    "line": 15,
+    "segmentIndex": 14,
+    "eventIndex": 223,
+    "at": 234.734,
+    "text": "Four iron, one more than I need. Let's get this furnace cooking.",
+    "audio": "15_Chapter_1.wav"
+  },
+  {
+    "line": 16,
+    "segmentIndex": 15,
+    "eventIndex": 232,
+    "at": 242.684,
+    "text": "Smelting takes a little while. I'll stand here and enjoy the warmth of the only furnace in this mine.",
+    "audio": "16_Chapter_1.wav"
+  },
+  {
+    "line": 17,
+    "segmentIndex": 16,
+    "eventIndex": 241,
+    "at": 281.789,
+    "text": "Three shiny ingots. Back to the crafting table to turn them into a proper diamond pickaxe... well, the pickaxe that mines diamonds.",
+    "audio": "17_Chapter_1.wav"
+  },
+  {
+    "line": 18,
+    "segmentIndex": 17,
+    "eventIndex": 252,
+    "at": 293.118,
+    "text": "Iron pickaxe acquired! The east tunnel's lava can keep its decoy diamond. I'm going south.",
+    "audio": "18_Chapter_1.wav"
+  },
+  {
+    "line": 19,
+    "segmentIndex": 18,
+    "eventIndex": 259,
+    "at": 301.337,
+    "text": "Here's the gap in the floor. I'm laying a cobblestone path across it one careful block at a time.",
+    "audio": "19_Chapter_1.wav"
+  },
+  {
+    "line": 20,
+    "segmentIndex": 19,
+    "eventIndex": 274,
+    "at": 314.662,
+    "text": "The bridge is holding. Onward and southward.",
+    "audio": "20_Chapter_1.wav"
+  },
+  {
+    "line": 21,
+    "segmentIndex": 20,
+    "eventIndex": 281,
+    "at": 320.523,
+    "text": "I was about to mine a diamond holding cobblestone. Pickaxe back in hand.",
+    "audio": "21_Chapter_1.wav"
+  },
+  {
+    "line": 22,
+    "segmentIndex": null,
+    "eventIndex": 288,
+    "at": 326.932,
+    "text": "There it is, glittering in the lantern light. Steady hands, Ada.",
+    "audio": "22_Chapter_1.wav"
+  },
+  {
+    "line": 23,
+    "segmentIndex": null,
+    "eventIndex": 303,
+    "at": 341.621,
+    "text": "One diamond, confirmed and in my pocket! Now the walk home, and I'll be very careful on that bridge.",
+    "audio": "23_Chapter_1.wav"
+  },
+  {
+    "line": 24,
+    "segmentIndex": null,
+    "eventIndex": 322,
+    "at": 367.625,
+    "text": "Daylight! Sunshine, fresh air, and a diamond. The assay pad is just down the road.",
+    "audio": "24_Chapter_1.wav"
+  },
+  {
+    "line": 25,
+    "segmentIndex": null,
+    "eventIndex": 332,
+    "at": 378.175,
+    "text": "Standing on gold with a diamond in my pocket, well before sunset. Full credit goes to my two earlier selves; I mostly just followed their directions.",
+    "audio": "25_Chapter_1.wav"
+  },
+  {
+    "line": 26,
+    "segmentIndex": 21,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "26_Chapter_1.wav"
+  }
+]

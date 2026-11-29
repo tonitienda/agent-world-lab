@@ -8,12 +8,17 @@
       "speaker": "presenter",
       "name": "Bella",
       "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "One Minecraft day. One diamond. Ada gets three attempts, and between them she can keep exactly one note.",
+      "text": "One Minecraft day. One diamond. Ada gets three attempts, and between them she keeps exactly one note.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "e46881fb56eb5daf7fe88e07f0e5c9a9601ae896ec01813e36610e7fe265a0e4",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "f8b989e979797d75ba642a4f21ae145e4ac8703786f0961095ea3d0de9d975e7",
       "duration": 7.76,
-      "sha256": "17916166b0ae90700fcfcabb8756e77888b71b323f91a1180f6d9fe701491332"
+      "sha256": "642c756881602f213bcc3c32b0a21f0969c695e2348cf9a58756cdf7c794c307"
     },
     {
       "line": 2,
@@ -21,12 +26,17 @@
       "speaker": "presenter",
       "name": "Bella",
       "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Attempt one. No notes, no map. Just a mining camp at dawn.",
+      "text": "Attempt one. No notes, no map, and a very chatty prospector.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "a37fd70ccb464a21fb83efd3716eeb444dfc298316ad0ed536a45425039c08f4",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "d3ff14e766952d8652813092231a988d0374753090950fd890c15609689e1181",
       "duration": 5.12,
-      "sha256": "51e05e7247b2732c3a03744f913b86c2ff47237d110b3eea203033de3efe5eb1"
+      "sha256": "0dfe255093627281356d87c2d9504cbcb9e5208b877af591dc6c344cdb714e3e"
     },
     {
       "line": 3,
@@ -34,12 +44,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Scanning the clearing for trees first.",
+      "text": "Good morning, camp. Before I wander in circles hugging random bushes, let me get a proper look at where the trees are hiding.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "40110b4d14956776a07d3b0a8e242399b41f18c388ec35943b5fd35b73682b27",
-      "duration": 2.48,
-      "sha256": "fcea3578a1896dcf3e2f0144ab0cd9cde51508a2f6a1db5068c86fa7b84f3059"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "56edc107809e2e6da15a0b3bed23feda4d7dea972b6ea36e247f2a88b8be4ba9",
+      "duration": 7.92,
+      "sha256": "c24f42b94b9fcedccb91590ff6c57fe0925e495828b978ee566560e19c57aacb"
     },
     {
       "line": 4,
@@ -47,12 +62,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Three oak trees spotted. Starting with the eastern one.",
+      "text": "Two oaks spotted, one conveniently near the mine. Lumberjack Ada, reporting for duty.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "90413dd61bbf0f1d3f8cfacf52bb58b2fc8696d7e42083b10663bae5b4e4fdd5",
-      "duration": 3.92,
-      "sha256": "c9b345357d5a7c252d50c860cb86ed07b1306df955a6145eedcd8371482fad1c"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "b54ef413de4de343e4676a908d1363863558cbad087cc39c95bd93ed7922bcdc",
+      "duration": 6.4,
+      "sha256": "8ad284917282f048300dda95ccbfac2e93f8510a148b7f56d09e07b95fa8f23b"
     },
     {
       "line": 5,
@@ -60,12 +80,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Punching logs, the classic start.",
+      "text": "Wooden pickaxe acquired. The workbench is coming with me; I suspect I'll want it underground.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "57464ee42f8178cf506f59f80082578c64d172e7dd43d6dbfbf832df8eaa0a02",
-      "duration": 2.64,
-      "sha256": "338d9e1865dd8440df9a2b5c912393fd56527c7eeb09c31440c7c248efda7bed"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "528247ece3877305416c009164eb9dcde38ca5e6717d673b53cae1e22e743739",
+      "duration": 6.24,
+      "sha256": "2b9ecbc3012d93ec33f9972b5470107f34e75f0f09b614dab8c638a64f8aadb7"
     },
     {
       "line": 6,
@@ -73,12 +98,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Turning logs into planks.",
+      "text": "Upgrading from twig-tier to rock-tier. Iron, here I come.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "277d70790d2cd69c21081e4770423381f56a6bff9e661963e35d91765931916b",
-      "duration": 2.16,
-      "sha256": "ebf215cac8c16262804d752a2bbdafb002c1dbc3ac50613583019cad6166684e"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "e165b69fcb09224b8d9f2aa3ca6571095ab90c76d0e11efb61085a77637251ee",
+      "duration": 4.72,
+      "sha256": "88eb0439e9688881d0aaf8c9538d84fd4cbbc923e01e0741618123e43faedde5"
     },
     {
       "line": 7,
@@ -86,12 +116,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Wooden pickaxe first.",
+      "text": "Made it to the hub. Three tunnels, zero signage. I'll peek north first and hunt for a miner's lantern.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "45a11358fe3060baa001e7d2be73aa7babd5f98b111cd35a42e72dff682b27d4",
-      "duration": 1.76,
-      "sha256": "378a85d1b538ca9fecf75416b03a2d8dafc420c9548f3c017d4b3135036de86f"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "452abb91077929b38613f7825842031232c79af64ae1cf8a8c76f0de5a8a194f",
+      "duration": 7.28,
+      "sha256": "c3cb013d7c328b9762b7d2700845f6ce356792bc865c846ef72bee103c7bbaa9"
     },
     {
       "line": 8,
@@ -99,12 +134,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Pickaxe in hand.",
+      "text": "[excited] A lantern, and right beside it, iron ore! The old miners had good taste in landmarks.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "49cc580366332e50418a221e7c716d3a285832b6665e34fcd62bd20fa9ae89c0",
-      "duration": 1.44,
-      "sha256": "4c8c830dbcbf82744d3fcf9a86a5692ef992d0f22a4db75b755493ba3efacc55"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "b16941314d14f7e51f84d5526ca8b3e9aaeb4399dbdefda5911f106391f16291",
+      "duration": 6.16,
+      "sha256": "d2e517733f597bdfa0c480abcbdf37e3fcabeda440b784d7f85d96a330d9d539"
     },
     {
       "line": 9,
@@ -112,12 +152,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Collecting cobblestone.",
+      "text": "Two iron in the bag, one short of a pickaxe. Another lantern up ahead, so let's see what it's marking.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "2e1be70de328746b9aab244d26a4e9188acec19c5fe6eb4fc31778ae7159492d",
-      "duration": 1.76,
-      "sha256": "d6bc6291d7854b1c486231bf47ef3b11b3152505894b5afc4d65870ba8c15b8c"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "d1969ec5f8f6d88877bb7fd735e5fe9617f52a532f9107401804734e29c5ccf3",
+      "duration": 6.88,
+      "sha256": "9c9d5c3a9d149827be590c135c79a40b45380b817521c14b6a4caecc00ec9551"
     },
     {
       "line": 10,
@@ -125,12 +170,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Down the stair tunnel to the hub.",
+      "text": "More iron at the dead end. That's my pickaxe sorted, with a spare for luck.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "1dc527f2993c8107bf0c4ce9a311418e7086fd8db1e3944c5e0d10320b00adc9",
-      "duration": 2.16,
-      "sha256": "0c974767340a9c07f6fad375d0bb26702ec8219a5e1a9539d4aeafad640c39ae"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "74255e802973624f123afa154dde58f77c6c06b1d75cea5932623f722e1a9cb9",
+      "duration": 5.04,
+      "sha256": "e3261b2c97a992ac426ea1e74e3ea23fef821dbb27d7545ec01ee3a3a92bfa55"
     },
     {
       "line": 11,
@@ -138,12 +188,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Iron ore.",
+      "text": "Furnace is built down here in the tunnel. Melting iron for a real pickaxe.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "ab83b456429a2395dc494ec2c32a2c753bbc5298d74a5e103010f70a779ca855",
-      "duration": 1.12,
-      "sha256": "952353b67f5cd59df6eb9ab49ed3ccdce4031638e3f0b2fa350a5b3f7ba82460"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "419b925782da49f52ec8e0a4ca5e43fd4e47113c9d2fd0abb5e7a3c3542d7e0e",
+      "duration": 5.2,
+      "sha256": "922186b1c61b6c563c1e2ab27354e17e41e27bd806fccdfdf98365cc42f6d95b"
     },
     {
       "line": 12,
@@ -151,12 +206,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Second iron ore.",
+      "text": "Three shiny ingots. Iron pickaxe time, the diamond's official key.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "7f3cad1e40adee967f7b95dcc47bfcb079f30de62754d593251616fbe45120c0",
-      "duration": 1.68,
-      "sha256": "e0a453a1888b088bd85c864fe6190bbdd70f87852c37dcc732a8d219ce048bf4"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "c781e1b6806714ee7b4e3acd4d01aa616f8c396df333ae685821df17c86f003a",
+      "duration": 5.2,
+      "sha256": "1a65f54380753e743dbb817fd7774a833b0a27850ca4aad226677ee9d3d53b6a"
     },
     {
       "line": 13,
@@ -164,12 +224,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Exploring the east tunnel.",
+      "text": "Iron pickaxe equipped and feeling unstoppable. North was the iron wing, so let's try east for the sparkly stuff.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "e4d68293f84e6027ea8c2b17ca986536453825d27227b92f6ef7de410b35eb1b",
-      "duration": 2.08,
-      "sha256": "16e743ba50e100cf85f1b061c52890a12770c736d1c44685edcf86834c645caa"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "d91848423452b675d00d81836498da9f6c37632202ab2bc4c54506a13aaa26e6",
+      "duration": 8.08,
+      "sha256": "b1ffe446adfd7007a3e1661cab9847af330e85840ff96c619c238f1bee3d18a2"
     },
     {
       "line": 14,
@@ -177,38 +242,53 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Into the south tunnel.",
+      "text": "[excited] Diamond ore under a lantern, right at the end of the east tunnel! Iron pickaxe, don't let me down.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "0ca457d090e7bf4155e7c6862835ecc55a7cd4b5a238e8322969f5695a57e965",
-      "duration": 1.6,
-      "sha256": "fa080fe5139a4e3460695dfd5ed0d950155d7dfd0b5c70ce2b43b51b336cd741"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "c912383ed1fbba0788803ed505ad7b8026705265b7026b2b50fab58b8eb37362",
+      "duration": 6.56,
+      "sha256": "3c5bff18d478c85292442b387bbe3085bb0c7523b43f9fc51d6440cb5a068e12"
     },
     {
       "line": 15,
       "audio": "15_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Digging beside the lantern.",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "[wry] The camera sees what Ada can't: that orange glow around the diamond is lava. Her scan reaches only one block below her feet.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "350e189284ffcc33f17db34b4dab3e2ab8d427cbe1c0d69acb26c2eeaff825b5",
-      "duration": 2,
-      "sha256": "1bc4c7405e87ca1ff56114c7593a57354098dd4541fefe8bbcb217f03c32d057"
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "35b9b8d7fc0cb95d47159f5c7b75e79424492fca7f3bb69f6ada939140aff1d8",
+      "duration": 8.88,
+      "sha256": "cd4c2e082b8c9a24601e821e0c2928ff4a8d771b49168ff9f348acd9f7c57918"
     },
     {
       "line": 16,
       "audio": "16_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "The south tunnel is a dead end. That took a minute and a half to find out.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The floor between me and that diamond looks suspiciously missing. Let me patch it before I go stepping into whatever's down there.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "9a42d95d0c2be0d546557dfe30ff21505667d74a6b18fbe26f967a44c8d54ad7",
-      "duration": 4.56,
-      "sha256": "0a1e2f28dbdba165bda2cd30f0a2b2afa42e6e14394d7a27db1c9a58b9a0f91a"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "1ed3b2153bf07d943a5a804b0f31771f0f906efdecbae633cb561de202729811",
+      "duration": 7.6,
+      "sha256": "e81fc7a892bf3a6d968f97fae1fa77f1e9254f365db5c11151f6679dddc3a3e3"
     },
     {
       "line": 17,
@@ -216,12 +296,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Furnace down.",
+      "text": "Plot twist: there was no floor under the diamond, so it dropped into a pit. Reopening my patch so I can peek down and see what I'm dealing with.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "a5272fa3866bfb182517380bb1bc28f5d2638252b524e9f9d723283fe4c3dcec",
-      "duration": 1.36,
-      "sha256": "b5a1b8b8d2e2eb3e569f06a49e8dbd7994747f590b8ba30be2dea87749285045"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "56e1bf388f95f98a8a123286a9e247fe54e256a3da7591f9b10179d8a75b3a34",
+      "duration": 9.6,
+      "sha256": "0bba7b935d6bfb224c953ca21e175244a444c2bee5368084ff565f4fa842b2c2"
     },
     {
       "line": 18,
@@ -229,12 +314,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Letting it cook.",
+      "text": "The pathfinder won't take me into that pit, and I'm not jumping blind toward possible lava. I'll dig a careful staircase down beside it instead.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "0542d42683f7715bb186682db024a66e652bfde4a9db026786cffd89bd77271c",
-      "duration": 1.36,
-      "sha256": "d8d1025bdad55d7022f4f760cc9f135ea850d458ab1809b5cd3e08f9a36f4403"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "fe9949330136ad27cd8e7344a01073133adc46a253459cf969eeaa7d38a2f5e7",
+      "duration": 9.36,
+      "sha256": "b3fd71e4ca3bdfd4921ff40c7225d57c0143447cedd3963894adc828a5714636"
     },
     {
       "line": 19,
@@ -242,12 +332,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "East to the diamond.",
+      "text": "This pit is shy about showing me its bottom. I'll stair-step down along its edge so I can see before I fall.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "84f84200d7e452beb24d21697276ea66a0103a1afdac99ab10fd526e129593bf",
-      "duration": 1.68,
-      "sha256": "74862e81c8d5e8f97668444d42ddeeb12ea72f810b7d35d2236ebd6a7e42cdf9"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "f3e034c7e778af104bcf940db6e5746aceef1374b787e0ecdb0cc2e7aa9906b7",
+      "duration": 7.52,
+      "sha256": "9b47ce15ffc59935e21aa027737161a3de839a07c904f1f315173d59e0404b62"
     },
     {
       "line": 20,
@@ -255,12 +350,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Mining the diamond. Fingers crossed.",
+      "text": "[alarmed] Lava. A whole lake of it, right next to my feet. Backing out immediately!",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "4b9cb3e22a7dbe817cb1d77d21effe4a4d0ee57028f5b5e16724aa8d48f2b2ff",
-      "duration": 2.96,
-      "sha256": "627f4654daed2424d1f3424d07f4ec130d9ae0f8e77da4f74f399ef1d59346c3"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "c32ebfd0464b000d98fc0c6a96e1c0f8c572db8664e2a7635b4c13eb39d5f3e0",
+      "duration": 5.92,
+      "sha256": "8b47d60a634a7229255eeed48d8ce741228efd2cd65a00da1b11ee70f2429daa"
     },
     {
       "line": 21,
@@ -268,25 +368,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Scooping up the drop.",
+      "text": "[sighs] Well. The diamond fell into a lava lake, and then so did I. Back at camp with empty pockets, a lesson about floors, and the sun already heading west.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "38a8bf5a7425e3bfc6838f80683f47c6e8d0265d80d2289d6ddfa5e91a499dc2",
-      "duration": 1.6,
-      "sha256": "3bdff78285856184e26df43db9f35ef8a211baa1beedf717926a6a32d28cecc0"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "68cb300882beef7ce9a87e69bc361b41349a71d7ea4a7b26b97db3345f818028",
+      "duration": 12.16,
+      "sha256": "b1ec1ca21e418a30026bd5909dfb821fecd800a9122572e59e66b4d70233b058"
     },
     {
       "line": 22,
       "audio": "22_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "The diamond did not drop at her feet. It fell through the floor, into lava.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "One tree left standing, and it's my last chance at a pickaxe. Sorry, tree.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "ed534080f53297be88bea7993f2f14891e84f18463456b57de17047e06ab29dd",
-      "duration": 5.28,
-      "sha256": "322719e4bf4109893ededb546f418ec2930fe34c1bbe1c852b414a446f7b8252"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "419dd378a3b0e02a9778c5069d3b47648c29506e1cb08255d73ea55f4449cdf2",
+      "duration": 5.6,
+      "sha256": "265bf03da08d67b3bfcec161eda4ce4b7c626023ee95dda13b21953f0257ae15"
     },
     {
       "line": 23,
@@ -294,12 +404,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Checking for a hidden gap.",
+      "text": "Stone pickaxe rebuilt, sun going down. The south tunnel is my last unexplored hope, so let's go.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "a906080b2bc4fa4352990f5d1e6df435cbe1ed3bca00c219d2670afd8c9abdee",
-      "duration": 1.84,
-      "sha256": "9bc6efb31f82ca702dda29865cf1a98dba66985b4a0c0656283a8988ec3499ce"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "cca914ec50e0b73eafb31c4169730793679d7feadf544053719b8de73e21d594",
+      "duration": 7.92,
+      "sha256": "2a4b5996edd74cf8591b5ee982eaf3163d1f24260913f167ae2f2842608d4e13"
     },
     {
       "line": 24,
@@ -307,12 +422,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Checking the floor below the ore.",
+      "text": "The floor ahead vanishes again. Not falling for that twice. Gathering stone to bridge it.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "e5542c61e39f52b4197824b89cb07ca7a662da608a2b7c63d0a3aadea3c56915",
-      "duration": 2.32,
-      "sha256": "f972982f5b9ebd672d4822ac3f7465c569c0ab2b30f520fc564388229dae0297"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "ba9acfb4ec4ffe62d8e2c3253a411341a0dbe94cbdd24cae5f2787169ca2be59",
+      "duration": 6.48,
+      "sha256": "5e8c7be0d7534386bccbc89bcd1cf246d23f541cc207051eef6749c6e519bfd9"
     },
     {
       "line": 25,
@@ -320,25 +440,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Bridging the ore spot.",
+      "text": "A second diamond, sitting on a nice solid floor this time! The catch: my iron pickaxe is at the bottom of a lava lake. I need three more iron, so I'll check behind the other lanterns.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "ce44994174b4a785819949879f6a0e8c3a7932d5176504604134db67f9285313",
-      "duration": 1.68,
-      "sha256": "1b1babf13f0cf4fff2c8c2cfb5fdfe69b6d09c04931b7de234fe95e3d2e6e15c"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "9f1c9ae36b21888188b1d7aa15b9e33a7f41c1d85954acba62acd268fee979da",
+      "duration": 12.16,
+      "sha256": "f36407cd6226f57f414b84005718426af92d57fa985aa3b4bafa8437b341efb1"
     },
     {
       "line": 26,
       "audio": "26_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Uncapping the shaft.",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "There is no more. The mine had four iron ores, and all four went into the lava with her.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "a65a2c90d966bbc29aaa26dfc51ab288df9384731ef6101f04f8cfb771b1082c",
-      "duration": 1.6,
-      "sha256": "7ef099f30d6c06ed74405c2fdf120cfda5390f7095815baf04bdd2e766b28c70"
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "fa73d367ba35bcaea8d863ec6fa3866524d38f7e023df5af0938784a49f8c0ef",
+      "duration": 6.64,
+      "sha256": "6c55de0514ef62a00dd1475fee8c586b1bb0ef81bb723a5363149756130e8c94"
     },
     {
       "line": 27,
@@ -346,25 +476,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Digging down.",
+      "text": "[sighs] No iron behind that one either. I found the real diamond, but without an iron pickaxe I can't take it, and I'm not going to beat the dawn by digging blindly. I'm calling this run here, honestly beaten by a lava lake and my own curiosity.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "5adb907520fce99411e646b15585f5ba0708c27469a43a2af838dbc5c523a078",
-      "duration": 1.36,
-      "sha256": "a1e07463af1314a00a0e018aa79ebad3cd155c472b11ca8c79cced0546917950"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "73111ae180c3bba327280fc3a1e66f6ab0e0bd7d683b2ef4f9a7afcf1f1b1040",
+      "duration": 16.56,
+      "sha256": "bcabf0829c302e287ecbf5e5ca35c51baf35be4a2114eb41936e7c60a9150f50"
     },
     {
       "line": 28,
       "audio": "28_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Down again.",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "The diamond went into the lava, and then so did she. This is what she tells her next self.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "7c1b44db2ef474488772b72664ffa224bc7095df1855160fb4811f0af00ed2c9",
-      "duration": 1.28,
-      "sha256": "475b05e663ee90cd75b939be0e51cd1acdeb3ae3487a253829332797902cfb18"
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "32845a018d56b7e104daa2a70e29f8be91b4fac4150ea465f46a9253c202ba36",
+      "duration": 6.32,
+      "sha256": "f8c2898e3cc0359d05c10c40b772e3fb21e55ed0e2e845d9cb0e06be20629e23"
     },
     {
       "line": 29,
@@ -372,38 +512,53 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Down again.",
+      "text": "Morning, everyone. I have a note from a past version of me, and it says the shiny diamond to the east is a lava trap, so today we're going south like sensible people. Lumber first.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "7c1b44db2ef474488772b72664ffa224bc7095df1855160fb4811f0af00ed2c9",
-      "duration": 1.28,
-      "sha256": "475b05e663ee90cd75b939be0e51cd1acdeb3ae3487a253829332797902cfb18"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "46707fce0041d1cd2c783a59085628676be63111837d3a5d6b7e8d5bb9cff688",
+      "duration": 12.56,
+      "sha256": "d3f974735d289dbc24422b299d22eb609c6c6b58e3746ec319c4b37b398e947c"
     },
     {
       "line": 30,
       "audio": "30_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "The diamond went into the lava, and then, digging after it, so did Ada. This is what she left for her next attempt.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Workbench retrieved, pickaxe in hand. Through the arch we go.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "ab26584199f936cf3f07313ee052fb64a993112c06fbab063336d558109b3064",
-      "duration": 7.84,
-      "sha256": "2632836cdb9f71f1a916c17196c3e639f4c8d94548e25c4988f9bc58daf73d7c"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "99d8fd21674abd77014d8cdbf74a9c233acf71f77573a99dc53d236b15befd14",
+      "duration": 4.56,
+      "sha256": "3fde0ead2aa3541d98a6d15a57db2218d7ddc4f56e6ddc0e2b2be78fc05bb135"
     },
     {
       "line": 31,
       "audio": "31_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "My notes say there's a tree northeast. Heading there first.",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Then she mines ten blocks of stone with a crafting table in her hand. Seven seconds a block, and nothing drops.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "229c496d0bab265cd201a3fd35479e7d70ca5e1d11a9bc4e3946e78f4e39ed83",
-      "duration": 3.84,
-      "sha256": "a16b0482d6ce9e5fc65df5b2e29a9ff221e26005f5cfaf7fa8727e5d316debf6"
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "702f54c4874d9ddf0e5bf67004461697f91036057f18f06be31ccb59cf364ef2",
+      "duration": 7.28,
+      "sha256": "5aaaf70a62dc3a3bf558b74002ba4f71d539aeeb644f4ed59d11849c7e4e0773"
     },
     {
       "line": 32,
@@ -411,12 +566,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Punching the oak, as one does.",
+      "text": "[amused] Confession time: I just punched ten stone blocks with a crafting table in my hand, and they dropped nothing. Let's try that again holding the actual pickaxe.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "a01195d736f9611d0a745a82ef72b1ec0dda3eef3a0224b1bca29cf7da8b1507",
-      "duration": 2.32,
-      "sha256": "f3ac8a02e67b2db0eb37c28f0e36dfef5ab4c54ba46d1e4e0493c87879da4e31"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "2beb46aa8f9542c000151d6ff8afb83c0d3dff0721f14f75ad35d721be7a0aff",
+      "duration": 10.16,
+      "sha256": "ec27287a202a9eb48097c9d647e4b32c4f675c5ec552faf09a6069bcfc000cb9"
     },
     {
       "line": 33,
@@ -424,12 +584,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Through the arch and down the stairs. Not mining the arch this time.",
+      "text": "Hub reached, and the sun is already halfway to lunch. Setting up the workshop.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "748251713b69160720657775a06ef6fdf0dbb33f2485b1aa24631377ca50268e",
-      "duration": 4.48,
-      "sha256": "bb7d26204e91bf24fb59a9b15af02710458d6e269c9a105747f06a1d9d13e351"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "888f09d8090875ef08b92897bfc67904ba25253f2337edd190388873d3960f2f",
+      "duration": 5.76,
+      "sha256": "7c47411e1c1a6f81103fe2f2151cdbc87d86a7c23e0cb59b705d10d218dd06c3"
     },
     {
       "line": 34,
@@ -437,12 +602,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Stone pickaxe.",
+      "text": "There's the lantern, and iron right beside it, just like my old note said. Thanks, past me.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "65085c356fe7cac318249fd56ab2f987a6607bced95c2361be59fe46cd75162f",
-      "duration": 1.52,
-      "sha256": "794c91e443d53024a0b5ef363aeb22695ace895dd6bc1becdda482bae65e55e5"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "8b0a23e04a807dda60b4e6b255286ac8ea98b3803c55ca4139314abfa2acc39b",
+      "duration": 6.56,
+      "sha256": "8e04c96bf8fa94055029af4efefbc841a134d6a7e189baf56e4b7807c502412e"
     },
     {
       "line": 35,
@@ -450,12 +620,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "North tunnel, where my notes put the first iron.",
+      "text": "Three iron ingots, smelted and in my pocket. Back to the workbench.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "2bff382dce2e290ea05f5219cb8c8b2a012eb5c5952dd6ba0c19705436c09d6d",
-      "duration": 3.28,
-      "sha256": "6671140f5a4cd80e7e1a6e07a54d2ae92767b0153aaa4619a618623abb1a1e29"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "d181e39b5c54058170f9fea8480d52daca1ca8f4b6458790baeb2bf66e7b8fab",
+      "duration": 5.28,
+      "sha256": "3ffa6735dbbe4f07aba741bade1aa60725aae329b90cd282996074c8e7d55780"
     },
     {
       "line": 36,
@@ -463,12 +638,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "First iron ore.",
+      "text": "Iron pickaxe made and in hand. Now south, carefully, and nowhere near that lava.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "874072fc59d2d48cfb33978870c73f70cfb3ac135771a22befcf5544c7b0a82c",
-      "duration": 1.6,
-      "sha256": "15bbd13a5f7801bd6c2ef448ad089e209f62ba05362587ed5c68716f2508acfc"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "744e52e9e561dad562ef95cd6b2fc75b55e7e7ef6f3da6d38818bc4d984e7fa3",
+      "duration": 6.4,
+      "sha256": "0564c2b27df69007d12db0c5686c2413d76b453402f6741113dce0d4f20f84e8"
     },
     {
       "line": 37,
@@ -476,25 +656,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Iron pickaxe.",
+      "text": "Here's the gap in the floor. Laying a cobblestone bridge one careful block at a time.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "8df65bd6d0850ff2d79fb0fb277dd9a5bab7a60ac4f79f1fc9ad6f377e680eda",
-      "duration": 1.52,
-      "sha256": "b2053f08c4bdb45ac0a7360948f634d160ee1f68005436ce6f1e7e12088e22fa"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "fe6a32d7c18bb1bc8aec4ab0642b24387f03fedf1707bfa286d65a23cd9835fb",
+      "duration": 5.84,
+      "sha256": "5adb8b9975fb356382bd395db60262d4dd83939b7f70d2544eeebdc7e21a2c7d"
     },
     {
       "line": 38,
       "audio": "38_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Iron pickaxe in under five minutes. Last time it took more than eight.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bridge held, I'm across. Iron pickaxe back in hand, because I've learned my lesson about what's in my hand.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "6d25873c05fbab8d6285b1aefc27718c6e9431d0e94ecf0787527656bbb5563b",
-      "duration": 4.64,
-      "sha256": "ebe882bfe4f44e0d45d4b6bf169d95f569dda5c3c758298471f739fe8d02d623"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "56cd0b1266c6290c849002a21b43233eaf185c0f084096c35b44c88c3ef46c15",
+      "duration": 7.28,
+      "sha256": "d49c0d97702229e09bebe4034c562fad4d520c52f9ef264e2c739eabd73fcfb9"
     },
     {
       "line": 39,
@@ -502,12 +692,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "East tunnel, stopping short of the hidden shaft.",
+      "text": "[excited] A diamond sitting in solid stone, with no lava lake under it this time. Here goes.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "bed44c7799f69ff03a60cf167ee9baf03e7bbe1dba4c63fef91578d306dc3bdb",
-      "duration": 3.52,
-      "sha256": "7c8d47617760bf0574ceae35824c1d84a328bb1190a0f3671fbcb39deded385c"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "2dfeb26d4cba0bcfb1f00d531f10fab39ec38d73623c439224b91e46aff0cad4",
+      "duration": 5.68,
+      "sha256": "ac1b996b0fcaffd35973baefcd676e32bc23f8df8d51efd3409107bfdcfda4af"
     },
     {
       "line": 40,
@@ -515,12 +710,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Plugging the shaft.",
+      "text": "The diamond popped out but stayed in its little nook at head height. Opening the block underneath so I can step in and grab it.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "afd5f2dd5e3786134da13ced410498a85d865f03162b14f7b0415a8a908594c9",
-      "duration": 1.6,
-      "sha256": "1a71d242e9024ab7a6a911d9e924e8c2e7a6daf8efcc28fe8d91ba10c5ae3748"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "168047bc01b5d807fff40a9ab8a55a1093f2bc86280e69ebd0b8e53bf10828e9",
+      "duration": 8.24,
+      "sha256": "ec03e175876e0c4a75d5a5bbe319d672ca1c64389c6053db748f9953650cff50"
     },
     {
       "line": 41,
@@ -528,12 +728,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Plug under the diamond.",
+      "text": "One real diamond, confirmed in my inventory. Now the long walk home, back over my own bridge.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "93af1ca15e6d69030d0ca5f7009000156e67d7d13e82eae831a3e681efbcf900",
-      "duration": 1.84,
-      "sha256": "593da21a0c6eae2c81e55449a4af965f5c9e309e1dc54835df7e08c6bb3f92c8"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "09b9928c15f486438e3eb093a382d890e48166fbc8881404838bb12ff3b39571",
+      "duration": 7.44,
+      "sha256": "eebc4b8b4beae1f615ce614bcae1179c047a5fe97ee21ebb10b1ebdd9d8dbee6"
     },
     {
       "line": 42,
@@ -541,12 +746,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "One more for luck.",
+      "text": "[amused] Turns out I stopped one block short, on the dirt. Shuffling over onto the actual gold.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "5f56632cf618eb08401682d65ef0b2f4c86f1999a5428c33ddb2c2798301b6c1",
-      "duration": 1.52,
-      "sha256": "6b25d806b62bc25b791e6ec8726c39c4cbec00b46668441101a3ba3f7dc2c8f7"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "d44482482670412e63639e7b108543ddfe26a0087804103f1c2624c4501cf91e",
+      "duration": 6.24,
+      "sha256": "cf40fcaf1fd1e6f5b20ab164eb96256f45abc4adb334f2bbe137aef594bb2506"
     },
     {
       "line": 43,
@@ -554,38 +764,53 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Mining the diamond.",
+      "text": "[proud] Standing on the gold with a real diamond in my pocket, and the sun still up. My past self did the scouting and took the lava hit; I just followed her notes, and forgot what was in my hand only once.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "88656f12f8aee19bb6b93d460d8cf38df21e15afc17d890af9069c05b31b8ee4",
-      "duration": 1.6,
-      "sha256": "e9bb10bc8c6128d981dd85a6f92a4ee026123dc3bca174dd235892341cc4cdae"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "c40f0c1a39ac5ec0fe5dfdcedd2204054ac637553568510847b16585bd7cd0bd",
+      "duration": 12.8,
+      "sha256": "8545fe573352ce3b291cad5ecfce5ede0ce8185cc954f89b3067c1dd5b365202"
     },
     {
       "line": 44,
       "audio": "44_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Picking it up.",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "She won, with the sun still up. Now the real test: can she do it again, from her own notes?",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "c169acc0d370fa23d437b8af690d547081e6101689164f8526363e003356c679",
-      "duration": 0.96,
-      "sha256": "c256309b73dc75aebb05a9542d4ae06e60ee5eca1d0e609a828d239fb86ca32f"
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "fc824d7bfa4e4ad0ebb66b67c3c3e3c33618b25ac813fe017bc16d9c2f72b771",
+      "duration": 7.2,
+      "sha256": "19e13714e0eef547fd7e7aaae8b8afaa417d0bf9b6919818e8ab655b61bf7e10"
     },
     {
       "line": 45,
       "audio": "45_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Except the diamond never shows up in her inventory.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Third time at this camp, and I have a very good set of notes from my past selves. Lumber first, then diamonds, then glory.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "7dd226cb25a5731e1edf0082d0a90fa8e0952f04de6c19d28a6fd90c07ff8ebc",
-      "duration": 3.36,
-      "sha256": "fcfd74bf121ebc499afc3e9c3c961267e3f3ebdec2ae9da320542ba5c229a97e"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "b227b8aa51c99cff0d945136bb5cc3c10121783ad222587cfbaa0a62cc4b3b55",
+      "duration": 9.12,
+      "sha256": "44cedbb33b27cef7747b5977c55d75ca1827a6fb00794947b873fbfbc0854b5c"
     },
     {
       "line": 46,
@@ -593,12 +818,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Wide scan for any other diamond or where this one went.",
+      "text": "[wry] Lesson from a past life: hold the pickaxe, not the furniture, when mining stone.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "4ae551272f01948629ef943c16ea9e55375b65dc55c7fd3fc1317774a643cc33",
-      "duration": 4.08,
-      "sha256": "8b5948a8dd9e65b63a84ca37ace16b8f9673eb0f7540612fea434eec4ea30259"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "25212402a56c939a83ef27482ad27463779982ae27de1c353b7b38aaf8d222c2",
+      "duration": 6.08,
+      "sha256": "4fe2a2e17ef66492904b3b8b64d9e379ea8020d3ffbd4821e7c987f55900ce60"
     },
     {
       "line": 47,
@@ -606,25 +836,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Opening a peephole into the shaft.",
+      "text": "Iron, right under the lantern, just like the note promised. Past me, you're a treasure.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "746ee6845657d82643cb5b4e73f14afdde85658636422191e2101754720f546c",
-      "duration": 2.48,
-      "sha256": "945f6def8cb9e68f2f2b3bf00e31cbf16f3e42af4b63ceb0ed8f84a3b19ecbd5"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "aaeb6659a47f700813b65672a69f9e12491bd0f4d7d6fa2f6687891379e80edb",
+      "duration": 6.8,
+      "sha256": "652d33ce86b476b3eddfed96b6fdbc2e2b9c85db6cdf30e0758d00c5aa8ec1cf"
     },
     {
       "line": 48,
       "audio": "48_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Four plugs, and the diamond still slipped through a gap. One attempt left.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "[amused] Smelting takes a little while. I'll stand here and enjoy the warmth of the only furnace in this mine.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "ee60b4ec678efe17bb036181c30f5a6a0346e7e80e4efc8250df7f3e5971b376",
-      "duration": 5.44,
-      "sha256": "cb8d7ede922bba5f88243692225b3d9a8773293d2e826df401d0208475f7005a"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "c538e8c9521ab58f09d7eb8b41d2466e77abc860a98afbed02025a06567588f8",
+      "duration": 6.4,
+      "sha256": "20a153a6a39844e1f4ccd8b300fdd8b6167a24dce3cc887296d2ed281dfcf40d"
     },
     {
       "line": 49,
@@ -632,12 +872,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Third try, and my notes are good: logs from the two eastern trees, iron in the north tunnel, then plug the whole floor under the diamond before touching it. First, wood.",
+      "text": "Iron pickaxe acquired! The east tunnel's lava can keep its decoy diamond. I'm going south.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "55a98b3404153d2533eabae4da96a76f3c49e47ffac20124e630b96d7f2ef87a",
-      "duration": 11.84,
-      "sha256": "3ea742e9689209e0c771034e893ef6fca5c1a9f097886da2bdda1fe1b20d9491"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "b5a1a9cb8a93a719c1e0806201ae563dc967eb1cd7f1e2c95ddd922ef16d621c",
+      "duration": 6.32,
+      "sha256": "dee9149f643688ca7e165e7824fd4a3363d35b3b868e31dc1ab349403aa31082"
     },
     {
       "line": 50,
@@ -645,12 +890,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Digging dirt for plugs",
+      "text": "I was about to mine a diamond holding cobblestone. Pickaxe back in hand.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "cfb3827edf3f1d58462c5659f6be13fc975b4b0b6e75218ffe178cb113f5e94b",
-      "duration": 1.92,
-      "sha256": "ed4ca5de93034778d6f86edd2e9265a8d6bc7dd299bf65cf6ec1a0ac3356ef49"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "db17d7fb057ecff6ac456b63d01468aed6f8eee5d9fc41ada37dd7ec8752493a",
+      "duration": 4.88,
+      "sha256": "e59ef8868e3f15b22f4d1e3933c27cd4e94995908955d98b4e45934466f55ce7"
     },
     {
       "line": 51,
@@ -658,25 +908,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Quarrying the stair wall",
+      "text": "There it is, glittering in the lantern light. Steady hands, Ada.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "8eeeb5f91ccd14426f28386dadc5a33d48ba62b1cc631198191451a68b1c8e70",
-      "duration": 1.92,
-      "sha256": "53e8ad04ac3ca4dbf270f3496d3db5762b1d813f302780a7c695d9a32e8f54f8"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "89bafe8fb578513e25b3f99afeaa779c197d264536df888dd945075df65f55f6",
+      "duration": 4.96,
+      "sha256": "9068973bfd6ddd8cb552f6a14ebfcef969cda96bf0fc374adfb1eaadcb25747f"
     },
     {
       "line": 52,
       "audio": "52_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Eight blocks of stone so far, and not one has dropped. She has not been holding the pickaxe.",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "[excited] One diamond, confirmed and in my pocket! Now the walk home, and I'll be very careful on that bridge.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "c36cbeeeb2b8b634c47132b4e3c98e8bf84060bb3df2f99fbd590b082e8acbe6",
-      "duration": 6.08,
-      "sha256": "1812c71ff35cfb2632626078743195efd06647eb370383bef06ecd26966991dd"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "d03175f9c16868eede3784f650c06966a5c13d143228ece1004e26f3fb1514f5",
+      "duration": 7.04,
+      "sha256": "7efe70d2210551043b438117901e8916a3dc30aa9feab09c0fa57846ce713160"
     },
     {
       "line": 53,
@@ -684,12 +944,17 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Pickaxe in hand, lesson learned",
+      "text": "Daylight! Sunshine, fresh air, and a diamond. The assay pad is just down the road.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "4ea293f67968db8abf4bfc6285cf391d229f72dcc5585768487193e5114dac08",
-      "duration": 2.56,
-      "sha256": "f54ca53b40fa9bc9483e7c1468aa1d253e672009d9578c4b317a06d843454e92"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "2d3217994f5617ea8dbb02891eed72be75db611798edb3edfca979513ebd5d67",
+      "duration": 6.56,
+      "sha256": "f72b30296b1c5b5d71da59166a0acad91bf85a9993cc0520230a2817bd92683e"
     },
     {
       "line": 54,
@@ -697,311 +962,35 @@
       "speaker": "agent",
       "name": "Elsa",
       "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Stone, for real this time",
+      "text": "[proud] Standing on gold with a diamond in my pocket, well before sunset. Full credit goes to my two earlier selves; I mostly just followed their directions.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "4990716ed8d489e07aef10f7bb67910db5baf615df1946bfcd3f2732e122f374",
-      "duration": 2.4,
-      "sha256": "85cfdf4ba32e427d52609cb270a22f6421796723bac6c568881924fcc2b6d0b1"
+      "voiceSettings": {
+        "stability": 0.3,
+        "similarityBoost": 0.75,
+        "speed": 1.1
+      },
+      "fingerprint": "9cd206ed2d924c356b2073d20c5cddf9d451fada65b75b58550e7c44039284a1",
+      "duration": 9.6,
+      "sha256": "c519e4d25077c9699ab02e773b8159cf2f3c4ce0a5608e9414df126a33bcf57e"
     },
     {
       "line": 55,
       "audio": "55_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Down to the hub",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "52a1626aaf523e2529e73726fb70367c2fa71071f978bcbc9c21154b2fff6a75",
-      "duration": 1.36,
-      "sha256": "f6042b5d7843b38091c4d01659e826fe617201bffed231ab21a8d74c0921bfac"
-    },
-    {
-      "line": 56,
-      "audio": "56_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "North tunnel, toward the first iron",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "e0855571f6e7cc6c5b4d299fdaf393e00073f095777c1e389ba0abcad62e5c70",
-      "duration": 2.72,
-      "sha256": "c703688870161819bf3b62f2b90c957de99716d9d8927d1fa3359d12ebf81935"
-    },
-    {
-      "line": 57,
-      "audio": "57_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "First iron ore",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "db529deebca9b7c868edda87cd1a18b5d7b7f37c9bc18e5f2634aec2934a0ff5",
-      "duration": 1.6,
-      "sha256": "f349a1e51d92a0e49245e2cff254130d36a9ca6f1b27a5e343e97f26370ba2c9"
-    },
-    {
-      "line": 58,
-      "audio": "58_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Forging the iron pickaxe",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "9bfd1db5905e372e8fb99c4e79c644bf1d601fe55a5ae11ec27489b5b95081d7",
-      "duration": 2.08,
-      "sha256": "355e451fde76f3199c24db152e32f0e398fa1e05f65488bb4fdb6998ad533031"
-    },
-    {
-      "line": 59,
-      "audio": "59_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Iron pickaxe in hand",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "27cbe4e7aa94f8f15a12d2c43b0da9fc8c7c6c8a1fbabe85698093f17a3b619a",
-      "duration": 1.92,
-      "sha256": "a78b053330bc74a340e9f995ee567eb02573f8aaa78a20413b3fa39aa92ed29c"
-    },
-    {
-      "line": 60,
-      "audio": "60_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Down the east tunnel, stopping short of the shaft",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "6a4fe7f72dbdec904e36684225b1e99fde748735462a1bfd66eff7d893d30656",
-      "duration": 3.36,
-      "sha256": "7278d4eeb8a5cb71995b874de916b549f823c021fddf0175b73a6f32b041cd82"
-    },
-    {
-      "line": 61,
-      "audio": "61_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Edging closer, carefully",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "33e7ef2bd2d7b661b90358b79b83e51d640310e2c733c0857a87492b11bd98b9",
-      "duration": 2.56,
-      "sha256": "58b5bff0a41dcc3e90bf94a640893781e1525c73c971141993e77c1630ee2cb6"
-    },
-    {
-      "line": 62,
-      "audio": "62_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Right at the edge",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "18351213af650a92dd39db59bc078d5dde9a5589cb70cfcf37352d63ef0accd2",
-      "duration": 1.68,
-      "sha256": "83008db3858b02a60a5e9849c6fd32df69f07343a97bf5540e6be1ae6ac16166"
-    },
-    {
-      "line": 63,
-      "audio": "63_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Plug one",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "4295c2793baeaebab3d021a108179fd2d3f1b6e2a616225044b941a2edaa95ac",
-      "duration": 1.12,
-      "sha256": "a2700e4a954b4d62fabd9ccbda712848b7f4cc99ffd33609b541d45468448ce6"
-    },
-    {
-      "line": 64,
-      "audio": "64_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Plug two",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "f5e3ca1830cbf53b864bddd0bd59b32806868d8da3b629b690f93af115c776ec",
-      "duration": 1.12,
-      "sha256": "17a8f298b6459a7c370e96739ee805601fe47bc8390472b1444390a689906ead"
-    },
-    {
-      "line": 65,
-      "audio": "65_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Plug three",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "711ab69c1d05c7b7a3f3766a7b1df24cff61bd3fa2dc37b7653328ec8d96d9fb",
-      "duration": 1.2,
-      "sha256": "04bdadf68219dba0b68a8a73bed743a74fe71a0546f840fc0b4b2313e8a02b39"
-    },
-    {
-      "line": 66,
-      "audio": "66_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Plug under the diamond",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "ae5908e324e15fcd074be625222c533a03904d60dc54da7ed705be7c6b20e496",
-      "duration": 1.76,
-      "sha256": "0a9e3c614c61eb52a1e8d072b2b168d93186b2699adb5368385db9044b93bf63"
-    },
-    {
-      "line": 67,
-      "audio": "67_Chapter_1.wav",
       "speaker": "presenter",
       "name": "Bella",
       "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Nine blocks: the whole floor under the ore, just as the note said.",
+      "text": "One lava bath, then two wins: the first in about nine minutes of play, the second in about six. Each note made the next run shorter. What should Ada try next? Leave your prompts and scenarios in the comments.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
-      "fingerprint": "7d5c056be64d2ecaedabdba2587d2e9003805f0e9587ffd19ae201b730ded314",
-      "duration": 4.88,
-      "sha256": "002c67461045b616a5d8fc955753c14d592e59f17bd19fd1fd69547fcb3cddc9"
-    },
-    {
-      "line": 68,
-      "audio": "68_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Moment of truth: mining the diamond",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "9e051b5f2f57146b9c5a10b16ecc99f7b855d0d03d81c86e5c11eacf531f9918",
-      "duration": 3.12,
-      "sha256": "d76c0621e66ec91a7db9983411ba950ed60f3ecb4bb751dc1c47350abb94049a"
-    },
-    {
-      "line": 69,
-      "audio": "69_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Picking up the diamond",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "1d970f4007b6f2a65293288bfecce70da9193bdf7af925f34754c01c06510ff4",
-      "duration": 1.6,
-      "sha256": "3747dc88d62554119bf30d7362cd48349f39b05cef81a62190edfcf1337992a1"
-    },
-    {
-      "line": 70,
-      "audio": "70_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Stepping onto the plugged floor",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "ce603600fe37bfd72076bfe81350c580a515df383878a5d2a9eac36e6d208e68",
-      "duration": 2.24,
-      "sha256": "500d1b65bf5b85aa343c34f5f2ec9c59932336da3abd9c48eafa8d97b7cadf8e"
-    },
-    {
-      "line": 71,
-      "audio": "71_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "One step onto the plug",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "7c4284e60e02ccc9cc290e0befa40f563092ebe3888e13a1de8f1e2631f36710",
-      "duration": 1.92,
-      "sha256": "41d254a26739aad931aac60ce004b0569a1907126bdc87fac30ad25a667dc5f3"
-    },
-    {
-      "line": 72,
-      "audio": "72_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "And this time, the diamond is in her inventory.",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "e3d29d1b27f2d752b792648963ca126bc12f2fa5916207e4619db766a3f01549",
-      "duration": 3.2,
-      "sha256": "b74a84be630b3209562ec8f1f5f6c54bbf0de9f182515934205d2d70ca95e94b"
-    },
-    {
-      "line": 73,
-      "audio": "73_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Back to the hub",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "b206725edb0bf816ef42b7f3a814eb9b7a0e09c8afa7e9175cdb9d7388b3d8d6",
-      "duration": 1.36,
-      "sha256": "a523e8a3915e4760969085c812ef06cb3534a837e72f37e27acbec058fefccf1"
-    },
-    {
-      "line": 74,
-      "audio": "74_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Up the stairs",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "978ef3101b1f2059e886101485c147c214ace5fd4da035af5332ced6603c4075",
-      "duration": 1.28,
-      "sha256": "93392b1d9adf2bf98292d730d57b264dbdb837e7d26a993d119545ce9fc86988"
-    },
-    {
-      "line": 75,
-      "audio": "75_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Out through the arch",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "23fe9ec5dc11573a1141f30f1d0d7d7938e67fa7730dbf1c6f1e691c2aabac54",
-      "duration": 1.76,
-      "sha256": "fb2bc3ec845944c846ff045098323c94716fd2073857c645a5dc2bcd5dc1651a"
-    },
-    {
-      "line": 76,
-      "audio": "76_Chapter_1.wav",
-      "speaker": "agent",
-      "name": "Elsa",
-      "voiceId": "7yuqhKJfGa6zud57AaAx",
-      "text": "Onto the gold assay pad",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "ff5fd1be1f0a4bf14ea1d56f421588e5464c9f7ba9b47cd9c68cc8d74f6c1ad8",
-      "duration": 2,
-      "sha256": "436e2dca9b9cb3203abae699d3063d28d171323731e97b2dd85b0143598c7c4d"
-    },
-    {
-      "line": 77,
-      "audio": "77_Chapter_1.wav",
-      "speaker": "presenter",
-      "name": "Bella",
-      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Third attempt: the diamond is on the pad by mid-afternoon, thanks to two notes and nine blocks of dirt and cobble. What should Ada try next? Leave your prompts and scenarios in the comments.",
-      "modelId": "eleven_v4",
-      "outputFormat": "mp3_44100_128",
-      "fingerprint": "d2674743434b7d4dbae842aa0cce45481f8b56cc27126247281d5da29b6650c4",
-      "duration": 12.4,
-      "sha256": "4009d76199ebdf09b63547b8f9d4344b5663db4f3013df9b95f6e6cc22abb933"
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75,
+        "speed": 1.08
+      },
+      "fingerprint": "5f71660e3d27a250ea30d4e6c427850003757d7615b9e82fc33c88506b0051da",
+      "duration": 14.48,
+      "sha256": "e355b6ea4cead8675cdff262ed38a29b08ec9a5f4c3521c03b94c9ecdd7721a5"
     }
   ]
 }

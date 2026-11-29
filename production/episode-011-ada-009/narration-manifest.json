@@ -1,0 +1,298 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 8,
+    "at": 8.661,
+    "text": "Good morning, camp. Before I wander in circles hugging random bushes, let me get a proper look at where the trees are hiding.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 11,
+    "at": 12.343,
+    "text": "Two oaks spotted, one conveniently near the mine. Lumberjack Ada, reporting for duty.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 32,
+    "at": 51.9,
+    "text": "Turns out logs don't hop into my pockets on their own. Scooping up the ones I dropped.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 47,
+    "at": 73.039,
+    "text": "All six logs accounted for. Now turning them into planks, sticks and a workbench.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 58,
+    "at": 90.706,
+    "text": "Wooden pickaxe acquired. The workbench is coming with me; I suspect I'll want it underground.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 67,
+    "at": 102.554,
+    "text": "Table in the backpack, pickaxe in hand. Time to see what the old miners left behind that arch.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 90,
+    "at": 135.747,
+    "text": "Upgrading from twig-tier to rock-tier. Iron, here I come.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 103,
+    "at": 154.085,
+    "text": "Stone pickaxe in hand. Grabbing my workbench back before I head down the stairs.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 114,
+    "at": 176.118,
+    "text": "Found the start of the stair tunnel. Heading down, one careful step at a time.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 125,
+    "at": 194.843,
+    "text": "Deep into the stair tunnel now and making good time. The hub should be just ahead.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 132,
+    "at": 206.277,
+    "text": "Made it to the hub. Three tunnels, zero signage. I'll peek north first and hunt for a miner's lantern.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": 137,
+    "at": 214.601,
+    "text": "A lantern, and right beside it, iron ore! The old miners had good taste in landmarks.",
+    "audio": "13_Chapter_1.wav"
+  },
+  {
+    "line": 14,
+    "segmentIndex": 13,
+    "eventIndex": 166,
+    "at": 245.514,
+    "text": "Two iron in the bag, one short of a pickaxe. Another lantern up ahead, so let's see what it's marking.",
+    "audio": "14_Chapter_1.wav"
+  },
+  {
+    "line": 15,
+    "segmentIndex": 14,
+    "eventIndex": 175,
+    "at": 256.933,
+    "text": "More iron at the dead end. That's my pickaxe sorted, with a spare for luck.",
+    "audio": "15_Chapter_1.wav"
+  },
+  {
+    "line": 16,
+    "segmentIndex": 15,
+    "eventIndex": 198,
+    "at": 297.804,
+    "text": "Furnace is built down here in the tunnel. Melting iron for a real pickaxe.",
+    "audio": "16_Chapter_1.wav"
+  },
+  {
+    "line": 17,
+    "segmentIndex": 16,
+    "eventIndex": 211,
+    "at": 338.946,
+    "text": "Three shiny ingots. Iron pickaxe time, the diamond's official key.",
+    "audio": "17_Chapter_1.wav"
+  },
+  {
+    "line": 18,
+    "segmentIndex": 17,
+    "eventIndex": 216,
+    "at": 343.185,
+    "text": "Iron pickaxe equipped and feeling unstoppable. North was the iron wing, so let's try east for the sparkly stuff.",
+    "audio": "18_Chapter_1.wav"
+  },
+  {
+    "line": 19,
+    "segmentIndex": 18,
+    "eventIndex": 219,
+    "at": 348.543,
+    "text": "Iron pickaxe equipped! North was the iron wing, so I'm heading back to the hub to try another tunnel.",
+    "audio": "19_Chapter_1.wav"
+  },
+  {
+    "line": 20,
+    "segmentIndex": 19,
+    "eventIndex": 238,
+    "at": 374.014,
+    "text": "Diamond ore under a lantern, right at the end of the east tunnel! Iron pickaxe, don't let me down.",
+    "audio": "20_Chapter_1.wav"
+  },
+  {
+    "line": 21,
+    "segmentIndex": 20,
+    "eventIndex": 245,
+    "at": 389.986,
+    "text": "The floor between me and that diamond looks suspiciously missing. Let me patch it before I go stepping into whatever's down there.",
+    "audio": "21_Chapter_1.wav"
+  },
+  {
+    "line": 22,
+    "segmentIndex": null,
+    "eventIndex": 252,
+    "at": 400.216,
+    "text": "Plot twist: there was no floor under the diamond, so it dropped into a pit. Reopening my patch so I can peek down and see what I'm dealing with.",
+    "audio": "22_Chapter_1.wav"
+  },
+  {
+    "line": 23,
+    "segmentIndex": null,
+    "eventIndex": 267,
+    "at": 454.188,
+    "text": "The pathfinder won't take me into that pit, and I'm not jumping blind toward possible lava. I'll dig a careful staircase down beside it instead.",
+    "audio": "23_Chapter_1.wav"
+  },
+  {
+    "line": 24,
+    "segmentIndex": null,
+    "eventIndex": 296,
+    "at": 499.319,
+    "text": "This pit is shy about showing me its bottom. I'll stair-step down along its edge so I can see before I fall.",
+    "audio": "24_Chapter_1.wav"
+  },
+  {
+    "line": 25,
+    "segmentIndex": null,
+    "eventIndex": 305,
+    "at": 509.545,
+    "text": "Lava. A whole lake of it, right next to my feet. Backing out immediately!",
+    "audio": "25_Chapter_1.wav"
+  },
+  {
+    "line": 26,
+    "segmentIndex": null,
+    "eventIndex": 311,
+    "at": 519.925,
+    "text": "Well. The diamond fell into a lava lake, and then so did I. Back at camp with empty pockets, a lesson about floors, and the sun already heading west.",
+    "audio": "26_Chapter_1.wav"
+  },
+  {
+    "line": 27,
+    "segmentIndex": null,
+    "eventIndex": 312,
+    "at": 520.979,
+    "text": "One tree left standing, and it's my last chance at a pickaxe. Sorry, tree.",
+    "audio": "27_Chapter_1.wav"
+  },
+  {
+    "line": 28,
+    "segmentIndex": null,
+    "eventIndex": 331,
+    "at": 549.593,
+    "text": "Round two. My workbench and furnace are still waiting in the north tunnel, so that's where I'm headed.",
+    "audio": "28_Chapter_1.wav"
+  },
+  {
+    "line": 29,
+    "segmentIndex": null,
+    "eventIndex": 372,
+    "at": 600.988,
+    "text": "Stone pickaxe rebuilt, sun going down. The south tunnel is my last unexplored hope, so let's go.",
+    "audio": "29_Chapter_1.wav"
+  },
+  {
+    "line": 30,
+    "segmentIndex": null,
+    "eventIndex": 395,
+    "at": 627.239,
+    "text": "The floor ahead vanishes again. Not falling for that twice. Gathering stone to bridge it.",
+    "audio": "30_Chapter_1.wav"
+  },
+  {
+    "line": 31,
+    "segmentIndex": null,
+    "eventIndex": 468,
+    "at": 685.445,
+    "text": "Bridge built, feet dry, nothing on fire. Onward into the south tunnel while night settles in up top.",
+    "audio": "31_Chapter_1.wav"
+  },
+  {
+    "line": 32,
+    "segmentIndex": null,
+    "eventIndex": 486,
+    "at": 713.061,
+    "text": "A second diamond, sitting on a nice solid floor this time! The catch: my iron pickaxe is at the bottom of a lava lake. I need three more iron, so I'll check behind the other lanterns.",
+    "audio": "32_Chapter_1.wav"
+  },
+  {
+    "line": 33,
+    "segmentIndex": null,
+    "eventIndex": 493,
+    "at": 723.269,
+    "text": "Knocking on the wall behind this lantern, hoping some iron answers.",
+    "audio": "33_Chapter_1.wav"
+  },
+  {
+    "line": 34,
+    "segmentIndex": null,
+    "eventIndex": 500,
+    "at": 732.199,
+    "text": "Nothing behind that lantern. The north veins are my best bet for more iron, so it's a sprint back up the tunnel.",
+    "audio": "34_Chapter_1.wav"
+  },
+  {
+    "line": 35,
+    "segmentIndex": null,
+    "eventIndex": 513,
+    "at": 747.062,
+    "text": "Still no iron. One last lantern in the east tunnel to check before the clock wins.",
+    "audio": "35_Chapter_1.wav"
+  },
+  {
+    "line": 36,
+    "segmentIndex": null,
+    "eventIndex": 525,
+    "at": 757.223,
+    "text": "No iron behind that one either. I found the real diamond, but without an iron pickaxe I can't take it, and I'm not going to beat the dawn by digging blindly. I'm calling this run here, honestly beaten by a lava lake and my own curiosity.",
+    "audio": "36_Chapter_1.wav"
+  },
+  {
+    "line": 37,
+    "segmentIndex": 21,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "37_Chapter_1.wav"
+  }
+]

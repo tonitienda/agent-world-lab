@@ -1,0 +1,298 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 8,
+    "at": 7.212,
+    "text": "Good morning, camp. Before I wander off chasing trees, let me get the lay of the land properly.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 11,
+    "at": 11.073,
+    "text": "Three little oak trees and one big ambition. Lumberjack hours begin now.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 33,
+    "at": 47.305,
+    "text": "Six logs chopped and zero in my pockets. Apparently I'm a lumberjack who doesn't believe in picking things up. Collecting now.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 54,
+    "at": 64.661,
+    "text": "Table's down, now the humble wooden pickaxe. Every diamond story starts with something embarrassing.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 67,
+    "at": 79.568,
+    "text": "Through the arch and into the dark. Grabbing stone from the walls as I go.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 74,
+    "at": 86.999,
+    "text": "Mining stone for my upgrade. Wood was a phase.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 129,
+    "at": 135.021,
+    "text": "Stone pickaxe in hand, furnace in my pocket. Now the long staircase down, where the real money sleeps.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 150,
+    "at": 160.296,
+    "text": "Halfway down the staircase and my knees are filing a complaint. The hub should be just ahead.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 157,
+    "at": 170.467,
+    "text": "I'm at the hub. Three tunnels, no signposts. I'll peek north first and look for lanterns.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 162,
+    "at": 177.479,
+    "text": "A lantern on the north wall! Either the miners found something, or they just hated the dark. Following it.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 167,
+    "at": 182.296,
+    "text": "Still plain stone up north. Pressing on a bit further before I call it.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": 174,
+    "at": 187.537,
+    "text": "Iron ore at the end of the north tunnel. The lantern didn't lie, bless those old miners.",
+    "audio": "13_Chapter_1.wav"
+  },
+  {
+    "line": 14,
+    "segmentIndex": 13,
+    "eventIndex": 194,
+    "at": 208.692,
+    "text": "Two raw iron in the bag, and a pickaxe wants three. Classic. I'll chip into the end wall and see if the vein keeps going.",
+    "audio": "14_Chapter_1.wav"
+  },
+  {
+    "line": 15,
+    "segmentIndex": 14,
+    "eventIndex": 205,
+    "at": 216.827,
+    "text": "The north wall is just stubborn stone. Back to the hub to try another tunnel for that third iron.",
+    "audio": "15_Chapter_1.wav"
+  },
+  {
+    "line": 16,
+    "segmentIndex": 15,
+    "eventIndex": 212,
+    "at": 229.181,
+    "text": "East tunnel has its own lantern. Let's see what it's bragging about.",
+    "audio": "16_Chapter_1.wav"
+  },
+  {
+    "line": 17,
+    "segmentIndex": 16,
+    "eventIndex": 226,
+    "at": 240.469,
+    "text": "Diamond ore, right there under a lantern, glittering at me like it knows I can't touch it yet. One more iron and you're mine, sparkly.",
+    "audio": "17_Chapter_1.wav"
+  },
+  {
+    "line": 18,
+    "segmentIndex": 17,
+    "eventIndex": 233,
+    "at": 251.957,
+    "text": "Checking the south tunnel for my missing third iron. Fingers crossed, toes too.",
+    "audio": "18_Chapter_1.wav"
+  },
+  {
+    "line": 19,
+    "segmentIndex": 18,
+    "eventIndex": 242,
+    "at": 259.263,
+    "text": "The floor ahead looks suspiciously missing. I'm patching it before I trust it with my ankles.",
+    "audio": "19_Chapter_1.wav"
+  },
+  {
+    "line": 20,
+    "segmentIndex": 19,
+    "eventIndex": 297,
+    "at": 299.336,
+    "text": "Pit crossed with a wobbly cobble bridge and my dignity intact. Onward south.",
+    "audio": "20_Chapter_1.wav"
+  },
+  {
+    "line": 21,
+    "segmentIndex": 20,
+    "eventIndex": 307,
+    "at": 311.618,
+    "text": "A second diamond! Lovely, and also useless until I find one more lump of iron. I'm rich in sparkle and poor in pickaxe.",
+    "audio": "21_Chapter_1.wav"
+  },
+  {
+    "line": 22,
+    "segmentIndex": null,
+    "eventIndex": 320,
+    "at": 324.846,
+    "text": "No iron down here. That pit I bridged has been nagging me, so I'm going to peer into it.",
+    "audio": "22_Chapter_1.wav"
+  },
+  {
+    "line": 23,
+    "segmentIndex": null,
+    "eventIndex": 330,
+    "at": 347.808,
+    "text": "The pit isn't telling me anything, so new theory: every lantern marks something, even the ones by bare walls. I'm going to poke behind them for that last iron.",
+    "audio": "23_Chapter_1.wav"
+  },
+  {
+    "line": 24,
+    "segmentIndex": null,
+    "eventIndex": 345,
+    "at": 364.847,
+    "text": "Digging a little peephole down beside the pit. Careful and slow; I'd like to meet the bottom with my eyes, not my face.",
+    "audio": "24_Chapter_1.wav"
+  },
+  {
+    "line": 25,
+    "segmentIndex": null,
+    "eventIndex": 361,
+    "at": 380.88,
+    "text": "The pit is lined with cobblestone, so somebody built this on purpose. Either it hides treasure or it's a very elaborate prank. Going a little deeper to find out.",
+    "audio": "25_Chapter_1.wav"
+  },
+  {
+    "line": 26,
+    "segmentIndex": null,
+    "eventIndex": 393,
+    "at": 405.08,
+    "text": "The pit is empty. Just a big cobblestone box built by someone with a lot of free time. Climbing out to check behind the north lantern.",
+    "audio": "26_Chapter_1.wav"
+  },
+  {
+    "line": 27,
+    "segmentIndex": null,
+    "eventIndex": 398,
+    "at": 425.098,
+    "text": "Building myself a cobblestone staircase out of the trap. Very dignified, very architectural.",
+    "audio": "27_Chapter_1.wav"
+  },
+  {
+    "line": 28,
+    "segmentIndex": null,
+    "eventIndex": 429,
+    "at": 452.963,
+    "text": "Free at last. Now to tap on the walls behind the east and north lanterns like a nosy neighbour.",
+    "audio": "28_Chapter_1.wav"
+  },
+  {
+    "line": 29,
+    "segmentIndex": null,
+    "eventIndex": 439,
+    "at": 483.761,
+    "text": "The lantern walls are just walls. New plan, honest and a little reckless: dig straight down from the hub, where iron is far more common, watching for lava every few blocks.",
+    "audio": "29_Chapter_1.wav"
+  },
+  {
+    "line": 30,
+    "segmentIndex": null,
+    "eventIndex": 517,
+    "at": 541.558,
+    "text": "Dripstone! I've broken into a natural cave. Caves mean exposed walls, and exposed walls mean I might finally spot some iron. Also pointy rocks, so, gently.",
+    "audio": "30_Chapter_1.wav"
+  },
+  {
+    "line": 31,
+    "segmentIndex": null,
+    "eventIndex": 557,
+    "at": 585.532,
+    "text": "The sun is setting up top, and down here the cave is mostly dirt, dripstone and a suspicious amount of water. I'll carve my own tunnel and inspect every wall for iron.",
+    "audio": "31_Chapter_1.wav"
+  },
+  {
+    "line": 32,
+    "segmentIndex": null,
+    "eventIndex": 651,
+    "at": 634.76,
+    "text": "Copper keeps waving at me, but copper doesn't make pickaxes. I'm heading deeper, down where iron likes to gather.",
+    "audio": "32_Chapter_1.wav"
+  },
+  {
+    "line": 33,
+    "segmentIndex": null,
+    "eventIndex": 713,
+    "at": 673.851,
+    "text": "Deep enough. This is prime iron country, so now I branch sideways and pray to the ore gods. I'm accepting donations of exactly one iron.",
+    "audio": "33_Chapter_1.wav"
+  },
+  {
+    "line": 34,
+    "segmentIndex": null,
+    "eventIndex": 728,
+    "at": 682.54,
+    "text": "Whoops, the floor gave way into another cave. Bats everywhere, so there's room to roam. Let's go look at some walls.",
+    "audio": "34_Chapter_1.wav"
+  },
+  {
+    "line": 35,
+    "segmentIndex": null,
+    "eventIndex": 762,
+    "at": 741.252,
+    "text": "Bad news, chat: I can't pillar back up these shafts, so getting home means carving stairs. I'll give this cave a short final sweep for iron, then start climbing.",
+    "audio": "35_Chapter_1.wav"
+  },
+  {
+    "line": 36,
+    "segmentIndex": null,
+    "eventIndex": 772,
+    "at": 758.492,
+    "text": "Copper, copper, and more copper, the cave's idea of a joke. I've found two diamonds but I'm one iron short of a pickaxe and a long way from home in the dark. I'm calling it here, and I'm leaving my future self a good map.",
+    "audio": "36_Chapter_1.wav"
+  },
+  {
+    "line": 37,
+    "segmentIndex": 21,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "37_Chapter_1.wav"
+  }
+]

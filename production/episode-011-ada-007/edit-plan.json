@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "title": "The Agent Terrarium",
+  "fps": 60,
+  "resolution": {
+    "width": 3840,
+    "height": 2160
+  },
+  "cameras": [
+    {
+      "id": "agent-pov",
+      "file": "agent-pov.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "observer",
+      "file": "observer.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "follow",
+      "file": "follow.mp4",
+      "offsetSeconds": 0
+    }
+  ],
+  "segments": [
+    {
+      "kind": "intro",
+      "duration": 7,
+      "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy."
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 4.9,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 13.9,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 55.627,
+        "duration": 9,
+        "label": "craft"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 69.417,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 87.514,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 118.992,
+        "duration": 9,
+        "label": "equip"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 181.557,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 297.581,
+        "duration": 9,
+        "label": "survey"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 355.608,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 613.86,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 5.1506669999999986,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 786.516,
+        "duration": 5.1506669999999986,
+        "label": "Agent commentary"
+      }
+    },
+    {
+      "kind": "outro",
+      "duration": 6,
+      "text": "What prompt or scenario should we try next? Leave a comment."
+    }
+  ]
+}

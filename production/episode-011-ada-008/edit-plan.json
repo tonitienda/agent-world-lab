@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "title": "The Agent Terrarium",
+  "fps": 60,
+  "resolution": {
+    "width": 3840,
+    "height": 2160
+  },
+  "cameras": [
+    {
+      "id": "agent-pov",
+      "file": "agent-pov.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "observer",
+      "file": "observer.mp4",
+      "offsetSeconds": 0
+    },
+    {
+      "id": "follow",
+      "file": "follow.mp4",
+      "offsetSeconds": 0
+    }
+  ],
+  "segments": [
+    {
+      "kind": "intro",
+      "duration": 7,
+      "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy."
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 20.82,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 42.253,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 65.938,
+        "duration": 9,
+        "label": "craft"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 85.83,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 112.801,
+        "duration": 9,
+        "label": "craft"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 121.801,
+        "duration": 9,
+        "label": "craft"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 130.801,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 326.656,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 343.477,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 352.477,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 400.144,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 411.002,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 423.94,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 459.98,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 490.466,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 529.335,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 561.406,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 575.302,
+        "duration": 9,
+        "label": "survey"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "follow"
+        ],
+        "start": 584.302,
+        "duration": 9,
+        "label": "move_to"
+      }
+    },
+    {
+      "kind": "shot",
+      "duration": 9,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "agent-pov"
+        ],
+        "start": 593.302,
+        "duration": 9,
+        "label": "mine"
+      }
+    },
+    {
+      "kind": "outro",
+      "duration": 6,
+      "text": "What prompt or scenario should we try next? Leave a comment."
+    }
+  ]
+}

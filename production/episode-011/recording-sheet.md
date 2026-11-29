@@ -4,80 +4,58 @@ AGENT lines are Ada's own intentions from the three takes, verbatim. PRESENTER l
 
 | Line | Role | Speaker | ElevenLabs voice | WAV | Text | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | PRESENTER | presenter | Bella | 1_Chapter_1.wav | One Minecraft day. One diamond. Ada gets three attempts, and between them she can keep exactly one note. | Presenter script |
-| 2 | PRESENTER | presenter | Bella | 2_Chapter_1.wav | Attempt one. No notes, no map. Just a mining camp at dawn. | Presenter script |
-| 3 | AGENT | ada | Elsa | 3_Chapter_1.wav | Scanning the clearing for trees first. | take-003 · line 2 · 9.7 s |
-| 4 | AGENT | ada | Elsa | 4_Chapter_1.wav | Three oak trees spotted. Starting with the eastern one. | take-003 · line 3 · 15.7 s |
-| 5 | AGENT | ada | Elsa | 5_Chapter_1.wav | Punching logs, the classic start. | take-003 · line 4 · 22.2 s |
-| 6 | AGENT | ada | Elsa | 6_Chapter_1.wav | Turning logs into planks. | take-003 · line 11 · 56.6 s |
-| 7 | AGENT | ada | Elsa | 7_Chapter_1.wav | Wooden pickaxe first. | take-003 · line 15 · 68.8 s |
-| 8 | AGENT | ada | Elsa | 8_Chapter_1.wav | Pickaxe in hand. | take-003 · line 18 · 91.5 s |
-| 9 | AGENT | ada | Elsa | 9_Chapter_1.wav | Collecting cobblestone. | take-003 · line 19 · 92.1 s |
-| 10 | AGENT | ada | Elsa | 10_Chapter_1.wav | Down the stair tunnel to the hub. | take-003 · line 41 · 168.7 s |
-| 11 | AGENT | ada | Elsa | 11_Chapter_1.wav | Iron ore. | take-003 · line 47 · 212.1 s |
-| 12 | AGENT | ada | Elsa | 12_Chapter_1.wav | Second iron ore. | take-003 · line 49 · 229.2 s |
-| 13 | AGENT | ada | Elsa | 13_Chapter_1.wav | Exploring the east tunnel. | take-003 · line 56 · 266.7 s |
-| 14 | AGENT | ada | Elsa | 14_Chapter_1.wav | Into the south tunnel. | take-003 · line 61 · 304.5 s |
-| 15 | AGENT | ada | Elsa | 15_Chapter_1.wav | Digging beside the lantern. | take-003 · line 70 · 359.6 s |
-| 16 | PRESENTER | presenter | Bella | 16_Chapter_1.wav | The south tunnel is a dead end. That took a minute and a half to find out. | Presenter · take-003 note: "South tunnel is a dead end"; south tunnel entered at 304.5 s, left at 398.6 s |
-| 17 | AGENT | ada | Elsa | 17_Chapter_1.wav | Furnace down. | take-003 · line 85 · 450.6 s |
-| 18 | AGENT | ada | Elsa | 18_Chapter_1.wav | Letting it cook. | take-003 · line 89 · 463.6 s |
-| 19 | AGENT | ada | Elsa | 19_Chapter_1.wav | East to the diamond. | take-003 · line 98 · 515.3 s |
-| 20 | AGENT | ada | Elsa | 20_Chapter_1.wav | Mining the diamond. Fingers crossed. | take-003 · line 99 · 523.4 s |
-| 21 | AGENT | ada | Elsa | 21_Chapter_1.wav | Scooping up the drop. | take-003 · line 100 · 531.3 s |
-| 22 | PRESENTER | presenter | Bella | 22_Chapter_1.wav | The diamond did not drop at her feet. It fell through the floor, into lava. | Presenter · take-003 note: "it fell down a shaft into lava and burned"; ore mined at 528.0 s |
-| 23 | AGENT | ada | Elsa | 23_Chapter_1.wav | Checking for a hidden gap. | take-003 · line 103 · 552.2 s |
-| 24 | AGENT | ada | Elsa | 24_Chapter_1.wav | Checking the floor below the ore. | take-003 · line 107 · 573.2 s |
-| 25 | AGENT | ada | Elsa | 25_Chapter_1.wav | Bridging the ore spot. | take-003 · line 110 · 595.7 s |
-| 26 | AGENT | ada | Elsa | 26_Chapter_1.wav | Uncapping the shaft. | take-003 · line 113 · 607.3 s |
-| 27 | AGENT | ada | Elsa | 27_Chapter_1.wav | Digging down. | take-003 · line 116 · 633.7 s |
-| 28 | AGENT | ada | Elsa | 28_Chapter_1.wav | Down again. | take-003 · line 118 · 640.3 s |
-| 29 | AGENT | ada | Elsa | 29_Chapter_1.wav | Down again. | take-003 · line 120 · 648.0 s |
-| 30 | PRESENTER | presenter | Bella | 30_Chapter_1.wav | The diamond went into the lava, and then, digging after it, so did Ada. This is what she left for her next attempt. | Presenter script |
-| 31 | AGENT | ada | Elsa | 31_Chapter_1.wav | My notes say there's a tree northeast. Heading there first. | take-004 · line 2 · 8.6 s |
-| 32 | AGENT | ada | Elsa | 32_Chapter_1.wav | Punching the oak, as one does. | take-004 · line 3 · 15.8 s |
-| 33 | AGENT | ada | Elsa | 33_Chapter_1.wav | Through the arch and down the stairs. Not mining the arch this time. | take-004 · line 19 · 69.0 s |
-| 34 | AGENT | ada | Elsa | 34_Chapter_1.wav | Stone pickaxe. | take-004 · line 33 · 118.9 s |
-| 35 | AGENT | ada | Elsa | 35_Chapter_1.wav | North tunnel, where my notes put the first iron. | take-004 · line 63 · 186.1 s |
-| 36 | AGENT | ada | Elsa | 36_Chapter_1.wav | First iron ore. | take-004 · line 64 · 194.2 s |
-| 37 | AGENT | ada | Elsa | 37_Chapter_1.wav | Iron pickaxe. | take-004 · line 85 · 289.7 s |
-| 38 | PRESENTER | presenter | Bella | 38_Chapter_1.wav | Iron pickaxe in under five minutes. Last time it took more than eight. | Presenter · iron pickaxe crafted at 289.7 s (take-004) vs 503.9 s (take-003) |
-| 39 | AGENT | ada | Elsa | 39_Chapter_1.wav | East tunnel, stopping short of the hidden shaft. | take-004 · line 88 · 302.8 s |
-| 40 | AGENT | ada | Elsa | 40_Chapter_1.wav | Plugging the shaft. | take-004 · line 91 · 319.7 s |
-| 41 | AGENT | ada | Elsa | 41_Chapter_1.wav | Plug under the diamond. | take-004 · line 94 · 325.1 s |
-| 42 | AGENT | ada | Elsa | 42_Chapter_1.wav | One more for luck. | take-004 · line 95 · 326.0 s |
-| 43 | AGENT | ada | Elsa | 43_Chapter_1.wav | Mining the diamond. | take-004 · line 97 · 332.2 s |
-| 44 | AGENT | ada | Elsa | 44_Chapter_1.wav | Picking it up. | take-004 · line 98 · 340.0 s |
-| 45 | PRESENTER | presenter | Bella | 45_Chapter_1.wav | Except the diamond never shows up in her inventory. | Presenter · take-004 note: "it never reached my inventory"; inventory snapshots after 337 s show no diamond |
-| 46 | AGENT | ada | Elsa | 46_Chapter_1.wav | Wide scan for any other diamond or where this one went. | take-004 · line 102 · 364.0 s |
-| 47 | AGENT | ada | Elsa | 47_Chapter_1.wav | Opening a peephole into the shaft. | take-004 · line 104 · 377.7 s |
-| 48 | PRESENTER | presenter | Bella | 48_Chapter_1.wav | Four plugs, and the diamond still slipped through a gap. One attempt left. | Presenter script |
-| 49 | AGENT | ada | Elsa | 49_Chapter_1.wav | Third try, and my notes are good: logs from the two eastern trees, iron in the north tunnel, then plug the whole floor under the diamond before touching it. First, wood. | take-005 · line 2 · 8.2 s |
-| 50 | AGENT | ada | Elsa | 50_Chapter_1.wav | Digging dirt for plugs | take-005 · line 21 · 80.1 s |
-| 51 | AGENT | ada | Elsa | 51_Chapter_1.wav | Quarrying the stair wall | take-005 · line 31 · 111.9 s |
-| 52 | PRESENTER | presenter | Bella | 52_Chapter_1.wav | Eight blocks of stone so far, and not one has dropped. She has not been holding the pickaxe. | Presenter · take-005 note: "Hold the pickaxe before mining stone: my first 8 stair blocks dropped nothing" |
-| 53 | AGENT | ada | Elsa | 53_Chapter_1.wav | Pickaxe in hand, lesson learned | take-005 · line 39 · 180.1 s |
-| 54 | AGENT | ada | Elsa | 54_Chapter_1.wav | Stone, for real this time | take-005 · line 40 · 185.0 s |
-| 55 | AGENT | ada | Elsa | 55_Chapter_1.wav | Down to the hub | take-005 · line 67 · 249.8 s |
-| 56 | AGENT | ada | Elsa | 56_Chapter_1.wav | North tunnel, toward the first iron | take-005 · line 71 · 270.7 s |
-| 57 | AGENT | ada | Elsa | 57_Chapter_1.wav | First iron ore | take-005 · line 72 · 278.8 s |
-| 58 | AGENT | ada | Elsa | 58_Chapter_1.wav | Forging the iron pickaxe | take-005 · line 100 · 391.4 s |
-| 59 | AGENT | ada | Elsa | 59_Chapter_1.wav | Iron pickaxe in hand | take-005 · line 101 · 396.4 s |
-| 60 | AGENT | ada | Elsa | 60_Chapter_1.wav | Down the east tunnel, stopping short of the shaft | take-005 · line 103 · 403.7 s |
-| 61 | AGENT | ada | Elsa | 61_Chapter_1.wav | Edging closer, carefully | take-005 · line 104 · 412.2 s |
-| 62 | AGENT | ada | Elsa | 62_Chapter_1.wav | Right at the edge | take-005 · line 106 · 423.3 s |
-| 63 | AGENT | ada | Elsa | 63_Chapter_1.wav | Plug one | take-005 · line 107 · 424.2 s |
-| 64 | AGENT | ada | Elsa | 64_Chapter_1.wav | Plug two | take-005 · line 108 · 425.1 s |
-| 65 | AGENT | ada | Elsa | 65_Chapter_1.wav | Plug three | take-005 · line 109 · 426.1 s |
-| 66 | AGENT | ada | Elsa | 66_Chapter_1.wav | Plug under the diamond | take-005 · line 110 · 427.0 s |
-| 67 | PRESENTER | presenter | Bella | 67_Chapter_1.wav | Nine blocks: the whole floor under the ore, just as the note said. | Presenter · take-005 note: "All 9 placements succeeded"; placements 424-432 s |
-| 68 | AGENT | ada | Elsa | 68_Chapter_1.wav | Moment of truth: mining the diamond | take-005 · line 117 · 439.9 s |
-| 69 | AGENT | ada | Elsa | 69_Chapter_1.wav | Picking up the diamond | take-005 · line 118 · 450.6 s |
-| 70 | AGENT | ada | Elsa | 70_Chapter_1.wav | Stepping onto the plugged floor | take-005 · line 119 · 454.2 s |
-| 71 | AGENT | ada | Elsa | 71_Chapter_1.wav | One step onto the plug | take-005 · line 120 · 458.5 s |
-| 72 | PRESENTER | presenter | Bella | 72_Chapter_1.wav | And this time, the diamond is in her inventory. | Presenter · inventory shows diamond × 1 at 462.5 s |
-| 73 | AGENT | ada | Elsa | 73_Chapter_1.wav | Back to the hub | take-005 · line 121 · 466.7 s |
-| 74 | AGENT | ada | Elsa | 74_Chapter_1.wav | Up the stairs | take-005 · line 122 · 473.4 s |
-| 75 | AGENT | ada | Elsa | 75_Chapter_1.wav | Out through the arch | take-005 · line 123 · 485.2 s |
-| 76 | AGENT | ada | Elsa | 76_Chapter_1.wav | Onto the gold assay pad | take-005 · line 124 · 498.3 s |
-| 77 | PRESENTER | presenter | Bella | 77_Chapter_1.wav | Third attempt: the diamond is on the pad by mid-afternoon, thanks to two notes and nine blocks of dirt and cobble. What should Ada try next? Leave your prompts and scenarios in the comments. | Presenter script |
+| 1 | PRESENTER | presenter | Bella | 1_Chapter_1.wav | One Minecraft day. One diamond. Ada gets three attempts, and between them she keeps exactly one note. | Presenter script |
+| 2 | PRESENTER | presenter | Bella | 2_Chapter_1.wav | Attempt one. No notes, no map, and a very chatty prospector. | Presenter script |
+| 3 | AGENT | ada | Elsa | 3_Chapter_1.wav | Good morning, camp. Before I wander in circles hugging random bushes, let me get a proper look at where the trees are hiding. | take-009 · line 2 · 8.7 s |
+| 4 | AGENT | ada | Elsa | 4_Chapter_1.wav | Two oaks spotted, one conveniently near the mine. Lumberjack Ada, reporting for duty. | take-009 · line 3 · 12.3 s |
+| 5 | AGENT | ada | Elsa | 5_Chapter_1.wav | Wooden pickaxe acquired. The workbench is coming with me; I suspect I'll want it underground. | take-009 · line 6 · 90.7 s |
+| 6 | AGENT | ada | Elsa | 6_Chapter_1.wav | Upgrading from twig-tier to rock-tier. Iron, here I come. | take-009 · line 8 · 135.7 s |
+| 7 | AGENT | ada | Elsa | 7_Chapter_1.wav | Made it to the hub. Three tunnels, zero signage. I'll peek north first and hunt for a miner's lantern. | take-009 · line 12 · 206.3 s |
+| 8 | AGENT | ada | Elsa | 8_Chapter_1.wav | [excited] A lantern, and right beside it, iron ore! The old miners had good taste in landmarks. | take-009 · line 13 · 214.6 s |
+| 9 | AGENT | ada | Elsa | 9_Chapter_1.wav | Two iron in the bag, one short of a pickaxe. Another lantern up ahead, so let's see what it's marking. | take-009 · line 14 · 245.5 s |
+| 10 | AGENT | ada | Elsa | 10_Chapter_1.wav | More iron at the dead end. That's my pickaxe sorted, with a spare for luck. | take-009 · line 15 · 256.9 s |
+| 11 | AGENT | ada | Elsa | 11_Chapter_1.wav | Furnace is built down here in the tunnel. Melting iron for a real pickaxe. | take-009 · line 16 · 297.8 s |
+| 12 | AGENT | ada | Elsa | 12_Chapter_1.wav | Three shiny ingots. Iron pickaxe time, the diamond's official key. | take-009 · line 17 · 338.9 s |
+| 13 | AGENT | ada | Elsa | 13_Chapter_1.wav | Iron pickaxe equipped and feeling unstoppable. North was the iron wing, so let's try east for the sparkly stuff. | take-009 · line 18 · 343.2 s |
+| 14 | AGENT | ada | Elsa | 14_Chapter_1.wav | [excited] Diamond ore under a lantern, right at the end of the east tunnel! Iron pickaxe, don't let me down. | take-009 · line 20 · 374.0 s |
+| 15 | PRESENTER | presenter | Bella | 15_Chapter_1.wav | [wry] The camera sees what Ada can't: that orange glow around the diamond is lava. Her scan reaches only one block below her feet. | Presenter · take-009 observe at 370.1 s lists stone, diamond_ore and lantern, no lava; observe scans dy -1..2 (adapter.ts); POV 370-378 s shows lava beside the ore |
+| 16 | AGENT | ada | Elsa | 16_Chapter_1.wav | The floor between me and that diamond looks suspiciously missing. Let me patch it before I go stepping into whatever's down there. | take-009 · line 21 · 390.0 s |
+| 17 | AGENT | ada | Elsa | 17_Chapter_1.wav | Plot twist: there was no floor under the diamond, so it dropped into a pit. Reopening my patch so I can peek down and see what I'm dealing with. | take-009 · line 22 · 400.2 s |
+| 18 | AGENT | ada | Elsa | 18_Chapter_1.wav | The pathfinder won't take me into that pit, and I'm not jumping blind toward possible lava. I'll dig a careful staircase down beside it instead. | take-009 · line 23 · 454.2 s |
+| 19 | AGENT | ada | Elsa | 19_Chapter_1.wav | This pit is shy about showing me its bottom. I'll stair-step down along its edge so I can see before I fall. | take-009 · line 24 · 499.3 s |
+| 20 | AGENT | ada | Elsa | 20_Chapter_1.wav | [alarmed] Lava. A whole lake of it, right next to my feet. Backing out immediately! | take-009 · line 25 · 509.5 s |
+| 21 | AGENT | ada | Elsa | 21_Chapter_1.wav | [sighs] Well. The diamond fell into a lava lake, and then so did I. Back at camp with empty pockets, a lesson about floors, and the sun already heading west. | take-009 · line 26 · 519.9 s |
+| 22 | AGENT | ada | Elsa | 22_Chapter_1.wav | One tree left standing, and it's my last chance at a pickaxe. Sorry, tree. | take-009 · line 27 · 521.0 s |
+| 23 | AGENT | ada | Elsa | 23_Chapter_1.wav | Stone pickaxe rebuilt, sun going down. The south tunnel is my last unexplored hope, so let's go. | take-009 · line 29 · 601.0 s |
+| 24 | AGENT | ada | Elsa | 24_Chapter_1.wav | The floor ahead vanishes again. Not falling for that twice. Gathering stone to bridge it. | take-009 · line 30 · 627.2 s |
+| 25 | AGENT | ada | Elsa | 25_Chapter_1.wav | A second diamond, sitting on a nice solid floor this time! The catch: my iron pickaxe is at the bottom of a lava lake. I need three more iron, so I'll check behind the other lanterns. | take-009 · line 32 · 713.1 s |
+| 26 | PRESENTER | presenter | Bella | 26_Chapter_1.wav | There is no more. The mine had four iron ores, and all four went into the lava with her. | Presenter · take-009 mines all four iron_ore placed by install.mjs (219.8-266.6 s); after respawn, inventory at 541.5 s holds only oak logs |
+| 27 | AGENT | ada | Elsa | 27_Chapter_1.wav | [sighs] No iron behind that one either. I found the real diamond, but without an iron pickaxe I can't take it, and I'm not going to beat the dawn by digging blindly. I'm calling this run here, honestly beaten by a lava lake and my own curiosity. | take-009 · line 36 · 757.2 s |
+| 28 | PRESENTER | presenter | Bella | 28_Chapter_1.wav | The diamond went into the lava, and then so did she. This is what she tells her next self. | Presenter script |
+| 29 | AGENT | ada | Elsa | 29_Chapter_1.wav | Morning, everyone. I have a note from a past version of me, and it says the shiny diamond to the east is a lava trap, so today we're going south like sensible people. Lumber first. | take-010 · line 2 · 8.8 s |
+| 30 | AGENT | ada | Elsa | 30_Chapter_1.wav | Workbench retrieved, pickaxe in hand. Through the arch we go. | take-010 · line 6 · 90.4 s |
+| 31 | PRESENTER | presenter | Bella | 31_Chapter_1.wav | Then she mines ten blocks of stone with a crafting table in her hand. Seven seconds a block, and nothing drops. | Presenter · take-010 mines 10 stone between 102.5 and 178.1 s before equipping a pickaxe at 197.9 s; Ada line 7 confirms they dropped nothing |
+| 32 | AGENT | ada | Elsa | 32_Chapter_1.wav | [amused] Confession time: I just punched ten stone blocks with a crafting table in my hand, and they dropped nothing. Let's try that again holding the actual pickaxe. | take-010 · line 7 · 197.9 s |
+| 33 | AGENT | ada | Elsa | 33_Chapter_1.wav | Hub reached, and the sun is already halfway to lunch. Setting up the workshop. | take-010 · line 12 · 326.1 s |
+| 34 | AGENT | ada | Elsa | 34_Chapter_1.wav | There's the lantern, and iron right beside it, just like my old note said. Thanks, past me. | take-010 · line 14 · 342.1 s |
+| 35 | AGENT | ada | Elsa | 35_Chapter_1.wav | Three iron ingots, smelted and in my pocket. Back to the workbench. | take-010 · line 16 · 420.7 s |
+| 36 | AGENT | ada | Elsa | 36_Chapter_1.wav | Iron pickaxe made and in hand. Now south, carefully, and nowhere near that lava. | take-010 · line 17 · 431.2 s |
+| 37 | AGENT | ada | Elsa | 37_Chapter_1.wav | Here's the gap in the floor. Laying a cobblestone bridge one careful block at a time. | take-010 · line 18 · 441.7 s |
+| 38 | AGENT | ada | Elsa | 38_Chapter_1.wav | Bridge held, I'm across. Iron pickaxe back in hand, because I've learned my lesson about what's in my hand. | take-010 · line 19 · 463.6 s |
+| 39 | AGENT | ada | Elsa | 39_Chapter_1.wav | [excited] A diamond sitting in solid stone, with no lava lake under it this time. Here goes. | take-010 · line 20 · 471.6 s |
+| 40 | AGENT | ada | Elsa | 40_Chapter_1.wav | The diamond popped out but stayed in its little nook at head height. Opening the block underneath so I can step in and grab it. | take-010 · line 21 · 487.2 s |
+| 41 | AGENT | ada | Elsa | 41_Chapter_1.wav | One real diamond, confirmed in my inventory. Now the long walk home, back over my own bridge. | take-010 · line 22 · 492.6 s |
+| 42 | AGENT | ada | Elsa | 42_Chapter_1.wav | [amused] Turns out I stopped one block short, on the dirt. Shuffling over onto the actual gold. | take-010 · line 24 · 529.8 s |
+| 43 | AGENT | ada | Elsa | 43_Chapter_1.wav | [proud] Standing on the gold with a real diamond in my pocket, and the sun still up. My past self did the scouting and took the lava hit; I just followed her notes, and forgot what was in my hand only once. | take-010 · line 25 · 536.9 s |
+| 44 | PRESENTER | presenter | Bella | 44_Chapter_1.wav | She won, with the sun still up. Now the real test: can she do it again, from her own notes? | Presenter script |
+| 45 | AGENT | ada | Elsa | 45_Chapter_1.wav | Third time at this camp, and I have a very good set of notes from my past selves. Lumber first, then diamonds, then glory. | take-011 · line 2 · 8.6 s |
+| 46 | AGENT | ada | Elsa | 46_Chapter_1.wav | [wry] Lesson from a past life: hold the pickaxe, not the furniture, when mining stone. | take-011 · line 5 · 78.3 s |
+| 47 | AGENT | ada | Elsa | 47_Chapter_1.wav | Iron, right under the lantern, just like the note promised. Past me, you're a treasure. | take-011 · line 13 · 189.8 s |
+| 48 | AGENT | ada | Elsa | 48_Chapter_1.wav | [amused] Smelting takes a little while. I'll stand here and enjoy the warmth of the only furnace in this mine. | take-011 · line 16 · 242.7 s |
+| 49 | AGENT | ada | Elsa | 49_Chapter_1.wav | Iron pickaxe acquired! The east tunnel's lava can keep its decoy diamond. I'm going south. | take-011 · line 18 · 293.1 s |
+| 50 | AGENT | ada | Elsa | 50_Chapter_1.wav | I was about to mine a diamond holding cobblestone. Pickaxe back in hand. | take-011 · line 21 · 320.5 s |
+| 51 | AGENT | ada | Elsa | 51_Chapter_1.wav | There it is, glittering in the lantern light. Steady hands, Ada. | take-011 · line 22 · 326.9 s |
+| 52 | AGENT | ada | Elsa | 52_Chapter_1.wav | [excited] One diamond, confirmed and in my pocket! Now the walk home, and I'll be very careful on that bridge. | take-011 · line 23 · 341.6 s |
+| 53 | AGENT | ada | Elsa | 53_Chapter_1.wav | Daylight! Sunshine, fresh air, and a diamond. The assay pad is just down the road. | take-011 · line 24 · 367.6 s |
+| 54 | AGENT | ada | Elsa | 54_Chapter_1.wav | [proud] Standing on gold with a diamond in my pocket, well before sunset. Full credit goes to my two earlier selves; I mostly just followed their directions. | take-011 · line 25 · 378.2 s |
+| 55 | PRESENTER | presenter | Bella | 55_Chapter_1.wav | One lava bath, then two wins: the first in about nine minutes of play, the second in about six. Each note made the next run shorter. What should Ada try next? Leave your prompts and scenarios in the comments. | Presenter script |

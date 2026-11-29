@@ -1,0 +1,210 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 8,
+    "at": 8.769,
+    "text": "Morning, everyone. I have a note from a past version of me, and it says the shiny diamond to the east is a lava trap, so today we're going south like sensible people. Lumber first.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 21,
+    "at": 31.558,
+    "text": "One tree down, logs collected off the grass. On to the next oak.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 40,
+    "at": 60.305,
+    "text": "Six logs in the pocket. Time to turn them into planks and a proper workbench.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 53,
+    "at": 80.527,
+    "text": "Wooden pickaxe made. I'm picking the workbench back up because it's coming with me into the mine.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 64,
+    "at": 90.42,
+    "text": "Workbench retrieved, pickaxe in hand. Through the arch we go.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 99,
+    "at": 197.915,
+    "text": "Confession time: I just punched ten stone blocks with a crafting table in my hand, and they dropped nothing. Let's try that again holding the actual pickaxe.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 120,
+    "at": 220.052,
+    "text": "Five cobblestone and one bruised ego. Heading down the stairs; I'll grab more stone on the way.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 134,
+    "at": 235.238,
+    "text": "I seem to be standing in a pocket I dug myself, and the stairs aren't where I expected. I'll tunnel east and see where it comes out.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 169,
+    "at": 281.001,
+    "text": "Ten cobblestone so far. I'm scooping up the loose blocks that fell into the side pockets.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 176,
+    "at": 287.411,
+    "text": "Seventeen cobblestone, which covers a pickaxe, a furnace and a bridge. Down to the hub.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 193,
+    "at": 326.113,
+    "text": "Hub reached, and the sun is already halfway to lunch. Setting up the workshop.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": 202,
+    "at": 334.092,
+    "text": "Stone pickaxe equipped, and yes, I checked my hand this time. North for iron.",
+    "audio": "13_Chapter_1.wav"
+  },
+  {
+    "line": 14,
+    "segmentIndex": 13,
+    "eventIndex": 207,
+    "at": 342.066,
+    "text": "There's the lantern, and iron right beside it, just like my old note said. Thanks, past me.",
+    "audio": "14_Chapter_1.wav"
+  },
+  {
+    "line": 15,
+    "segmentIndex": 14,
+    "eventIndex": 232,
+    "at": 380.855,
+    "text": "Three chunks of iron into the furnace, with planks for fuel. Now we wait.",
+    "audio": "15_Chapter_1.wav"
+  },
+  {
+    "line": 16,
+    "segmentIndex": 15,
+    "eventIndex": 245,
+    "at": 420.726,
+    "text": "Three iron ingots, smelted and in my pocket. Back to the workbench.",
+    "audio": "16_Chapter_1.wav"
+  },
+  {
+    "line": 17,
+    "segmentIndex": 16,
+    "eventIndex": 250,
+    "at": 431.17,
+    "text": "Iron pickaxe made and in hand. Now south, carefully, and nowhere near that lava.",
+    "audio": "17_Chapter_1.wav"
+  },
+  {
+    "line": 18,
+    "segmentIndex": 17,
+    "eventIndex": 261,
+    "at": 441.665,
+    "text": "Here's the gap in the floor. Laying a cobblestone bridge one careful block at a time.",
+    "audio": "18_Chapter_1.wav"
+  },
+  {
+    "line": 19,
+    "segmentIndex": 18,
+    "eventIndex": 284,
+    "at": 463.6,
+    "text": "Bridge held, I'm across. Iron pickaxe back in hand, because I've learned my lesson about what's in my hand.",
+    "audio": "19_Chapter_1.wav"
+  },
+  {
+    "line": 20,
+    "segmentIndex": 19,
+    "eventIndex": 291,
+    "at": 471.552,
+    "text": "A diamond sitting in solid stone, with no lava lake under it this time. Here goes.",
+    "audio": "20_Chapter_1.wav"
+  },
+  {
+    "line": 21,
+    "segmentIndex": 20,
+    "eventIndex": 300,
+    "at": 487.199,
+    "text": "The diamond popped out but stayed in its little nook at head height. Opening the block underneath so I can step in and grab it.",
+    "audio": "21_Chapter_1.wav"
+  },
+  {
+    "line": 22,
+    "segmentIndex": null,
+    "eventIndex": 307,
+    "at": 492.558,
+    "text": "One real diamond, confirmed in my inventory. Now the long walk home, back over my own bridge.",
+    "audio": "22_Chapter_1.wav"
+  },
+  {
+    "line": 23,
+    "segmentIndex": null,
+    "eventIndex": 320,
+    "at": 520.632,
+    "text": "Daylight, fresh air, and a gold floor straight ahead. Stepping onto the pad.",
+    "audio": "23_Chapter_1.wav"
+  },
+  {
+    "line": 24,
+    "segmentIndex": null,
+    "eventIndex": 327,
+    "at": 529.787,
+    "text": "Turns out I stopped one block short, on the dirt. Shuffling over onto the actual gold.",
+    "audio": "24_Chapter_1.wav"
+  },
+  {
+    "line": 25,
+    "segmentIndex": null,
+    "eventIndex": 335,
+    "at": 536.862,
+    "text": "Standing on the gold with a real diamond in my pocket, and the sun still up. My past self did the scouting and took the lava hit; I just followed her notes, and forgot what was in my hand only once.",
+    "audio": "25_Chapter_1.wav"
+  },
+  {
+    "line": 26,
+    "segmentIndex": 21,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "26_Chapter_1.wav"
+  }
+]

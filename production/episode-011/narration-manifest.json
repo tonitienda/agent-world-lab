@@ -3,7 +3,12 @@
     "line": 1,
     "speaker": "presenter",
     "voice": "presenter",
-    "text": "One Minecraft day. One diamond. Ada gets three attempts, and between them she can keep exactly one note.",
+    "text": "One Minecraft day. One diamond. Ada gets three attempts, and between them she keeps exactly one note.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
     "source": "Presenter script",
     "audio": "1_Chapter_1.wav"
   },
@@ -11,7 +16,12 @@
     "line": 2,
     "speaker": "presenter",
     "voice": "presenter",
-    "text": "Attempt one. No notes, no map. Just a mining camp at dawn.",
+    "text": "Attempt one. No notes, no map, and a very chatty prospector.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
     "source": "Presenter script",
     "audio": "2_Chapter_1.wav"
   },
@@ -19,600 +29,689 @@
     "line": 3,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Scanning the clearing for trees first.",
-    "source": "take-003 · line 2 · 9.7 s",
+    "text": "Good morning, camp. Before I wander in circles hugging random bushes, let me get a proper look at where the trees are hiding.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 2 · 8.7 s",
     "audio": "3_Chapter_1.wav"
   },
   {
     "line": 4,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Three oak trees spotted. Starting with the eastern one.",
-    "source": "take-003 · line 3 · 15.7 s",
+    "text": "Two oaks spotted, one conveniently near the mine. Lumberjack Ada, reporting for duty.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 3 · 12.3 s",
     "audio": "4_Chapter_1.wav"
   },
   {
     "line": 5,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Punching logs, the classic start.",
-    "source": "take-003 · line 4 · 22.2 s",
+    "text": "Wooden pickaxe acquired. The workbench is coming with me; I suspect I'll want it underground.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 6 · 90.7 s",
     "audio": "5_Chapter_1.wav"
   },
   {
     "line": 6,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Turning logs into planks.",
-    "source": "take-003 · line 11 · 56.6 s",
+    "text": "Upgrading from twig-tier to rock-tier. Iron, here I come.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 8 · 135.7 s",
     "audio": "6_Chapter_1.wav"
   },
   {
     "line": 7,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Wooden pickaxe first.",
-    "source": "take-003 · line 15 · 68.8 s",
+    "text": "Made it to the hub. Three tunnels, zero signage. I'll peek north first and hunt for a miner's lantern.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 12 · 206.3 s",
     "audio": "7_Chapter_1.wav"
   },
   {
     "line": 8,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Pickaxe in hand.",
-    "source": "take-003 · line 18 · 91.5 s",
+    "text": "[excited] A lantern, and right beside it, iron ore! The old miners had good taste in landmarks.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 13 · 214.6 s",
     "audio": "8_Chapter_1.wav"
   },
   {
     "line": 9,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Collecting cobblestone.",
-    "source": "take-003 · line 19 · 92.1 s",
+    "text": "Two iron in the bag, one short of a pickaxe. Another lantern up ahead, so let's see what it's marking.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 14 · 245.5 s",
     "audio": "9_Chapter_1.wav"
   },
   {
     "line": 10,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Down the stair tunnel to the hub.",
-    "source": "take-003 · line 41 · 168.7 s",
+    "text": "More iron at the dead end. That's my pickaxe sorted, with a spare for luck.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 15 · 256.9 s",
     "audio": "10_Chapter_1.wav"
   },
   {
     "line": 11,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Iron ore.",
-    "source": "take-003 · line 47 · 212.1 s",
+    "text": "Furnace is built down here in the tunnel. Melting iron for a real pickaxe.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 16 · 297.8 s",
     "audio": "11_Chapter_1.wav"
   },
   {
     "line": 12,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Second iron ore.",
-    "source": "take-003 · line 49 · 229.2 s",
+    "text": "Three shiny ingots. Iron pickaxe time, the diamond's official key.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 17 · 338.9 s",
     "audio": "12_Chapter_1.wav"
   },
   {
     "line": 13,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Exploring the east tunnel.",
-    "source": "take-003 · line 56 · 266.7 s",
+    "text": "Iron pickaxe equipped and feeling unstoppable. North was the iron wing, so let's try east for the sparkly stuff.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 18 · 343.2 s",
     "audio": "13_Chapter_1.wav"
   },
   {
     "line": 14,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Into the south tunnel.",
-    "source": "take-003 · line 61 · 304.5 s",
+    "text": "[excited] Diamond ore under a lantern, right at the end of the east tunnel! Iron pickaxe, don't let me down.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 20 · 374.0 s",
     "audio": "14_Chapter_1.wav"
   },
   {
     "line": 15,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Digging beside the lantern.",
-    "source": "take-003 · line 70 · 359.6 s",
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "[wry] The camera sees what Ada can't: that orange glow around the diamond is lava. Her scan reaches only one block below her feet.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
+    "source": "Presenter · take-009 observe at 370.1 s lists stone, diamond_ore and lantern, no lava; observe scans dy -1..2 (adapter.ts); POV 370-378 s shows lava beside the ore",
     "audio": "15_Chapter_1.wav"
   },
   {
     "line": 16,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "The south tunnel is a dead end. That took a minute and a half to find out.",
-    "source": "Presenter · take-003 note: \"South tunnel is a dead end\"; south tunnel entered at 304.5 s, left at 398.6 s",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "The floor between me and that diamond looks suspiciously missing. Let me patch it before I go stepping into whatever's down there.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 21 · 390.0 s",
     "audio": "16_Chapter_1.wav"
   },
   {
     "line": 17,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Furnace down.",
-    "source": "take-003 · line 85 · 450.6 s",
+    "text": "Plot twist: there was no floor under the diamond, so it dropped into a pit. Reopening my patch so I can peek down and see what I'm dealing with.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 22 · 400.2 s",
     "audio": "17_Chapter_1.wav"
   },
   {
     "line": 18,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Letting it cook.",
-    "source": "take-003 · line 89 · 463.6 s",
+    "text": "The pathfinder won't take me into that pit, and I'm not jumping blind toward possible lava. I'll dig a careful staircase down beside it instead.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 23 · 454.2 s",
     "audio": "18_Chapter_1.wav"
   },
   {
     "line": 19,
     "speaker": "ada",
     "voice": "agent",
-    "text": "East to the diamond.",
-    "source": "take-003 · line 98 · 515.3 s",
+    "text": "This pit is shy about showing me its bottom. I'll stair-step down along its edge so I can see before I fall.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 24 · 499.3 s",
     "audio": "19_Chapter_1.wav"
   },
   {
     "line": 20,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Mining the diamond. Fingers crossed.",
-    "source": "take-003 · line 99 · 523.4 s",
+    "text": "[alarmed] Lava. A whole lake of it, right next to my feet. Backing out immediately!",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 25 · 509.5 s",
     "audio": "20_Chapter_1.wav"
   },
   {
     "line": 21,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Scooping up the drop.",
-    "source": "take-003 · line 100 · 531.3 s",
+    "text": "[sighs] Well. The diamond fell into a lava lake, and then so did I. Back at camp with empty pockets, a lesson about floors, and the sun already heading west.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 26 · 519.9 s",
     "audio": "21_Chapter_1.wav"
   },
   {
     "line": 22,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "The diamond did not drop at her feet. It fell through the floor, into lava.",
-    "source": "Presenter · take-003 note: \"it fell down a shaft into lava and burned\"; ore mined at 528.0 s",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "One tree left standing, and it's my last chance at a pickaxe. Sorry, tree.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 27 · 521.0 s",
     "audio": "22_Chapter_1.wav"
   },
   {
     "line": 23,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Checking for a hidden gap.",
-    "source": "take-003 · line 103 · 552.2 s",
+    "text": "Stone pickaxe rebuilt, sun going down. The south tunnel is my last unexplored hope, so let's go.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 29 · 601.0 s",
     "audio": "23_Chapter_1.wav"
   },
   {
     "line": 24,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Checking the floor below the ore.",
-    "source": "take-003 · line 107 · 573.2 s",
+    "text": "The floor ahead vanishes again. Not falling for that twice. Gathering stone to bridge it.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 30 · 627.2 s",
     "audio": "24_Chapter_1.wav"
   },
   {
     "line": 25,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Bridging the ore spot.",
-    "source": "take-003 · line 110 · 595.7 s",
+    "text": "A second diamond, sitting on a nice solid floor this time! The catch: my iron pickaxe is at the bottom of a lava lake. I need three more iron, so I'll check behind the other lanterns.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 32 · 713.1 s",
     "audio": "25_Chapter_1.wav"
   },
   {
     "line": 26,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Uncapping the shaft.",
-    "source": "take-003 · line 113 · 607.3 s",
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "There is no more. The mine had four iron ores, and all four went into the lava with her.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
+    "source": "Presenter · take-009 mines all four iron_ore placed by install.mjs (219.8-266.6 s); after respawn, inventory at 541.5 s holds only oak logs",
     "audio": "26_Chapter_1.wav"
   },
   {
     "line": 27,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Digging down.",
-    "source": "take-003 · line 116 · 633.7 s",
+    "text": "[sighs] No iron behind that one either. I found the real diamond, but without an iron pickaxe I can't take it, and I'm not going to beat the dawn by digging blindly. I'm calling this run here, honestly beaten by a lava lake and my own curiosity.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-009 · line 36 · 757.2 s",
     "audio": "27_Chapter_1.wav"
   },
   {
     "line": 28,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Down again.",
-    "source": "take-003 · line 118 · 640.3 s",
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "The diamond went into the lava, and then so did she. This is what she tells her next self.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
+    "source": "Presenter script",
     "audio": "28_Chapter_1.wav"
   },
   {
     "line": 29,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Down again.",
-    "source": "take-003 · line 120 · 648.0 s",
+    "text": "Morning, everyone. I have a note from a past version of me, and it says the shiny diamond to the east is a lava trap, so today we're going south like sensible people. Lumber first.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 2 · 8.8 s",
     "audio": "29_Chapter_1.wav"
   },
   {
     "line": 30,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "The diamond went into the lava, and then, digging after it, so did Ada. This is what she left for her next attempt.",
-    "source": "Presenter script",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Workbench retrieved, pickaxe in hand. Through the arch we go.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 6 · 90.4 s",
     "audio": "30_Chapter_1.wav"
   },
   {
     "line": 31,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "My notes say there's a tree northeast. Heading there first.",
-    "source": "take-004 · line 2 · 8.6 s",
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Then she mines ten blocks of stone with a crafting table in her hand. Seven seconds a block, and nothing drops.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
+    "source": "Presenter · take-010 mines 10 stone between 102.5 and 178.1 s before equipping a pickaxe at 197.9 s; Ada line 7 confirms they dropped nothing",
     "audio": "31_Chapter_1.wav"
   },
   {
     "line": 32,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Punching the oak, as one does.",
-    "source": "take-004 · line 3 · 15.8 s",
+    "text": "[amused] Confession time: I just punched ten stone blocks with a crafting table in my hand, and they dropped nothing. Let's try that again holding the actual pickaxe.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 7 · 197.9 s",
     "audio": "32_Chapter_1.wav"
   },
   {
     "line": 33,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Through the arch and down the stairs. Not mining the arch this time.",
-    "source": "take-004 · line 19 · 69.0 s",
+    "text": "Hub reached, and the sun is already halfway to lunch. Setting up the workshop.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 12 · 326.1 s",
     "audio": "33_Chapter_1.wav"
   },
   {
     "line": 34,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Stone pickaxe.",
-    "source": "take-004 · line 33 · 118.9 s",
+    "text": "There's the lantern, and iron right beside it, just like my old note said. Thanks, past me.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 14 · 342.1 s",
     "audio": "34_Chapter_1.wav"
   },
   {
     "line": 35,
     "speaker": "ada",
     "voice": "agent",
-    "text": "North tunnel, where my notes put the first iron.",
-    "source": "take-004 · line 63 · 186.1 s",
+    "text": "Three iron ingots, smelted and in my pocket. Back to the workbench.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 16 · 420.7 s",
     "audio": "35_Chapter_1.wav"
   },
   {
     "line": 36,
     "speaker": "ada",
     "voice": "agent",
-    "text": "First iron ore.",
-    "source": "take-004 · line 64 · 194.2 s",
+    "text": "Iron pickaxe made and in hand. Now south, carefully, and nowhere near that lava.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 17 · 431.2 s",
     "audio": "36_Chapter_1.wav"
   },
   {
     "line": 37,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Iron pickaxe.",
-    "source": "take-004 · line 85 · 289.7 s",
+    "text": "Here's the gap in the floor. Laying a cobblestone bridge one careful block at a time.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 18 · 441.7 s",
     "audio": "37_Chapter_1.wav"
   },
   {
     "line": 38,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "Iron pickaxe in under five minutes. Last time it took more than eight.",
-    "source": "Presenter · iron pickaxe crafted at 289.7 s (take-004) vs 503.9 s (take-003)",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bridge held, I'm across. Iron pickaxe back in hand, because I've learned my lesson about what's in my hand.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 19 · 463.6 s",
     "audio": "38_Chapter_1.wav"
   },
   {
     "line": 39,
     "speaker": "ada",
     "voice": "agent",
-    "text": "East tunnel, stopping short of the hidden shaft.",
-    "source": "take-004 · line 88 · 302.8 s",
+    "text": "[excited] A diamond sitting in solid stone, with no lava lake under it this time. Here goes.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 20 · 471.6 s",
     "audio": "39_Chapter_1.wav"
   },
   {
     "line": 40,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Plugging the shaft.",
-    "source": "take-004 · line 91 · 319.7 s",
+    "text": "The diamond popped out but stayed in its little nook at head height. Opening the block underneath so I can step in and grab it.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 21 · 487.2 s",
     "audio": "40_Chapter_1.wav"
   },
   {
     "line": 41,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Plug under the diamond.",
-    "source": "take-004 · line 94 · 325.1 s",
+    "text": "One real diamond, confirmed in my inventory. Now the long walk home, back over my own bridge.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 22 · 492.6 s",
     "audio": "41_Chapter_1.wav"
   },
   {
     "line": 42,
     "speaker": "ada",
     "voice": "agent",
-    "text": "One more for luck.",
-    "source": "take-004 · line 95 · 326.0 s",
+    "text": "[amused] Turns out I stopped one block short, on the dirt. Shuffling over onto the actual gold.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 24 · 529.8 s",
     "audio": "42_Chapter_1.wav"
   },
   {
     "line": 43,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Mining the diamond.",
-    "source": "take-004 · line 97 · 332.2 s",
+    "text": "[proud] Standing on the gold with a real diamond in my pocket, and the sun still up. My past self did the scouting and took the lava hit; I just followed her notes, and forgot what was in my hand only once.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-010 · line 25 · 536.9 s",
     "audio": "43_Chapter_1.wav"
   },
   {
     "line": 44,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Picking it up.",
-    "source": "take-004 · line 98 · 340.0 s",
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "She won, with the sun still up. Now the real test: can she do it again, from her own notes?",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
+    "source": "Presenter script",
     "audio": "44_Chapter_1.wav"
   },
   {
     "line": 45,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "Except the diamond never shows up in her inventory.",
-    "source": "Presenter · take-004 note: \"it never reached my inventory\"; inventory snapshots after 337 s show no diamond",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Third time at this camp, and I have a very good set of notes from my past selves. Lumber first, then diamonds, then glory.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 2 · 8.6 s",
     "audio": "45_Chapter_1.wav"
   },
   {
     "line": 46,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Wide scan for any other diamond or where this one went.",
-    "source": "take-004 · line 102 · 364.0 s",
+    "text": "[wry] Lesson from a past life: hold the pickaxe, not the furniture, when mining stone.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 5 · 78.3 s",
     "audio": "46_Chapter_1.wav"
   },
   {
     "line": 47,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Opening a peephole into the shaft.",
-    "source": "take-004 · line 104 · 377.7 s",
+    "text": "Iron, right under the lantern, just like the note promised. Past me, you're a treasure.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 13 · 189.8 s",
     "audio": "47_Chapter_1.wav"
   },
   {
     "line": 48,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "Four plugs, and the diamond still slipped through a gap. One attempt left.",
-    "source": "Presenter script",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "[amused] Smelting takes a little while. I'll stand here and enjoy the warmth of the only furnace in this mine.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 16 · 242.7 s",
     "audio": "48_Chapter_1.wav"
   },
   {
     "line": 49,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Third try, and my notes are good: logs from the two eastern trees, iron in the north tunnel, then plug the whole floor under the diamond before touching it. First, wood.",
-    "source": "take-005 · line 2 · 8.2 s",
+    "text": "Iron pickaxe acquired! The east tunnel's lava can keep its decoy diamond. I'm going south.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 18 · 293.1 s",
     "audio": "49_Chapter_1.wav"
   },
   {
     "line": 50,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Digging dirt for plugs",
-    "source": "take-005 · line 21 · 80.1 s",
+    "text": "I was about to mine a diamond holding cobblestone. Pickaxe back in hand.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 21 · 320.5 s",
     "audio": "50_Chapter_1.wav"
   },
   {
     "line": 51,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Quarrying the stair wall",
-    "source": "take-005 · line 31 · 111.9 s",
+    "text": "There it is, glittering in the lantern light. Steady hands, Ada.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 22 · 326.9 s",
     "audio": "51_Chapter_1.wav"
   },
   {
     "line": 52,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "Eight blocks of stone so far, and not one has dropped. She has not been holding the pickaxe.",
-    "source": "Presenter · take-005 note: \"Hold the pickaxe before mining stone: my first 8 stair blocks dropped nothing\"",
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "[excited] One diamond, confirmed and in my pocket! Now the walk home, and I'll be very careful on that bridge.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 23 · 341.6 s",
     "audio": "52_Chapter_1.wav"
   },
   {
     "line": 53,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Pickaxe in hand, lesson learned",
-    "source": "take-005 · line 39 · 180.1 s",
+    "text": "Daylight! Sunshine, fresh air, and a diamond. The assay pad is just down the road.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 24 · 367.6 s",
     "audio": "53_Chapter_1.wav"
   },
   {
     "line": 54,
     "speaker": "ada",
     "voice": "agent",
-    "text": "Stone, for real this time",
-    "source": "take-005 · line 40 · 185.0 s",
+    "text": "[proud] Standing on gold with a diamond in my pocket, well before sunset. Full credit goes to my two earlier selves; I mostly just followed their directions.",
+    "voiceSettings": {
+      "stability": 0.3,
+      "similarityBoost": 0.75,
+      "speed": 1.1
+    },
+    "source": "take-011 · line 25 · 378.2 s",
     "audio": "54_Chapter_1.wav"
   },
   {
     "line": 55,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Down to the hub",
-    "source": "take-005 · line 67 · 249.8 s",
-    "audio": "55_Chapter_1.wav"
-  },
-  {
-    "line": 56,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "North tunnel, toward the first iron",
-    "source": "take-005 · line 71 · 270.7 s",
-    "audio": "56_Chapter_1.wav"
-  },
-  {
-    "line": 57,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "First iron ore",
-    "source": "take-005 · line 72 · 278.8 s",
-    "audio": "57_Chapter_1.wav"
-  },
-  {
-    "line": 58,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Forging the iron pickaxe",
-    "source": "take-005 · line 100 · 391.4 s",
-    "audio": "58_Chapter_1.wav"
-  },
-  {
-    "line": 59,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Iron pickaxe in hand",
-    "source": "take-005 · line 101 · 396.4 s",
-    "audio": "59_Chapter_1.wav"
-  },
-  {
-    "line": 60,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Down the east tunnel, stopping short of the shaft",
-    "source": "take-005 · line 103 · 403.7 s",
-    "audio": "60_Chapter_1.wav"
-  },
-  {
-    "line": 61,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Edging closer, carefully",
-    "source": "take-005 · line 104 · 412.2 s",
-    "audio": "61_Chapter_1.wav"
-  },
-  {
-    "line": 62,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Right at the edge",
-    "source": "take-005 · line 106 · 423.3 s",
-    "audio": "62_Chapter_1.wav"
-  },
-  {
-    "line": 63,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Plug one",
-    "source": "take-005 · line 107 · 424.2 s",
-    "audio": "63_Chapter_1.wav"
-  },
-  {
-    "line": 64,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Plug two",
-    "source": "take-005 · line 108 · 425.1 s",
-    "audio": "64_Chapter_1.wav"
-  },
-  {
-    "line": 65,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Plug three",
-    "source": "take-005 · line 109 · 426.1 s",
-    "audio": "65_Chapter_1.wav"
-  },
-  {
-    "line": 66,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Plug under the diamond",
-    "source": "take-005 · line 110 · 427.0 s",
-    "audio": "66_Chapter_1.wav"
-  },
-  {
-    "line": 67,
     "speaker": "presenter",
     "voice": "presenter",
-    "text": "Nine blocks: the whole floor under the ore, just as the note said.",
-    "source": "Presenter · take-005 note: \"All 9 placements succeeded\"; placements 424-432 s",
-    "audio": "67_Chapter_1.wav"
-  },
-  {
-    "line": 68,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Moment of truth: mining the diamond",
-    "source": "take-005 · line 117 · 439.9 s",
-    "audio": "68_Chapter_1.wav"
-  },
-  {
-    "line": 69,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Picking up the diamond",
-    "source": "take-005 · line 118 · 450.6 s",
-    "audio": "69_Chapter_1.wav"
-  },
-  {
-    "line": 70,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Stepping onto the plugged floor",
-    "source": "take-005 · line 119 · 454.2 s",
-    "audio": "70_Chapter_1.wav"
-  },
-  {
-    "line": 71,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "One step onto the plug",
-    "source": "take-005 · line 120 · 458.5 s",
-    "audio": "71_Chapter_1.wav"
-  },
-  {
-    "line": 72,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "And this time, the diamond is in her inventory.",
-    "source": "Presenter · inventory shows diamond × 1 at 462.5 s",
-    "audio": "72_Chapter_1.wav"
-  },
-  {
-    "line": 73,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Back to the hub",
-    "source": "take-005 · line 121 · 466.7 s",
-    "audio": "73_Chapter_1.wav"
-  },
-  {
-    "line": 74,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Up the stairs",
-    "source": "take-005 · line 122 · 473.4 s",
-    "audio": "74_Chapter_1.wav"
-  },
-  {
-    "line": 75,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Out through the arch",
-    "source": "take-005 · line 123 · 485.2 s",
-    "audio": "75_Chapter_1.wav"
-  },
-  {
-    "line": 76,
-    "speaker": "ada",
-    "voice": "agent",
-    "text": "Onto the gold assay pad",
-    "source": "take-005 · line 124 · 498.3 s",
-    "audio": "76_Chapter_1.wav"
-  },
-  {
-    "line": 77,
-    "speaker": "presenter",
-    "voice": "presenter",
-    "text": "Third attempt: the diamond is on the pad by mid-afternoon, thanks to two notes and nine blocks of dirt and cobble. What should Ada try next? Leave your prompts and scenarios in the comments.",
+    "text": "One lava bath, then two wins: the first in about nine minutes of play, the second in about six. Each note made the next run shorter. What should Ada try next? Leave your prompts and scenarios in the comments.",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "speed": 1.08
+    },
     "source": "Presenter script",
-    "audio": "77_Chapter_1.wav"
+    "audio": "55_Chapter_1.wav"
   }
 ]

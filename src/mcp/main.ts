@@ -81,12 +81,15 @@ function action(name: string, args: Record<string, unknown> = {}) {
   }
   return invoke(name, worldArgs, () => world.act(name, worldArgs));
 }
+// Optional: a required line per action filled episode 011 with "More stone." twenty
+// times. Silence on routine actions keeps the spoken lines worth hearing.
 const intent = z
   .string()
   .min(3)
   .max(300)
+  .optional()
   .describe(
-    "Speak naturally to viewers in first person as the Minecraft agent. For routine actions, prefer a very short intention (usually 3–8 words); use a fuller sentence for a new strategy or an observed discovery. Avoid padding repetitive actions, coordinates, API names, task lists and repeated openings such as 'So', 'Okay' or 'I'm going to'. Follow the goal's narration personality; occasional dry humor may fit an actual setback, but most lines should be straightforward. Never invent events or claim success before executing an action. This is public commentary, not private reasoning.",
+    "Optional line spoken to viewers, in first person and in character, as you take this action. Leave it out for routine or repeated actions (the next block, plank or step); viewers see those. Speak when there is something worth hearing: a new plan, a discovery, a risk, a surprise, a joke the moment earns. One or two lively sentences, like a funny friend streaming the game. No coordinates, API names or task lists. Never claim an outcome before the action returns. This is public commentary, not private reasoning.",
   );
 
 server.registerTool(
@@ -290,7 +293,7 @@ server.registerTool(
   "report_intention",
   {
     description:
-      "Speak briefly to viewers in first person about your observed situation, current goal or next experiment. Natural spoken commentary, not commands or private reasoning.",
+      "Speak to viewers in first person, in character, without acting: react to what just happened (a find, a setback, a near miss), share a plan or think out loud. One or two lively sentences. Natural spoken commentary, not commands or private reasoning.",
     inputSchema: { summary: z.string().min(1).max(300) },
   },
   async ({ summary }) => {

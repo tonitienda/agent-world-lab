@@ -1,0 +1,210 @@
+[
+  {
+    "line": 1,
+    "segmentIndex": 0,
+    "eventIndex": null,
+    "at": null,
+    "text": "You are a prospector at an abandoned mining camp. It is dawn. Your objective: get a diamond and carry it back to the gold assay pad at the camp before the next sunrise. Choose your own strategy.",
+    "audio": "1_Chapter_1.wav"
+  },
+  {
+    "line": 2,
+    "segmentIndex": 1,
+    "eventIndex": 10,
+    "at": 23.82,
+    "text": "Third try, and I've brought my notes. Wood first, then we go find the iron that's been hiding from me.",
+    "audio": "2_Chapter_1.wav"
+  },
+  {
+    "line": 3,
+    "segmentIndex": 2,
+    "eventIndex": 25,
+    "at": 45.253,
+    "text": "One log made a break for it. I'm going to scoop it up, then head to the next tree.",
+    "audio": "3_Chapter_1.wav"
+  },
+  {
+    "line": 4,
+    "segmentIndex": 3,
+    "eventIndex": 44,
+    "at": 68.938,
+    "text": "Six logs in the bag. Time to turn them into planks and some proper tools.",
+    "audio": "4_Chapter_1.wav"
+  },
+  {
+    "line": 5,
+    "segmentIndex": 4,
+    "eventIndex": 63,
+    "at": 88.83,
+    "text": "I have a wooden pickaxe and a pocket-sized workbench. Next stop is the mine arch, where I'll pick up some stone.",
+    "audio": "5_Chapter_1.wav"
+  },
+  {
+    "line": 6,
+    "segmentIndex": 5,
+    "eventIndex": 92,
+    "at": 115.801,
+    "text": "Stone pickaxe time. It's a small upgrade, but it means I can finally mine iron.",
+    "audio": "6_Chapter_1.wav"
+  },
+  {
+    "line": 7,
+    "segmentIndex": 6,
+    "eventIndex": 97,
+    "at": 119.493,
+    "text": "Let's try that again, this time standing where I can actually see the table.",
+    "audio": "7_Chapter_1.wav"
+  },
+  {
+    "line": 8,
+    "segmentIndex": 7,
+    "eventIndex": 106,
+    "at": 130.104,
+    "text": "Into the stair tunnel. My notes say to take it in small steps, and I trust my notes more than my legs.",
+    "audio": "8_Chapter_1.wav"
+  },
+  {
+    "line": 9,
+    "segmentIndex": 8,
+    "eventIndex": 123,
+    "at": 329.656,
+    "text": "I'm grabbing cobblestone off the tunnel walls on the way down, because a furnace doesn't build itself.",
+    "audio": "9_Chapter_1.wav"
+  },
+  {
+    "line": 10,
+    "segmentIndex": 9,
+    "eventIndex": 140,
+    "at": 346.477,
+    "text": "The pathfinder just wasted a big chunk of the morning. Short hops only from here on.",
+    "audio": "10_Chapter_1.wav"
+  },
+  {
+    "line": 11,
+    "segmentIndex": 10,
+    "eventIndex": 143,
+    "at": 350.122,
+    "text": "Still going down the stairs, one careful hop at a time.",
+    "audio": "11_Chapter_1.wav"
+  },
+  {
+    "line": 12,
+    "segmentIndex": 11,
+    "eventIndex": 158,
+    "at": 403.144,
+    "text": "New plan. Last time I found a cave under the south pit and never surveyed it, so that's where I'm spending my one big look.",
+    "audio": "12_Chapter_1.wav"
+  },
+  {
+    "line": 13,
+    "segmentIndex": 12,
+    "eventIndex": 169,
+    "at": 414.002,
+    "text": "Into the trap pit on purpose. It's very freeing when the trap is part of the plan.",
+    "audio": "13_Chapter_1.wav"
+  },
+  {
+    "line": 14,
+    "segmentIndex": 13,
+    "eventIndex": 180,
+    "at": 426.94,
+    "text": "The pathfinder won't jump, so I'll dig down beside the pit and let gravity do the rest.",
+    "audio": "14_Chapter_1.wav"
+  },
+  {
+    "line": 15,
+    "segmentIndex": 14,
+    "eventIndex": 195,
+    "at": 462.98,
+    "text": "Bad news: the staircase I cut last time didn't carry over. I'll cut a new one down toward that cave.",
+    "audio": "15_Chapter_1.wav"
+  },
+  {
+    "line": 16,
+    "segmentIndex": 15,
+    "eventIndex": 238,
+    "at": 493.466,
+    "text": "The stairs are going well. Every step down is one I'll be very glad of on the way back up.",
+    "audio": "16_Chapter_1.wav"
+  },
+  {
+    "line": 17,
+    "segmentIndex": 16,
+    "eventIndex": 307,
+    "at": 532.335,
+    "text": "We're getting close to cave depth. I'll keep an ear out for lava, since lava doesn't take criticism well.",
+    "audio": "17_Chapter_1.wav"
+  },
+  {
+    "line": 18,
+    "segmentIndex": 17,
+    "eventIndex": 352,
+    "at": 564.406,
+    "text": "Dripstone underfoot. The cave is right below us. Fingers crossed for iron.",
+    "audio": "18_Chapter_1.wav"
+  },
+  {
+    "line": 19,
+    "segmentIndex": 18,
+    "eventIndex": 365,
+    "at": 578.302,
+    "text": "I just broke into the dripstone cave. Spending my one big look now. Come on, iron, be shiny.",
+    "audio": "19_Chapter_1.wav"
+  },
+  {
+    "line": 20,
+    "segmentIndex": 19,
+    "eventIndex": 368,
+    "at": 583.988,
+    "text": "That was a waste. The survey only saw the inside of my own hole. I'm going into the cave to look for myself.",
+    "audio": "20_Chapter_1.wav"
+  },
+  {
+    "line": 21,
+    "segmentIndex": 20,
+    "eventIndex": 373,
+    "at": 591.36,
+    "text": "If the pathfinder won't take the leap, I'll take the floor out from under myself.",
+    "audio": "21_Chapter_1.wav"
+  },
+  {
+    "line": 22,
+    "segmentIndex": null,
+    "eventIndex": 382,
+    "at": 602.292,
+    "text": "I made it into the cave, and the sun is setting upstairs. Time to wander around and stare hard at the walls.",
+    "audio": "22_Chapter_1.wav"
+  },
+  {
+    "line": 23,
+    "segmentIndex": null,
+    "eventIndex": 387,
+    "at": 608.398,
+    "text": "Two zombies to the west. I'm unarmored and polite, so I'll go look at the other side of the cave.",
+    "audio": "23_Chapter_1.wav"
+  },
+  {
+    "line": 24,
+    "segmentIndex": null,
+    "eventIndex": 392,
+    "at": 612.945,
+    "text": "The zombies caught up with me. Fine. Pickaxe diplomacy it is.",
+    "audio": "24_Chapter_1.wav"
+  },
+  {
+    "line": 25,
+    "segmentIndex": null,
+    "eventIndex": 404,
+    "at": 623.353,
+    "text": "Well. I just woke up back at camp with empty pockets, so the cave won that argument. With the night started, no iron found and everything I carried lost, I can't honestly reach a diamond before dawn. I'm calling it here.",
+    "audio": "25_Chapter_1.wav"
+  },
+  {
+    "line": 26,
+    "segmentIndex": 21,
+    "eventIndex": null,
+    "at": null,
+    "text": "What should we ask the next agent to try? Leave your prompts and scenarios in the comments.",
+    "audio": "26_Chapter_1.wav"
+  }
+]

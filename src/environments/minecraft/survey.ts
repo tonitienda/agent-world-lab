@@ -1,5 +1,6 @@
 import type { Bot } from "mineflayer";
 import { Vec3 } from "vec3";
+import { canSee } from "./visibility.js";
 
 export const surveyLimits = {
   usesPerSession: 1,
@@ -29,7 +30,7 @@ export function surveySurroundings(bot: Bot) {
         const block = bot.blockAt(position);
         if (!block) { unloadedPositions++; continue; }
         loadedPositions++;
-        if (["air", "cave_air", "void_air"].includes(block.name) || !bot.canSeeBlock(block)) continue;
+        if (["air", "cave_air", "void_air"].includes(block.name) || !canSee(bot, block)) continue;
         visibleBlocks++;
         const p = { x: position.x, y: position.y, z: position.z };
         const distance = position.distanceSquared(center);
