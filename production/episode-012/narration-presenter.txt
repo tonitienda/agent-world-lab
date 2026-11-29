@@ -1,0 +1,5 @@
+1_Chapter_1.wav	presenter	[excited] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.
+2_Chapter_1.wav	presenter	Most cities after forty turns wins. In the middle stands the Crown, a walled city worth three. And the agents can talk, sign treaties, and break them.
+27_Chapter_1.wav	presenter	Turn thirty-eight. Five archers, one horseman, and one very stubborn gate.
+36_Chapter_1.wav	presenter	The Crown never fell. While the agents fought at its gate, the Maya and the Americans kept building towns. Both finished with five cities, and the Maya won on score. Ada finished with four, Bram with three.
+38_Chapter_1.wav	presenter	[warmly] Thanks for watching The Agent Terrarium. What should Ada and Bram try next? Tell us in the comments.

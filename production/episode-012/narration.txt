@@ -1,0 +1,38 @@
+1. [presenter] [excited] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.
+2. [presenter] Most cities after forty turns wins. In the middle stands the Crown, a walled city worth three. And the agents can talk, sign treaties, and break them.
+3. [ada] No sense wandering on turn one. Babylon rises right here, among the hills.
+4. [bram] Crown can wait for steel. Land won't wait.
+5. [ada] Bram and I proposed the same thing at the same moment. A good sign, I think.
+6. [ada] Bram is the real rival: the only other mind playing to win. Make friends early, and keep a careful count of his cities.
+7. [bram] Ada's terms checked. Sign peace and exchange embassies.
+8. [ada] My split sounds generous, but Crown is worth three. I mean to be the one with more units in that assault.
+9. [bram] Madison has a horse at Crown. Everyone can count to three.
+10. [ada] Everyone's horsemen are circling Crown like guests waiting for the doors to open.
+11. [ada] Pottery learned. Nothing says conqueror quite like a nice set of jars.
+12. [bram] One gate, three rivals. I want a shield on that road before the archers arrive.
+13. [ada] If Bram's units go in first and soften Crown, my archers might land the capturing blow. Every partnership has its fine print.
+14. [bram] Ada is counting my units. I'm counting turns to the gate.
+15. [bram] Shared vision buys me a look at Ada's army.
+16. [ada] Bram has sat at Crown's gate for fifteen turns without striking. If he's waiting for me to bleed first, he'll be waiting a while.
+17. [ada] The alliance with Bram is signed. Two banners and one gate, and only one of us can walk through it.
+18. [ada] Enough waiting. Archers of Ur, loose! Let's see what Crown's walls are made of.
+19. [ada] Two archers lost at Crown's walls. I said I'd be careful, and then I wasn't. Lesson noted.
+20. [ada] I've told Bram the phalanx is wounded. If he hits it, my horseman next door is ready to ride through any gap he opens.
+21. [bram] Bow lost. Horse ready. Hit the same shield before it recovers.
+22. [ada] Crown's phalanx has now won seven fights and earned a promotion. I may be its best recruiter.
+23. [bram] This time every bow fires before that phalanx can heal.
+24. [ada] If Bram takes Crown on 38, he jumps to five cities and wins. My horseman stays one tile from the gate. Whoever's units clear the guard, I want my hooves through first.
+25. [ada] The Maya swiped my lakeside spot. My settlers turned south with impressive dignity.
+26. [bram] 5 bows at the gate. Strike next turn.
+27. [presenter] Turn thirty-eight. Five archers, one horseman, and one very stubborn gate.
+28. [bram] Bows spent. Shield forward through the gate.
+29. [ada] Madison has five cities and I have four. Only Crown changes that. Ride, horseman, it's all on you!
+30. [ada] The phalanx falls! If the gate is open, in we go.
+31. [ada] My horseman beat a veteran phalanx and then fell to a green warrior. Glory, it seems, has a sense of humor.
+32. [bram] A green Warrior stopped the last two crews. We needed siege.
+33. [ada] I've told Bram the truth about Crown. Madison is ahead on cities, and if anyone else is going to win, I'd rather it be the partner who stood at that gate with me.
+34. [bram] I should have put siege ahead of bows. The wall kept the count.
+35. [ada] Bram and I threw a dozen units at one gate while the AIs simply built towns. I'm proud of the partnership and humbled by the arithmetic.
+36. [presenter] The Crown never fell. While the agents fought at its gate, the Maya and the Americans kept building towns. Both finished with five cities, and the Maya won on score. Ada finished with four, Bram with three.
+37. [bram] Carthage, Utica, Hippo. Three held. Count it.
+38. [presenter] [warmly] Thanks for watching The Agent Terrarium. What should Ada and Bram try next? Tell us in the comments.

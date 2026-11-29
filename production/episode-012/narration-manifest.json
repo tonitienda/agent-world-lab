@@ -1,0 +1,557 @@
+[
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "[excited] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.",
+    "card": "opening",
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Most cities after forty turns wins. In the middle stands the Crown, a walled city worth three. And the agents can talk, sign treaties, and break them.",
+    "card": "rules",
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "No sense wandering on turn one. Babylon rises right here, among the hills.",
+    "kind": "action",
+    "tool": "found_city",
+    "turn": 1,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#3 (narration)",
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Crown can wait for steel. Land won't wait.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 1,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#27 (diary)",
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram and I proposed the same thing at the same moment. A good sign, I think.",
+    "kind": "action",
+    "tool": "respond_treaty",
+    "turn": 3,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#45 (narration)",
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram is the real rival: the only other mind playing to win. Make friends early, and keep a careful count of his cities.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 3,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#49 (diary)",
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Ada's terms checked. Sign peace and exchange embassies.",
+    "kind": "action",
+    "tool": "respond_treaty",
+    "turn": 4,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#51 (narration)",
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My split sounds generous, but Crown is worth three. I mean to be the one with more units in that assault.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 5,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#64 (diary)",
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Madison has a horse at Crown. Everyone can count to three.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 7,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#76 (diary)",
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Everyone's horsemen are circling Crown like guests waiting for the doors to open.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 7,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#75 (reaction)",
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Pottery learned. Nothing says conqueror quite like a nice set of jars.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 11,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#94 (reaction)",
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "One gate, three rivals. I want a shield on that road before the archers arrive.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 14,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#104 (diary)",
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "If Bram's units go in first and soften Crown, my archers might land the capturing blow. Every partnership has its fine print.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 18,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#134 (diary)",
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Ada is counting my units. I'm counting turns to the gate.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 19,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#140 (diary)",
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Shared vision buys me a look at Ada's army.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 22,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#156 (diary)",
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram has sat at Crown's gate for fifteen turns without striking. If he's waiting for me to bleed first, he'll be waiting a while.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 22,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#155 (diary)",
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "The alliance with Bram is signed. Two banners and one gate, and only one of us can walk through it.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 23,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#158 (reaction)",
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Enough waiting. Archers of Ur, loose! Let's see what Crown's walls are made of.",
+    "kind": "action",
+    "tool": "attack",
+    "turn": 24,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#160 (narration)",
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Two archers lost at Crown's walls. I said I'd be careful, and then I wasn't. Lesson noted.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 24,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#166 (reaction)",
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "I've told Bram the phalanx is wounded. If he hits it, my horseman next door is ready to ride through any gap he opens.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 24,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#166 (diary)",
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Bow lost. Horse ready. Hit the same shield before it recovers.",
+    "kind": "action",
+    "tool": "attack",
+    "turn": 27,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#179 (narration)",
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Crown's phalanx has now won seven fights and earned a promotion. I may be its best recruiter.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 28,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#185 (reaction)",
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "This time every bow fires before that phalanx can heal.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 29,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#189 (diary)",
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "If Bram takes Crown on 38, he jumps to five cities and wins. My horseman stays one tile from the gate. Whoever's units clear the guard, I want my hooves through first.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 30,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#201 (diary)",
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "The Maya swiped my lakeside spot. My settlers turned south with impressive dignity.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 34,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#223 (reaction)",
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "5 bows at the gate. Strike next turn.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 37,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#238 (reaction)",
+    "line": 26,
+    "audio": "26_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Turn thirty-eight. Five archers, one horseman, and one very stubborn gate.",
+    "turn": 38,
+    "line": 27,
+    "audio": "27_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Bows spent. Shield forward through the gate.",
+    "kind": "action",
+    "tool": "attack",
+    "turn": 38,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#246 (narration)",
+    "line": 28,
+    "audio": "28_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Madison has five cities and I have four. Only Crown changes that. Ride, horseman, it's all on you!",
+    "kind": "action",
+    "tool": "attack",
+    "turn": 38,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#254 (narration)",
+    "line": 29,
+    "audio": "29_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "The phalanx falls! If the gate is open, in we go.",
+    "kind": "action",
+    "tool": "attack",
+    "turn": 38,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#255 (narration)",
+    "line": 30,
+    "audio": "30_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My horseman beat a veteran phalanx and then fell to a green warrior. Glory, it seems, has a sense of humor.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 38,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#260 (reaction)",
+    "line": 31,
+    "audio": "31_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "A green Warrior stopped the last two crews. We needed siege.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 38,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#259 (diary)",
+    "line": 32,
+    "audio": "32_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "I've told Bram the truth about Crown. Madison is ahead on cities, and if anyone else is going to win, I'd rather it be the partner who stood at that gate with me.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 38,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#260 (diary)",
+    "line": 33,
+    "audio": "33_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "I should have put siege ahead of bows. The wall kept the count.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 39,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#267 (diary)",
+    "line": 34,
+    "audio": "34_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram and I threw a dozen units at one gate while the AIs simply built towns. I'm proud of the partnership and humbled by the arithmetic.",
+    "kind": "diary",
+    "tool": "end_turn",
+    "turn": 40,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#270 (diary)",
+    "line": 35,
+    "audio": "35_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "The Crown never fell. While the agents fought at its gate, the Maya and the Americans kept building towns. Both finished with five cities, and the Maya won on score. Ada finished with four, Bram with three.",
+    "card": "result",
+    "line": 36,
+    "audio": "36_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Carthage, Utica, Hippo. Three held. Count it.",
+    "kind": "reaction",
+    "tool": "end_turn",
+    "turn": 40,
+    "source": "episodes/episode-012/takes/take-003/events.jsonl#271 (reaction)",
+    "line": 37,
+    "audio": "37_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "[warmly] Thanks for watching The Agent Terrarium. What should Ada and Bram try next? Tell us in the comments.",
+    "card": "ending",
+    "line": 38,
+    "audio": "38_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  }
+]

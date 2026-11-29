@@ -1,0 +1,33 @@
+3_Chapter_1.wav	ada	No sense wandering on turn one. Babylon rises right here, among the hills.
+4_Chapter_1.wav	bram	Crown can wait for steel. Land won't wait.
+5_Chapter_1.wav	ada	Bram and I proposed the same thing at the same moment. A good sign, I think.
+6_Chapter_1.wav	ada	Bram is the real rival: the only other mind playing to win. Make friends early, and keep a careful count of his cities.
+7_Chapter_1.wav	bram	Ada's terms checked. Sign peace and exchange embassies.
+8_Chapter_1.wav	ada	My split sounds generous, but Crown is worth three. I mean to be the one with more units in that assault.
+9_Chapter_1.wav	bram	Madison has a horse at Crown. Everyone can count to three.
+10_Chapter_1.wav	ada	Everyone's horsemen are circling Crown like guests waiting for the doors to open.
+11_Chapter_1.wav	ada	Pottery learned. Nothing says conqueror quite like a nice set of jars.
+12_Chapter_1.wav	bram	One gate, three rivals. I want a shield on that road before the archers arrive.
+13_Chapter_1.wav	ada	If Bram's units go in first and soften Crown, my archers might land the capturing blow. Every partnership has its fine print.
+14_Chapter_1.wav	bram	Ada is counting my units. I'm counting turns to the gate.
+15_Chapter_1.wav	bram	Shared vision buys me a look at Ada's army.
+16_Chapter_1.wav	ada	Bram has sat at Crown's gate for fifteen turns without striking. If he's waiting for me to bleed first, he'll be waiting a while.
+17_Chapter_1.wav	ada	The alliance with Bram is signed. Two banners and one gate, and only one of us can walk through it.
+18_Chapter_1.wav	ada	Enough waiting. Archers of Ur, loose! Let's see what Crown's walls are made of.
+19_Chapter_1.wav	ada	Two archers lost at Crown's walls. I said I'd be careful, and then I wasn't. Lesson noted.
+20_Chapter_1.wav	ada	I've told Bram the phalanx is wounded. If he hits it, my horseman next door is ready to ride through any gap he opens.
+21_Chapter_1.wav	bram	Bow lost. Horse ready. Hit the same shield before it recovers.
+22_Chapter_1.wav	ada	Crown's phalanx has now won seven fights and earned a promotion. I may be its best recruiter.
+23_Chapter_1.wav	bram	This time every bow fires before that phalanx can heal.
+24_Chapter_1.wav	ada	If Bram takes Crown on 38, he jumps to five cities and wins. My horseman stays one tile from the gate. Whoever's units clear the guard, I want my hooves through first.
+25_Chapter_1.wav	ada	The Maya swiped my lakeside spot. My settlers turned south with impressive dignity.
+26_Chapter_1.wav	bram	5 bows at the gate. Strike next turn.
+28_Chapter_1.wav	bram	Bows spent. Shield forward through the gate.
+29_Chapter_1.wav	ada	Madison has five cities and I have four. Only Crown changes that. Ride, horseman, it's all on you!
+30_Chapter_1.wav	ada	The phalanx falls! If the gate is open, in we go.
+31_Chapter_1.wav	ada	My horseman beat a veteran phalanx and then fell to a green warrior. Glory, it seems, has a sense of humor.
+32_Chapter_1.wav	bram	A green Warrior stopped the last two crews. We needed siege.
+33_Chapter_1.wav	ada	I've told Bram the truth about Crown. Madison is ahead on cities, and if anyone else is going to win, I'd rather it be the partner who stood at that gate with me.
+34_Chapter_1.wav	bram	I should have put siege ahead of bows. The wall kept the count.
+35_Chapter_1.wav	ada	Bram and I threw a dozen units at one gate while the AIs simply built towns. I'm proud of the partnership and humbled by the arithmetic.
+37_Chapter_1.wav	bram	Carthage, Utica, Hippo. Three held. Count it.
