@@ -13,6 +13,7 @@ import {existsSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {join, resolve} from 'node:path';
 import {createRequire} from 'node:module';
+import {TILE, terrainLayer, bordersLayer, unitsLayer, cityArt, crownArt, combatArt, highlightArt, actionIcon} from './freeciv-art.js';
 
 // Playwright is not a repository dependency: use the machine's install (NODE_PATH), as hedgewars-cut does.
 const {chromium} = createRequire(import.meta.url)('playwright') as {chromium: {launch(): Promise<any>}};
@@ -28,7 +29,11 @@ type Snapshot = {turn: number; players: {id: number; name: string; cities: numbe
   crown?: {id: number; name: string; x: number; y: number; worth: number; holder?: number}};
 type Event = {turn: number; leader: string; tool: string; args: any; narration?: string; reaction?: string; diary?: string; message?: {to: string; text: string}; result: any};
 type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diary' | 'presenter' | 'map' | 'result'; speaker?: string; to?: string;
-  label?: string; text?: string; seconds: number; source?: string};
+  label?: string; text?: string; seconds: number; source?: string;
+  /** Map tile the camera zooms to, and an optional clash to draw there. */
+  focus?: {x: number; y: number}; clash?: {from?: {x: number; y: number}; to: {x: number; y: number}; won: boolean};
+  /** A city that just changed hands or was founded: pulsed and labelled on the map. */
+  highlight?: {x: number; y: number; label: string; color: string; from?: string}};
 
 const lines = (text: string) => text.split('\n').filter(Boolean);
 // One snapshot per turn (the runner takes an extra one at the very end): keep the latest.
@@ -74,13 +79,30 @@ for (let i = 0; i < timeline.length; i++) {
     for (const city of snap.cities) {
       const before = prev.cities.find(c => c.id === city.id);
       const isCrown = snap.crown?.id === city.id;
-      if (before && before.owner !== city.owner) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: isCrown ? 4.5 : 3.5, source: 'timeline',
+      if (before && before.owner !== city.owner) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: isCrown ? 5 : 4, source: 'timeline', focus: {x: city.x, y: city.y},
+        highlight: {x: city.x, y: city.y, label: isCrown ? 'CROWN TAKEN' : 'CAPTURED', color: colorOf.get(playerName(snap, city.owner)) ?? '#fff', from: colorOf.get(playerName(prev, before.owner))},
         text: isCrown ? `${playerName(snap, city.owner)} takes the ${city.name} from ${playerName(prev, before.owner)}. It counts as ${snap.crown!.worth} cities.`
           : `${playerName(snap, city.owner)} captures ${city.name} from ${playerName(prev, before.owner)}.`});
     }
     for (const p of snap.players) if (!p.alive && prev.players.find(q => q.id === p.id)?.alive) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: 3.5, text: `${p.name} has lost every city.`, source: 'timeline'});
   }
   // The agents' own words during the previous turn (events are stamped with the turn they were made in).
+  // Where an action happened, from the args and the world at the start of the turn it was made in.
+  const then = prev ?? snap;
+  const where = (e: Event): Pick<Beat, 'focus' | 'clash' | 'highlight'> => {
+    const unit = then.units.find(u => u.id === e.args?.unit);
+    if (e.tool === 'attack' && Number.isFinite(e.args?.x)) {
+      const to = {x: e.args.x, y: e.args.y};
+      return {focus: to, clash: {from: unit && {x: unit.x, y: unit.y}, to, won: /won/i.test(String(e.result?.result ?? ''))}};
+    }
+    if (e.tool === 'found_city') {
+      const c = snap.cities.find(c => c.name === e.args?.name) ?? (unit && {x: unit.x, y: unit.y});
+      return c ? {focus: {x: c.x, y: c.y}, highlight: {x: c.x, y: c.y, label: 'NEW CITY', color: colorOf.get(e.leader) ?? '#fff'}} : {};
+    }
+    if (e.tool === 'move' && Number.isFinite(e.args?.x)) return {focus: unit ? {x: Math.round((unit.x + e.args.x) / 2), y: Math.round((unit.y + e.args.y) / 2)} : {x: e.args.x, y: e.args.y}};
+    if (e.tool === 'fortify' && unit) return {focus: {x: unit.x, y: unit.y}};
+    return {};
+  };
   for (const [n, e] of events.entries()) {
     if (e.turn !== turn - 1) continue;
     const src = `events.jsonl#${n + 1}`;
@@ -90,13 +112,15 @@ for (let i = 0; i < timeline.length; i++) {
       const ok = e.result?.ok !== false;
       // Older takes carry URL-encoded city names in results (fixed in the client).
       const outcome = e.tool === 'attack' && e.result?.result ? ` (${String(e.result.result).replace(/(%[0-9A-F]{2})+/g, m => { try { return decodeURIComponent(m); } catch { return m; } })})` : '';
-      if (ok || importance[e.tool]! <= 1) turnBeats.push({turn, kind: 'agent', rank: importance[e.tool]!, speaker: e.leader, label: e.tool.replace('_', ' '), text: e.narration + outcome, seconds: hold(e.narration + outcome), source: src});
+      if (ok || importance[e.tool]! <= 1) turnBeats.push({turn, kind: 'agent', rank: importance[e.tool]!, speaker: e.leader, label: e.tool.replace('_', ' '), text: e.narration + outcome, seconds: hold(e.narration + outcome), source: src, ...(ok ? where(e) : {})});
     }
     if (e.reaction) turnBeats.push({turn, kind: 'agent', rank: 3, speaker: e.leader, label: 'end of turn', text: e.reaction, seconds: hold(e.reaction), source: src});
   }
   // Keep each turn short: the strongest few lines, in the order they happened.
   const keep = new Set([...turnBeats].map((b, k) => ({b, k})).sort((a, b) => a.b.rank - b.b.rank || a.k - b.k).slice(0, 4).map(x => x.k));
   const chosen = turnBeats.filter((_, k) => keep.has(k));
+  // Words without a place of their own (messages, diary, reactions) keep the camera where the turn's action is.
+  for (let k = 0; k < chosen.length; k++) if (!chosen[k]!.focus) chosen[k]!.focus = chosen.slice(0, k).reverse().find(b => b.focus)?.focus ?? chosen.slice(k + 1).find(b => b.focus && !b.clash)?.focus;
   if (!chosen.length) beats.push({turn, kind: 'map', seconds: 0.9});
   else beats.push(...chosen);
 }
@@ -115,67 +139,100 @@ const last = timeline.at(-1)!;
 beats.push({turn: last.turn, kind: 'result', seconds: 8, text: result ? `${result.winner} wins with ${result.standings[0].cities} cities` : 'Final standings'});
 
 // ---- rendering -----------------------------------------------------------------
-const TILE = 40, W = terrain.width * TILE, H = terrain.height * TILE;
-const TERRAIN_COLOR: Record<string, string> = {'Deep Ocean': '#1d3a57', Ocean: '#285178', Lake: '#3a6d96', Inaccessible: '#111',
-  Grassland: '#6f9a4e', Plains: '#9aa35a', Desert: '#d6c28a', Tundra: '#a9ada0', Glacier: '#e8eef0', Forest: '#3f6b3a', Jungle: '#3d7a4f',
-  Swamp: '#5c6e4f', Hills: '#8e8a5a', Mountains: '#7d7469'};
+const W = terrain.width * TILE, H = terrain.height * TILE;
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const terrainSvg = terrain.tiles.map(([x, y, name]) => `<rect x="${x * TILE}" y="${y * TILE}" width="${TILE}" height="${TILE}" fill="${TERRAIN_COLOR[name] ?? '#555'}"/>`).join('')
-  + terrain.tiles.filter(([, , n]) => n === 'Hills' || n === 'Mountains').map(([x, y, n]) => `<path d="M${x * TILE + 8} ${y * TILE + 30} L${x * TILE + 20} ${y * TILE + (n === 'Mountains' ? 8 : 16)} L${x * TILE + 32} ${y * TILE + 30}" fill="none" stroke="#00000055" stroke-width="3"/>`).join('')
-  + terrain.tiles.filter(([, , n]) => n === 'Forest' || n === 'Jungle').map(([x, y]) => `<circle cx="${x * TILE + 14}" cy="${y * TILE + 18}" r="7" fill="#2b4f2a"/><circle cx="${x * TILE + 26}" cy="${y * TILE + 24}" r="7" fill="#2b4f2a"/>`).join('');
+const terrainSvg = terrainLayer(terrain);
+// The map box on screen is 1280x800; the camera is an SVG viewBox over the map in map pixels.
+type Camera = [number, number, number, number];
+const FULL: Camera = [0, 0, W, H];
+const ZOOM = 0.42;
+function cameraFor(beat: Beat): Camera {
+  if (!beat.focus || ['title', 'rules', 'result', 'map'].includes(beat.kind)) return FULL;
+  const w = W * ZOOM, h = H * ZOOM;
+  const x = Math.max(0, Math.min(W - w, (beat.focus.x + 0.5) * TILE - w / 2)), y = Math.max(0, Math.min(H - h, (beat.focus.y + 0.5) * TILE - h / 2));
+  return [x, y, w, h];
+}
 
-function mapSvg(snap: Snapshot): string {
+function mapSvg(snap: Snapshot, beat: Beat): string {
   const color = (id: number) => colorOf.get(playerName(snap, id)) ?? '#ccc';
-  const borders = snap.borders.map(([x, y, o]) => `<rect x="${x * TILE}" y="${y * TILE}" width="${TILE}" height="${TILE}" fill="${color(o)}" fill-opacity="0.28"/>`).join('');
-  const stacks = new Map<string, {owner: number; n: number; x: number; y: number}>();
-  for (const u of snap.units) { const k = `${u.x},${u.y}`; const s = stacks.get(k) ?? {owner: u.owner, n: 0, x: u.x, y: u.y}; s.n++; stacks.set(k, s); }
   const cityTiles = new Set(snap.cities.map(c => `${c.x},${c.y}`));
-  const units = [...stacks.values()].filter(s => !cityTiles.has(`${s.x},${s.y}`)).map(s => `<circle cx="${s.x * TILE + 20}" cy="${s.y * TILE + 20}" r="${s.n > 1 ? 11 : 8}" fill="${color(s.owner)}" stroke="#111" stroke-width="2.5"/>`
-    + (s.n > 1 ? `<text x="${s.x * TILE + 20}" y="${s.y * TILE + 25}" font-size="13" text-anchor="middle" fill="#111" font-weight="700">${s.n}</text>` : '')).join('');
-  const cities = snap.cities.map(c => `<rect x="${c.x * TILE + 4}" y="${c.y * TILE + 4}" width="32" height="32" rx="6" fill="${color(c.owner)}" stroke="#fff" stroke-width="3"/>`
-    + `<text x="${c.x * TILE + 20}" y="${c.y * TILE + 27}" font-size="17" text-anchor="middle" fill="#111" font-weight="800">${c.size}</text>`
-    + `<text x="${c.x * TILE + 20}" y="${c.y * TILE + 54}" font-size="16" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" font-weight="700">${esc(c.name)}</text>`).join('');
-  // The Crown: a gold ring and a small crown above its city tile.
-  const k = snap.crown, cx = k ? k.x * TILE + 20 : 0, cy = k ? k.y * TILE : 0;
-  const crown = k ? `<rect x="${k.x * TILE}" y="${k.y * TILE}" width="40" height="40" rx="8" fill="none" stroke="#f5c542" stroke-width="4"/>`
-    + `<path d="M${cx - 13} ${cy - 4} L${cx - 13} ${cy - 18} L${cx - 6} ${cy - 10} L${cx} ${cy - 21} L${cx + 6} ${cy - 10} L${cx + 13} ${cy - 18} L${cx + 13} ${cy - 4} Z" fill="#f5c542" stroke="#000" stroke-width="2"/>` : '';
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${terrainSvg}${borders}${units}${cities}${crown}</svg>`;
+  const cities = snap.cities.map(c => cityArt(c, color(c.owner), {walls: snap.crown?.id === c.id})).join('');
+  const crown = snap.crown ? crownArt(snap.crown.x, snap.crown.y) : '';
+  const clash = beat.clash ? combatArt(beat.clash.from, beat.clash.to, beat.clash.won) : '';
+  const [vx, vy, vw, vh] = cameraFor(beat);
+  return `<svg id="m" width="1280" height="800" viewBox="${vx} ${vy} ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">`
+    + `<rect x="-400" y="-400" width="${W + 800}" height="${H + 800}" fill="#1b3650"/>${terrainSvg}${bordersLayer(snap.borders, color)}`
+    + `${unitsLayer(snap.units, cityTiles, color)}${cities}${crown}${clash}${beat.highlight ? highlightArt(beat.highlight) : ''}</svg>`;
 }
 
 const RELATION = ['armistice', 'war', 'ceasefire', 'peace', 'alliance', 'no contact', 'team'];
-function standings(snap: Snapshot): string {
+function standings(snap: Snapshot, beat: Beat): string {
+  // City-count changes since the previous turn, shown as +1 / -1 while that turn is on screen.
+  const before = [...timeline].reverse().find(s => s.turn < snap.turn);
+  const delta = (p: Snapshot['players'][number]) => before ? p.cities - (before.players.find(q => q.id === p.id)?.cities ?? 0) : 0;
+  void beat;
   const a = snap.players.find(p => p.name === agents[0]), b = snap.players.find(p => p.name === agents[1]);
   const rel = a && b ? snap.relations.find(([x, y]) => (x === a.id && y === b.id) || (x === b.id && y === a.id)) : undefined;
   const rows = [...snap.players].sort((p, q) => q.cities - p.cities).map(p => `<div class="row"><span class="dot" style="background:${colorOf.get(p.name)}"></span>`
-    + `<span class="pname">${esc(p.name)}${agents.includes(p.name) ? ' <small>AI agent</small>' : p.name === scenario.crown?.guardian ? ' <small>guardian</small>' : ' <small>computer</small>'}${snap.crown?.holder === p.id ? ' 👑' : ''}</span><span class="num">${p.cities}</span></div>`).join('');
+    + `<span class="pname">${esc(p.name)}${agents.includes(p.name) ? ' <small>AI agent</small>' : p.name === scenario.crown?.guardian ? ' <small>guardian</small>' : ' <small>computer</small>'}${snap.crown?.holder === p.id ? ' 👑' : ''}</span>${delta(p) ? `<span class="delta ${delta(p) > 0 ? 'up' : 'down'}">${delta(p) > 0 ? '+' : ''}${delta(p)}</span>` : ''}<span class="num">${p.cities}</span></div>`).join('');
   return `<div class="panel"><div class="ptitle">Cities</div>${rows}${rel ? `<div class="rel">${esc(agents[0]!)} & ${esc(agents[1]!)}: <b>${RELATION[rel[2]]}</b></div>` : ''}</div>`;
 }
+
+// Portraits: agents get their pixel-art face from the character skin (the same
+// look as the Minecraft episodes); other civilizations get a heraldic shield.
+const skinOf = new Map<string, string>();
+for (const seat of scenario.seats as {leader: string; character?: string}[]) {
+  const file = resolve('characters/skins', `${seat.character ?? seat.leader.toLowerCase()}.png`);
+  if (existsSync(file)) skinOf.set(seat.leader, `data:image/png;base64,${(await readFile(file)).toString('base64')}`);
+}
+function portrait(name: string | undefined, kind: string): string {
+  if (!name) return `<div class="face herald">${actionIcon('report', 54)}</div>`;
+  const color = colorOf.get(name) ?? '#888', skin = skinOf.get(name);
+  // Skin layout: face at (8,8)-(16,16), hair/hat overlay at (40,8)-(48,16); 12x scale gives a 96px face.
+  if (skin) return `<div class="face" style="border-color:${color}"><div class="px" style="background-image:url(${skin});background-position:-96px -96px"></div>`
+    + `<div class="px" style="background-image:url(${skin});background-position:-480px -96px"></div>${kind === 'diary' ? '<div class="hush"></div>' : ''}</div>`;
+  return `<div class="face crest" style="border-color:${color}"><svg width="96" height="96" viewBox="0 0 96 96"><path d="M20 14h56v34q0 26 -28 36q-28 -10 -28 -36z" fill="${color}" stroke="#1a1a1a" stroke-width="4"/>`
+    + `<text x="48" y="60" font-size="34" font-weight="800" text-anchor="middle" fill="#1a1a1a">${esc(name.slice(0, 1))}</text></svg></div>`;
+}
+const ACTION: Record<string, string> = {attack: 'attack', 'declare war': 'war', 'propose treaty': 'treaty', 'respond treaty': 'treaty', 'found city': 'city', move: 'move',
+  fortify: 'fortify', automate: 'automate', 'set production': 'build', 'set research': 'research', 'end of turn': 'turn'};
 
 function caption(beat: Beat): string {
   if (!beat.text || beat.kind === 'map') return '';
   const color = beat.speaker ? colorOf.get(beat.speaker) ?? '#fff' : '#f5f0e6';
-  const who = beat.kind === 'message' ? `${esc(beat.speaker!)} <span class="arrow">→ ${esc(beat.to!)}${beat.to === 'everyone' ? '' : ' (private)'}</span>`
-    : beat.kind === 'diary' ? `${esc(beat.speaker!)} <span class="arrow">· diary, only you can hear this</span>`
-    : beat.kind === 'presenter' ? 'Game report' : `${esc(beat.speaker ?? '')}${beat.label ? ` <span class="arrow">· ${esc(beat.label)}</span>` : ''}`;
-  return `<div class="cap ${beat.kind}" style="border-color:${color}"><div class="who" style="color:${color}">${who}</div><div class="say">${beat.kind === 'message' ? '“' : ''}${esc(beat.text)}${beat.kind === 'message' ? '”' : ''}</div></div>`;
+  const icon = beat.kind === 'message' ? 'message' : beat.kind === 'diary' ? 'diary' : beat.kind === 'presenter' ? (beat.highlight ? 'captured' : 'report') : ACTION[beat.label ?? ''] ?? 'turn';
+  const what = beat.kind === 'message' ? `→ ${esc(beat.to!)}${beat.to === 'everyone' ? '' : ' (private)'}` : beat.kind === 'diary' ? 'diary · only you can hear this'
+    : beat.kind === 'presenter' ? '' : esc(beat.label ?? '');
+  const name = beat.kind === 'presenter' ? 'Game report' : esc(beat.speaker ?? '');
+  return `<div class="cap ${beat.kind}" style="border-color:${color}"><div class="head">${portrait(beat.kind === 'presenter' ? undefined : beat.speaker, beat.kind)}`
+    + `<div class="badge" style="background:${beat.kind === 'presenter' ? '#b8361f' : color}">${actionIcon(icon, 30)}</div><div><div class="who" style="color:${color}">${name}</div><div class="arrow">${what}</div></div></div>`
+    + `<div class="say">${beat.kind === 'message' ? '“' : ''}${esc(beat.text)}${beat.kind === 'message' ? '”' : ''}</div></div>`;
 }
 
 const CSS = `*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;background:#141413;color:#f5f0e6;font-family:'DejaVu Sans',sans-serif;overflow:hidden}
 .top{position:absolute;left:40px;top:28px;font-size:34px;font-weight:700}.top small{color:#b0aea5;font-weight:400;margin-left:18px;font-size:26px}
-.map{position:absolute;left:40px;top:90px;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px #0008}
+.map{position:absolute;left:40px;top:90px;width:1280px;height:800px;border-radius:10px;overflow:hidden;box-shadow:0 8px 30px #0008}.map svg{display:block}
+.vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 10px #0009;border-radius:10px}
 .panel{position:absolute;left:1370px;top:90px;width:510px;background:#1f1e1c;border-radius:14px;padding:26px}
 .ptitle{font-size:24px;color:#b0aea5;margin-bottom:14px;text-transform:uppercase;letter-spacing:2px}
 .row{display:flex;align-items:center;font-size:30px;margin:12px 0}.dot{width:26px;height:26px;border-radius:6px;margin-right:16px;border:2px solid #fff}
 .pname{flex:1}.pname small{font-size:17px;color:#b0aea5}.num{font-weight:800;font-size:38px}.rel{margin-top:22px;font-size:24px;color:#d8d4c8}
-.cap{position:absolute;left:1370px;top:520px;width:510px;background:#faf9f5;color:#141413;border-left:12px solid;border-radius:14px;padding:22px 26px}
-.cap .who{font-size:24px;font-weight:800;margin-bottom:10px;filter:brightness(0.75)}.arrow{color:#6b6a65;font-weight:400;font-size:20px}
+.cap{position:absolute;left:1370px;top:510px;width:510px;background:#faf9f5;color:#141413;border-left:12px solid;border-radius:14px;padding:20px 26px 24px}
+.head{display:flex;align-items:center;gap:18px;margin-bottom:14px;position:relative}
+.face{width:104px;height:104px;border:4px solid;border-radius:14px;position:relative;overflow:hidden;background:#2a2622;flex:none}
+.face .px{position:absolute;left:0;top:0;width:96px;height:96px;background-size:768px 768px;image-rendering:pixelated}
+.face.crest{background:#ece6d6}.face.herald{border-color:#8a6d1c;background:#f7e3a0;display:flex;align-items:center;justify-content:center}
+.hush{position:absolute;inset:0;background:linear-gradient(#0000 55%,#000a)}
+.badge{position:absolute;left:78px;top:70px;width:44px;height:44px;border-radius:50%;border:3px solid #141413;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0007}
+.cap .who{font-size:30px;font-weight:800;filter:brightness(0.75)}.arrow{color:#6b6a65;font-weight:400;font-size:20px;margin-top:4px}
+.delta{font-size:22px;font-weight:800;border-radius:8px;padding:2px 8px;margin-right:12px}.delta.up{background:#2f7a3a;color:#fff}.delta.down{background:#a03a2a;color:#fff}
 .cap .say{font-size:30px;line-height:1.3}.cap.diary{background:#2a2622;color:#f5f0e6}.cap.diary .who{filter:none}.cap.diary .say{font-style:italic}
 .cap.presenter{background:#f0c75e}.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#141413ee;padding:120px}
 .card h1{font-size:96px;margin:0 0 30px}.card p{font-size:40px;line-height:1.4;max-width:1300px;color:#e8e4da}.card .sub{font-size:30px;color:#b0aea5}`;
 
 function page(beat: Beat): string {
   const snap = [...timeline].reverse().find(s => s.turn <= beat.turn) ?? timeline[0]!;
-  const base = `<div class="top">Turn ${Math.min(snap.turn, scenario.turns)} of ${scenario.turns}<small>Freeciv mini-war</small></div><div class="map">${mapSvg(snap)}</div>${standings(snap)}`;
+  const base = `<div class="top">Turn ${Math.min(snap.turn, scenario.turns)} of ${scenario.turns}<small>Freeciv mini-war</small></div><div class="map">${mapSvg(snap, beat)}<div class="vignette"></div></div>${standings(snap, beat)}`;
   let overlay = caption(beat);
   if (beat.kind === 'title') overlay = `<div class="card"><h1>${esc(beat.text!)}</h1><p class="sub">${esc(beat.label!)}</p><p>A Freeciv mini-war</p></div>`;
   if (beat.kind === 'rules') overlay = `<div class="card"><p>${esc(beat.text!)}</p></div>`;
@@ -196,13 +253,41 @@ await writeFile(join(outDir, 'beats.json'), JSON.stringify(beats, null, 1));
 const browser = await chromium.launch();
 const tab = await browser.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: 1});
 const list: string[] = [];
-for (const [i, beat] of beats.entries()) {
-  await tab.setContent(page(beat));
-  const file = join(outDir, 'frames', `${String(i).padStart(4, '0')}.png`);
+// A camera move eases from the previous beat's view to this one over MOVE frames, then the beat holds.
+const MOVE = 12, FPS = 30;
+const ease = (t: number) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let camera = FULL, n = 0;
+const frame = async (seconds: number) => {
+  const file = join(outDir, 'frames', `${String(n++).padStart(5, '0')}.png`);
   await tab.screenshot({path: file});
-  list.push(`file '${file}'`, `duration ${beat.seconds.toFixed(2)}`);
+  list.push(`file '${file}'`, `duration ${seconds.toFixed(4)}`);
+};
+for (const beat of beats) {
+  await tab.setContent(page(beat));
+  const target = cameraFor(beat);
+  const moving = target.some((v, k) => Math.abs(v - camera[k]!) > 1) && !['title', 'rules', 'result'].includes(beat.kind);
+  if (moving) {
+    for (let f = 1; f < MOVE; f++) {
+      const t = ease(f / MOVE), box = camera.map((v, k) => v + (target[k]! - v) * t).join(' ');
+      await tab.evaluate(`document.getElementById('m').setAttribute('viewBox', '${box}')`);
+      await frame(1 / FPS);
+    }
+    await tab.evaluate(`document.getElementById('m').setAttribute('viewBox', '${target.join(' ')}')`);
+  }
+  // A city that changed hands pulses: two expanding rings once the camera has arrived.
+  let pulsed = 0;
+  if (beat.highlight) {
+    for (let f = 0; f < 18; f++) {
+      const t = f / 17, r1 = 22 + 70 * t, r2 = 22 + 70 * Math.max(0, t - 0.35) / 0.65;
+      await tab.evaluate(`(() => { const a = document.getElementById('p1'), b = document.getElementById('p2'); if (!a || !b) return;
+        a.setAttribute('r', '${r1}'); a.setAttribute('opacity', '${(1 - t).toFixed(3)}'); b.setAttribute('r', '${r2}'); b.setAttribute('opacity', '${t < 0.35 ? 0 : (1 - t).toFixed(3)}'); })()`);
+      await frame(1 / FPS); pulsed += 1 / FPS;
+    }
+  }
+  await frame(Math.max(0.3, beat.seconds - pulsed - (moving ? (MOVE - 1) / FPS : 0)));
+  camera = target;
 }
-list.push(`file '${join(outDir, 'frames', `${String(beats.length - 1).padStart(4, '0')}.png`)}'`);
+list.push(list.at(-2)!);
 await browser.close();
 await writeFile(join(outDir, 'frames.txt'), list.join('\n'));
 const total = beats.reduce((s, b) => s + b.seconds, 0);
