@@ -56,7 +56,12 @@ const clients = scenario.seats.map(s => new FreecivClient(s.username));
 let failed = false;
 try {
   await server.start();
-  for (const command of scenarioCommands(scenario)) await server.command(command);
+  for (const command of scenarioCommands(scenario)) {
+    const out = await server.command(command);
+    // A setting the server rejects is silently left at its default (episode 13 take-002 ran with diplomacy ALL): stop instead.
+    const bad = out.find(l => /No match|out of range|[Ii]nvalid|[Uu]nknown (option|command)|not allowed/.test(l));
+    if (bad) throw new Error(`Server rejected "${command}": ${bad}`);
+  }
   for (const c of clients) await c.connect('127.0.0.1', server.options.port);
   await Promise.all(clients.map(c => c.until(() => c.playerno >= 0 && c.nations.size > 10, 20_000)));
   scenario.seats.forEach((seat, i) => {
@@ -355,7 +360,7 @@ function goal(seat: number): string {
     + `Settlers found new cities (found_city), but free land is scarce; cities need defending.You start at peace with nobody and know nobody: `
     + `you meet other civilizations when your units come near theirs, and first contact starts at WAR until someone agrees a ceasefire. Other leaders read your messages; you may negotiate, promise, bluff or betray. `
     + `Treaty proposals to you show up under diplomacy; answer them with respond_treaty. `
-    + (scenario.diplomacy === 'NOAIHUMAN' ? `The two computer civilizations make treaties only with each other: with you and ${rival.leader} they stay at war, so expect them to attack. `
+    + (scenario.diplomacy === 'NOMIXED' ? `The two computer civilizations make treaties only with each other: with you and ${rival.leader} they stay at war, so expect them to attack. `
       + `Treaties are possible only between you and ${rival.leader}.` : '')
     + `\n\n`
     + `This is a show, and your lines are read aloud by a voice actor. Give every action a narration line for the viewers: one or two full spoken sentences `

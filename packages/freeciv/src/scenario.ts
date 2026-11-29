@@ -21,8 +21,8 @@ export type Scenario = {
   map: {width: number; height: number; landmass: number};
   aiPlayers: number;
   aiSkill: 'novice' | 'easy' | 'normal' | 'hard';
-  /** Freeciv `diplomacy` setting: ALL, or NOAIHUMAN (computer players treat only with each other, so they stay at war with the agents). */
-  diplomacy?: 'ALL' | 'NOAIHUMAN';
+  /** Freeciv 3.1 `diplomacy` setting: ALL, or NOMIXED (treaties only human-human or AI-AI: the computer players treat with each other and stay at war with the agents). */
+  diplomacy?: 'ALL' | 'NOMIXED';
   /** Freeciv startunits letters: c settlers, w workers, x explorer, d defender, a fast attacker. */
   startUnits: string;
   /** Hard per-turn cap in seconds; the turn ends even if an agent never calls end_turn. 0 = wait forever. */
@@ -44,7 +44,7 @@ export const DEFAULT_SCENARIO: Scenario = {
   // Episode 13: hard AIs (novice ones never attacked anyone in take-003) and a one-Phalanx Crown (two held off every assault).
   aiSkill: 'hard',
   // Episode 13 take-001: hard AIs still made peace and alliances with both agents and never attacked them.
-  diplomacy: 'NOAIHUMAN',
+  diplomacy: 'NOMIXED',
   startUnits: 'ccwxda',
   turnTimeoutSeconds: 900,
   crown: {name: 'Crown', worth: 3, guardian: 'Keepers', guardianNation: 'Hittite', defenders: ['Phalanx']},
