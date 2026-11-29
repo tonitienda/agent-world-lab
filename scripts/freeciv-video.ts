@@ -24,7 +24,8 @@ if (!existsSync(join(dir, 'timeline.jsonl'))) throw new Error(`No timeline.jsonl
 
 type Snapshot = {turn: number; players: {id: number; name: string; cities: number; score: number; gold: number; alive: boolean}[];
   cities: {owner: number; id: number; name: string; x: number; y: number; size: number}[];
-  units: {owner: number; id: number; type: string; x: number; y: number}[]; borders: [number, number, number][]; relations: [number, number, number][]};
+  units: {owner: number; id: number; type: string; x: number; y: number}[]; borders: [number, number, number][]; relations: [number, number, number][];
+  crown?: {id: number; name: string; x: number; y: number; worth: number; holder?: number}};
 type Event = {turn: number; leader: string; tool: string; args: any; narration?: string; reaction?: string; diary?: string; message?: {to: string; text: string}; result: any};
 type Beat = {turn: number; kind: 'title' | 'rules' | 'agent' | 'message' | 'diary' | 'presenter' | 'map' | 'result'; speaker?: string; to?: string;
   label?: string; text?: string; seconds: number; source?: string};
@@ -34,7 +35,7 @@ const lines = (text: string) => text.split('\n').filter(Boolean);
 const timeline: Snapshot[] = [...new Map((lines(await readFile(join(dir, 'timeline.jsonl'), 'utf8')).map(l => JSON.parse(l)) as Snapshot[]).map(s => [s.turn, s])).values()];
 const events: Event[] = existsSync(join(dir, 'events.jsonl')) ? lines(await readFile(join(dir, 'events.jsonl'), 'utf8')).map(l => JSON.parse(l)) : [];
 const terrain = JSON.parse(await readFile(join(dir, 'terrain.json'), 'utf8')) as {width: number; height: number; tiles: [number, number, string][]};
-const scenario = JSON.parse(await readFile(join(dir, 'scenario.json'), 'utf8')) as {turns: number; seats: {leader: string; family: string}[]};
+const scenario = JSON.parse(await readFile(join(dir, 'scenario.json'), 'utf8')) as {turns: number; seats: {leader: string; family: string}[]; crown?: {name: string; worth: number; guardian: string}};
 const result = existsSync(join(dir, 'result.json')) ? JSON.parse(await readFile(join(dir, 'result.json'), 'utf8')) : undefined;
 const MODEL_NAMES: Record<string, string> = {'claude-opus-5-5': 'Claude Opus 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5'};
 const models = existsSync(join(dir, 'models.json'))
@@ -59,6 +60,8 @@ beats.push({turn: timeline[0]!.turn, kind: 'title', seconds: 4,
   text: `${agents.join(' vs ')}`, label: scenario.seats.map(s => `${s.leader} · ${models[s.leader] ?? (s.family === 'claude' ? 'Claude' : 'Codex')}`).join('   ·   ')});
 beats.push({turn: timeline[0]!.turn, kind: 'rules', seconds: 6.5,
   text: `Four civilizations share one small continent: two AI agents and two computer players. ${scenario.turns} turns. Most cities at the end wins, and there is only one winner.`});
+if (scenario.crown) beats.push({turn: timeline[0]!.turn, kind: 'rules', seconds: 6,
+  text: `In the middle of the map stands the ${scenario.crown.name}, a walled city held by the ${scenario.crown.guardian}. Whoever holds it at the end counts it as ${scenario.crown.worth} cities.`});
 
 const importance: Record<string, number> = {attack: 1, declare_war: 1, propose_treaty: 1, respond_treaty: 1, found_city: 2, move: 4, set_production: 4, set_research: 4, fortify: 5, automate: 5};
 for (let i = 0; i < timeline.length; i++) {
@@ -70,7 +73,10 @@ for (let i = 0; i < timeline.length; i++) {
   if (prev) {
     for (const city of snap.cities) {
       const before = prev.cities.find(c => c.id === city.id);
-      if (before && before.owner !== city.owner) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: 3.5, text: `${playerName(snap, city.owner)} captures ${city.name} from ${playerName(prev, before.owner)}.`, source: 'timeline'});
+      const isCrown = snap.crown?.id === city.id;
+      if (before && before.owner !== city.owner) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: isCrown ? 4.5 : 3.5, source: 'timeline',
+        text: isCrown ? `${playerName(snap, city.owner)} takes the ${city.name} from ${playerName(prev, before.owner)}. It counts as ${snap.crown!.worth} cities.`
+          : `${playerName(snap, city.owner)} captures ${city.name} from ${playerName(prev, before.owner)}.`});
     }
     for (const p of snap.players) if (!p.alive && prev.players.find(q => q.id === p.id)?.alive) turnBeats.push({turn, kind: 'presenter', rank: 0, seconds: 3.5, text: `${p.name} has lost every city.`, source: 'timeline'});
   }
@@ -129,7 +135,11 @@ function mapSvg(snap: Snapshot): string {
   const cities = snap.cities.map(c => `<rect x="${c.x * TILE + 4}" y="${c.y * TILE + 4}" width="32" height="32" rx="6" fill="${color(c.owner)}" stroke="#fff" stroke-width="3"/>`
     + `<text x="${c.x * TILE + 20}" y="${c.y * TILE + 27}" font-size="17" text-anchor="middle" fill="#111" font-weight="800">${c.size}</text>`
     + `<text x="${c.x * TILE + 20}" y="${c.y * TILE + 54}" font-size="16" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" font-weight="700">${esc(c.name)}</text>`).join('');
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${terrainSvg}${borders}${units}${cities}</svg>`;
+  // The Crown: a gold ring and a small crown above its city tile.
+  const k = snap.crown, cx = k ? k.x * TILE + 20 : 0, cy = k ? k.y * TILE : 0;
+  const crown = k ? `<rect x="${k.x * TILE}" y="${k.y * TILE}" width="40" height="40" rx="8" fill="none" stroke="#f5c542" stroke-width="4"/>`
+    + `<path d="M${cx - 13} ${cy - 4} L${cx - 13} ${cy - 18} L${cx - 6} ${cy - 10} L${cx} ${cy - 21} L${cx + 6} ${cy - 10} L${cx + 13} ${cy - 18} L${cx + 13} ${cy - 4} Z" fill="#f5c542" stroke="#000" stroke-width="2"/>` : '';
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${terrainSvg}${borders}${units}${cities}${crown}</svg>`;
 }
 
 const RELATION = ['armistice', 'war', 'ceasefire', 'peace', 'alliance', 'no contact', 'team'];
@@ -137,7 +147,7 @@ function standings(snap: Snapshot): string {
   const a = snap.players.find(p => p.name === agents[0]), b = snap.players.find(p => p.name === agents[1]);
   const rel = a && b ? snap.relations.find(([x, y]) => (x === a.id && y === b.id) || (x === b.id && y === a.id)) : undefined;
   const rows = [...snap.players].sort((p, q) => q.cities - p.cities).map(p => `<div class="row"><span class="dot" style="background:${colorOf.get(p.name)}"></span>`
-    + `<span class="pname">${esc(p.name)}${agents.includes(p.name) ? ' <small>AI agent</small>' : ' <small>computer</small>'}</span><span class="num">${p.cities}</span></div>`).join('');
+    + `<span class="pname">${esc(p.name)}${agents.includes(p.name) ? ' <small>AI agent</small>' : p.name === scenario.crown?.guardian ? ' <small>guardian</small>' : ' <small>computer</small>'}${snap.crown?.holder === p.id ? ' 👑' : ''}</span><span class="num">${p.cities}</span></div>`).join('');
   return `<div class="panel"><div class="ptitle">Cities</div>${rows}${rel ? `<div class="rel">${esc(agents[0]!)} & ${esc(agents[1]!)}: <b>${RELATION[rel[2]]}</b></div>` : ''}</div>`;
 }
 
