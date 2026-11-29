@@ -39,10 +39,11 @@ export const DEFAULT_SCENARIO: Scenario = {
   turns: 40,
   map: {width: 32, height: 20, landmass: 50},
   aiPlayers: 2,
-  aiSkill: 'novice',
+  // Episode 13: hard AIs (novice ones never attacked anyone in take-003) and a one-Phalanx Crown (two held off every assault).
+  aiSkill: 'hard',
   startUnits: 'ccwxda',
   turnTimeoutSeconds: 900,
-  crown: {name: 'Crown', worth: 3, guardian: 'Keepers', guardianNation: 'Hittite', defenders: ['Phalanx', 'Phalanx']},
+  crown: {name: 'Crown', worth: 3, guardian: 'Keepers', guardianNation: 'Hittite', defenders: ['Phalanx']},
   seats: [
     {username: 'ada', leader: 'Ada', nation: 'Babylonian', family: 'claude', character: 'ada'},
     {username: 'bram', leader: 'Bram', nation: 'Carthaginian', family: 'codex', character: 'bram'},
