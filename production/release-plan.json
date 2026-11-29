@@ -31,6 +31,13 @@
       "title": "Claude vs Codex in Hedgewars",
       "plannedReleaseDate": "2026-12-02",
       "status": "user-planned"
+    },
+    {
+      "id": "episode-011",
+      "game": "minecraft",
+      "title": "Claude Gets Three Tries to Mine a Diamond in Minecraft",
+      "plannedReleaseDate": "2026-12-07",
+      "status": "proposed"
     }
   ],
   "notes": [
