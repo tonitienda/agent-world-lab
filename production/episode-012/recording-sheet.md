@@ -5,7 +5,7 @@
 Model `eleven_v4`, voices from `production/voices.json`. Text in [brackets] is a delivery tag, not spoken.
 
 **1. PRESENTER (Bella)** · card: opening · `1_Chapter_1.wav`  
-> [excited] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.  
+> [calm] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.  
 
 **2. PRESENTER (Bella)** · card: rules · `2_Chapter_1.wav`  
 > Most cities after forty turns wins. In the middle stands the Crown, a walled city worth three. And the agents can talk, sign treaties, and break them.  

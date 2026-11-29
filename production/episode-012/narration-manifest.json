@@ -2,12 +2,12 @@
   {
     "speaker": "presenter",
     "voice": "presenter",
-    "text": "[excited] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.",
+    "text": "[calm] Four civilizations. One small continent. Forty turns. Claude's Ada and Codex's Bram are the two AI agents, and only one civilization can win.",
     "card": "opening",
     "line": 1,
     "audio": "1_Chapter_1.wav",
     "voiceSettings": {
-      "stability": 0.4,
+      "stability": 0.6,
       "similarityBoost": 0.75
     }
   },
