@@ -53,15 +53,24 @@ const shotOf = (rows: Row[], min: number, max: number, pad: number): Omit<Shot, 
   const spread = Math.max(0, ...rows.map(u => Math.hypot(u[3] - c.x, u[4] - c.z)));
   return {...c, zoom: Math.min(max, Math.max(min, spread * 1.3 + pad))};
 };
+let lastGeneral: Row | undefined;
 const raw: Shot[] = frames.map(f => {
   if (cam) {
     const mine = f.units.filter(u => u[1] === cam), theirs = f.units.filter(u => u[1] !== cam && u[1] > 0);
-    if (!mine.length) return {t: f.time, ...f.temple, zoom: 120};
     const general = mine.find(u => u[2] === 'general');
+    if (general) lastGeneral = general;
+    // After the general falls, stay where he fell.
+    else if (lastGeneral) return {t: f.time, x: lastGeneral[3], z: lastGeneral[4], zoom: 70};
+    if (!mine.length) return {t: f.time, ...f.temple, zoom: 120};
     const body = clusters(mine.filter(u => u !== general), 40)[0] ?? [];
-    if (general && (general[7] || near(general, theirs, 45) || !body.length)) {
+    // The general leads the shot when he fights, when enemies are near, when the army is gone,
+    // or when he rides off on his own (moving and away from his army).
+    const before = frames[Math.max(0, frames.indexOf(f) - 3)]!.units.find(u => u[0] === general?.[0]);
+    const moving = !!general && !!before && Math.hypot(general[3] - before[3], general[4] - before[4]) > 15;
+    if (general && (general[7] || near(general, theirs, 45) || body.length < 4 || (moving && !near(general, body, 50)))) {
       const around = f.units.filter(u => u[1] > 0 && Math.hypot(u[3] - general[3], u[4] - general[4]) < 45);
-      return {t: f.time, ...shotOf(around, 55, 95, 35)};
+      const shot = shotOf(around, 55, 95, 35);
+      return {t: f.time, x: general[3] * 0.6 + shot.x * 0.4, z: general[4] * 0.6 + shot.z * 0.4, zoom: shot.zoom};
     }
     const fight = clusters(f.units.filter(u => u[7] && u[1] > 0), 35).find(c => c.some(u => u[1] === cam));
     if (fight && fight.length >= 3) return {t: f.time, ...shotOf(fight, 55, 110, 40)};
@@ -76,7 +85,7 @@ const raw: Shot[] = frames.map(f => {
   return {t: f.time, ...c, zoom: Math.min(160, Math.max(85, apart * 0.5))};
 });
 // Gaussian smoothing (sigma 2.5 s for position, 4 s for zoom), then never pan faster than
-// 18 m or zoom faster than 10 m per game second. Keys every second, interpolated linearly.
+// 40 m or zoom faster than 10 m per game second. Keys every second, interpolated linearly.
 const gauss = (i: number, key: 'x' | 'z' | 'zoom', sigma: number) => {
   let sum = 0, weight = 0;
   for (let k = Math.max(0, i - Math.ceil(3 * sigma)); k <= Math.min(raw.length - 1, i + Math.ceil(3 * sigma)); k++) {
@@ -89,7 +98,7 @@ for (let i = 0; i < raw.length; i++) {
   const target = {t: raw[i]!.t, x: gauss(i, 'x', 2.5), z: gauss(i, 'z', 2.5), zoom: gauss(i, 'zoom', 4)};
   const prev = smooth.at(-1);
   if (prev) {
-    const dt = (target.t - prev.t) / 1000, d = Math.hypot(target.x - prev.x, target.z - prev.z), max = 18 * dt;
+    const dt = (target.t - prev.t) / 1000, d = Math.hypot(target.x - prev.x, target.z - prev.z), max = 40 * dt;
     if (d > max) { target.x = prev.x + (target.x - prev.x) * max / d; target.z = prev.z + (target.z - prev.z) * max / d; }
     target.zoom = prev.zoom + Math.max(-10 * dt, Math.min(10 * dt, target.zoom - prev.zoom));
   }
@@ -104,6 +113,7 @@ mkdirSync(video, {recursive: true});
 const raw30 = join(video, 'capture.mkv');
 const log = join(video, 'render.log');
 const retimeOnly = argv.includes('--retime-only');
+if (argv.includes('--plan')) { writeFileSync(join(video, 'camera.json'), JSON.stringify({keys})); console.log(`camera planned: ${keys.length} keys`); process.exit(0); }
 var gameLog: () => string;
 if (!retimeOnly) {
 const camera = {simRate: rate, end: to, statusBars: true, focusFactor: 1, linear: true, keys};
