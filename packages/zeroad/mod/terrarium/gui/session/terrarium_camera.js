@@ -11,7 +11,8 @@ var g_Terrarium = {
 	"lastLog": 0,
 	"frames": 0,
 	"lastTime": -1,
-	"lastAdvance": Date.now()
+	"lastAdvance": Date.now(),
+	"turnWall": 0
 };
 
 g_Terrarium.lerp = function(a, b, f) { return a + (b - a) * f; };
@@ -28,7 +29,7 @@ g_Terrarium.at = function(time)
 		if (time > keys[i].t)
 			continue;
 		const a = keys[i - 1], b = keys[i];
-		const f = b.hold ? 0 : this.ease((time - a.t) / Math.max(1, b.t - a.t));
+		const f = b.hold ? 0 : (this.config.linear ? (time - a.t) / Math.max(1, b.t - a.t) : this.ease((time - a.t) / Math.max(1, b.t - a.t)));
 		const out = {};
 		for (const k of ["x", "z", "rotY", "zoom", "rotX"])
 			out[k] = this.lerp(a[k], b[k], f);
@@ -55,12 +56,19 @@ g_Terrarium.tick = function()
 		print("TERRARIUM start\n");
 	}
 	const time = state.timeElapsed;
-	const cam = this.at(time);
+	const now = Date.now();
+	if (time != this.lastTime && this.lastTime >= 0)
+		this.turnWall = now - this.lastAdvance;
+	// Game time only moves in whole turns; between turns the renderer interpolates the units,
+	// so the camera moves on too, by the wall time the last turn took (logged for the retiming).
+	const turn = 200;
+	const camTime = time == this.lastTime && this.turnWall > 0 ? time + turn * Math.min(1, (now - this.lastAdvance) / this.turnWall) : time;
+	const cam = this.at(camTime);
 	// Keys give the point to look at; the camera stands back from it along its heading.
 	const back = cam.zoom * Math.cos(cam.rotX) * (this.config.focusFactor || 1);
 	Engine.SetCameraData(cam.x - Math.sin(cam.rotY) * back, 0, cam.z - Math.cos(cam.rotY) * back, cam.rotX, cam.rotY, cam.zoom);
 	++this.frames;
-	const now = Date.now();
+	print("TERRARIUM cam " + now + " " + Math.round(camTime) + "\n");
 	if (now - this.lastLog > 5000)
 	{
 		print("TERRARIUM t=" + time + " fps=" + Engine.GetFPS() + " frames=" + this.frames + "\n");

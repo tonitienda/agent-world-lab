@@ -4,7 +4,7 @@
 // and the capture is sped back up: the output runs at game speed, so footage
 // time = game time (plus `--from`).
 //
-//   node --import tsx scripts/zeroad-render.ts data/zeroad-sessions/<take> [--size 1920x1080] [--rate 0.12] [--from 0 --to 360]
+//   node --import tsx scripts/zeroad-render.ts data/zeroad-sessions/<take> [--size 1920x1080] [--rate 0.12] [--from 0 --to 360] [--cam 1|2]
 //
 // Needs Xvfb, ffmpeg and 0 A.D. 0.0.26 (the version that recorded the replay). ZEROAD_RUN_AS as in zeroad-session.ts.
 // Writes <take>/video/camera.json and <take>/video/footage.mp4.
@@ -43,45 +43,70 @@ function clusters(rows: Row[], gap: number): Row[][] {
   }
   return out.sort((a, b) => b.length - a.length);
 }
-/** Where to look each game second: the biggest fight, else the space between the armies. */
+/** Where to look each game second. The director camera follows the biggest fight, else the space
+ * between the armies; a seat's camera (--cam 1 or 2) follows that side: its general when the general
+ * is in danger or off on his own, else its own fight, else its main body. */
+const cam = Number(option('--cam') ?? 0);
+const near = (u: Row, rows: Row[], d: number) => rows.some(r => Math.hypot(r[3] - u[3], r[4] - u[4]) < d);
+const shotOf = (rows: Row[], min: number, max: number, pad: number): Omit<Shot, 't'> => {
+  const c = centroid(rows);
+  const spread = Math.max(0, ...rows.map(u => Math.hypot(u[3] - c.x, u[4] - c.z)));
+  return {...c, zoom: Math.min(max, Math.max(min, spread * 1.3 + pad))};
+};
 const raw: Shot[] = frames.map(f => {
-  const fighting = f.units.filter(u => u[7]);
-  if (fighting.length >= 3) {
-    const main = clusters(fighting, 35)[0]!;
-    const c = centroid(main);
-    const spread = Math.max(...main.map(u => Math.hypot(u[3] - c.x, u[4] - c.z)));
-    return {t: f.time, ...c, zoom: Math.min(110, Math.max(55, spread * 1.3 + 40))};
+  if (cam) {
+    const mine = f.units.filter(u => u[1] === cam), theirs = f.units.filter(u => u[1] !== cam && u[1] > 0);
+    if (!mine.length) return {t: f.time, ...f.temple, zoom: 120};
+    const general = mine.find(u => u[2] === 'general');
+    const body = clusters(mine.filter(u => u !== general), 40)[0] ?? [];
+    if (general && (general[7] || near(general, theirs, 45) || !body.length)) {
+      const around = f.units.filter(u => u[1] > 0 && Math.hypot(u[3] - general[3], u[4] - general[4]) < 45);
+      return {t: f.time, ...shotOf(around, 55, 95, 35)};
+    }
+    const fight = clusters(f.units.filter(u => u[7] && u[1] > 0), 35).find(c => c.some(u => u[1] === cam));
+    if (fight && fight.length >= 3) return {t: f.time, ...shotOf(fight, 55, 110, 40)};
+    return {t: f.time, ...shotOf(body, 70, 120, 45)};
   }
+  const fighting = f.units.filter(u => u[7]);
+  if (fighting.length >= 3) return {t: f.time, ...shotOf(clusters(fighting, 35)[0]!, 55, 110, 40)};
   const armies = [1, 2].map(p => f.units.filter(u => u[1] === p)).filter(a => a.length);
   const cs = armies.map(a => centroid(clusters(a, 40)[0]!));
   const c = cs.length ? {x: cs.reduce((a, p) => a + p.x, 0) / cs.length, z: cs.reduce((a, p) => a + p.z, 0) / cs.length} : f.temple;
   const apart = cs.length === 2 ? Math.hypot(cs[0]!.x - cs[1]!.x, cs[0]!.z - cs[1]!.z) : 100;
   return {t: f.time, ...c, zoom: Math.min(160, Math.max(85, apart * 0.5))};
 });
-// Smooth over about six seconds, and never pan faster than 25 m per game second.
+// Gaussian smoothing (sigma 2.5 s for position, 4 s for zoom), then never pan faster than
+// 18 m or zoom faster than 10 m per game second. Keys every second, interpolated linearly.
+const gauss = (i: number, key: 'x' | 'z' | 'zoom', sigma: number) => {
+  let sum = 0, weight = 0;
+  for (let k = Math.max(0, i - Math.ceil(3 * sigma)); k <= Math.min(raw.length - 1, i + Math.ceil(3 * sigma)); k++) {
+    const w = Math.exp(-((k - i) ** 2) / (2 * sigma * sigma)); sum += raw[k]![key] * w; weight += w;
+  }
+  return sum / weight;
+};
 const smooth: Shot[] = [];
 for (let i = 0; i < raw.length; i++) {
-  const w = raw.slice(Math.max(0, i - 3), i + 4);
-  const target = {t: raw[i]!.t, x: w.reduce((a, s) => a + s.x, 0) / w.length, z: w.reduce((a, s) => a + s.z, 0) / w.length, zoom: w.reduce((a, s) => a + s.zoom, 0) / w.length};
+  const target = {t: raw[i]!.t, x: gauss(i, 'x', 2.5), z: gauss(i, 'z', 2.5), zoom: gauss(i, 'zoom', 4)};
   const prev = smooth.at(-1);
   if (prev) {
-    const dt = (target.t - prev.t) / 1000, d = Math.hypot(target.x - prev.x, target.z - prev.z), max = 25 * dt;
+    const dt = (target.t - prev.t) / 1000, d = Math.hypot(target.x - prev.x, target.z - prev.z), max = 18 * dt;
     if (d > max) { target.x = prev.x + (target.x - prev.x) * max / d; target.z = prev.z + (target.z - prev.z) * max / d; }
+    target.zoom = prev.zoom + Math.max(-10 * dt, Math.min(10 * dt, target.zoom - prev.zoom));
   }
   smooth.push(target);
 }
-const keys = smooth.filter((_, i) => i % 2 === 0).map(s => ({t: s.t, x: Math.round(s.x), z: Math.round(s.z), zoom: Math.round(s.zoom),
+const keys = smooth.map(s => ({t: s.t, x: +s.x.toFixed(2), z: +s.z.toFixed(2), zoom: +s.zoom.toFixed(2),
   // A slow sway keeps the picture alive; closer shots look a little flatter.
-  rotY: +(heading + 0.25 * Math.sin(s.t / 40_000 * Math.PI)).toFixed(3), rotX: +(0.52 + (s.zoom - 55) / 105 * 0.2).toFixed(3)}));
+  rotY: +(heading + 0.2 * Math.sin(s.t / 60_000 * Math.PI)).toFixed(4), rotX: +(0.52 + (s.zoom - 55) / 105 * 0.2).toFixed(4)}));
 
-const video = join(dir, 'video');
+const video = join(dir, 'video', cam ? `cam${cam}` : '');
 mkdirSync(video, {recursive: true});
 const raw30 = join(video, 'capture.mkv');
 const log = join(video, 'render.log');
 const retimeOnly = argv.includes('--retime-only');
 var gameLog: () => string;
 if (!retimeOnly) {
-const camera = {simRate: rate, end: to, statusBars: true, focusFactor: 1, keys};
+const camera = {simRate: rate, end: to, statusBars: true, focusFactor: 1, linear: true, keys};
 writeFileSync(join(video, 'camera.json'), JSON.stringify(camera));
 installMod(runAs, join(video, 'camera.json'));
 
@@ -114,7 +139,8 @@ console.log(`game rendered at ${Math.min(...fps)}-${Math.max(...fps)} fps (${(fp
 } else gameLog = () => readFileSync(log, 'utf8');
 
 // Game time at each wall-clock moment, from the GUI's log.
-const sync = gameLog().split('\n').map(l => /TERRARIUM sync (\d+) (\d+)/.exec(l)).filter(m => m).map(m => [Number(m![1]) / 1000, Number(m![2])] as [number, number]);
+const camLog = gameLog().includes('TERRARIUM cam ');
+const sync = gameLog().split('\n').map(l => (camLog ? /TERRARIUM cam (\d+) (\d+)/ : /TERRARIUM sync (\d+) (\d+)/).exec(l)).filter(m => m).map(m => [Number(m![1]) / 1000, Number(m![2])] as [number, number]);
 if (sync.length < 10) throw new Error('The game logged no timing; is the terrarium mod current?');
 const gameTimeAt = (wall: number): number => {
   let lo = 0, hi = sync.length - 1;

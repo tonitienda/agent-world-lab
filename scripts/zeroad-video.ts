@@ -196,6 +196,8 @@ const CSS = `*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;ba
 .kick{font-family:'DejaVu Sans Mono',monospace;letter-spacing:4px;color:#e8b54a;font-size:24px;margin-bottom:24px}.card h1{font-size:104px;margin:0 0 30px}.card h1 em{font-style:normal;color:#8b95a5;font-size:64px}
 .card p{font-size:44px;line-height:1.35;max-width:1400px;margin:10px 0}.card .sub{font-size:32px;color:#b0aea5}
 .duo{display:flex;gap:60px;margin-top:40px}.duo .who{display:flex;gap:22px;align-items:center;text-align:left;background:#0e131b;border:2px solid var(--c);border-radius:20px;padding:20px 30px}
+.camtag{position:absolute;left:30px;top:160px;font-size:20px;letter-spacing:2px;background:#000a;border-left:8px solid var(--c);border-radius:8px;padding:6px 14px}
+.inset{position:absolute;left:1456px;top:158px;width:444px;height:252px;border:3px solid var(--c);border-radius:10px;box-shadow:0 4px 16px #000a}.inset span{position:absolute;left:0;bottom:-34px;font-size:18px;letter-spacing:2px;background:#000a;padding:4px 10px;border-radius:6px}
 .duo .n{font-size:44px;font-weight:800;color:var(--c)}.duo .m{font-size:24px;color:#d8d4c8;margin-top:6px}`;
 
 const work = join(video, 'cut');
@@ -204,7 +206,45 @@ mkdirSync(work, {recursive: true});
 const browser = await chromium.launch();
 const tab = await browser.newPage({viewport: {width: 1920, height: 1080}});
 const clips: string[] = [];
+// Two cameras (zeroad-render.ts --cam 1 / --cam 2): each line plays on its speaker's camera with the
+// other side's camera inset, and the footage runs on continuously from beat to beat, its speed eased
+// (0.6x to 1.5x) so each line drifts back towards the moment it was said.
+const camFiles = [1, 2].map(c => join(video, `cam${c}`, 'footage.mp4'));
+const twoCams = existsSync(camFiles[0]!) && existsSync(camFiles[1]!) && !argv.includes('--one-cam');
+const isCard = (b: Beat) => b.kind === 'title' || b.kind === 'rules' || b.kind === 'result';
+const plan: {start: number; speed: number; cam: number}[] = [];
+{
+  let at = footage.from, cam = 0;
+  for (const [i, b] of edit.entries()) {
+    const next = edit[i + 1] ? edit[i + 1]!.game[0] : result.time;
+    if (b.kind === 'result') at = Math.max(footage.from, Math.min(at, result.time - 3000));
+    const speed = b.kind === 'result' ? 0.6 : Math.min(1.5, Math.max(0.6, (next - at) / 1000 / b.seconds));
+    if (b.speaker) cam = seats.findIndex(s => s.leader === b.speaker);
+    else if (b.kind === 'report' && /fallen/.test(b.text)) cam = seats.findIndex(s => b.text.startsWith(s.general));
+    plan.push({start: at, speed, cam});
+    at = Math.min(footage.to - 1000, at + b.seconds * speed * 1000);
+  }
+}
+const camTag = (cam: number) => twoCams ? `<div class="camtag" style="--c:${color(seats[cam]!.leader)}">${esc(seats[cam]!.leader.toUpperCase())}'S CAMERA</div>`
+  + `<div class="inset" style="--c:${color(seats[1 - cam]!.leader)}"><span>${esc(seats[1 - cam]!.leader.toUpperCase())}</span></div>` : '';
 for (const [i, b] of edit.entries()) {
+  if (twoCams) {
+    const p = plan[i]!;
+    const html = isCard(b) ? cardHtml(b) : hud(p.start) + camTag(p.cam) + captionHtml(b);
+    await tab.setContent(`<!doctype html><html><head><style>${CSS}</style></head><body>${html}</body></html>`);
+    const png = join(work, `o${String(i).padStart(3, '0')}.png`);
+    await tab.screenshot({path: png, omitBackground: true});
+    const clip = join(work, `c${String(i).padStart(3, '0')}.mp4`);
+    const ss = ((p.start - footage.from) / 1000).toFixed(3), sp = p.speed.toFixed(4);
+    const filter = isCard(b)
+      ? `[0:v]setpts=(PTS-STARTPTS)/${sp},fps=30,tpad=stop_mode=clone:stop_duration=${b.seconds}[v];[v][2:v]overlay=0:0,format=yuv420p[out]`
+      : `[0:v]setpts=(PTS-STARTPTS)/${sp},fps=30,tpad=stop_mode=clone:stop_duration=${b.seconds}[m];[1:v]setpts=(PTS-STARTPTS)/${sp},fps=30,scale=444:252,tpad=stop_mode=clone:stop_duration=${b.seconds}[p];[m][p]overlay=1456:158[mp];[mp][2:v]overlay=0:0,format=yuv420p[out]`;
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', ss, '-i', camFiles[p.cam]!, '-ss', ss, '-i', camFiles[1 - p.cam]!, '-loop', '1', '-i', png,
+      '-filter_complex', filter, '-map', '[out]', '-t', b.seconds.toFixed(3), '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', clip]);
+    clips.push(clip);
+    process.stdout.write(`\rbeat ${i + 1}/${edit.length}`);
+    continue;
+  }
   const html = b.kind === 'title' || b.kind === 'rules' || b.kind === 'result' ? cardHtml(b) : hud(b.game[0]) + captionHtml(b);
   await tab.setContent(`<!doctype html><html><head><style>${CSS}</style></head><body>${html}</body></html>`);
   const png = join(work, `o${String(i).padStart(3, '0')}.png`);
