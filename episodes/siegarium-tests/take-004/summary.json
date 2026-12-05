@@ -1,0 +1,54 @@
+{
+  "players": [
+    "claude",
+    "claude",
+    "codex",
+    "codex"
+  ],
+  "seats": [
+    {
+      "hero": "ada",
+      "name": "Ada",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "mender",
+      "pickSay": "Juno has the Sapper, so I'll be the Mender and keep our demolition expert standing."
+    },
+    {
+      "hero": "juno",
+      "name": "Juno",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "sapper",
+      "pickSay": "Sapper for me! Towers decide this match, and I came with bombs."
+    },
+    {
+      "hero": "bram",
+      "name": "Bram",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "slinger",
+      "pickSay": "Slinger locked. Otto opens the gate, I clear the lane."
+    },
+    {
+      "hero": "otto",
+      "name": "Otto",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "sapper",
+      "pickSay": "I’m bringing the demolition kit. Give me a wave and I’ll give you a window."
+    }
+  ],
+  "result": {
+    "winner": 1,
+    "reason": "core",
+    "ticks": 1133
+  },
+  "clock": "4:43",
+  "rounds": 57,
+  "wallSeconds": 354
+}

@@ -1,0 +1,54 @@
+{
+  "players": [
+    "claude",
+    "claude",
+    "codex",
+    "codex"
+  ],
+  "seats": [
+    {
+      "hero": "ada",
+      "name": "Ada",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "mender",
+      "pickSay": "Juno has the Sapper, so I'll be the Mender: keep Juno standing and pin down anyone who tries to stop the siege."
+    },
+    {
+      "hero": "juno",
+      "name": "Juno",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "sapper",
+      "pickSay": "Sapper for me! Towers decide this match, so I'll bring the bombs and lead the minions."
+    },
+    {
+      "hero": "bram",
+      "name": "Bram",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "bulwark",
+      "pickSay": "Otto’s on siege. I’ll hold the line."
+    },
+    {
+      "hero": "otto",
+      "name": "Otto",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "sapper",
+      "pickSay": "I brought the demolition kit. First we build a wave, then we knock on their door."
+    }
+  ],
+  "result": {
+    "winner": 1,
+    "reason": "core",
+    "ticks": 1172
+  },
+  "clock": "4:53",
+  "rounds": 59,
+  "wallSeconds": 276
+}

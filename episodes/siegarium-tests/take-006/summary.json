@@ -1,0 +1,54 @@
+{
+  "players": [
+    "claude",
+    "claude",
+    "codex",
+    "codex"
+  ],
+  "seats": [
+    {
+      "hero": "ada",
+      "name": "Ada",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "sapper",
+      "pickSay": "I'll take the Sapper. Towers decide close matches, and I'd like to be the one carrying the bombs."
+    },
+    {
+      "hero": "juno",
+      "name": "Juno",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "bulwark",
+      "pickSay": "Ada's got the bombs, so I'll be the wall in front of them. Bulwark it is!"
+    },
+    {
+      "hero": "bram",
+      "name": "Bram",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "bulwark",
+      "pickSay": "Plate on. I'll make room for Otto."
+    },
+    {
+      "hero": "otto",
+      "name": "Otto",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "sapper",
+      "pickSay": "I’m bringing a toolbox. First we win the wave, then we take the tower apart."
+    }
+  ],
+  "result": {
+    "winner": 1,
+    "reason": "core",
+    "ticks": 1224
+  },
+  "clock": "5:06",
+  "rounds": 62,
+  "wallSeconds": 271
+}
