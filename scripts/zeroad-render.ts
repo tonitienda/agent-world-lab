@@ -76,6 +76,11 @@ const keys = smooth.filter((_, i) => i % 2 === 0).map(s => ({t: s.t, x: Math.rou
 
 const video = join(dir, 'video');
 mkdirSync(video, {recursive: true});
+const raw30 = join(video, 'capture.mkv');
+const log = join(video, 'render.log');
+const retimeOnly = argv.includes('--retime-only');
+var gameLog: () => string;
+if (!retimeOnly) {
 const camera = {simRate: rate, end: to, statusBars: true, focusFactor: 1, keys};
 writeFileSync(join(video, 'camera.json'), JSON.stringify(camera));
 installMod(runAs, join(video, 'camera.json'));
@@ -84,13 +89,12 @@ installMod(runAs, join(video, 'camera.json'));
 const replayDir = runAs ? `/tmp/zeroad-render-${process.pid}` : join(dir, 'replay');
 if (runAs) { cpSync(join(dir, 'replay'), replayDir, {recursive: true}); chmodSync(replayDir, 0o755); }
 const display = 90 + (process.pid % 9);
-const log = join(video, 'render.log');
 const gameLogFile = `/tmp/zeroad-render-${process.pid}.log`;
 const gameCmd = [defaultBin(), '-mod=public', '-mod=terrarium', '-quickstart', `-xres=${width}`, `-yres=${height}`, `-replay-visual=${join(replayDir, 'commands.txt')}`];
 const shell = `xvfb-run -n ${display} -f /tmp/zeroad-xauth-${display} -s '-screen 0 ${width}x${height}x24' ${gameCmd.map(a => `'${a}'`).join(' ')} > ${gameLogFile} 2>&1`;
 console.log(`rendering ${((to - from) / 1000).toFixed(0)} s of battle at sim rate ${rate} (${width}x${height}); expect ~${Math.round((to / 1000) / rate / 60)} min`);
 const game = runAs ? spawn('su', [runAs, '-c', `cd ~ && ${shell}`], {stdio: 'ignore'}) : spawn('bash', ['-c', shell], {stdio: 'ignore'});
-const gameLog = () => existsSync(gameLogFile) ? readFileSync(gameLogFile, 'utf8') : '';
+gameLog = () => existsSync(gameLogFile) ? readFileSync(gameLogFile, 'utf8') : '';
 const started = Date.now();
 while (!gameLog().includes('TERRARIUM start')) {
   if (Date.now() - started > 180_000 || game.exitCode !== null) throw new Error(`The replay did not start: ${gameLog().slice(-800)}`);
@@ -98,7 +102,6 @@ while (!gameLog().includes('TERRARIUM start')) {
 }
 // Capture the screen at 30 fps until the game exits (it quits itself at camera.end), stamping
 // every frame with the wall clock so it can be matched to the game time the GUI logged.
-const raw30 = join(video, 'capture.mkv');
 const ffmpeg = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-use_wallclock_as_timestamps', '1', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30',
   '-video_size', `${width}x${height}`, '-i', `:${display}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '14', '-bf', '0', '-copyts', raw30],
   {env: {...process.env, XAUTHORITY: `/tmp/zeroad-xauth-${display}`}, stdio: 'inherit'});
@@ -108,6 +111,7 @@ await new Promise(done => ffmpeg.once('exit', done));
 writeFileSync(log, gameLog());
 const fps = gameLog().split('\n').filter(l => l.includes('fps=')).map(l => Number(/fps=(\d+)/.exec(l)?.[1]));
 console.log(`game rendered at ${Math.min(...fps)}-${Math.max(...fps)} fps (${(fps.reduce((a, b) => a + b, 0) / fps.length).toFixed(1)} avg)`);
+} else gameLog = () => readFileSync(log, 'utf8');
 
 // Game time at each wall-clock moment, from the GUI's log.
 const sync = gameLog().split('\n').map(l => /TERRARIUM sync (\d+) (\d+)/.exec(l)).filter(m => m).map(m => [Number(m![1]) / 1000, Number(m![2])] as [number, number]);
@@ -136,18 +140,25 @@ console.log(`${walls.length} captured frames -> ${picks.length} frames at game s
 const frameBytes = width * height * 3;
 const decode = spawn('ffmpeg', ['-loglevel', 'error', '-i', raw30, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {stdio: ['ignore', 'pipe', 'inherit']});
 const encode = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${width}x${height}`, '-r', '30', '-i', '-',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', join(video, 'footage.mp4')], {stdio: ['pipe', 'inherit', 'inherit']});
-let index = -1, pick = 0, pending: Buffer = Buffer.alloc(0);
-const write = (frame: Buffer) => new Promise<void>(done => encode.stdin!.write(frame) ? done() : encode.stdin!.once('drain', done));
-for await (const chunk of decode.stdout!) {
-  pending = pending.length ? Buffer.concat([pending, chunk as Buffer]) : chunk as Buffer;
-  while (pending.length >= frameBytes) {
-    const frame = pending.subarray(0, frameBytes);
-    index++;
-    while (pick < picks.length && picks[pick] === index) { await write(Buffer.from(frame)); pick++; }
-    pending = pending.subarray(frameBytes);
+  '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', join(video, 'footage.mp4')], {stdio: ['pipe', 'inherit', 'inherit']});
+// One frame buffer filled chunk by chunk (concatenating chunks would copy megabytes per chunk).
+let index = -1, pick = 0, filled = 0;
+let frame = Buffer.allocUnsafe(frameBytes);
+const write = (data: Buffer) => new Promise<void>(done => encode.stdin!.write(data) ? done() : encode.stdin!.once('drain', done));
+outer: for await (const chunk of decode.stdout!) {
+  let offset = 0;
+  const data = chunk as Buffer;
+  while (offset < data.length) {
+    const n = Math.min(frameBytes - filled, data.length - offset);
+    data.copy(frame, filled, offset, offset + n);
+    filled += n; offset += n;
+    if (filled < frameBytes) continue;
+    index++; filled = 0;
+    let used = false;
+    while (pick < picks.length && picks[pick] === index) { await write(frame); used = true; pick++; }
+    if (used) frame = Buffer.allocUnsafe(frameBytes);
+    if (pick >= picks.length) { decode.kill(); break outer; }
   }
-  if (pick >= picks.length) { decode.kill(); break; }
 }
 encode.stdin!.end();
 await new Promise(done => encode.once('exit', done));
