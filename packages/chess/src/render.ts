@@ -269,7 +269,9 @@ function panel(replay: ChessReplay, ply: number, t: number, options: FrameOption
     const { taken, lead } = mat[side];
     const glyphs = taken.map((k) => GLYPHS[k]).join("");
     const enemyWhite = side === "black";
-    out.push(`<text x="${x + w - 48}" y="${y + 44}" font-size="38" text-anchor="end" ${GLYPH_FONT} fill="${enemyWhite ? "#fbfbf8" : "#1c1c22"}" stroke="${enemyWhite ? "#2a2a2a" : "#c9ccd6"}" stroke-width="${enemyWhite ? 1 : 1.2}">${glyphs}</text>`);
+    // Long games capture a lot: shrink the row so it never runs into the player's name.
+    const glyphSize = Math.max(22, Math.min(38, Math.floor((38 * 8) / Math.max(1, taken.length))));
+    out.push(`<text x="${x + w - 48}" y="${y + 44}" font-size="${glyphSize}" text-anchor="end" ${GLYPH_FONT} fill="${enemyWhite ? "#fbfbf8" : "#1c1c22"}" stroke="${enemyWhite ? "#2a2a2a" : "#c9ccd6"}" stroke-width="${enemyWhite ? 1 : 1.2}">${glyphs}</text>`);
     if (lead > 0) out.push(`<text x="${x + w - 48}" y="${y + 74}" font-size="22" font-weight="700" text-anchor="end" fill="${COLORS.accent}" ${FONT}>+${lead}</text>`);
     if (player.kind === "agent")
       out.push(`<text x="${x + w - (lead > 0 ? 110 : 48)}" y="${y + 74}" font-size="20" text-anchor="end" fill="${illegal ? COLORS.bad : COLORS.muted}" ${FONT}>${illegal} illegal</text>`);
