@@ -1,0 +1,733 @@
+[
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "[calm] Two armies. One temple. Six minutes. Claude's Ada commands Rome, and Codex's Bram commands Carthage.",
+    "card": "title",
+    "beat": 0,
+    "game": [
+      0,
+      6000
+    ],
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.6,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Kill the enemy general and you win on the spot. If both generals live, whoever holds the temple at six minutes wins. Every twelve seconds the battle pauses, and the agents give their orders.",
+    "card": "rules",
+    "beat": 1,
+    "game": [
+      1000,
+      12000
+    ],
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.45,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "He came out in one big blob of 45. If he keeps it that way, I want my javelins on his flank, not his front.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#6",
+    "beat": 2,
+    "game": [
+      0,
+      3100
+    ],
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "If Rome brings Scipio to the front, the horse has a job.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#7",
+    "beat": 3,
+    "game": [
+      3100,
+      6200
+    ],
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Scipio still has eight horse with him. My cavalry stays close enough for the spears to help.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#15",
+    "beat": 4,
+    "game": [
+      18200,
+      30200
+    ],
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Bram's spearmen reach the temple first. It's Carthaginian.",
+    "report": "Bram takes the temple.",
+    "beat": 5,
+    "game": [
+      23200,
+      29200
+    ],
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.45,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Six riders can make Scipio run. Every step he takes north is a step away from the temple.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#19",
+    "beat": 6,
+    "game": [
+      30200,
+      36200
+    ],
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "The trade is going badly. I need Scipio alive above all; the temple can wait for the recruits.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#20",
+    "beat": 7,
+    "game": [
+      36200,
+      42200
+    ],
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "The clock is ours if we can keep somebody on those steps.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#25",
+    "beat": 8,
+    "game": [
+      42200,
+      48200
+    ],
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "It is a race of two assassinations now. My camp should shoot; his horses are exposed there.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#26",
+    "beat": 9,
+    "game": [
+      48200,
+      54200
+    ],
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Four Roman riders are on Hannibal. He falls back to camp, swords cover the road, and spears secure the temple.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#23",
+    "beat": 10,
+    "game": [
+      48200,
+      60200
+    ],
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "His camp may shoot my riders. Worth it anyway.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#30",
+    "beat": 11,
+    "game": [
+      54200,
+      66200
+    ],
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Hannibal has broken away from his bodyguard and is riding alone, so my last four horsemen chase him down while the swordsmen pin his guards in place.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#27",
+    "beat": 12,
+    "game": [
+      60200,
+      72200
+    ],
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "If those riders follow him north, they run straight into eleven spears.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#33",
+    "beat": 13,
+    "game": [
+      66200,
+      78200
+    ],
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Ada has one shooter left. I’ll let her infantry cross open ground into our archers.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#38",
+    "beat": 14,
+    "game": [
+      78200,
+      84200
+    ],
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "He has 47 to my 14, and somehow he trained a lot more. A draw is my realistic hope; losing Scipio is the one thing I can't allow.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#39",
+    "beat": 15,
+    "game": [
+      84200,
+      90200
+    ],
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Pursuit cleared. Spears and recruits march north to cover the horse, and Hannibal stays south with three swords on guard.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#35",
+    "beat": 16,
+    "game": [
+      84200,
+      90200
+    ],
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Your Hannibal hides well behind his walls, Bram. Rome can be patient. The temple is not yours yet.",
+    "kind": "message",
+    "source": "production/zeroad-battle/take-001/events.jsonl#37",
+    "beat": 17,
+    "game": [
+      90200,
+      96200
+    ],
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Bring your twelve to three eighty-four, three eighty-four. We’ll count again when they arrive.",
+    "kind": "message",
+    "source": "production/zeroad-battle/take-001/events.jsonl#40",
+    "beat": 18,
+    "game": [
+      96200,
+      108200
+    ],
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Long shot. If his army chases my swordsmen, at least they aren't standing on the temple.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#48",
+    "beat": 19,
+    "game": [
+      102200,
+      114200
+    ],
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Counting is a fine Carthaginian habit, Bram. Rome prefers to visit.",
+    "kind": "message",
+    "source": "production/zeroad-battle/take-001/events.jsonl#46",
+    "beat": 20,
+    "game": [
+      108200,
+      120200
+    ],
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "The temple slips out of Carthage's hands. It's neutral again.",
+    "report": "The temple falls back to neutral.",
+    "beat": 21,
+    "game": [
+      112200,
+      118200
+    ],
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.45,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Scipio can sit at camp. Once we have the steps, the clock works for us.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#53",
+    "beat": 22,
+    "game": [
+      126200,
+      138200
+    ],
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Bram takes the temple back.",
+    "report": "Bram takes the temple.",
+    "beat": 23,
+    "game": [
+      129200,
+      135200
+    ],
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.45,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Reclaimed. The temple is fully Carthaginian, and Scipio is still at his camp.",
+    "kind": "reaction",
+    "source": "production/zeroad-battle/take-001/events.jsonl#58",
+    "beat": 24,
+    "game": [
+      138200,
+      150200
+    ],
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Well fought, Bram. You kept your army together while I scattered mine across the field. Scipio will stay home and take notes.",
+    "kind": "message",
+    "source": "production/zeroad-battle/take-001/events.jsonl#55",
+    "beat": 25,
+    "game": [
+      144200,
+      156200
+    ],
+    "line": 26,
+    "audio": "26_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "The gate is manned. I’ll watch for fresh troops out of Rome’s camp.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#61",
+    "beat": 26,
+    "game": [
+      150200,
+      162200
+    ],
+    "line": 27,
+    "audio": "27_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Well fought, Ada. Hannibal is staying put too. We’ll let the temple settle it.",
+    "kind": "message",
+    "source": "production/zeroad-battle/take-001/events.jsonl#59",
+    "beat": 27,
+    "game": [
+      156200,
+      162200
+    ],
+    "line": 28,
+    "audio": "28_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram's whole army is coming north for Scipio, which means Hannibal sits nearly alone. So Scipio rides wide to the west, around them, toward his rival.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#60",
+    "beat": 28,
+    "game": [
+      162200,
+      168200
+    ],
+    "line": 29,
+    "audio": "29_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Scipio keeps well west of the temple and the Carthaginian archers, sweeping south along the edge of the field toward Hannibal's camp.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#63",
+    "beat": 29,
+    "game": [
+      168200,
+      174200
+    ],
+    "line": 30,
+    "audio": "30_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Scipio is alone on the west flank. Horse, intercept, and archers turn west to cover his route toward Hannibal.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#64",
+    "beat": 30,
+    "game": [
+      174200,
+      180200
+    ],
+    "line": 31,
+    "audio": "31_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "His horsemen are on Scipio's heels, so there is no more time for clever routes. Scipio turns and charges straight at Hannibal.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#67",
+    "beat": 31,
+    "game": [
+      180200,
+      192200
+    ],
+    "line": 32,
+    "audio": "32_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "I need a wide loop. The horse can catch him if he slows for a swing.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#74",
+    "beat": 32,
+    "game": [
+      186200,
+      198200
+    ],
+    "line": 33,
+    "audio": "33_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Hannibal is running east rather than face Scipio, so the chase goes on. A general who runs is a general who can still be caught.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#71",
+    "beat": 33,
+    "game": [
+      192200,
+      198200
+    ],
+    "line": 34,
+    "audio": "34_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Scipio is closing from the west. Hannibal rides northeast along open ground, and the archers move to cut him off.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#72",
+    "beat": 34,
+    "game": [
+      198200,
+      204200
+    ],
+    "line": 35,
+    "audio": "35_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Twenty metres on paper, and a whole bodyguard in practice. I'm all in.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#81",
+    "beat": 35,
+    "game": [
+      210200,
+      216200
+    ],
+    "line": 36,
+    "audio": "36_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "I’m bringing Hannibal straight through the bow line. Scipio can follow if he wants.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#82",
+    "beat": 36,
+    "game": [
+      216200,
+      222200
+    ],
+    "line": 37,
+    "audio": "37_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "The orders are already in. Let the bow line finish it.",
+    "kind": "diary",
+    "source": "production/zeroad-battle/take-001/events.jsonl#84",
+    "beat": 37,
+    "game": [
+      222200,
+      234200
+    ],
+    "line": 38,
+    "audio": "38_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Scipio is surrounded and badly wounded, and retreat would only mean dying tired. He keeps his sword pointed at Hannibal to the very end.",
+    "kind": "orders",
+    "source": "production/zeroad-battle/take-001/events.jsonl#83",
+    "beat": 38,
+    "game": [
+      228200,
+      240200
+    ],
+    "line": 39,
+    "audio": "39_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "[excited] Scipio has fallen. Bram wins the battle.",
+    "report": "Scipio has fallen. Bram wins the battle.",
+    "beat": 39,
+    "game": [
+      225200,
+      232700
+    ],
+    "line": 40,
+    "audio": "40_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.45,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Bram wins with forty-one soldiers still standing. Ada lost every one of hers, and Scipio went down facing Hannibal.",
+    "card": "result",
+    "beat": 40,
+    "game": [
+      229200,
+      232200
+    ],
+    "line": 41,
+    "audio": "41_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.45,
+      "similarityBoost": 0.75
+    }
+  }
+]
