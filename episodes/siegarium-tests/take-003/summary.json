@@ -1,0 +1,54 @@
+{
+  "players": [
+    "claude",
+    "claude",
+    "codex",
+    "codex"
+  ],
+  "seats": [
+    {
+      "hero": "ada",
+      "name": "Ada",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "mender",
+      "pickSay": "Juno has the Sapper, so I'll be the Mender: keep my partner standing while they take the towers down."
+    },
+    {
+      "hero": "juno",
+      "name": "Juno",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "sapper",
+      "pickSay": "Towers decide matches. I'll bring the bombs and see what cracks first."
+    },
+    {
+      "hero": "bram",
+      "name": "Bram",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "bulwark",
+      "pickSay": "Bulwark locked. I'll hold the line."
+    },
+    {
+      "hero": "otto",
+      "name": "Otto",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "sapper",
+      "pickSay": "I brought the demolition kit. First we build a wave, then we knock something down."
+    }
+  ],
+  "result": {
+    "winner": 1,
+    "reason": "core",
+    "ticks": 881
+  },
+  "clock": "3:40",
+  "rounds": 45,
+  "wallSeconds": 197
+}
