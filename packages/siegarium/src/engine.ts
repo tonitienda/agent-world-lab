@@ -457,7 +457,7 @@ export function step(s: MatchState): MatchEvent[] {
   const damage = new Map<Unit, number>(), last = new Map<Unit, Hit>();
   for (const hit of hits) {
     if (!vulnerable(s, hit.to)) continue;
-    const amount = hit.amount * (hit.to.hero && hit.to.guard > 0 ? ABILITY.guard.factor : 1);
+    const amount = hit.amount * (hit.to.hero && hit.to.guard > 0 ? ABILITY.guard.factor : 1) * (hit.to.kind === "tower" && s.tick <= R.tower.fortifiedTicks ? R.tower.fortifiedFactor : 1);
     damage.set(hit.to, (damage.get(hit.to) ?? 0) + amount);
     if (!last.get(hit.to)?.src?.hero || hit.src?.hero) last.set(hit.to, hit);
     if (hit.src?.hero && hit.to.hero) { s.aggro[hit.src.id] = s.tick; hit.to.hero.hurtBy[hit.src.id] = s.tick; }

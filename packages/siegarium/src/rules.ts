@@ -24,8 +24,9 @@ export const RULES = {
   wave: { firstTick: 20, periodTicks: 80, size: 3, growth: 0.06 },
   minion: { hp: 70, damage: 8, range: 2.5, period: 4, speed: 4.5, aggro: 8 },
   giant: { hp: 320, damage: 28, range: 3, period: 4, speed: 4, structureBonus: 2 },
-  tower: { hp: 700, damage: 40, range: 12, period: 4, radius: 2 },
-  core: { hp: 1200, damage: 30, range: 10, period: 4, radius: 3 },
+  /** Towers are fortified early on: they take `fortifiedFactor` of all damage until `fortifiedTicks`. */
+  tower: { hp: 1100, damage: 40, range: 12, period: 4, radius: 2, fortifiedTicks: 360, fortifiedFactor: 0.5 },
+  core: { hp: 1600, damage: 30, range: 10, period: 4, radius: 3 },
   hero: {
     speed: 6.5,
     vision: 16,
@@ -74,7 +75,7 @@ export const ABILITY = {
   dash: { distance: 9 },
   mend: { heal: 90, autoBelow: 0.7 },
   snare: { rootTicks: 10, damage: 25 },
-  charge: { fuseTicks: 6, radius: 4.5, damage: 85, structureDamage: 160 },
+  charge: { fuseTicks: 6, radius: 4.5, damage: 85, structureDamage: 120 },
   rally: { radius: 9, ticks: 24, damageBonus: 0.6, speedBonus: 0.4 },
 };
 
@@ -105,9 +106,9 @@ export const CLASSES: Record<HeroClass, ClassSpec> = {
   },
   sapper: {
     title: "Sapper", role: "Siege. Tears down towers and leads the minions.",
-    hp: 360, damage: 22, range: 4, period: 4, structureBonus: 2,
+    hp: 360, damage: 22, range: 4, period: 4, structureBonus: 1.5,
     abilities: [
-      { name: "Charge", cooldownSeconds: 12, range: 9, does: "Throws a bomb to a unit or point within 9. After 1.5 s it deals 85 to enemy units and 160 to enemy towers and an exposed Core within 4.5. Without a target it picks a structure, else a hero." },
+      { name: "Charge", cooldownSeconds: 12, range: 9, does: "Throws a bomb to a unit or point within 9. After 1.5 s it deals 85 to enemy units and 120 to enemy towers and an exposed Core within 4.5. Without a target it picks a structure, else a hero." },
       { name: "Rally", cooldownSeconds: 20, range: ABILITY.rally.radius, does: "Allied minions and Giants within 9 deal 60% more damage and move 40% faster for 6 s. Fires once minions are near." },
     ],
   },

@@ -33,7 +33,8 @@ test("a silent seat repeats its order after the timeout and is no longer waited 
 
 test("fog hides enemies and refuses orders against them; notes reach only the partner", async () => {
   const match = new SiegariumMatch({ seats: seats(["agent", "agent", "agent", "agent"]) });
-  await Promise.all([0, 1, 2, 3].map((seat) => match.pick(seat, "slinger")));
+  assert.equal((await Promise.race([match.pick(0, "slinger"), match.pick(1, "slinger")])).ok, false, "partners cannot share a class");
+  await Promise.all([match.pick(1, "mender"), match.pick(2, "slinger"), match.pick(3, "mender")]);
   const results = await Promise.all([
     match.order(0, { stance: "attack", target: "bram" }, "Charge.", "meet me top"),
     match.order(1, { stance: "hold" }, "Hold."),

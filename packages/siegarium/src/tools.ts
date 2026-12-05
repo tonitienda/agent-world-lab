@@ -11,7 +11,7 @@ const items = Object.keys(ITEMS) as [ItemId, ...ItemId[]];
 
 export const toolDefinitions = {
   pick_hero: {
-    description: "Choose your hero class for this match. The draft is blind: all four players choose at once and the call returns when everyone has chosen. Partners may pick the same class, but two different roles usually work better.",
+    description: "Choose your hero class for this match. The draft is blind: all four players choose at once and the call returns when everyone has chosen. Partners must play different classes: if your partner got there first you are told at once and choose again.",
     schema: z.object({ class: z.enum(classes), say: say.describe("One spoken line for the audience about why you chose this hero.") }),
   },
   observe: {

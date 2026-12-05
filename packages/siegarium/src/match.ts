@@ -100,6 +100,8 @@ export class SiegariumMatch {
   async pick(seat: number, cls: HeroClass, say?: string): Promise<{ ok: boolean; message: string; view: View | null }> {
     if (this.state) return { ok: false, message: `The draft is over; you play ${this.picks[seat]}.`, view: this.view(seat) };
     if (!CLASSES[cls]) return { ok: false, message: `Unknown class ${String(cls)}. Choose one of ${Object.keys(CLASSES).join(", ")}.`, view: null };
+    // A team fields two different classes; the first to choose keeps it.
+    if (this.picks[seat ^ 1] === cls) return { ok: false, message: `Your partner ${this.seats[seat ^ 1].name} has already taken ${CLASSES[cls].title}. Pick a different class.`, view: null };
     this.picks[seat] = cls;
     if (say) this.replay.seats[seat].pickSay = say;
     if (this.picks.every((p) => p)) this.begin();
