@@ -1,0 +1,79 @@
+// Scripted camera for rendering a Terrarium battle from its replay.
+// Reads terrarium/camera.json (written by scripts/zeroad-render.ts) and, only in
+// a visual replay, hides the interface, slows the simulation so a software
+// renderer keeps up, and moves the camera along the keyframes by game time.
+// camera.json: {"simRate": 0.25, "end": ms, "statusBars": bool,
+//   "keys": [{"t": ms, "x": .., "z": .., "rotY": rad, "zoom": .., "rotX": rad}, ...]}
+
+var g_Terrarium = {
+	"config": Engine.FileExists("terrarium/camera.json") ? Engine.ReadJSONFile("terrarium/camera.json") : undefined,
+	"started": false,
+	"lastLog": 0,
+	"frames": 0
+};
+
+g_Terrarium.lerp = function(a, b, f) { return a + (b - a) * f; };
+
+g_Terrarium.ease = function(f) { return f * f * (3 - 2 * f); };
+
+g_Terrarium.at = function(time)
+{
+	const keys = this.config.keys;
+	if (time <= keys[0].t)
+		return keys[0];
+	for (let i = 1; i < keys.length; ++i)
+	{
+		if (time > keys[i].t)
+			continue;
+		const a = keys[i - 1], b = keys[i];
+		const f = b.hold ? 0 : this.ease((time - a.t) / Math.max(1, b.t - a.t));
+		const out = {};
+		for (const k of ["x", "z", "rotY", "zoom", "rotX"])
+			out[k] = this.lerp(a[k], b[k], f);
+		return out;
+	}
+	return keys[keys.length - 1];
+};
+
+g_Terrarium.tick = function()
+{
+	if (!this.config || !g_IsReplay)
+		return;
+	const state = GetSimState();
+	if (!state)
+		return;
+	if (!this.started)
+	{
+		this.started = true;
+		g_ShowGUI = false;
+		updateCinemaPath();
+		g_ShowAllStatusBars = !!this.config.statusBars;
+		recalculateStatusBarDisplay();
+		Engine.SetSimRate(this.config.simRate || 1);
+		print("TERRARIUM start\n");
+	}
+	const time = state.timeElapsed;
+	const cam = this.at(time);
+	Engine.SetCameraData(cam.x, 0, cam.z, cam.rotX, cam.rotY, cam.zoom);
+	++this.frames;
+	const now = Date.now();
+	if (now - this.lastLog > 5000)
+	{
+		print("TERRARIUM t=" + time + " fps=" + Engine.GetFPS() + " frames=" + this.frames + "\n");
+		this.lastLog = now;
+	}
+	if (this.config.end && time >= this.config.end)
+	{
+		print("TERRARIUM end t=" + time + "\n");
+		Engine.Exit();
+	}
+};
+
+{
+	const original = onTick;
+	onTick = function()
+	{
+		original();
+		g_Terrarium.tick();
+	};
+}

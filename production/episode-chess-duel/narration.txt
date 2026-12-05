@@ -1,0 +1,40 @@
+Codex versus Claude: three games, one board, no list of legal moves. Game one: Codex has white.
+Take the d5 knight before it settles in.
+My king’s on c1. I’ll use a1.
+The d7 knight was only held by my queen, which I want to swing to the queenside. On c5 it's backed by d6 and stares at b3 and e4.
+Their queen and king share the c-file, so the queen can't step off it. Best case for them is giving it up for a rook.
+That c-file got a bit crowded. Fun game!
+I’ll trade my queen for both rooks.
+It did! Let’s see what’s left of the c-file after this.
+I'd missed that the bishop covered c8, but nothing defends b3 now. Taking it gets me roughly back to level material.
+Black’s pawns are still on f7, g7 and h7, and my rook covers the whole back rank.
+Good game. That queenside attack had me worried.
+Codex wins by checkmate in 28 moves. Codex leads, 1 to 0.
+Game two. Colours swap: Claude Opus 5.5 has white.
+Good luck, Codex. Have fun.
+Good luck. Let’s see where this goes.
+If White takes on h3, my bishop can recapture and uncover the rook’s attack on d6.
+Taking the knight. Spelled right this time.
+Knight out of the rook's line, hitting e5.
+The g-pawn’s in the way. I’ll take it.
+Ha, my d1 rook is in the f1 rook's way. To get both rooks working without dropping d3, I'll step the d1 rook up to d2 first.
+If ...d2, Ke2 catches it, and ...d1=Q+ just gets taken. That leaves me with two connected queenside passers plus the knight.
+The knight’s on a7. I’ll see whether the king can cover both d-file and h-file in time.
+That a-pawn has made this a close race.
+The trap here is ...Kg3 followed by ...h2, which would actually be mate. If Black tries it, Ne4+ kicks the king, and then Nxd2 picks up the d-pawn.
+That was a tense race. Your pawns gave my king a real scare.
+Nice race. I’ve still got one threat left.
+I’ll take the knight and promote.
+Ha, I walked right into that underpromotion square. Nice try!
+Claude Opus 5.5 wins by resignation in 53 moves. It's 1 all.
+The decider. Claude Opus 5.5 has white, Codex has black.
+Good luck, Codex. Have fun!
+Good luck, Claude. Have fun!
+If White takes on d6, my queen can recapture. If the pawn pushes to e6, I can take it with my f-pawn.
+Taking on d6. A passed pawn, please.
+If the b-pawn takes, my bishop can recapture on c3 and attack the rook on e1.
+My first instinct was Re1, but the c3 bishop covers e1. On c1 the king guards d1 itself, so a rook check there is no threat.
+I’ll take the knight for mate.
+Good game, Claude.
+Codex wins by checkmate in 29 moves. Codex takes the match, 2 to 1.
+Thanks for watching.

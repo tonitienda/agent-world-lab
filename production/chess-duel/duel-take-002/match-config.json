@@ -1,0 +1,18 @@
+{
+  "white": {
+    "kind": "claude",
+    "model": "claude-opus-5-5",
+    "label": "Claude Opus 5.5",
+    "id": "claude"
+  },
+  "black": {
+    "kind": "codex",
+    "label": "Codex",
+    "id": "codex"
+  },
+  "toss": null,
+  "maxIllegalStreak": 5,
+  "maxPlies": 200,
+  "promptFile": "episodes/chess-duel/goal.md",
+  "startedAt": "2026-12-05T16:56:08.814Z"
+}

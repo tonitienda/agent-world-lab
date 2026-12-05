@@ -3,7 +3,7 @@
 //   tsx examples/record.ts <outDir> [replay.json]          record an existing replay (e.g. a Claude game)
 //   tsx examples/record.ts <outDir> --engines 1500,2000    play Stockfish vs Stockfish first (white,black Elo)
 // Env: CHESS_TITLE, CHESS_CHANNEL (intro and end wordmark), CHESS_NEXT (outro hook), CHESS_ANALYSIS_DEPTH (default 18; 0 skips analysis),
-//      CHESS_VOICE (production/<episode> folder: time cards and cues from its recorded WAVs, see scripts/chess-narration.ts).
+//      CHESS_PACING (JSON pacing overrides), CHESS_VOICE (production/<episode> folder: time cards and cues from its recorded WAVs, see scripts/chess-narration.ts).
 // Writes board.mp4, replay.json, analysis.json (cached between runs) and narration.json (card and cue timestamps).
 import { execFile, execFileSync } from "node:child_process";
 import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -55,19 +55,26 @@ const voicing: Voicing = {};
 if (process.env.CHESS_VOICE) {
   const folder = process.env.CHESS_VOICE;
   const audio = join(dirname(folder), "public", basename(folder), "audio");
-  const manifest: { kind: string; ply: number | null; audio: string }[] = JSON.parse(readFileSync(join(folder, "narration-manifest.json"), "utf8"));
+  // CHESS_VOICE_GAME: in a several-game episode, only that game's lines (manifest `game`) time this video.
+  const game = process.env.CHESS_VOICE_GAME ? Number(process.env.CHESS_VOICE_GAME) : null;
+  const manifest: { kind: string; ply: number | null; audio: string; game?: number }[] = (JSON.parse(readFileSync(join(folder, "narration-manifest.json"), "utf8")) as { kind: string; ply: number | null; audio: string; game?: number }[])
+    .filter((line) => game === null || line.game === game);
   voicing.cues = {};
+  voicing.messages = {};
   for (const line of manifest) {
     const file = join(audio, line.audio);
     if (!existsSync(file)) continue;
     const seconds = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
     if (line.kind === "intro" || line.kind === "outro" || line.kind === "end") voicing[line.kind] = seconds;
+    else if (line.ply !== null && line.kind === "message") voicing.messages[line.ply] = seconds;
     else if (line.ply !== null) voicing.cues[line.ply] = seconds;
   }
   console.log(`Timing from ${Object.keys(voicing.cues).length} cue recordings in ${audio}`);
 }
 
-const story = buildStory(replay, analysis, DEFAULT_PACING, voicing);
+// CHESS_PACING: JSON overrides of DEFAULT_PACING, e.g. {"allRationales":false,"end":0} for a tighter cut.
+const pacing = { ...DEFAULT_PACING, ...(process.env.CHESS_PACING ? JSON.parse(process.env.CHESS_PACING) : {}) };
+const story = buildStory(replay, analysis, pacing, voicing);
 const slot = (kind: string) => {
   let start = 0;
   for (const s of story.segments) { if (s.kind === kind) return { start, duration: s.duration }; start += s.duration; }
@@ -99,7 +106,7 @@ for (const seg of story.segments) {
     if (seg.kind === "board") {
       const t = seg.animate ? progress : 1;
       svgs.push(renderFrame(replay, {
-        ply: seg.ply, t, positions, title, caption: seg.caption, callout: seg.callout, calloutAge: k / FPS,
+        ply: seg.ply, t, positions, title, caption: seg.caption, toOpponent: seg.toOpponent, callout: seg.callout, calloutAge: k / FPS,
         illegal: seg.illegal, thinking: seg.thinking, clock, whiteWin: whiteWin(seg.ply, t),
       }));
     } else if (seg.kind === "intro") svgs.push(renderIntro(replay, { title, channel, t: progress }));

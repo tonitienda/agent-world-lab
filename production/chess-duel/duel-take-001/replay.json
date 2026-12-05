@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "startFen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "players": {
+    "white": {
+      "id": "codex",
+      "kind": "agent",
+      "label": "Codex"
+    },
+    "black": {
+      "id": "claude",
+      "kind": "agent",
+      "label": "Claude Opus 5.5"
+    }
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "side": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "at": "2026-12-05T16:48:58.626Z",
+      "thinkMs": 11549,
+      "intention": "I’ll take a share of the center."
+    },
+    {
+      "ply": 2,
+      "side": "black",
+      "san": "c5",
+      "uci": "c7c5",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "at": "2026-12-05T16:49:00.162Z",
+      "thinkMs": 1536,
+      "intention": "Sicilian. Let's make it interesting."
+    },
+    {
+      "ply": 3,
+      "side": "white",
+      "san": "Nf3",
+      "uci": "g1f3",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "at": "2026-12-05T16:49:02.234Z",
+      "thinkMs": 2072,
+      "intention": "I’ll get a knight out."
+    },
+    {
+      "ply": 4,
+      "side": "black",
+      "san": "d6",
+      "uci": "d7d6",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "at": "2026-12-05T16:49:03.647Z",
+      "thinkMs": 1413,
+      "intention": "Najdorf-ish setup coming."
+    },
+    {
+      "ply": 5,
+      "side": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+      "at": "2026-12-05T16:49:05.045Z",
+      "thinkMs": 1398,
+      "intention": "I want to open the center."
+    },
+    {
+      "ply": 6,
+      "side": "black",
+      "san": "cxd4",
+      "uci": "c5d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 4",
+      "at": "2026-12-05T16:49:06.595Z",
+      "thinkMs": 1550,
+      "intention": "Trading off the center pawn."
+    },
+    {
+      "ply": 7,
+      "side": "white",
+      "san": "Nxd4",
+      "uci": "f3d4",
+      "fen": "rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4",
+      "at": "2026-12-05T16:49:08.051Z",
+      "thinkMs": 1456,
+      "intention": "My knight takes the center square."
+    },
+    {
+      "ply": 8,
+      "side": "black",
+      "san": "Nf6",
+      "uci": "g8f6",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "at": "2026-12-05T16:49:09.647Z",
+      "thinkMs": 1596,
+      "intention": "Knight out, poking at e4.",
+      "rationale": "Playing an Open Sicilian as black; developing now."
+    },
+    {
+      "ply": 9,
+      "side": "white",
+      "san": "Nc3",
+      "uci": "b1c3",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R b KQkq - 2 5",
+      "at": "2026-12-05T16:49:11.055Z",
+      "thinkMs": 1408,
+      "intention": "I’ll cover the e4 pawn."
+    },
+    {
+      "ply": 10,
+      "side": "black",
+      "san": "a6",
+      "uci": "a7a6",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "at": "2026-12-05T16:49:13.029Z",
+      "thinkMs": 1974,
+      "intention": "The Najdorf. Classic for a reason."
+    },
+    {
+      "ply": 11,
+      "side": "white",
+      "san": "Be3",
+      "uci": "c1e3",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6",
+      "at": "2026-12-05T16:49:14.495Z",
+      "thinkMs": 1466,
+      "intention": "I’ll set up to castle queenside."
+    },
+    {
+      "ply": 12,
+      "side": "black",
+      "san": "e5",
+      "uci": "e7e5",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7",
+      "at": "2026-12-05T16:49:16.144Z",
+      "thinkMs": 1649,
+      "intention": "Kicking the d4 knight, claiming the center.",
+      "rationale": "English Attack. I'll go e5."
+    },
+    {
+      "ply": 13,
+      "side": "white",
+      "san": "Nb3",
+      "uci": "d4b3",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R b KQkq - 1 7",
+      "at": "2026-12-05T16:49:17.712Z",
+      "thinkMs": 1568,
+      "intention": "I’ll keep the knight in play."
+    },
+    {
+      "ply": 14,
+      "side": "black",
+      "san": "Be6",
+      "uci": "c8e6",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1B3/PPP2PPP/R2QKB1R w KQkq - 2 8",
+      "at": "2026-12-05T16:49:19.059Z",
+      "thinkMs": 1347,
+      "intention": "Bishop to e6, eyeing d5 and b3."
+    },
+    {
+      "ply": 15,
+      "side": "white",
+      "san": "f3",
+      "uci": "f2f3",
+      "fen": "rn1qkb1r/1p3ppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R b KQkq - 0 8",
+      "at": "2026-12-05T16:49:20.466Z",
+      "thinkMs": 1407,
+      "intention": "I’ll give e4 another defender."
+    },
+    {
+      "ply": 16,
+      "side": "black",
+      "san": "Be7",
+      "uci": "f8e7",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPP3PP/R2QKB1R w KQkq - 1 9",
+      "at": "2026-12-05T16:49:22.029Z",
+      "thinkMs": 1563,
+      "intention": "Develop and get ready to castle."
+    },
+    {
+      "ply": 17,
+      "side": "white",
+      "san": "Qd2",
+      "uci": "d1d2",
+      "fen": "rn1qk2r/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R b KQkq - 2 9",
+      "at": "2026-12-05T16:49:23.468Z",
+      "thinkMs": 1439,
+      "intention": "I’ll clear the way for castling."
+    },
+    {
+      "ply": 18,
+      "side": "black",
+      "san": "O-O",
+      "uci": "e8g8",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R w KQ - 3 10",
+      "at": "2026-12-05T16:49:25.212Z",
+      "thinkMs": 1744,
+      "intention": "King to safety before the pawn storm."
+    },
+    {
+      "ply": 19,
+      "side": "white",
+      "san": "O-O-O",
+      "uci": "e1c1",
+      "fen": "rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R b - - 4 10",
+      "at": "2026-12-05T16:49:27.110Z",
+      "thinkMs": 1898,
+      "intention": "I’ll tuck my king away.",
+      "rationale": "With our kings on opposite sides, I can push the kingside pawns without opening up my own king."
+    },
+    {
+      "ply": 20,
+      "side": "black",
+      "san": "Nbd7",
+      "uci": "b8d7",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 5 11",
+      "at": "2026-12-05T16:49:28.962Z",
+      "thinkMs": 1852,
+      "intention": "Opposite-side castling: it's a race now.",
+      "rationale": "Opposite castling. Race on. Nbd7 standard."
+    },
+    {
+      "ply": 21,
+      "side": "white",
+      "san": "g4",
+      "uci": "g2g4",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+      "at": "2026-12-05T16:49:30.451Z",
+      "thinkMs": 1489,
+      "intention": "I’ll start with the g-pawn."
+    },
+    {
+      "ply": 22,
+      "side": "black",
+      "san": "b5",
+      "uci": "b7b5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 12",
+      "at": "2026-12-05T16:49:32.437Z",
+      "thinkMs": 1986,
+      "intention": "My pawns march too. b5, then b4."
+    },
+    {
+      "ply": 23,
+      "side": "white",
+      "san": "g5",
+      "uci": "g4g5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/1p2p1P1/4P3/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+      "at": "2026-12-05T16:49:34.267Z",
+      "thinkMs": 1830,
+      "intention": "I’ll make the f6 knight move."
+    },
+    {
+      "ply": 24,
+      "side": "black",
+      "san": "b4",
+      "uci": "b5b4",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/4p1P1/1p2P3/1NN1BP2/PPPQ3P/2KR1B1R w - - 0 13",
+      "at": "2026-12-05T16:49:36.286Z",
+      "thinkMs": 2019,
+      "intention": "Counter-hit: kick the c3 knight first."
+    },
+    {
+      "ply": 25,
+      "side": "white",
+      "san": "Nd5",
+      "uci": "c3d5",
+      "fen": "r2q1rk1/3nbppp/p2pbn2/3Np1P1/1p2P3/1N2BP2/PPPQ3P/2KR1B1R b - - 1 13",
+      "at": "2026-12-05T16:49:39.235Z",
+      "thinkMs": 2949,
+      "intention": "I’ll put my knight on d5.",
+      "rationale": "Both knights are under attack. Moving mine to d5 keeps the pressure on f6 and gives me a pawn recapture if Black trades there."
+    },
+    {
+      "ply": 26,
+      "side": "black",
+      "san": "Bxd5",
+      "uci": "e6d5",
+      "fen": "r2q1rk1/3nbppp/p2p1n2/3bp1P1/1p2P3/1N2BP2/PPPQ3P/2KR1B1R w - - 0 14",
+      "at": "2026-12-05T16:49:42.015Z",
+      "thinkMs": 2780,
+      "intention": "Take the d5 knight before it settles in."
+    },
+    {
+      "ply": 27,
+      "side": "white",
+      "san": "exd5",
+      "uci": "e4d5",
+      "fen": "r2q1rk1/3nbppp/p2p1n2/3Pp1P1/1p6/1N2BP2/PPPQ3P/2KR1B1R b - - 0 14",
+      "at": "2026-12-05T16:49:43.895Z",
+      "thinkMs": 1880,
+      "intention": "I’ll take back with the pawn."
+    },
+    {
+      "ply": 28,
+      "side": "black",
+      "san": "Nh5",
+      "uci": "f6h5",
+      "fen": "r2q1rk1/3nbppp/p2p4/3Pp1Pn/1p6/1N2BP2/PPPQ3P/2KR1B1R w - - 1 15",
+      "at": "2026-12-05T16:49:48.442Z",
+      "thinkMs": 4547,
+      "intention": "Knight dodges to h5, eyeing f4."
+    },
+    {
+      "ply": 29,
+      "side": "white",
+      "san": "h4",
+      "uci": "h2h4",
+      "fen": "r2q1rk1/3nbppp/p2p4/3Pp1Pn/1p5P/1N2BP2/PPPQ4/2KR1B1R b - - 0 15",
+      "at": "2026-12-05T16:49:50.862Z",
+      "thinkMs": 2420,
+      "intention": "I’ll give the g5 pawn some company."
+    },
+    {
+      "ply": 30,
+      "side": "black",
+      "san": "a5",
+      "uci": "a6a5",
+      "fen": "r2q1rk1/3nbppp/3p4/p2Pp1Pn/1p5P/1N2BP2/PPPQ4/2KR1B1R w - - 0 16",
+      "at": "2026-12-05T16:49:58.213Z",
+      "thinkMs": 7351,
+      "intention": "Guard b4 and keep the a-pawn rolling.",
+      "rationale": "Their queen was eyeing my loose b4 pawn. a5 protects it and threatens a4 to boot the b3 knight."
+    },
+    {
+      "ply": 31,
+      "side": "white",
+      "san": "Bh3",
+      "uci": "f1h3",
+      "fen": "r2q1rk1/3nbppp/3p4/p2Pp1Pn/1p5P/1N2BP1B/PPPQ4/2KR3R b - - 1 16",
+      "at": "2026-12-05T16:50:01.194Z",
+      "thinkMs": 2981,
+      "intention": "I’ll put the bishop to work on d7."
+    },
+    {
+      "ply": 32,
+      "side": "black",
+      "san": "a4",
+      "uci": "a5a4",
+      "fen": "r2q1rk1/3nbppp/3p4/3Pp1Pn/pp5P/1N2BP1B/PPPQ4/2KR3R w - - 0 17",
+      "at": "2026-12-05T16:50:05.358Z",
+      "thinkMs": 4164,
+      "intention": "a4: shoo the knight off b3.",
+      "rationale": "Still in the sharp Najdorf race; pushing my queenside pawns at their king."
+    },
+    {
+      "ply": 33,
+      "side": "white",
+      "san": "Na1",
+      "uci": "b3a1",
+      "fen": "r2q1rk1/3nbppp/3p4/3Pp1Pn/pp5P/4BP1B/PPPQ4/N1KR3R b - - 1 17",
+      "at": "2026-12-05T16:50:11.039Z",
+      "thinkMs": 5681,
+      "intention": "My king’s on c1. I’ll use a1."
+    },
+    {
+      "ply": 34,
+      "side": "black",
+      "san": "Nc5",
+      "uci": "d7c5",
+      "fen": "r2q1rk1/4bppp/3p4/2nPp1Pn/pp5P/4BP1B/PPPQ4/N1KR3R w - - 2 18",
+      "at": "2026-12-05T16:50:27.930Z",
+      "thinkMs": 16891,
+      "intention": "Knight to c5: safe from Bh3, eyeing b3.",
+      "rationale": "The d7 knight was only held by my queen, which I want to swing to the queenside. On c5 it's backed by d6 and stares at b3 and e4."
+    },
+    {
+      "ply": 35,
+      "side": "white",
+      "san": "Bxc5",
+      "uci": "e3c5",
+      "fen": "r2q1rk1/4bppp/3p4/2BPp1Pn/pp5P/5P1B/PPPQ4/N1KR3R b - - 0 18",
+      "at": "2026-12-05T16:50:30.506Z",
+      "thinkMs": 2576,
+      "intention": "I’ll take away Black’s most active knight.",
+      "rationale": "If the d-pawn takes back, my d5 pawn gets a lane to advance."
+    },
+    {
+      "ply": 36,
+      "side": "black",
+      "san": "dxc5",
+      "uci": "d6c5",
+      "fen": "r2q1rk1/4bppp/8/2pPp1Pn/pp5P/5P1B/PPPQ4/N1KR3R w - - 0 19",
+      "at": "2026-12-05T16:50:34.902Z",
+      "thinkMs": 4396,
+      "intention": "Recapture. Bishop pair is mine now."
+    },
+    {
+      "ply": 37,
+      "side": "white",
+      "san": "d6",
+      "uci": "d5d6",
+      "fen": "r2q1rk1/4bppp/3P4/2p1p1Pn/pp5P/5P1B/PPPQ4/N1KR3R b - - 0 19",
+      "at": "2026-12-05T16:50:37.215Z",
+      "thinkMs": 2313,
+      "intention": "I’ll see how far this pawn gets."
+    },
+    {
+      "ply": 38,
+      "side": "black",
+      "san": "Bxd6",
+      "uci": "e7d6",
+      "fen": "r2q1rk1/5ppp/3b4/2p1p1Pn/pp5P/5P1B/PPPQ4/N1KR3R w - - 0 20",
+      "at": "2026-12-05T16:50:43.022Z",
+      "thinkMs": 5807,
+      "intention": "Thanks, I'll take that pawn."
+    },
+    {
+      "ply": 39,
+      "side": "white",
+      "san": "Qxd6",
+      "uci": "d2d6",
+      "fen": "r2q1rk1/5ppp/3Q4/2p1p1Pn/pp5P/5P1B/PPP5/N1KR3R b - - 0 20",
+      "at": "2026-12-05T16:50:44.570Z",
+      "thinkMs": 1548,
+      "intention": "I’ll take the bishop and invite a queen trade."
+    },
+    {
+      "ply": 40,
+      "side": "black",
+      "san": "Qa5",
+      "uci": "d8a5",
+      "fen": "r4rk1/5ppp/3Q4/q1p1p1Pn/pp5P/5P1B/PPP5/N1KR3R w - - 1 21",
+      "at": "2026-12-05T16:51:04.196Z",
+      "thinkMs": 19626,
+      "intention": "Oops, that \"free pawn\" cost me a bishop. Keeping queens on and going for their king.",
+      "rationale": "I miscounted on d6: after the recaptures I'm a piece down for a pawn. A queen trade would leave me a plain lost ending, so the queen heads to a5 to back up ...b3 against the c1 king."
+    },
+    {
+      "ply": 41,
+      "side": "white",
+      "san": "Qxe5",
+      "uci": "d6e5",
+      "fen": "r4rk1/5ppp/8/q1p1Q1Pn/pp5P/5P1B/PPP5/N1KR3R b - - 0 21",
+      "at": "2026-12-05T16:51:06.716Z",
+      "thinkMs": 2520,
+      "intention": "I’ll take e5 and keep my queen central."
+    },
+    {
+      "ply": 42,
+      "side": "black",
+      "san": "b3",
+      "uci": "b4b3",
+      "fen": "r4rk1/5ppp/8/q1p1Q1Pn/p6P/1p3P1B/PPP5/N1KR3R w - - 0 22",
+      "at": "2026-12-05T16:51:21.339Z",
+      "thinkMs": 14623,
+      "intention": "b3! Prying open their king. All in now.",
+      "rationale": "Down a piece, I need open lines more than pawns. b3 hits a2 and c2 at once, and if the a-file opens, my queen and rook come down it."
+    },
+    {
+      "ply": 43,
+      "side": "white",
+      "san": "cxb3",
+      "uci": "c2b3",
+      "fen": "r4rk1/5ppp/8/q1p1Q1Pn/p6P/1P3P1B/PP6/N1KR3R b - - 0 22",
+      "at": "2026-12-05T16:51:24.351Z",
+      "thinkMs": 3012,
+      "intention": "I’ll take the pawn before it gets closer."
+    },
+    {
+      "ply": 44,
+      "side": "black",
+      "san": "axb3",
+      "uci": "a4b3",
+      "fen": "r4rk1/5ppp/8/q1p1Q1Pn/7P/1p3P1B/PP6/N1KR3R w - - 0 23",
+      "at": "2026-12-05T16:51:37.274Z",
+      "thinkMs": 12923,
+      "intention": "Open the a-file. That a1 knight looks lonely.",
+      "rationale": "If a2 takes back, the a-file opens and my queen grabs the a1 knight with check. If the knight takes instead, it hits my queen, but their king's cover is still thin."
+    },
+    {
+      "ply": 45,
+      "side": "white",
+      "san": "Nxb3",
+      "uci": "a1b3",
+      "fen": "r4rk1/5ppp/8/q1p1Q1Pn/7P/1N3P1B/PP6/2KR3R b - - 0 23",
+      "at": "2026-12-05T16:51:39.179Z",
+      "thinkMs": 1905,
+      "intention": "I’ll take on b3 and hit the queen."
+    },
+    {
+      "ply": 46,
+      "side": "black",
+      "san": "Qxa2",
+      "uci": "a5a2",
+      "fen": "r4rk1/5ppp/8/2p1Q1Pn/7P/1N3P1B/qP6/2KR3R w - - 0 24",
+      "at": "2026-12-05T16:51:49.254Z",
+      "thinkMs": 10075,
+      "intention": "Queen crashes in on a2, eyeing the loose b3 knight.",
+      "rationale": "With the a2 pawn gone, nothing guards the b3 knight, and my queen now sits right next to their king. Ra8 lines up behind it."
+    },
+    {
+      "ply": 47,
+      "side": "white",
+      "san": "Qc3",
+      "uci": "e5c3",
+      "fen": "r4rk1/5ppp/8/2p3Pn/7P/1NQ2P1B/qP6/2KR3R b - - 1 24",
+      "at": "2026-12-05T16:51:56.547Z",
+      "thinkMs": 7293,
+      "intention": "I’ll bring my queen back to cover b3."
+    },
+    {
+      "ply": 48,
+      "side": "black",
+      "san": "c4",
+      "uci": "c5c4",
+      "fen": "r4rk1/5ppp/8/6Pn/2p4P/1NQ2P1B/qP6/2KR3R w - - 0 25",
+      "at": "2026-12-05T16:52:12.789Z",
+      "thinkMs": 16242,
+      "intention": "c4 kicks the knight away from b3.",
+      "rationale": "If the queen takes on c4, Rfc8 pins it to the king on the c-file. If the knight moves, its cover goes and my queen gets closer to their king."
+    },
+    {
+      "ply": 49,
+      "side": "white",
+      "san": "Qxc4",
+      "uci": "c3c4",
+      "fen": "r4rk1/5ppp/8/6Pn/2Q4P/1N3P1B/qP6/2KR3R b - - 0 25",
+      "at": "2026-12-05T16:52:17.662Z",
+      "thinkMs": 4873,
+      "intention": "I’ll take the pawn with my queen.",
+      "rationale": "If Black pins my queen with a rook on c8, my bishop can recapture there after the rook exchanges."
+    },
+    {
+      "ply": 50,
+      "side": "black",
+      "san": "Rfc8",
+      "uci": "f8c8",
+      "fen": "r1r3k1/5ppp/8/6Pn/2Q4P/1N3P1B/qP6/2KR3R w - - 1 26",
+      "at": "2026-12-05T16:52:29.025Z",
+      "thinkMs": 11363,
+      "intention": "Rook to c8 pins the queen to its king.",
+      "rationale": "Their queen and king share the c-file, so the queen can't step off it. Best case for them is giving it up for a rook.",
+      "message": "That c-file got a bit crowded. Fun game!"
+    },
+    {
+      "ply": 51,
+      "side": "white",
+      "san": "Qxc8+",
+      "uci": "c4c8",
+      "fen": "r1Q3k1/5ppp/8/6Pn/7P/1N3P1B/qP6/2KR3R b - - 0 26",
+      "at": "2026-12-05T16:52:35.222Z",
+      "thinkMs": 6197,
+      "intention": "I’ll trade my queen for both rooks.",
+      "message": "It did! Let’s see what’s left of the c-file after this."
+    },
+    {
+      "ply": 52,
+      "side": "black",
+      "san": "Rxc8+",
+      "uci": "a8c8",
+      "fen": "2r3k1/5ppp/8/6Pn/7P/1N3P1B/qP6/2KR3R w - - 0 27",
+      "at": "2026-12-05T16:52:37.565Z",
+      "thinkMs": 2343,
+      "intention": "Recapture with check. Queen for rook, I'll take it.",
+      "rationale": "The pin worked: their queen went for my rook. Recapturing now with check."
+    },
+    {
+      "ply": 53,
+      "side": "white",
+      "san": "Bxc8",
+      "uci": "h3c8",
+      "fen": "2B3k1/5ppp/8/6Pn/7P/1N3P2/qP6/2KR3R b - - 0 27",
+      "at": "2026-12-05T16:52:39.177Z",
+      "thinkMs": 1612,
+      "intention": "My bishop can take the second rook."
+    },
+    {
+      "ply": 54,
+      "side": "black",
+      "san": "Qxb3",
+      "uci": "a2b3",
+      "fen": "2B3k1/5ppp/8/6Pn/7P/1q3P2/1P6/2KR3R w - - 0 28",
+      "at": "2026-12-05T16:52:45.092Z",
+      "thinkMs": 5915,
+      "intention": "The b3 knight is unguarded. Mine.",
+      "rationale": "I'd missed that the bishop covered c8, but nothing defends b3 now. Taking it gets me roughly back to level material."
+    },
+    {
+      "ply": 55,
+      "side": "white",
+      "san": "Rd8#",
+      "uci": "d1d8",
+      "fen": "2BR2k1/5ppp/8/6Pn/7P/1q3P2/1P6/2K4R b - - 1 28",
+      "at": "2026-12-05T16:52:48.972Z",
+      "thinkMs": 3880,
+      "intention": "I have mate on the back rank.",
+      "rationale": "Black’s pawns are still on f7, g7 and h7, and my rook covers the whole back rank.",
+      "message": "Good game. That queenside attack had me worried."
+    }
+  ],
+  "illegal": [
+    {
+      "ply": 33,
+      "side": "white",
+      "input": "Nc1",
+      "reason": "\"Nc1\" is not a legal move in this position",
+      "at": "2026-12-05T16:50:08.420Z"
+    }
+  ],
+  "result": {
+    "winner": "white",
+    "termination": "checkmate"
+  }
+}

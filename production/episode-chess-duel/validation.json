@@ -1,0 +1,326 @@
+{
+  "duration": 451.266667,
+  "schedule": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "at": 0.3,
+      "start": 0.3,
+      "duration": 8.56
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "at": 24.06,
+      "start": 24.06,
+      "duration": 2.88
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "at": 35.74,
+      "start": 35.74,
+      "duration": 3.04
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "at": 41.58,
+      "start": 41.58,
+      "duration": 10.56
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "at": 66.34,
+      "start": 66.34,
+      "duration": 7.84
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "at": 76.98,
+      "start": 76.98,
+      "duration": 3.44
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "at": 81.02,
+      "start": 81.02,
+      "duration": 2.56
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "at": 86.38,
+      "start": 86.38,
+      "duration": 3.68
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "at": 95.06,
+      "start": 95.06,
+      "duration": 8.16
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "at": 106.02,
+      "start": 106.02,
+      "duration": 6.8
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "at": 115.62,
+      "start": 115.62,
+      "duration": 3.52
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "at": 122.04,
+      "start": 122.04,
+      "duration": 5.6
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "at": 130.033,
+      "start": 130.033,
+      "duration": 5.28
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "at": 138.133,
+      "start": 138.133,
+      "duration": 2.24
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "at": 141.373,
+      "start": 141.373,
+      "duration": 2.48
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "at": 173.653,
+      "start": 173.653,
+      "duration": 6.16
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "at": 184.413,
+      "start": 184.413,
+      "duration": 2.96
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "at": 192.373,
+      "start": 192.373,
+      "duration": 3.28
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "at": 200.253,
+      "start": 200.253,
+      "duration": 2.64
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "at": 210.893,
+      "start": 210.893,
+      "duration": 10.24
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "at": 238.733,
+      "start": 238.733,
+      "duration": 12.08
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "at": 253.613,
+      "start": 253.613,
+      "duration": 6
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "at": 270.413,
+      "start": 270.413,
+      "duration": 2.96
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "at": 275.573,
+      "start": 275.573,
+      "duration": 14.32
+    },
+    {
+      "line": 25,
+      "audio": "25_Chapter_1.wav",
+      "at": 292.693,
+      "start": 292.693,
+      "duration": 4.72
+    },
+    {
+      "line": 26,
+      "audio": "26_Chapter_1.wav",
+      "at": 298.413,
+      "start": 298.413,
+      "duration": 3.2
+    },
+    {
+      "line": 27,
+      "audio": "27_Chapter_1.wav",
+      "at": 307.813,
+      "start": 307.813,
+      "duration": 2.08
+    },
+    {
+      "line": 28,
+      "audio": "28_Chapter_1.wav",
+      "at": 314.893,
+      "start": 314.893,
+      "duration": 4.72
+    },
+    {
+      "line": 29,
+      "audio": "29_Chapter_1.wav",
+      "at": 323.313,
+      "start": 323.313,
+      "duration": 5.92
+    },
+    {
+      "line": 30,
+      "audio": "30_Chapter_1.wav",
+      "at": 331.3,
+      "start": 331.3,
+      "duration": 5.6
+    },
+    {
+      "line": 31,
+      "audio": "31_Chapter_1.wav",
+      "at": 339.4,
+      "start": 339.4,
+      "duration": 2.24
+    },
+    {
+      "line": 32,
+      "audio": "32_Chapter_1.wav",
+      "at": 342.64,
+      "start": 342.64,
+      "duration": 2.24
+    },
+    {
+      "line": 33,
+      "audio": "33_Chapter_1.wav",
+      "at": 369.48,
+      "start": 369.48,
+      "duration": 7.52
+    },
+    {
+      "line": 34,
+      "audio": "34_Chapter_1.wav",
+      "at": 379.8,
+      "start": 379.8,
+      "duration": 3.36
+    },
+    {
+      "line": 35,
+      "audio": "35_Chapter_1.wav",
+      "at": 386.76,
+      "start": 386.76,
+      "duration": 6.08
+    },
+    {
+      "line": 36,
+      "audio": "36_Chapter_1.wav",
+      "at": 409.44,
+      "start": 409.44,
+      "duration": 10.8
+    },
+    {
+      "line": 37,
+      "audio": "37_Chapter_1.wav",
+      "at": 424.64,
+      "start": 424.64,
+      "duration": 1.84
+    },
+    {
+      "line": 38,
+      "audio": "38_Chapter_1.wav",
+      "at": 429.28,
+      "start": 429.28,
+      "duration": 1.36
+    },
+    {
+      "line": 39,
+      "audio": "39_Chapter_1.wav",
+      "at": 433.58,
+      "start": 433.58,
+      "duration": 5.84
+    },
+    {
+      "line": 40,
+      "audio": "40_Chapter_1.wav",
+      "at": 441.58,
+      "start": 441.58,
+      "duration": 1.2
+    }
+  ],
+  "cameras": [
+    {
+      "id": "board",
+      "file": "board.mp4",
+      "duration": 451.266667,
+      "audio": false
+    }
+  ],
+  "music": {
+    "file": "clean-soul.mp3",
+    "volume": 0.5,
+    "fadeIn": 2,
+    "fadeOut": 4,
+    "attribution": {
+      "title": "Clean Soul",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033",
+      "license": "Creative Commons: By Attribution 4.0 License",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "text": "\"Clean Soul\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+    },
+    "duration": 306.7298
+  },
+  "effects": null,
+  "sourceAudio": [
+    {
+      "id": "board",
+      "audio": false
+    }
+  ],
+  "credits": [
+    {
+      "kind": "music",
+      "title": "Clean Soul",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300033",
+      "license": "Creative Commons: By Attribution 4.0 License",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "text": "\"Clean Soul\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

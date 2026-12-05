@@ -16,6 +16,8 @@ export type Narration = { duration: number; intro: Slot; outro: Slot; end?: Slot
 export type ScriptLine = {
   line: number;
   voice: "presenter" | "agent";
+  /** Character voice in a two-agent game (production/voices.json speakers), e.g. "ada" or "bram". */
+  speaker?: string;
   /** Seconds into board.mp4 where the line starts, and the time it has before the next beat. */
   at: number;
   slot: number;
@@ -33,22 +35,37 @@ const TERMINATIONS: Record<Termination, string> = {
 
 export function presenterLines(replay: ChessReplay): { intro: string; outro: string; end: string } {
   const sides = ["white", "black"] as const;
-  const agent = sides.find((s) => replay.players[s].kind === "agent");
+  const agents = sides.filter((s) => replay.players[s].kind === "agent");
+  const agent = agents[0];
   const other = agent === "white" ? "black" : "white";
   const name = agent ? replay.players[agent].label : replay.players.white.label;
   const rival = agent ? replay.players[other].label : replay.players.black.label;
-  const intro = agent
+  const duel = agents.length === 2;
+  const intro = duel
+    ? `${replay.players.white.label} has white, ${replay.players.black.label} has black. One board, and no list of legal moves for either of them.`
+    : agent
     ? `${name} versus ${rival}. No list of legal moves, just the board.`
     : `${replay.players.white.label} plays ${replay.players.black.label}.`;
   const moves = Math.ceil(replay.moves.length / 2);
-  const tried = agent ? replay.illegal.filter((a) => a.side === agent).length : 0;
+  const tried = (side: "white" | "black") => replay.illegal.filter((a) => a.side === side).length;
   const result = replay.result;
   const how = result ? TERMINATIONS[result.termination] : null;
   const verdict = !result ? `The game stopped after ${moves} moves.`
     : result.winner ? `${replay.players[result.winner].label} wins by ${how} after ${moves} moves.`
     : `A draw by ${how} after ${moves} moves.`;
-  const outro = agent ? `${verdict} Along the way, it tried ${tried} illegal move${tried === 1 ? "" : "s"}.` : verdict;
+  const plural = (n: number) => `${n} illegal move${n === 1 ? "" : "s"}`;
+  const outro = duel
+    ? `${verdict} Illegal moves tried: ${replay.players.white.label} ${tried("white")}, ${replay.players.black.label} ${tried("black")}.`
+    : agent ? `${verdict} Along the way, it tried ${plural(tried(agent))}.` : verdict;
   return { intro, outro, end: "Thanks for watching." };
+}
+
+/** In a two-agent game each side gets its own character voice (Claude: Ada, Codex: Bram). */
+export function speakerFor(replay: ChessReplay, ply: number): string | undefined {
+  const sides = ["white", "black"] as const;
+  if (sides.some((s) => replay.players[s].kind !== "agent")) return undefined;
+  const id = replay.players[replay.moves[ply - 1]?.side ?? "white"].id;
+  return id.startsWith("codex") ? "bram" : id.endsWith("-black") ? "bram" : "ada";
 }
 
 export function narrationScript(replay: ChessReplay, narration: Narration): ScriptLine[] {
@@ -58,7 +75,10 @@ export function narrationScript(replay: ChessReplay, narration: Narration): Scri
     ({ voice: "presenter" as const, at: r(slot.start + VOICE_LEAD), slot: r(slot.duration - VOICE_LEAD), ply: null, kind, text: said[kind] });
   const lines: Omit<ScriptLine, "line" | "audio">[] = [
     card("intro", narration.intro),
-    ...narration.cues.map((c) => ({ voice: "agent" as const, at: r(c.start), slot: r(c.duration), ply: c.ply, kind: c.kind, text: c.text })),
+    ...narration.cues.map((c) => {
+      const speaker = speakerFor(replay, c.ply);
+      return { voice: "agent" as const, ...(speaker ? { speaker } : {}), at: r(c.start), slot: r(c.duration), ply: c.ply, kind: c.kind, text: c.text };
+    }),
     card("outro", narration.outro),
     ...(narration.end ? [card("end", narration.end)] : []),
   ];

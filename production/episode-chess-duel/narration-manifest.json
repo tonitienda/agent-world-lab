@@ -1,0 +1,734 @@
+[
+  {
+    "voice": "presenter",
+    "at": 0.3,
+    "slot": 9.16,
+    "ply": null,
+    "kind": "intro",
+    "text": "Codex versus Claude: three games, one board, no list of legal moves. Game one: Codex has white.",
+    "game": 1,
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 24.06,
+    "slot": 3.48,
+    "ply": 26,
+    "kind": "intention",
+    "text": "Take the d5 knight before it settles in.",
+    "game": 1,
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 26,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 35.74,
+    "slot": 3.64,
+    "ply": 33,
+    "kind": "intention",
+    "text": "My king’s on c1. I’ll use a1.",
+    "game": 1,
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 33,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 41.58,
+    "slot": 11.16,
+    "ply": 34,
+    "kind": "rationale",
+    "text": "The d7 knight was only held by my queen, which I want to swing to the queenside. On c5 it's backed by d6 and stares at b3 and e4.",
+    "game": 1,
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 34,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 66.34,
+    "slot": 8.44,
+    "ply": 50,
+    "kind": "rationale",
+    "text": "Their queen and king share the c-file, so the queen can't step off it. Best case for them is giving it up for a rook.",
+    "game": 1,
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 50,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 76.98,
+    "slot": 4.04,
+    "ply": 50,
+    "kind": "message",
+    "text": "That c-file got a bit crowded. Fun game!",
+    "game": 1,
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 50,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 81.02,
+    "slot": 3.16,
+    "ply": 51,
+    "kind": "intention",
+    "text": "I’ll trade my queen for both rooks.",
+    "game": 1,
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 51,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 86.38,
+    "slot": 4.28,
+    "ply": 51,
+    "kind": "message",
+    "text": "It did! Let’s see what’s left of the c-file after this.",
+    "game": 1,
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 51,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 95.06,
+    "slot": 8.76,
+    "ply": 54,
+    "kind": "rationale",
+    "text": "I'd missed that the bishop covered c8, but nothing defends b3 now. Taking it gets me roughly back to level material.",
+    "game": 1,
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 54,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 106.02,
+    "slot": 7.4,
+    "ply": 55,
+    "kind": "rationale",
+    "text": "Black’s pawns are still on f7, g7 and h7, and my rook covers the whole back rank.",
+    "game": 1,
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 55,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 115.62,
+    "slot": 4.12,
+    "ply": 55,
+    "kind": "message",
+    "text": "Good game. That queenside attack had me worried.",
+    "game": 1,
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-duel-episode/game-1/replay.json",
+      "ply": 55,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 122.04,
+    "slot": 7.7,
+    "ply": null,
+    "kind": "outro",
+    "text": "Codex wins by checkmate in 28 moves. Codex leads, 1 to 0.",
+    "game": 1,
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 130.033,
+    "slot": 6.7,
+    "ply": null,
+    "kind": "intro",
+    "text": "Game two. Colours swap: Claude Opus 5.5 has white.",
+    "game": 2,
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 138.133,
+    "slot": 2.84,
+    "ply": 1,
+    "kind": "message",
+    "text": "Good luck, Codex. Have fun.",
+    "game": 2,
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 1,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 141.373,
+    "slot": 3.08,
+    "ply": 2,
+    "kind": "message",
+    "text": "Good luck. Let’s see where this goes.",
+    "game": 2,
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 2,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 173.653,
+    "slot": 6.76,
+    "ply": 40,
+    "kind": "rationale",
+    "text": "If White takes on h3, my bishop can recapture and uncover the rook’s attack on d6.",
+    "game": 2,
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 40,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 184.413,
+    "slot": 3.56,
+    "ply": 41,
+    "kind": "intention",
+    "text": "Taking the knight. Spelled right this time.",
+    "game": 2,
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 41,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 192.373,
+    "slot": 3.88,
+    "ply": 43,
+    "kind": "intention",
+    "text": "Knight out of the rook's line, hitting e5.",
+    "game": 2,
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 43,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 200.253,
+    "slot": 3.24,
+    "ply": 44,
+    "kind": "intention",
+    "text": "The g-pawn’s in the way. I’ll take it.",
+    "game": 2,
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 44,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 210.893,
+    "slot": 10.84,
+    "ply": 49,
+    "kind": "rationale",
+    "text": "Ha, my d1 rook is in the f1 rook's way. To get both rooks working without dropping d3, I'll step the d1 rook up to d2 first.",
+    "game": 2,
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 49,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 238.733,
+    "slot": 12.68,
+    "ply": 69,
+    "kind": "rationale",
+    "text": "If ...d2, Ke2 catches it, and ...d1=Q+ just gets taken. That leaves me with two connected queenside passers plus the knight.",
+    "game": 2,
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 69,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 253.613,
+    "slot": 6.6,
+    "ply": 70,
+    "kind": "rationale",
+    "text": "The knight’s on a7. I’ll see whether the king can cover both d-file and h-file in time.",
+    "game": 2,
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 70,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 270.413,
+    "slot": 3.56,
+    "ply": 90,
+    "kind": "message",
+    "text": "That a-pawn has made this a close race.",
+    "game": 2,
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 90,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 275.573,
+    "slot": 14.92,
+    "ply": 95,
+    "kind": "rationale",
+    "text": "The trap here is ...Kg3 followed by ...h2, which would actually be mate. If Black tries it, Ne4+ kicks the king, and then Nxd2 picks up the d-pawn.",
+    "game": 2,
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 95,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 292.693,
+    "slot": 5.32,
+    "ply": 95,
+    "kind": "message",
+    "text": "That was a tense race. Your pawns gave my king a real scare.",
+    "game": 2,
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 95,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 298.413,
+    "slot": 3.8,
+    "ply": 96,
+    "kind": "message",
+    "text": "Nice race. I’ve still got one threat left.",
+    "game": 2,
+    "line": 26,
+    "audio": "26_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 96,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 307.813,
+    "slot": 2.68,
+    "ply": 102,
+    "kind": "intention",
+    "text": "I’ll take the knight and promote.",
+    "game": 2,
+    "line": 27,
+    "audio": "27_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 102,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 314.893,
+    "slot": 5.32,
+    "ply": 103,
+    "kind": "message",
+    "text": "Ha, I walked right into that underpromotion square. Nice try!",
+    "game": 2,
+    "line": 28,
+    "audio": "28_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-duel-episode/game-2/replay.json",
+      "ply": 103,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 323.313,
+    "slot": 7.7,
+    "ply": null,
+    "kind": "outro",
+    "text": "Claude Opus 5.5 wins by resignation in 53 moves. It's 1 all.",
+    "game": 2,
+    "line": 29,
+    "audio": "29_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 331.3,
+    "slot": 6.7,
+    "ply": null,
+    "kind": "intro",
+    "text": "The decider. Claude Opus 5.5 has white, Codex has black.",
+    "game": 3,
+    "line": 30,
+    "audio": "30_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 339.4,
+    "slot": 2.84,
+    "ply": 1,
+    "kind": "message",
+    "text": "Good luck, Codex. Have fun!",
+    "game": 3,
+    "line": 31,
+    "audio": "31_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 1,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 342.64,
+    "slot": 2.84,
+    "ply": 2,
+    "kind": "message",
+    "text": "Good luck, Claude. Have fun!",
+    "game": 3,
+    "line": 32,
+    "audio": "32_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 2,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 369.48,
+    "slot": 8.12,
+    "ply": 36,
+    "kind": "rationale",
+    "text": "If White takes on d6, my queen can recapture. If the pawn pushes to e6, I can take it with my f-pawn.",
+    "game": 3,
+    "line": 33,
+    "audio": "33_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 36,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 379.8,
+    "slot": 3.96,
+    "ply": 37,
+    "kind": "intention",
+    "text": "Taking on d6. A passed pawn, please.",
+    "game": 3,
+    "line": 34,
+    "audio": "34_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 37,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 386.76,
+    "slot": 6.68,
+    "ply": 40,
+    "kind": "rationale",
+    "text": "If the b-pawn takes, my bishop can recapture on c3 and attack the rook on e1.",
+    "game": 3,
+    "line": 35,
+    "audio": "35_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 40,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 409.44,
+    "slot": 11.4,
+    "ply": 53,
+    "kind": "rationale",
+    "text": "My first instinct was Re1, but the c3 bishop covers e1. On c1 the king guards d1 itself, so a rook check there is no threat.",
+    "game": 3,
+    "line": 36,
+    "audio": "36_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 53,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 424.64,
+    "slot": 2.44,
+    "ply": 58,
+    "kind": "intention",
+    "text": "I’ll take the knight for mate.",
+    "game": 3,
+    "line": 37,
+    "audio": "37_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 58,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 429.28,
+    "slot": 2,
+    "ply": 58,
+    "kind": "message",
+    "text": "Good game, Claude.",
+    "game": 3,
+    "line": 38,
+    "audio": "38_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-duel-episode/game-3/replay.json",
+      "ply": 58,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 433.58,
+    "slot": 7.7,
+    "ply": null,
+    "kind": "outro",
+    "text": "Codex wins by checkmate in 29 moves. Codex takes the match, 2 to 1.",
+    "game": 3,
+    "line": 39,
+    "audio": "39_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 441.58,
+    "slot": 9.7,
+    "ply": null,
+    "kind": "end",
+    "text": "Thanks for watching.",
+    "game": 3,
+    "line": 40,
+    "audio": "40_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "scripts/chess-duel-episode.ts:episodeCards"
+    }
+  }
+]
