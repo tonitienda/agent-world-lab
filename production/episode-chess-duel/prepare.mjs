@@ -1,6 +1,7 @@
 // Claude vs Codex, three games: build the episode from the saved games. Never replays a game.
 // node production/episode-chess-duel/prepare.mjs                      silent board videos + voice script (timings estimated)
 // node production/episode-chess-duel/prepare.mjs --generate-audio --render   ElevenLabs voices, retimed videos, final MP4
+// node production/episode-chess-duel/prepare.mjs --with-audio --render       reuse the committed WAVs (no ElevenLabs calls)
 // Game data lives in production/chess-duel/<take>/ (replay.json, analysis.json); videos go to data/chess-duel-episode/.
 import {execFileSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readFileSync} from 'node:fs';
@@ -14,7 +15,7 @@ const takes = ['duel-take-001', 'duel-take-002', 'duel-take-003'].filter(t => ex
 const generateAudio = process.argv.includes('--generate-audio');
 const render = process.argv.includes('--render');
 // Tight cut: voice reasoning only at real turning points; lines to the opponent always land.
-const PACING = {allRationales: false, quietInfo: true};
+const PACING = {allRationales: false, quietInfo: true, maxRationaleWords: 32, quietSlide: 0.25, quietHold: 0.15};
 
 const run = (args, env = {}) => execFileSync(process.execPath, args, {cwd: root, env: {...process.env, ...env}, stdio: 'inherit'});
 const videoDirs = takes.map((_, i) => `data/chess-duel-episode/game-${i + 1}`);
@@ -37,8 +38,10 @@ function recordGames(withVoice) {
   run(['--import', 'tsx', 'scripts/chess-duel-episode.ts', production, ...videoDirs]);
 }
 
-recordGames(false);
-if (generateAudio) {
+const voiced = process.argv.includes('--with-audio');
+if (!voiced) recordGames(false);
+if (voiced) recordGames(true);
+else if (generateAudio) {
   run(['scripts/elevenlabs-narration.mjs', episode]);
   // Second pass: every card and cue stretches to its real recording, then the script is retimed.
   recordGames(true);

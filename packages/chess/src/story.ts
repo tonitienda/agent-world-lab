@@ -54,6 +54,8 @@ export type Pacing = {
   allRationales?: boolean;
   /** With allRationales false: captures and castling ("info" callouts) don't count as turning points for the voice. */
   quietInfo?: boolean;
+  /** Longer rationales than this fall back to the one-line intention (a tighter cut). */
+  maxRationaleWords?: number;
 };
 
 export const DEFAULT_PACING: Pacing = {
@@ -183,7 +185,8 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
     // The agent's own words before its move: the longer rationale when it offered one (always worth
     // voicing), else the short intention at turning points.
     const turning = rejected.length > 0 || (callout !== null && !(pacing.quietInfo && callout.tone === "info"));
-    const voiced = pacing.allRationales === false && !turning ? undefined : record.rationale;
+    const fits = !record.rationale || wordsIn(record.rationale) <= (pacing.maxRationaleWords ?? Infinity);
+    const voiced = (pacing.allRationales === false && !turning) || !fits ? undefined : record.rationale;
     const said = agent ? voiced ?? (turning ? record.intention : undefined) : undefined;
     if (said) {
       const voice = voicing.cues?.[ply] ?? wordsIn(said) / pacing.wordsPerSecond;

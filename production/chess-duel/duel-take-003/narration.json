@@ -1,0 +1,255 @@
+{
+  "duration": 312.89230769230767,
+  "intro": {
+    "start": 0,
+    "duration": 7
+  },
+  "outro": {
+    "start": 294.89230769230767,
+    "duration": 8
+  },
+  "end": {
+    "start": 302.89230769230767,
+    "duration": 10
+  },
+  "cues": [
+    {
+      "ply": 1,
+      "text": "Good luck, Codex. Have fun!",
+      "start": 8.6,
+      "duration": 2.523076923076923,
+      "kind": "message"
+    },
+    {
+      "ply": 2,
+      "text": "Good luck, Claude. Have fun!",
+      "start": 11.723076923076922,
+      "duration": 2.523076923076923,
+      "kind": "message"
+    },
+    {
+      "ply": 9,
+      "text": "Open Sicilian underway; defending e4 with Nc3.",
+      "start": 17.846153846153847,
+      "duration": 3.292307692307692,
+      "kind": "rationale"
+    },
+    {
+      "ply": 11,
+      "text": "Against the Najdorf I'm aiming for Be3, f3, Qd2 and long castling, then pushing the kingside pawns.",
+      "start": 22.33846153846154,
+      "duration": 7.138461538461538,
+      "kind": "rationale"
+    },
+    {
+      "ply": 16,
+      "text": "I expect g4 if White castles long. With my pawn on h5, that push comes with a choice about opening the h-file.",
+      "start": 32.476923076923086,
+      "duration": 9.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 19,
+      "text": "Castling long, rooks to the center.",
+      "start": 43.33846153846155,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 21,
+      "text": "Castled long; now tidying the king with Kb1 before going after d5.",
+      "start": 49.046153846153864,
+      "duration": 5.215384615384615,
+      "kind": "rationale"
+    },
+    {
+      "ply": 23,
+      "text": "With a rook on c8, Black eyes an exchange sac on c3 against my king. Planting the knight on d5 sidesteps that and grabs the hole.",
+      "start": 55.46153846153848,
+      "duration": 10.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 24,
+      "text": "I’ll take the knight before it settles in.",
+      "start": 66.66153846153847,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 25,
+      "text": "Recapture with the pawn, cramping Black.",
+      "start": 72.53846153846153,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 27,
+      "text": "Two black knights were ganging up on d5 with only my queen holding it. Trading the b6 knight keeps the pawn safe.",
+      "start": 78.24615384615382,
+      "duration": 9.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 28,
+      "text": "I’ll bring my queen into play.",
+      "start": 89.50769230769227,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 30,
+      "text": "From g7 the bishop can back up e5 and keep an eye on the queenside if the center opens.",
+      "start": 95.21538461538455,
+      "duration": 7.907692307692307,
+      "kind": "rationale"
+    },
+    {
+      "ply": 33,
+      "text": "With my rook on e1 and Black's king on e8, the e5 pawn can't capture on f4 without exposing the king. f4 attacks it, and opening the e-file should help me.",
+      "start": 104.92307692307683,
+      "duration": 12.523076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 34,
+      "text": "I’ll get my king out of the center.",
+      "start": 118.04615384615376,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 36,
+      "text": "If White takes on d6, my queen can recapture. If the pawn pushes to e6, I can take it with my f-pawn.",
+      "start": 124.52307692307681,
+      "duration": 9.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 37,
+      "text": "Taking on d6. A passed pawn, please.",
+      "start": 135.78461538461528,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 39,
+      "text": "With my queen on d2, the knight could jump to c3 with check, and Bg7 would follow up with a fork. On g5 my queen dodges that and attacks d5. If Black grabs h2, Bxg6 gets me the knight back.",
+      "start": 141.87692307692296,
+      "duration": 15.984615384615383,
+      "kind": "rationale"
+    },
+    {
+      "ply": 40,
+      "text": "If the b-pawn takes, my bishop can recapture on c3 and attack the rook on e1.",
+      "start": 158.46153846153834,
+      "duration": 6.753846153846153,
+      "kind": "rationale"
+    },
+    {
+      "ply": 41,
+      "text": "Black spotted the Nc3+ trick anyway. Taking the knight is the cleanest reply.",
+      "start": 167.41538461538448,
+      "duration": 5.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 43,
+      "text": "I'm a knight up for a pawn, but Bc3 and the queen could combine for Qa3-b2 mate. On e2 the rook escapes the bishop and covers the second rank.",
+      "start": 175.81538461538446,
+      "duration": 11.753846153846153,
+      "kind": "rationale"
+    },
+    {
+      "ply": 44,
+      "text": "My bishop covers b2, so the queen can land there with check. White has to deal with that before going after my king.",
+      "start": 188.1692307692306,
+      "duration": 9.446153846153846,
+      "kind": "rationale"
+    },
+    {
+      "ply": 45,
+      "text": "Qc1 attacks the undefended queen on a3 along the diagonal and covers b2 again. If the queens come off, I'm a knight for a pawn up in a calm endgame.",
+      "start": 198.21538461538444,
+      "duration": 12.138461538461538,
+      "kind": "rationale"
+    },
+    {
+      "ply": 46,
+      "text": "If White trades queens on a3, my b-pawn can take back and cramp the king.",
+      "start": 210.95384615384597,
+      "duration": 6.369230769230769,
+      "kind": "rationale"
+    },
+    {
+      "ply": 47,
+      "text": "Queens off. Now to cash in the extra knight.",
+      "start": 217.92307692307674,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 48,
+      "text": "I’ll take back and keep the king boxed in.",
+      "start": 224.1846153846152,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 50,
+      "text": "My bishop covers b2, and White’s own pawns block a2 and c2. That makes a rook check on d1 dangerous.",
+      "start": 231.04615384615366,
+      "duration": 8.292307692307691,
+      "kind": "rationale"
+    },
+    {
+      "ply": 51,
+      "text": "Trading rooks, since I'm the one with extra material.",
+      "start": 239.93846153846135,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 52,
+      "text": "I’ll take back and keep the mating threat.",
+      "start": 246.19999999999982,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 53,
+      "text": "My first instinct was Re1, but the c3 bishop covers e1. On c1 the king guards d1 itself, so a rook check there is no threat.",
+      "start": 252.0769230769229,
+      "duration": 10.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 54,
+      "text": "Then I can check on d1. If the knight blocks on c1, my bishop protects the rook when it takes.",
+      "start": 264.87692307692294,
+      "duration": 8.292307692307691,
+      "kind": "rationale"
+    },
+    {
+      "ply": 55,
+      "text": "Kb1 is the only legal move. I think I overlooked Rd1+ Nc1 Bxc1 when I played Kc1. Bd3, closing the d-file, was the safe choice.",
+      "start": 273.76923076923066,
+      "duration": 10.215384615384615,
+      "kind": "rationale"
+    },
+    {
+      "ply": 58,
+      "text": "I’ll take the knight for mate.",
+      "start": 285.78461538461534,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 58,
+      "text": "Good game, Claude.",
+      "start": 290.89230769230767,
+      "duration": 2,
+      "kind": "message"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "file": "/home/user/agent-world-lab/production/output/episode-chess-duel.mp4",
+  "duration": 451.266667,
+  "frames": 13538,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "aac",
+  "blackIntervals": [],
+  "decoded": true,
+  "narrationWindows": [
+    {
+      "line": 1,
+      "meanDb": -20.6
+    },
+    {
+      "line": 2,
+      "meanDb": -20.4
+    },
+    {
+      "line": 3,
+      "meanDb": -20.1
+    },
+    {
+      "line": 4,
+      "meanDb": -21.1
+    },
+    {
+      "line": 5,
+      "meanDb": -20.1
+    },
+    {
+      "line": 6,
+      "meanDb": -20.6
+    },
+    {
+      "line": 7,
+      "meanDb": -20.6
+    },
+    {
+      "line": 8,
+      "meanDb": -21
+    },
+    {
+      "line": 9,
+      "meanDb": -20.1
+    },
+    {
+      "line": 10,
+      "meanDb": -20.7
+    },
+    {
+      "line": 11,
+      "meanDb": -20.7
+    },
+    {
+      "line": 12,
+      "meanDb": -20.4
+    },
+    {
+      "line": 13,
+      "meanDb": -21.6
+    },
+    {
+      "line": 14,
+      "meanDb": -21.4
+    },
+    {
+      "line": 15,
+      "meanDb": -21.4
+    },
+    {
+      "line": 16,
+      "meanDb": -20.9
+    },
+    {
+      "line": 17,
+      "meanDb": -21.6
+    },
+    {
+      "line": 18,
+      "meanDb": -20.6
+    },
+    {
+      "line": 19,
+      "meanDb": -21.6
+    },
+    {
+      "line": 20,
+      "meanDb": -20.7
+    },
+    {
+      "line": 21,
+      "meanDb": -20.5
+    },
+    {
+      "line": 22,
+      "meanDb": -20.9
+    },
+    {
+      "line": 23,
+      "meanDb": -20.4
+    },
+    {
+      "line": 24,
+      "meanDb": -21.1
+    },
+    {
+      "line": 25,
+      "meanDb": -20.8
+    },
+    {
+      "line": 26,
+      "meanDb": -20.6
+    },
+    {
+      "line": 27,
+      "meanDb": -20.6
+    },
+    {
+      "line": 28,
+      "meanDb": -20.9
+    },
+    {
+      "line": 29,
+      "meanDb": -21.3
+    },
+    {
+      "line": 30,
+      "meanDb": -22
+    },
+    {
+      "line": 31,
+      "meanDb": -21.4
+    },
+    {
+      "line": 32,
+      "meanDb": -21
+    },
+    {
+      "line": 33,
+      "meanDb": -20.9
+    },
+    {
+      "line": 34,
+      "meanDb": -20.4
+    },
+    {
+      "line": 35,
+      "meanDb": -20.6
+    },
+    {
+      "line": 36,
+      "meanDb": -20.4
+    },
+    {
+      "line": 37,
+      "meanDb": -20.7
+    },
+    {
+      "line": 38,
+      "meanDb": -20.9
+    },
+    {
+      "line": 39,
+      "meanDb": -20.7
+    },
+    {
+      "line": 40,
+      "meanDb": -20.7
+    }
+  ]
+}

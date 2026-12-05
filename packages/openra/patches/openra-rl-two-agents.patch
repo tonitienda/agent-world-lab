@@ -1,0 +1,211 @@
+diff --git a/openra_env/mcp_server.py b/openra_env/mcp_server.py
+index 2a81ddf..f41ee45 100644
+--- a/openra_env/mcp_server.py
++++ b/openra_env/mcp_server.py
+@@ -12,9 +12,13 @@ Works with OpenClaw, Claude Desktop, and any MCP client.
+ 
+ import json
+ import logging
++import os
+ from typing import Annotated, Any, Optional
+ 
+-from mcp.server.fastmcp import FastMCP
++try:
++    from mcp.server.fastmcp import FastMCP
++except ImportError:  # mcp 2.x moved FastMCP out; the standalone package keeps the same API
++    from fastmcp import FastMCP
+ from pydantic import Field
+ 
+ logger = logging.getLogger("openra-rl-mcp")
+@@ -36,7 +40,8 @@ async def _get_client():
+     if _client is not None:
+         return _client
+     from openra_env.mcp_ws_client import OpenRAMCPClient
+-    _client = OpenRAMCPClient(base_url=_server_url, message_timeout_s=300.0)
++    timeout = float(os.environ.get("OPENRA_MESSAGE_TIMEOUT_S", "300"))
++    _client = OpenRAMCPClient(base_url=_server_url, message_timeout_s=timeout)
+     await _client.connect()
+     return _client
+ 
+@@ -55,7 +60,7 @@ async def _ensure_game() -> None:
+         req = urllib.request.urlopen(f"{_server_url}/health", timeout=3)
+         if req.status == 200:
+             client = await _get_client()
+-            await client.reset()
++            await client.reset(**_reset_kwargs())
+             _game_started = True
+             return
+     except (urllib.error.URLError, OSError):
+@@ -82,10 +87,22 @@ async def _ensure_game() -> None:
+         )
+ 
+     client = await _get_client()
+-    await client.reset()
++    await client.reset(**_reset_kwargs())
+     _game_started = True
+ 
+ 
++def _reset_kwargs() -> dict:
++    """OPENRA_JOIN_SESSION="<session>@<Player>" seats this agent in a shared match."""
++    seat = os.environ.get("OPENRA_JOIN_SESSION", "").strip()
++    if not seat:
++        return {}
++    kwargs = {"join_session": seat}
++    opponent = os.environ.get("OPENRA_OPPONENT_SLOT", "").strip()
++    if opponent:
++        kwargs["opponent_slot"] = opponent
++    return kwargs
++
++
+ async def _call(tool_name: str, **kwargs) -> Any:
+     """Call a game tool and return the result."""
+     await _ensure_game()
+diff --git a/openra_env/server/app.py b/openra_env/server/app.py
+index 2b2a592..3b1137f 100644
+--- a/openra_env/server/app.py
++++ b/openra_env/server/app.py
+@@ -1245,6 +1245,67 @@ def register_routes(app):
+         """Lightweight health check for web/container probes."""
+         return {"status": "healthy"}
+ 
++    @app.post("/match")
++    def create_match(
++        map_name: str = Query("singles.oramap"),
++        seats: str = Query("Multi0,Multi1", description="Map slots for agent players"),
++        bots: str = Query("", description="Extra built-in AIs, e.g. Multi2:normal"),
++        seed: int = Query(0),
++    ):
++        """Create a match with several agent players in one game.
++
++        Returns one seat ID per agent ("<session>@<slot>"). Each agent's MCP server
++        joins its seat with OPENRA_JOIN_SESSION=<seat>. Seats advance in lockstep:
++        the game only moves when every agent has sent its next advance.
++        """
++        from openra_env.generated import rl_bridge_pb2, rl_bridge_pb2_grpc
++        from openra_env.server.openra_process import BOT_TYPE_MAP
++
++        _ensure_daemon_started()
++        slots = [s.strip() for s in seats.split(",") if s.strip()]
++        if len(slots) < 2:
++            raise HTTPException(status_code=400, detail="A match needs at least two seats")
++        entries = [f"{slot}:rl-agent" for slot in slots]
++        for entry in [b.strip() for b in bots.split(",") if b.strip()]:
++            slot, _, bot_type = entry.partition(":")
++            entries.append(f"{slot}:{BOT_TYPE_MAP.get(bot_type, bot_type)}")
++
++        channel = grpc.insecure_channel(f"localhost:{_current_grpc_port()}")
++        try:
++            stub = rl_bridge_pb2_grpc.RLBridgeStub(channel)
++            response = stub.CreateSession(
++                rl_bridge_pb2.CreateSessionRequest(map_name=map_name, bots=",".join(entries), seed=seed),
++                timeout=300.0, wait_for_ready=True,
++            )
++            session_id = response.session_id
++            seat_ids = [f"{session_id}@{slot}" for slot in slots]
++            deadline = time.time() + 120
++            for seat in seat_ids:
++                while True:
++                    state = stub.GetState(rl_bridge_pb2.StateRequest(session_id=seat), timeout=5.0)
++                    if state.phase == "playing":
++                        break
++                    if time.time() > deadline:
++                        raise HTTPException(status_code=504, detail=f"Seat {seat} did not become ready")
++                    time.sleep(0.5)
++        finally:
++            channel.close()
++
++        return {"session_id": session_id, "seats": seat_ids, "map_name": map_name, "bots": ",".join(entries)}
++
++    @app.post("/match/{session_id}/end")
++    def end_match(session_id: str):
++        """Destroy a match created with /match (both seats leave, replay is finalized)."""
++        from openra_env.generated import rl_bridge_pb2, rl_bridge_pb2_grpc
++
++        channel = grpc.insecure_channel(f"localhost:{_current_grpc_port()}")
++        try:
++            stub = rl_bridge_pb2_grpc.RLBridgeStub(channel)
++            stub.DestroySession(rl_bridge_pb2.DestroySessionRequest(session_id=session_id), timeout=30.0)
++        finally:
++            channel.close()
++        return {"session_id": session_id, "ended": True}
++
+     @app.get("/daemon-health")
+     def daemon_health():
+         """Detailed daemon/gRPC health for debugging."""
+diff --git a/openra_env/server/bridge_client.py b/openra_env/server/bridge_client.py
+index 504fcba..f84f916 100644
+--- a/openra_env/server/bridge_client.py
++++ b/openra_env/server/bridge_client.py
+@@ -12,6 +12,7 @@ Protocol:
+ 
+ import base64
+ import logging
++import os
+ import time
+ from typing import Optional
+ 
+@@ -126,7 +127,10 @@ class BridgeClient:
+         if enabled_interrupts:
+             request.enabled_interrupts.extend(enabled_interrupts)
+ 
+-        return self._stub.FastAdvance(request, timeout=120.0)
++        # In a two-agent match an advance waits for the other agent's move, so the
++        # deadline must cover the opponent's thinking time (OPENRA_ADVANCE_TIMEOUT_S).
++        timeout = float(os.environ.get("OPENRA_ADVANCE_TIMEOUT_S", "120"))
++        return self._stub.FastAdvance(request, timeout=timeout)
+ 
+     def get_state(self) -> rl_bridge_pb2.GameState:
+         """Query current game state via unary RPC."""
+diff --git a/openra_env/server/openra_environment.py b/openra_env/server/openra_environment.py
+index f31b31b..63a826c 100644
+--- a/openra_env/server/openra_environment.py
++++ b/openra_env/server/openra_environment.py
+@@ -3017,10 +3017,19 @@ class OpenRAEnvironment(MCPEnvironment):
+         episode_id: Optional[str] = None,
+         **kwargs: Any,
+     ) -> OpenRAObservation:
+-        """Reset the environment for a new episode."""
++        """Reset the environment for a new episode.
++
++        Pass join_session="<session>@<Player>" to take a seat in a match that
++        another process created (two agents in one game, advancing in lockstep).
++        A joined seat never destroys the shared session.
++        """
+         # Clean up previous episode
+         if self._multi_session:
+-            self._bridge.destroy_session()
++            if getattr(self, "_joined_seat", ""):
++                self._bridge.session_id = ""
++            else:
++                self._bridge.destroy_session()
++            self._joined_seat = kwargs.get("join_session") or ""
+         else:
+             self._bridge.close()
+             self._process.kill()
+@@ -3075,7 +3084,15 @@ class OpenRAEnvironment(MCPEnvironment):
+             self._config.map_name = map_name
+             self._state.map_name = map_name
+ 
+-        if self._multi_session:
++        if self._multi_session and self._joined_seat:
++            # Two-agent match: the session already exists; take our seat.
++            logger.info(f"Joining match seat {self._joined_seat}")
++            self._config.rl_slot = self._joined_seat.rpartition("@")[2]
++            self._config.ai_slot = kwargs.get("opponent_slot") or ""
++            self._bridge.connect()
++            self._bridge.session_id = self._joined_seat
++            ready = self._bridge.wait_for_ready(max_retries=240, retry_interval=0.5)
++        elif self._multi_session:
+             # Multi-session mode: create a new session on the shared daemon.
+             # No process launch needed — the daemon is already running.
+             from openra_env.server.openra_process import BOT_TYPE_MAP
+@@ -3205,7 +3222,8 @@ class OpenRAEnvironment(MCPEnvironment):
+         """Clean up resources."""
+         if self._multi_session:
+             try:
+-                self._bridge.destroy_session()
++                if not getattr(self, "_joined_seat", ""):
++                    self._bridge.destroy_session()
+             except Exception:
+                 pass
+             # Don't close bridge — shared channel is managed by the caller

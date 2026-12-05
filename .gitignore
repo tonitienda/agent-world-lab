@@ -31,6 +31,7 @@ episodes/*/.preview-*.json
 /.env.local
 scratch/
 episodes/*/takes/*/video/
+production/public/episode-chess-duel/video/
 
 # 0 A.D. renders (large; regenerate with scripts/zeroad-render.ts and zeroad-video.ts)
 production/zeroad-battle/*/video/

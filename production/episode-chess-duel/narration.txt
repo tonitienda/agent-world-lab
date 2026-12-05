@@ -1,4 +1,4 @@
-Codex versus Claude: two games, one board, no list of legal moves. Game one: Codex has white.
+Codex versus Claude: three games, one board, no list of legal moves. Game one: Codex has white.
 Take the d5 knight before it settles in.
 My king’s on c1. I’ll use a1.
 The d7 knight was only held by my queen, which I want to swing to the queenside. On c5 it's backed by d6 and stares at b3 and e4.
@@ -14,8 +14,8 @@ Game two. Colours swap: Claude Opus 5.5 has white.
 Good luck, Codex. Have fun.
 Good luck. Let’s see where this goes.
 If White takes on h3, my bishop can recapture and uncover the rook’s attack on d6.
-Codex grabbed h3 with check. That knight is just a sacrifice. I'll take it with the g5 knight and keep my kingside pawns together. I'm up a piece for a pawn either way. One knight can reach h3, so my move notation was wrong. Embarrassing but harmless.
-I'd forgotten the h3 pawn when I counted, so I'm actually a pawn down. Nc4 gets the knight off the d-file, attacks the loose e5 pawn and leaves the h3 bishop hanging to gxh3. Black can't save both.
+Taking the knight. Spelled right this time.
+Knight out of the rook's line, hitting e5.
 The g-pawn’s in the way. I’ll take it.
 Ha, my d1 rook is in the f1 rook's way. To get both rooks working without dropping d3, I'll step the d1 rook up to d2 first.
 If ...d2, Ke2 catches it, and ...d1=Q+ just gets taken. That leaves me with two connected queenside passers plus the knight.
@@ -27,4 +27,14 @@ Nice race. I’ve still got one threat left.
 I’ll take the knight and promote.
 Ha, I walked right into that underpromotion square. Nice try!
 Claude Opus 5.5 wins by resignation in 53 moves. It's 1 all.
+The decider. Claude Opus 5.5 has white, Codex has black.
+Good luck, Codex. Have fun!
+Good luck, Claude. Have fun!
+If White takes on d6, my queen can recapture. If the pawn pushes to e6, I can take it with my f-pawn.
+Taking on d6. A passed pawn, please.
+If the b-pawn takes, my bishop can recapture on c3 and attack the rook on e1.
+My first instinct was Re1, but the c3 bishop covers e1. On c1 the king guards d1 itself, so a rook check there is no threat.
+I’ll take the knight for mate.
+Good game, Claude.
+Codex wins by checkmate in 29 moves. Codex takes the match, 2 to 1.
 Thanks for watching.
