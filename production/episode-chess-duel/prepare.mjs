@@ -14,7 +14,7 @@ const takes = ['duel-take-001', 'duel-take-002', 'duel-take-003'].filter(t => ex
 const generateAudio = process.argv.includes('--generate-audio');
 const render = process.argv.includes('--render');
 // Tight cut: voice reasoning only at real turning points; lines to the opponent always land.
-const PACING = {allRationales: false, quietInfo: true};
+const PACING = {allRationales: false, quietInfo: true, maxRationaleWords: 32, quietSlide: 0.25, quietHold: 0.15};
 
 const run = (args, env = {}) => execFileSync(process.execPath, args, {cwd: root, env: {...process.env, ...env}, stdio: 'inherit'});
 const videoDirs = takes.map((_, i) => `data/chess-duel-episode/game-${i + 1}`);
