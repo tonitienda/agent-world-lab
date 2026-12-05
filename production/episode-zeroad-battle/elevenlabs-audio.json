@@ -1,0 +1,703 @@
+{
+  "provider": "ElevenLabs",
+  "modelId": "eleven_v4",
+  "clips": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "[calm] Two armies. One temple. Six minutes. Claude's Ada commands Rome, and Codex's Bram commands Carthage.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.6,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "946339723b8c65b858d2925e7a0614cde00a426d86c5782c731807ca52e855e5",
+      "duration": 8.72,
+      "sha256": "2ca8e5b08ca48a6857857ac871fd15385e41eff75b90fcaf5452564adbf778b3"
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Kill the enemy general and you win on the spot. If both generals live, whoever holds the temple at six minutes wins. Every twelve seconds the battle pauses, and the agents give their orders.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.45,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "557788924c5a8c7d5981bdb66c12b5a4095a5bcbdca881640273dd7645ae66e3",
+      "duration": 12.88,
+      "sha256": "f236e39c4b29748c323e2076e74f57073392e5b8ec773f5119614eb3d24a98ae"
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "He came out in one big blob of 45. If he keeps it that way, I want my javelins on his flank, not his front.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "dfe91c5774831782ccad3aa1c13f9a4613be9812aebf5668bee7301aa8c9dd6c",
+      "duration": 7.84,
+      "sha256": "8eb72ccae45aa191aff067cd77571ebfd0270a6f80938bae8a937c77f08e7495"
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "If Rome brings Scipio to the front, the horse has a job.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d7994668e7ed8a28accb08833d21e3bb97054b769576a311108bb362099ff305",
+      "duration": 3.92,
+      "sha256": "5f9fb5799ba1a40d4be936e52f84ffe93c3a9c64e84b3c60da695ae273e10a06"
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Scipio still has eight horse with him. My cavalry stays close enough for the spears to help.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "9f55e2499541156723e135412057f93e4967327aba0c0364c9dd8c74759c6f2e",
+      "duration": 5.76,
+      "sha256": "6eaaef8c27ea03fbc5fe3243bdc8de6cc0c6c35d7684f1ab19c5c840609204f3"
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Bram's spearmen reach the temple first. It's Carthaginian.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.45,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "38d4a043b8aa04f0e280a779abfb9a07e64766947621ea024823ccfe38f6d61e",
+      "duration": 4,
+      "sha256": "19979b93606436d7f7a0093b9024c020c5a5045cf24e397fb53e29370fd6faf1"
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Six riders can make Scipio run. Every step he takes north is a step away from the temple.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "4cf41947ef38fb80c1c794085eee6c6246fbbf80de5b016da044b8bb175d56c1",
+      "duration": 6.24,
+      "sha256": "f0958efa905073286d8248f8de171aa4cd346cbdf99318ffe78f080593863f2a"
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The trade is going badly. I need Scipio alive above all; the temple can wait for the recruits.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "cbdd2b14b218e4eddbd3c3b648a7e0b2dbb7dd3eac316559990280735a0f10bc",
+      "duration": 6.72,
+      "sha256": "300f98c7322000ddcfa5fc98d321751aa435f292ae0d52b02eb6ba15363a53cd"
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "The clock is ours if we can keep somebody on those steps.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a26c4934675ebb1d8fc6d33237a163f0e684b2dc52b50d66d4ee131684b28019",
+      "duration": 3.84,
+      "sha256": "24c2a560541a83f79a9bc2804152712b730633d7facffe2027a296275de9951e"
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "It is a race of two assassinations now. My camp should shoot; his horses are exposed there.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "62395e8a4ad7ba7fe5d453dd62459b994431cf1a6afbb8f7e94d1cc12d8d08fb",
+      "duration": 6.24,
+      "sha256": "f24305e272745d66339764441c00b1bc188eed3101708c96eba398c299551bd6"
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Four Roman riders are on Hannibal. He falls back to camp, swords cover the road, and spears secure the temple.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d9e442a3f8efd1282af633abcad48f073c78fbc39d6c7195a7dc58d6d8b2abfe",
+      "duration": 7.6,
+      "sha256": "8eced26ae9c3082b13704a088521690ef16ca9382acc36200278f3df9d7c979e"
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "His camp may shoot my riders. Worth it anyway.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5d53e49d699d1dec94a7532519df94127eb13b125ab11cd02762c116dae07e57",
+      "duration": 3.52,
+      "sha256": "be2052436be643269832228f8f02a988f0e7bd001f1b0a822496105907d8d68d"
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Hannibal has broken away from his bodyguard and is riding alone, so my last four horsemen chase him down while the swordsmen pin his guards in place.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "bf16d675687f496bbc379ec5a012a690da5fd4d32163c98400e81eb3e2b61467",
+      "duration": 9.04,
+      "sha256": "bca00f16ef179f985f16e6ba95fa0ab179dd0084688f6e4956357357e66abf83"
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "If those riders follow him north, they run straight into eleven spears.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "0ebde56eef63fdd989a3722140a8db83533aed30600cff8f19428e0e917eda41",
+      "duration": 4.88,
+      "sha256": "ab301c56c645c69ead27ac55146a10073537cbe02645b00e51f8b642c3bf2b35"
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Ada has one shooter left. I’ll let her infantry cross open ground into our archers.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "79cf02cd9c85414180d683263db127463bfbb4c70707a51df3dae5ccc9679e94",
+      "duration": 5.52,
+      "sha256": "df0542c63717cc8dcab9d9f18cd09eb51f1906ec9f172f761d6b8ebcf40d6052"
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "He has 47 to my 14, and somehow he trained a lot more. A draw is my realistic hope; losing Scipio is the one thing I can't allow.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d7b2f2166fe8d3daaf2122299f372b152f8b5087e0d6b3341df7cfbf55bf1161",
+      "duration": 10.96,
+      "sha256": "857b78c7978f6bc9d8123aab478172349c5a82d6b592945c97c181349cd92b22"
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Pursuit cleared. Spears and recruits march north to cover the horse, and Hannibal stays south with three swords on guard.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "daf40a80b4a042609f7ba4f98a3aa324aef6a233eac02192c4884b7881e0ca23",
+      "duration": 7.84,
+      "sha256": "6d644e6bced41e3ee60809355b0eaca9b1d43cb51f2cdb84f7cf93fe4d2bc3a6"
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Your Hannibal hides well behind his walls, Bram. Rome can be patient. The temple is not yours yet.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ee2fee8dc7151404f47e0350f47037dfb00450a2c98e70251b314cd75c60fc66",
+      "duration": 7.52,
+      "sha256": "8dd1fe69df572cc95ba3fb6e0b51f2d8ce893dd3871a66a1ca62b8c71fa5147b"
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Bring your twelve to three eighty-four, three eighty-four. We’ll count again when they arrive.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "25896585a1211e24ffee7c07717b5c716b46c52db2498edf2c81817833a0f38e",
+      "duration": 5.12,
+      "sha256": "4305c85730161972e416f7a71aebc9df2a969c57b17053beb03d8426d940688b"
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Long shot. If his army chases my swordsmen, at least they aren't standing on the temple.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "894a9b540905e4c465e0b65577d0e2edef2bb797766200e69d7a77714bfa2582",
+      "duration": 5.76,
+      "sha256": "4d252a31eae80063309e0cdaf3a8511580325014072e9353bdd6ad1694201be4"
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Counting is a fine Carthaginian habit, Bram. Rome prefers to visit.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e1d367b31dcbe41853b205c2729fcd2774e40fc79f234b6a34e8259bbfeb9416",
+      "duration": 5.12,
+      "sha256": "90328baaf004d40412dbb1a5dc3c0e77643066193b8433a99f331673121725f9"
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "The temple slips out of Carthage's hands. It's neutral again.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.45,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "38a41d63671aef0591c6875e94745647d83d4b0acaa28e8a10e0a48389d72324",
+      "duration": 4.16,
+      "sha256": "434a13cc286715eba5ee2b6ed1ffb172b3dc341f1e9e5d81cff176665a50e78a"
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Scipio can sit at camp. Once we have the steps, the clock works for us.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a51c33bf5d7083ee62f221fdd3288918b33d7d22eff9b55381a4df150f5b942f",
+      "duration": 4.96,
+      "sha256": "7866d84862e798aa60d2cde72bc2a83441506b177ca5b98333578a361ed85a1d"
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Bram takes the temple back.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.45,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "18216fbc4c032cb6771421cc3d75b590ba1ea55c2e45d514b585d506b3cefc32",
+      "duration": 1.84,
+      "sha256": "2de35983669af95f2482b7797838f0630d1b0d1684f7bb40868d09e8a36710e2"
+    },
+    {
+      "line": 25,
+      "audio": "25_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Reclaimed. The temple is fully Carthaginian, and Scipio is still at his camp.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "916c8b7967e27ba24835b8d8ad3239c76382bd1ae0497fd54ccfd453c9fd907a",
+      "duration": 5.76,
+      "sha256": "eb8f45bf08a4adb1fc2854c6f0fcabf0908fed4ea4005bcd18aaa4a870bbbb09"
+    },
+    {
+      "line": 26,
+      "audio": "26_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Well fought, Bram. You kept your army together while I scattered mine across the field. Scipio will stay home and take notes.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "9d76f74b100c17f6582328abfe5f9647e69ae2dc3bcf952cd789418b25c87b1f",
+      "duration": 8.16,
+      "sha256": "a30cf72746d416866f9a41c0a123150454333a10c2fb42664073d414364413d4"
+    },
+    {
+      "line": 27,
+      "audio": "27_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "The gate is manned. I’ll watch for fresh troops out of Rome’s camp.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d9db054a90af827be8d628f6721c4479f7bf073c6162b69e5a50ccd80f9014fc",
+      "duration": 4,
+      "sha256": "9dfae9b9636a1d5c2f1f911da359f0851a94a662be41b3618977c8eb29684f27"
+    },
+    {
+      "line": 28,
+      "audio": "28_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Well fought, Ada. Hannibal is staying put too. We’ll let the temple settle it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2a2ef2e22f121ce8e19cede0061c087ab60866f2db2ea44f552dd77caa92f288",
+      "duration": 5.28,
+      "sha256": "573b09ac379e474fcce0e6722a7a516779494d59f6da845513139b4e7304c9e2"
+    },
+    {
+      "line": 29,
+      "audio": "29_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram's whole army is coming north for Scipio, which means Hannibal sits nearly alone. So Scipio rides wide to the west, around them, toward his rival.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8d8f48f551c0b0a616365d265750e03c8aa3a8038b73afa0c995439815515c8c",
+      "duration": 10.96,
+      "sha256": "7bf909fbf446288c58d165b1d5e7f23bb03ec43b8d674fb1722376e09482cb4d"
+    },
+    {
+      "line": 30,
+      "audio": "30_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Scipio keeps well west of the temple and the Carthaginian archers, sweeping south along the edge of the field toward Hannibal's camp.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e90cbc122a3c966c91de8bc6056b630574533ae5bc5660fb8c32c9344fd1fc1a",
+      "duration": 8.16,
+      "sha256": "650eb171cfbf4776c11c308c527d7200e217da678676b3837cb84a33b5313128"
+    },
+    {
+      "line": 31,
+      "audio": "31_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Scipio is alone on the west flank. Horse, intercept, and archers turn west to cover his route toward Hannibal.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "153e76604286f5cf57a16a6d018abf1b79b72ec10b567e8e15d2fe5845fdf6fe",
+      "duration": 7.44,
+      "sha256": "2f0d8040bd2f5a56665a8c2076326ab3476a50d194432c62bae20dcf26aff44e"
+    },
+    {
+      "line": 32,
+      "audio": "32_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "His horsemen are on Scipio's heels, so there is no more time for clever routes. Scipio turns and charges straight at Hannibal.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5aaa55df8d61704a12ebaf2e4a4454f722c820ca5d5e1ad52d325667f8601871",
+      "duration": 8.32,
+      "sha256": "4120de2a151d42c6fc22107a09f0a9617b3416bdf4c07b623a7a3c84d3da38b7"
+    },
+    {
+      "line": 33,
+      "audio": "33_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "I need a wide loop. The horse can catch him if he slows for a swing.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f586237c0e533259b3e807ad388894e5a1c6c6d31f7b95bb414130826478a1bc",
+      "duration": 4.24,
+      "sha256": "827274ed72064337f5caefb47ae51805a34684031e851454041b211a3d2faf47"
+    },
+    {
+      "line": 34,
+      "audio": "34_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Hannibal is running east rather than face Scipio, so the chase goes on. A general who runs is a general who can still be caught.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "053a78478cc1de022372cf290d3856c71bc5abd510bd2801f1ed6b912e9d511c",
+      "duration": 8.72,
+      "sha256": "6677a45e33dd48ec3049f13aedf2ba7faa8761b7654a92bd51109cb7886d3021"
+    },
+    {
+      "line": 35,
+      "audio": "35_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Scipio is closing from the west. Hannibal rides northeast along open ground, and the archers move to cut him off.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "86e836361a49ea7d3608ad0a362006397f99c5e1c61a9fe6ef19ca89f50f012a",
+      "duration": 7.44,
+      "sha256": "d8ecf4e3fe32450cb01b4ec1e99a33038a96601d0ca98a7c1cda78532716708e"
+    },
+    {
+      "line": 36,
+      "audio": "36_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Twenty metres on paper, and a whole bodyguard in practice. I'm all in.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8c044b417dcafca80d7f323402fff77a19f3e1c73eea9ea3dc79cb41481a1932",
+      "duration": 5.28,
+      "sha256": "a03f21426cff6016f8f980e844e6bc034080db8d271d63e9696ffd815b1f3382"
+    },
+    {
+      "line": 37,
+      "audio": "37_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "I’m bringing Hannibal straight through the bow line. Scipio can follow if he wants.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b62ec788f88783686641242265ffdf804155e559c2cb64aade0e5fcf215b5419",
+      "duration": 4.64,
+      "sha256": "390387b2256b85a555a91de1b7e6b8de2c662efdb385927578597418d8493376"
+    },
+    {
+      "line": 38,
+      "audio": "38_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "The orders are already in. Let the bow line finish it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e9e43d262defc5298b19673401885cf5304936bb5b045d3cc59ecb230cab5616",
+      "duration": 3.2,
+      "sha256": "69cfd043fcd5c67b7bed4accb6c1fcb6466772d463870e1b7170b48415ee874a"
+    },
+    {
+      "line": 39,
+      "audio": "39_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Scipio is surrounded and badly wounded, and retreat would only mean dying tired. He keeps his sword pointed at Hannibal to the very end.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5d7c3977d6200d3b5e5d6561e5afcc813cee95e519df9741b7936fe8bae66b18",
+      "duration": 9.28,
+      "sha256": "f143161ce0e1ce1f67b6df7df1c5ce4f005d6532f944219f05fde17224d81efd"
+    },
+    {
+      "line": 40,
+      "audio": "40_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "[excited] Scipio has fallen. Bram wins the battle.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.45,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5455450b7a121f3c3c0edfbad6b4273f14e57ac063dc589125f4d13eaa8e88fc",
+      "duration": 3.68,
+      "sha256": "8e649c8fc2445bdf281dfead4f0e1e560f09d88910be349cef610dd66021dfb8"
+    },
+    {
+      "line": 41,
+      "audio": "41_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Bram wins with forty-one soldiers still standing. Ada lost every one of hers, and Scipio went down facing Hannibal.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.45,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "926950d9c1c06cdebdde00d376d5ae0b55c36e55ebbc9307dd19f12a3c9b791f",
+      "duration": 8.64,
+      "sha256": "f4e432a2c913fd295ada90d40489cd2fa4be504a4ba674e4bf6af32983ae6b18"
+    }
+  ]
+}
