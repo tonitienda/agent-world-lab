@@ -29,8 +29,9 @@ export type NarrationCue = {
   text: string;
   start: number;
   duration: number;
-  /** "rationale": the agent's longer reasoning; "intention": its one-line note for the move. */
-  kind: "rationale" | "intention";
+  /** "rationale": the agent's longer reasoning; "intention": its one-line note for the move;
+   * "message": a line it addressed to its opponent with the move (agent-vs-agent games), voiced after the move. */
+  kind: "rationale" | "intention" | "message";
 };
 
 export type Pacing = {
@@ -85,7 +86,7 @@ const wordsIn = (text: string) => text.split(/\s+/).filter(Boolean).length;
 export const VOICE_LEAD = 0.3;
 
 /** Measured voice-over lengths in seconds (cues by ply); they replace the reading-speed estimate. */
-export type Voicing = { intro?: number; outro?: number; end?: number; cues?: Record<number, number> };
+export type Voicing = { intro?: number; outro?: number; end?: number; cues?: Record<number, number>; messages?: Record<number, number> };
 
 /** Last square named in a move, e.g. "Rxe6+" -> "e6", "e2e4" -> "e4". */
 export function targetSquare(input: string): string | null {
@@ -186,6 +187,14 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
     const caption = agent && (key || record.rationale) ? record.intention : undefined;
     push({ kind: "board", duration: key ? pacing.keySlide : pacing.quietSlide, ply, animate: true, caption });
     push({ kind: "board", duration: key ? pacing.keyHold : pacing.quietHold, ply, animate: false, caption, callout: callout ?? undefined });
+
+    // A line said to the opponent lands with the move, over the new position.
+    if (agent && record.message) {
+      const voice = voicing.messages?.[ply] ?? wordsIn(record.message) / pacing.wordsPerSecond;
+      const duration = Math.max(pacing.narrationMin, voice + pacing.narrationPad);
+      cues.push({ ply, text: record.message, start: clock, duration, kind: "message" });
+      push({ kind: "board", duration, ply, animate: false, caption: record.message });
+    }
   });
 
   push({ kind: "board", duration: 2, ply: replay.moves.length, animate: false });

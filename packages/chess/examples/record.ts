@@ -57,11 +57,13 @@ if (process.env.CHESS_VOICE) {
   const audio = join(dirname(folder), "public", basename(folder), "audio");
   const manifest: { kind: string; ply: number | null; audio: string }[] = JSON.parse(readFileSync(join(folder, "narration-manifest.json"), "utf8"));
   voicing.cues = {};
+  voicing.messages = {};
   for (const line of manifest) {
     const file = join(audio, line.audio);
     if (!existsSync(file)) continue;
     const seconds = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" }));
     if (line.kind === "intro" || line.kind === "outro" || line.kind === "end") voicing[line.kind] = seconds;
+    else if (line.ply !== null && line.kind === "message") voicing.messages[line.ply] = seconds;
     else if (line.ply !== null) voicing.cues[line.ply] = seconds;
   }
   console.log(`Timing from ${Object.keys(voicing.cues).length} cue recordings in ${audio}`);

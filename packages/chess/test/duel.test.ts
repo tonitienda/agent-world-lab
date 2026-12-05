@@ -49,3 +49,22 @@ test("a move times out to 'still thinking' and a later move declines a standing 
   assert.equal(referee.view("black").drawOfferedByOpponent, false);
   assert.equal(referee.acceptDraw("black").ok, false);
 });
+
+test("two-agent story voices both sides and lands a message to the opponent after the move", async () => {
+  const { buildStory } = await import("../src/index.js");
+  const { narrationScript, presenterLines } = await import("../../../scripts/chess-narration.js");
+  const referee = new DuelReferee(players);
+  referee.move("white", { move: "e4", intention: "centre", rationale: "Classical start, let's see what Codex does." });
+  referee.move("black", { move: "c5", intention: "Sicilian", rationale: "I want an unbalanced game.", message: "No quiet draws today." });
+  referee.resign("white");
+  const replay = referee.match.replay();
+  const story = buildStory(replay, null);
+  assert.deepEqual(story.cues.map((c) => [c.ply, c.kind]), [[1, "rationale"], [2, "rationale"], [2, "message"]]);
+  const said = story.cues[2];
+  assert.ok(said.start > story.cues[1].start + story.cues[1].duration, "the message comes after the move");
+  const narration = { duration: story.duration, intro: { start: 0, duration: 7 }, outro: { start: 1, duration: 8 }, end: null, cues: story.cues };
+  const script = narrationScript(replay, narration as never);
+  assert.deepEqual(script.filter((l) => l.voice === "agent").map((l) => l.speaker), ["ada", "bram", "bram"]);
+  assert.match(presenterLines(replay).intro, /Claude has white, Codex has black/);
+  assert.match(presenterLines(replay).outro, /Codex wins by resignation after 1 moves\. Illegal moves tried: Claude 0, Codex 0\./);
+});
