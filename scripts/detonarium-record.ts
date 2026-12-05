@@ -37,6 +37,7 @@ const { values, positionals } = parseArgs({
     focus: { type: "string", default: "" },
     "narration-mode": { type: "string", default: "pause" },
     "cast-sprites": { type: "string" },
+    "player-colors": { type: "string" },
     "timing-only": { type: "boolean", default: false },
   },
 });
@@ -47,6 +48,9 @@ const NORMAL = Number(values.tps), FPS = Number(values.fps);
 const width = Number(values.width), height = Number(values.height);
 const sprites: string[] | undefined = values["cast-sprites"] && JSON.parse(readFileSync(values["cast-sprites"], "utf8"));
 const W = sprites ? 1920 : width, H = sprites ? 1080 : height;
+// Seat colours must match the cast sprites; the default is the Ada/Bram/Hunter/Hunter duel cast.
+const playerColors: string[] | undefined = values["player-colors"]?.split(",").map((c) => c.trim());
+if (playerColors && !playerColors.every((c) => /^#[0-9a-f]{6}$/i.test(c))) throw new Error("--player-colors takes #rrggbb values");
 
 const replay: Replay = JSON.parse(readFileSync(join(gameDir, "session/replay.json"), "utf8"));
 const calls: CallRecord[] = JSON.parse(readFileSync(join(gameDir, "session/calls.json"), "utf8"));
@@ -185,7 +189,7 @@ function frameSvg(k: number): string {
   const speech = timeline[k].speech ?? freeze;
   const n = Math.max(0, Math.min(last, Math.ceil(tau - 1e-9)));
   const t = n === 0 ? 1 : Math.max(0.0001, Math.min(1, tau - (n - 1)));
-  const board = renderSvg(frames[n].state, { cell: CELL, events: frames[n].events, t, castSprites: sprites }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const board = renderSvg(frames[n].state, { cell: CELL, events: frames[n].events, t, castSprites: sprites, playerColors }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   if (sprites) return arcadeFrame(tau, n, t, board, speech, s);
   const slow = Math.max(slowness(tau, s), speech ? 1 : 0);
   const eased = slow * slow * (3 - 2 * slow);
@@ -227,8 +231,13 @@ function frameSvg(k: number): string {
 function arcadeFrame(tau: number, tick: number, progress: number, board: string, speech: Freeze | undefined, speed: number) {
   const state = frames[tick].state;
   const collapse = Math.max(0, (state.rules.suddenDeathTick ?? 0) + 1 - tick);
-  const colors = ARCADE_PLAYER_COLORS;
+  const colors = playerColors ?? ARCADE_PLAYER_COLORS;
   const labels = names.map(name => name.split(" · ")[0]);
+  // Card tint: the duel's hand-picked panels, otherwise the seat colour at 12% over the page.
+  const tint = (hex: string) => "#" + [1, 3, 5].map((k) => Math.round(0x0c + (parseInt(hex.slice(k, k + 2), 16) - 0x0c) * 0.12).toString(16).padStart(2, "0")).join("");
+  const panels = playerColors ? playerColors.map(tint) : ["#211916", "#111d1b", "#1c192a", "#211e17"];
+  // Older replays have no kind; label those seats as plain bots.
+  const providers = replay.players.map(({ kind = "" }) => ({ claude: "CLAUDE", codex: "CODEX", agent: "AGENT" } as Record<string, string>)[kind] ?? `${kind.toUpperCase()} BOT`.trim());
   const font = "DejaVu Sans";
   const rect = (x: number, y: number, w: number, h: number, r: number, fill: string, stroke = "none") =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
@@ -249,12 +258,12 @@ function arcadeFrame(tau: number, tick: number, progress: number, board: string,
     rect(1482, 183, collapse ? 326 * collapse / (state.rules.suddenDeathTick! + 1) : 326, 9, 4, "#ff755d")];
   for (const p of state.players) {
     const i = p.id, y = 234 + i * 94;
-    const provider = ["CLAUDE", "CODEX", "HUNTER BOT", "HUNTER BOT"][i];
+    const provider = providers[i];
     const fallingOnPlayer = progress < 0.98 && frames[tick].events.some(event =>
       event.type === "eliminated" && event.player === i && event.by === "collapse");
     const alive = p.alive || fallingOnPlayer;
     const bombCount = state.bombs.filter(b => b.owner === i).length;
-    o.push(rect(1104, y, 724, 82, 15, ["#211916", "#111d1b", "#1c192a", "#211e17"][i], alive ? colors[i] : "#38404c"),
+    o.push(rect(1104, y, 724, 82, 15, panels[i], alive ? colors[i] : "#38404c"),
       `<g transform="translate(1116 ${y + 6})" opacity="${alive ? 1 : 0.4}">${sprites![i]}</g>`,
       text(1194, y + 37, 28, labels[i]),
       text(1195, y + 62, 18, provider, colors[i]),
@@ -265,7 +274,7 @@ function arcadeFrame(tau: number, tick: number, progress: number, board: string,
     const presenter = speech.speaker === "presenter";
     const accent = presenter ? "#aab7ca" : colors[i];
     const lines = wrap(speech.caption, 47);
-    o.push(rect(1104, 805, 724, 192, 18, presenter ? "#151c2a" : i ? "#111d1b" : "#211916", accent),
+    o.push(rect(1104, 805, 724, 192, 18, presenter ? "#151c2a" : panels[i], accent),
       text(1127, 839, 19, presenter ? "PRESENTER" : labels[i].toUpperCase(), accent));
     lines.forEach((line, j) => o.push(text(1127, 879 + j * 31, 25, line, "#eef1f6", "normal")));
     if (tau < last && speed < NORMAL - 0.01) o.push(text(1828, 1020, 17, "SLOW MOTION", "#9aa4b6", "bold", "end"));

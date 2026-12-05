@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import type { Analysis } from "./analysis.js";
 import { replayPositions, type ChessReplay, type Result, type Side } from "./match.js";
 import type { Callout } from "./story.js";
@@ -21,7 +22,20 @@ const VALUES: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const START_COUNT: Record<string, number> = { p: 8, n: 2, b: 2, r: 2, q: 1 };
 const FILES = "abcdefgh";
 const FONT = `font-family="Helvetica Neue, Helvetica, Arial, sans-serif"`;
-const GLYPH_FONT = `font-family="Apple Symbols, DejaVu Sans, Segoe UI Symbol"`;
+/**
+ * Chess glyphs sit differently in every font, so the board uses one font it knows the metrics of:
+ * FreeSerif (Linux, fonts-freefont-ttf) where installed, else Apple Symbols (macOS).
+ * `size` is the glyph font size as a share of a square, `dy` moves the baseline below the square's
+ * centre (as a share of the font size) so the piece's ink is centred. DejaVu Sans is a last resort.
+ */
+const BOARD_GLYPHS = (() => {
+  try {
+    if (execFileSync("fc-list", [":family=FreeSerif"], { encoding: "utf8" }).trim())
+      return { family: "FreeSerif", size: 1.04, dy: 0.31 };
+  } catch { /* no fontconfig: assume macOS */ }
+  return { family: "Apple Symbols, DejaVu Sans, Segoe UI Symbol", size: 0.82, dy: 0.05 };
+})();
+const GLYPH_FONT = `font-family="${BOARD_GLYPHS.family}"`;
 
 type Pieces = Map<string, string>;
 
@@ -69,7 +83,7 @@ function piece(letter: string, x: number, y: number, opacity = 1): string {
   const white = letter === letter.toUpperCase();
   const fill = white ? "#fbfbf8" : "#1c1c22";
   const stroke = white ? "#2a2a2a" : "#f0e6d2";
-  return `<text x="${x + SQUARE / 2}" y="${y + SQUARE / 2 + 4}" fill="${fill}" stroke="${stroke}" stroke-width="${white ? 1.6 : 0.8}" opacity="${opacity}">${GLYPHS[letter.toLowerCase()]}</text>`;
+  return `<text x="${x + SQUARE / 2}" y="${y + SQUARE / 2 + BOARD_GLYPHS.dy * BOARD_GLYPHS.size * SQUARE}" fill="${fill}" stroke="${stroke}" stroke-width="${white ? 1.6 : 0.8}" opacity="${opacity}">${GLYPHS[letter.toLowerCase()]}</text>`;
 }
 
 /** Pieces that travel during a move: the mover plus the rook when castling. */
@@ -158,7 +172,7 @@ export function renderFrame(replay: ChessReplay, options: FrameOptions): string 
     out.push(`<rect x="${x}" y="${y}" width="${SQUARE}" height="${SQUARE}" fill="${COLORS.check}" opacity="0.3"/>`);
   }
 
-  out.push(`<g ${GLYPH_FONT} font-size="${SQUARE * 0.82}" text-anchor="middle" dominant-baseline="central">`);
+  out.push(`<g class="pieces" ${GLYPH_FONT} font-size="${SQUARE * BOARD_GLYPHS.size}" text-anchor="middle">`);
   if (!move || t === 1) {
     for (const [sq, p] of after) out.push(piece(p, ...squareXY(sq, flip)));
   } else {
@@ -217,7 +231,8 @@ function callout(c: Callout, age: number): string {
   return `<g opacity="${k}" transform="translate(${cx} ${cy}) scale(${scale})">` +
     `<rect x="${-width / 2}" y="-40" width="${width}" height="80" rx="40" fill="#000" opacity="0.35" transform="translate(0 6)"/>` +
     `<rect x="${-width / 2}" y="-40" width="${width}" height="80" rx="40" fill="${tone.fill}"/>` +
-    `<text y="12" font-size="36" font-weight="700" text-anchor="middle" fill="${tone.text}" ${FONT}>${esc(c.text)}</text></g>`;
+    // Long callouts shrink to stay inside the pill (about 0.56 em per character in bold sans).
+    `<text y="12" font-size="${Math.min(36, Math.floor((width - 64) / (0.56 * c.text.length)))}" font-weight="700" text-anchor="middle" fill="${tone.text}" ${FONT}>${esc(c.text)}</text></g>`;
 }
 
 /** Vertical tug-of-war bar: white's share fills from white's side of the board. */

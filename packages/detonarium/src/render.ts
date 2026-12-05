@@ -40,6 +40,8 @@ export type RenderOptions = {
   cell?: number;
   /** Inner SVG artwork from the design artboard, ordered by seat. */
   castSprites?: string[];
+  /** Seat colours (rings, bombs, elimination marks); defaults to the cast palette for its art style. */
+  playerColors?: string[];
   view?: View;
   /** Events of the tick that produced `state`: drive movement, bumps, explosions, debris and eliminations. */
   events?: MatchEvent[];
@@ -118,7 +120,7 @@ export function renderSvg(state: MatchState, options: RenderOptions = {}): strin
   const cell = options.cell ?? 48;
   const sprites = options.castSprites;
   const C = sprites ? ARCADE : CLASSIC;
-  const colors = sprites ? ARCADE_PLAYER_COLORS : PLAYER_COLORS;
+  const colors = options.playerColors ?? (sprites ? ARCADE_PLAYER_COLORS : PLAYER_COLORS);
   const events = options.events ?? [];
   const t = clamp(options.t ?? 1, 0, 1);
   const time = state.tick - 1 + t;

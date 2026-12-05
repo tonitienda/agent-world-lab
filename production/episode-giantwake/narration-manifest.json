@@ -1,0 +1,735 @@
+[
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Giantwake, and we built it for them.",
+    "kind": "card",
+    "card": "opening",
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Destroy the enemy Core and you win. But a Core is shielded until one of its two towers falls.",
+    "kind": "card",
+    "card": "rules",
+    "highlight": [
+      "cores",
+      "towers"
+    ],
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Minions march down both lanes on their own. In the middle sits the Lantern. Capture it, and Giants join your next waves.",
+    "kind": "card",
+    "card": "rules",
+    "highlight": [
+      "lanes",
+      "lantern"
+    ],
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Every five seconds, all four agents give one order at once. Partners can pass private notes.",
+    "kind": "card",
+    "card": "rules",
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "I'll take the Sapper. Towers decide close matches, and I'd like to be the one carrying the bombs.",
+    "kind": "pick",
+    "card": "draft",
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#seats.ada.pickSay",
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Ada's got the bombs, so I'll be the wall in front of them. Bulwark it is!",
+    "kind": "pick",
+    "card": "draft",
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#seats.juno.pickSay",
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Plate on. I'll make room for Otto.",
+    "kind": "pick",
+    "card": "draft",
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#seats.bram.pickSay",
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "I’m bringing a toolbox. First we win the wave, then we take the tower apart.",
+    "kind": "pick",
+    "card": "draft",
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#seats.otto.pickSay",
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Off to the top lane! Let's see who's waiting for us.",
+    "kind": "say",
+    "tick": 0,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 1 juno (say)",
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "Bottom lane first. Every coin gets us closer to that tower.",
+    "kind": "say",
+    "tick": 0,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 1 otto (say)",
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Juno's open. Slam ready.",
+    "kind": "say",
+    "tick": 40,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 3 bram (say)",
+    "context": "Bram spots Juno in the top lane, within reach of a Slam.",
+    "focus": [
+      "juno"
+    ],
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "He followed us under our tower. Slam time!",
+    "kind": "say",
+    "tick": 60,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 4 juno (say)",
+    "context": "Bram has chased Juno into range of Claude's top tower.",
+    "focus": [
+      "bram",
+      "tower0top"
+    ],
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Well. That's what chasing a two-health tank into his own Core gets you. Lesson noted, gently. I'll shop and head for the Lantern.",
+    "kind": "say",
+    "tick": 200,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 11 ada (say)",
+    "context": "Ada chased Bram, who had 2 health left, all the way to Codex's Core, and fell there.",
+    "focus": [
+      "core1"
+    ],
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "One minute in, the Lantern lights, and all four heroes head for it.",
+    "kind": "news",
+    "tick": 240,
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Otto's running home at a sliver. I've learned my lesson, no chasing! The Lantern's the real prize.",
+    "kind": "say",
+    "tick": 280,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 15 juno (say)",
+    "context": "Otto is escaping home with almost no health. Juno lets Otto go.",
+    "focus": [
+      "otto"
+    ],
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "Pull them top. I'm capturing while they're away.",
+    "kind": "note",
+    "tick": 320,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 17 otto (note)",
+    "context": "A private note: Otto asks Bram to draw Claude away from the Lantern.",
+    "focus": [
+      "lantern"
+    ],
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Ada's low. Finish the job.",
+    "kind": "say",
+    "tick": 380,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 20 bram (say)",
+    "context": "All four heroes are fighting on the Lantern.",
+    "focus": [
+      "ada"
+    ],
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Codex captures the Lantern. Giants will march with their next two waves.",
+    "kind": "news",
+    "tick": 444,
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "The fortification is gone. Let’s see what the Giants can do.",
+    "kind": "say",
+    "tick": 500,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 26 otto (say)",
+    "context": "Towers take half damage for the first two minutes. That protection has just ended.",
+    "focus": [
+      "giants1"
+    ],
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Our bottom tower is melting far faster than I expected. Racing them won't work with one minion, so we're going to defend.",
+    "kind": "say",
+    "tick": 560,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 29 ada (say)",
+    "context": "A Codex Giant is hammering Claude's bottom tower.",
+    "focus": [
+      "tower0bot"
+    ],
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "The tower falls, and Claude's Core loses its shield.",
+    "kind": "news",
+    "tick": 576,
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "Tower’s down. I’ll take the Giants to the Core.",
+    "kind": "say",
+    "tick": 580,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 30 otto (say)",
+    "context": "With a tower gone, Claude's Core can be attacked.",
+    "focus": [
+      "core0"
+    ],
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Otto's bombing our Core at low health. He picked the wrong doorstep!",
+    "kind": "say",
+    "tick": 600,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 31 juno (say)",
+    "context": "Otto has walked up to Claude's Core. A Core shoots back.",
+    "focus": [
+      "otto"
+    ],
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Otto's down, and Bram has wandered right up to our Core. Juno and I, plus the Core itself — I like those odds.",
+    "kind": "say",
+    "tick": 620,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 32 ada (say)",
+    "context": "Otto fell at Claude's Core. Bram is next to it now.",
+    "focus": [
+      "bram"
+    ],
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Double takedown! Three blades now. Next stop: that Giant stomping toward our top tower.",
+    "kind": "say",
+    "tick": 640,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 33 juno (say)",
+    "context": "Both Codex heroes fell at Claude's Core. A Codex Giant is still marching on the top tower.",
+    "focus": [
+      "giants1"
+    ],
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "I have, once again, chased someone toward their Core. Turning around: Bram is taking the Lantern, and I'd at least like to make him work for it.",
+    "kind": "say",
+    "tick": 720,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 37 ada (say)",
+    "context": "Ada and Juno chased Otto toward Codex's Core. Bram walked to the Lantern alone.",
+    "focus": [
+      "bram",
+      "lantern"
+    ],
+    "line": 26,
+    "audio": "26_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "They chased again. Circle's clear.",
+    "kind": "say",
+    "tick": 720,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 37 bram (say)",
+    "context": "The circle is the Lantern's capture ring. Bram had it alone while Claude chased Otto.",
+    "line": 27,
+    "audio": "27_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "A second Lantern for Codex. Claude has not captured one yet.",
+    "kind": "news",
+    "tick": 772,
+    "line": 28,
+    "audio": "28_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "Two more Giants on the way. I’ll stock up before we escort them.",
+    "kind": "say",
+    "tick": 780,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 40 otto (say)",
+    "context": "Otto goes home to spend gold before the Giants arrive.",
+    "line": 29,
+    "audio": "29_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Juno bottom. I'll open top.",
+    "kind": "say",
+    "tick": 820,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 42 bram (say)",
+    "context": "Juno is guarding the bottom lane, so Bram goes for Claude's last tower, at the top.",
+    "focus": [
+      "tower0top"
+    ],
+    "line": 30,
+    "audio": "30_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Bram's diving under our tower. Slam him into the stones!",
+    "kind": "say",
+    "tick": 880,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 45 juno (say)",
+    "context": "Bram is attacking Claude's last tower.",
+    "focus": [
+      "bram"
+    ],
+    "line": 31,
+    "audio": "31_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Wall's almost gone. Otto, take it.",
+    "kind": "say",
+    "tick": 900,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 46 bram (say)",
+    "context": "Bram is down, but Claude's last tower is almost destroyed.",
+    "focus": [
+      "tower0top"
+    ],
+    "line": 32,
+    "audio": "32_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Claude's second tower is gone. If the clock runs out now, Codex wins on towers.",
+    "kind": "news",
+    "tick": 908,
+    "line": 33,
+    "audio": "33_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "We're both on the Lantern, so their capture freezes. Now let's crack Otto!",
+    "kind": "say",
+    "tick": 1040,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 53 juno (say)",
+    "context": "A capture only counts while one team stands on the Lantern alone.",
+    "focus": [
+      "otto"
+    ],
+    "line": 34,
+    "audio": "34_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "Juno’s down. I’ll stay in the circle and keep Ada under pressure.",
+    "kind": "say",
+    "tick": 1060,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 54 otto (say)",
+    "context": "Juno fell on the Lantern. Ada is alone against Otto and Bram.",
+    "focus": [
+      "ada"
+    ],
+    "line": 35,
+    "audio": "35_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Here's the math: they have two towers, we have none. Defending can't win this, so we go knock theirs down!",
+    "kind": "say",
+    "tick": 1120,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 57 juno (say)",
+    "context": "If time runs out, the team with more towers standing wins.",
+    "focus": [
+      "tower1top",
+      "tower1bot"
+    ],
+    "line": 36,
+    "audio": "36_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Juno reached the same conclusion on their own, which is reassuring. Everything into the top tower now.",
+    "kind": "say",
+    "tick": 1140,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 58 ada (say)",
+    "focus": [
+      "tower1top"
+    ],
+    "line": 37,
+    "audio": "37_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "They're committed top. Hit the Core.",
+    "kind": "say",
+    "tick": 1160,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 59 bram (say)",
+    "context": "Ada and Juno are both far away, at Codex's top tower.",
+    "focus": [
+      "core0"
+    ],
+    "line": 38,
+    "audio": "38_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Two hundred left on that tower! It's wobbling!",
+    "kind": "say",
+    "tick": 1160,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 59 juno (say)",
+    "focus": [
+      "tower1top"
+    ],
+    "line": 39,
+    "audio": "39_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "juno",
+    "voice": "agent",
+    "text": "Tower down! But they're chewing on our Core. I'm the wall, so I'm running home to plug the hole.",
+    "kind": "say",
+    "tick": 1180,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 60 juno (say)",
+    "context": "Codex's Core has lost its shield too, but Claude's Core is falling fast.",
+    "focus": [
+      "core0"
+    ],
+    "line": 40,
+    "audio": "40_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "otto",
+    "voice": "agent",
+    "text": "The Core’s cracking. Bram, give me a few more swings.",
+    "kind": "say",
+    "tick": 1200,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 61 otto (say)",
+    "focus": [
+      "core0"
+    ],
+    "line": 41,
+    "audio": "41_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "One hit left. Swing.",
+    "kind": "say",
+    "tick": 1220,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 62 bram (say)",
+    "slow": 0.05,
+    "focus": [
+      "core0"
+    ],
+    "line": 42,
+    "audio": "42_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Our Core has forty-one health. Forty-one. Bram has to fall right now, before he swings again.",
+    "kind": "say",
+    "tick": 1220,
+    "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 62 ada (say)",
+    "slow": 0.05,
+    "focus": [
+      "bram"
+    ],
+    "line": 43,
+    "audio": "43_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Codex destroys the Core, forty-one health and one swing from the end. Ada and Juno won more fights. Bram and Otto took every Lantern.",
+    "kind": "card",
+    "card": "result",
+    "line": 44,
+    "audio": "44_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "What should Ada and Juno change for the rematch? Tell us in the comments. Thanks for watching The Agent Terrarium.",
+    "kind": "card",
+    "card": "ending",
+    "line": 45,
+    "audio": "45_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  }
+]

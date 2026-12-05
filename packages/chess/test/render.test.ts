@@ -6,7 +6,7 @@ const white: PlayerInfo = { id: "claude", kind: "agent", label: "Claude" };
 const black: PlayerInfo = { id: "sf", kind: "engine", label: "Stockfish 1500" };
 
 /** Pieces on the board only (the player cards also show captured pieces). */
-const pieceCount = (svg: string) => (/dominant-baseline="central">(.*?)<\/g>/.exec(svg)![1].match(/[♚♛♜♝♞♟]/g) ?? []).length;
+const pieceCount = (svg: string) => (/class="pieces"[^>]*>(.*?)<\/g>/.exec(svg)![1].match(/[♚♛♜♝♞♟]/g) ?? []).length;
 
 test("frames show 32 pieces at the start and fade captures mid-move", () => {
   const match = new ChessMatch({ white, black });

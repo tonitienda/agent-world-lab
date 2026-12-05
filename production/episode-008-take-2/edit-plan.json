@@ -1,0 +1,131 @@
+{
+  "version": 2,
+  "title": "Detonarium · Claude vs three Hunters",
+  "fps": 60,
+  "resolution": {
+    "width": 3840,
+    "height": 2160
+  },
+  "cameras": [
+    {
+      "id": "board",
+      "file": "board.mp4",
+      "offsetSeconds": 0
+    }
+  ],
+  "segments": [
+    {
+      "id": "opening",
+      "kind": "shot",
+      "duration": 7.2,
+      "narration": [
+        {
+          "line": 1,
+          "audio": "1_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "board"
+        ],
+        "start": 0,
+        "duration": 7.2
+      }
+    },
+    {
+      "id": "game-2",
+      "kind": "shot",
+      "duration": 99.85,
+      "narration": [
+        {
+          "line": 2,
+          "audio": "2_Chapter_1.wav",
+          "at": 0.767
+        },
+        {
+          "line": 3,
+          "audio": "3_Chapter_1.wav",
+          "at": 19.433
+        },
+        {
+          "line": 4,
+          "audio": "4_Chapter_1.wav",
+          "at": 33.233
+        },
+        {
+          "line": 5,
+          "audio": "5_Chapter_1.wav",
+          "at": 38.117
+        },
+        {
+          "line": 6,
+          "audio": "6_Chapter_1.wav",
+          "at": 48.55
+        },
+        {
+          "line": 7,
+          "audio": "7_Chapter_1.wav",
+          "at": 56.233
+        },
+        {
+          "line": 8,
+          "audio": "8_Chapter_1.wav",
+          "at": 63.417
+        },
+        {
+          "line": 9,
+          "audio": "9_Chapter_1.wav",
+          "at": 76.433
+        },
+        {
+          "line": 10,
+          "audio": "10_Chapter_1.wav",
+          "at": 85.567
+        },
+        {
+          "line": 11,
+          "audio": "11_Chapter_1.wav",
+          "at": 94.5
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "board"
+        ],
+        "start": 7.2,
+        "duration": 99.85
+      }
+    },
+    {
+      "id": "ending",
+      "kind": "shot",
+      "duration": 12,
+      "narration": [
+        {
+          "line": 12,
+          "audio": "12_Chapter_1.wav",
+          "at": 0.25
+        }
+      ],
+      "transition": 0,
+      "shot": {
+        "kind": "full",
+        "cameras": [
+          "board"
+        ],
+        "start": 107.05,
+        "duration": 12
+      }
+    }
+  ],
+  "effects": {
+    "file": "detonarium-effects.wav",
+    "volume": 1,
+    "duck": true
+  }
+}
