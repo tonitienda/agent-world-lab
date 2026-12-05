@@ -50,7 +50,7 @@
   {
    "say": "bram",
    "round": 3,
-   "context": "Bram finds Juno on her own in the top lane.",
+   "context": "Bram spots Juno in the top lane, within reach of a Slam.",
    "focus": [
     "juno"
    ]
@@ -67,7 +67,7 @@
   {
    "say": "ada",
    "round": 11,
-   "context": "Ada chased Bram, who had 2 health left, all the way to Codex's Core. She fell there.",
+   "context": "Ada chased Bram, who had 2 health left, all the way to Codex's Core, and fell there.",
    "focus": [
     "core1"
    ]
@@ -79,7 +79,7 @@
   {
    "say": "juno",
    "round": 15,
-   "context": "Otto is escaping to his base with almost no health. Juno lets him go.",
+   "context": "Otto is escaping home with almost no health. Juno lets Otto go.",
    "focus": [
     "otto"
    ]
@@ -159,7 +159,7 @@
   {
    "say": "ada",
    "round": 37,
-   "context": "Ada and Juno are deep on Codex's side again. Bram is alone at the Lantern.",
+   "context": "Ada and Juno chased Otto toward Codex's Core. Bram walked to the Lantern alone.",
    "focus": [
     "bram",
     "lantern"
@@ -168,7 +168,7 @@
   {
    "say": "bram",
    "round": 37,
-   "context": "The circle is the Lantern's capture ring. Nobody from Claude is in it."
+   "context": "The circle is the Lantern's capture ring. Bram had it alone while Claude chased Otto."
   },
   {
    "presenter": "A second Lantern for Codex. Claude has not captured one yet.",
@@ -177,7 +177,7 @@
   {
    "say": "otto",
    "round": 40,
-   "context": "Otto goes home to spend his gold before the Giants arrive."
+   "context": "Otto goes home to spend gold before the Giants arrive."
   },
   {
    "say": "bram",
@@ -257,7 +257,7 @@
   {
    "say": "juno",
    "round": 60,
-   "context": "Codex's Core has lost its shield too, but Claude's Core is nearly gone.",
+   "context": "Codex's Core has lost its shield too, but Claude's Core is falling fast.",
    "focus": [
     "core0"
    ]

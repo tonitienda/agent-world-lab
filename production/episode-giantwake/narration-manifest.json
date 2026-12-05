@@ -150,7 +150,7 @@
     "kind": "say",
     "tick": 40,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 3 bram (say)",
-    "context": "Bram finds Juno on her own in the top lane.",
+    "context": "Bram spots Juno in the top lane, within reach of a Slam.",
     "focus": [
       "juno"
     ],
@@ -187,7 +187,7 @@
     "kind": "say",
     "tick": 200,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 11 ada (say)",
-    "context": "Ada chased Bram, who had 2 health left, all the way to Codex's Core. She fell there.",
+    "context": "Ada chased Bram, who had 2 health left, all the way to Codex's Core, and fell there.",
     "focus": [
       "core1"
     ],
@@ -218,7 +218,7 @@
     "kind": "say",
     "tick": 280,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 15 juno (say)",
-    "context": "Otto is escaping to his base with almost no health. Juno lets him go.",
+    "context": "Otto is escaping home with almost no health. Juno lets Otto go.",
     "focus": [
       "otto"
     ],
@@ -406,7 +406,7 @@
     "kind": "say",
     "tick": 720,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 37 ada (say)",
-    "context": "Ada and Juno are deep on Codex's side again. Bram is alone at the Lantern.",
+    "context": "Ada and Juno chased Otto toward Codex's Core. Bram walked to the Lantern alone.",
     "focus": [
       "bram",
       "lantern"
@@ -425,7 +425,7 @@
     "kind": "say",
     "tick": 720,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 37 bram (say)",
-    "context": "The circle is the Lantern's capture ring. Nobody from Claude is in it.",
+    "context": "The circle is the Lantern's capture ring. Bram had it alone while Claude chased Otto.",
     "line": 27,
     "audio": "27_Chapter_1.wav",
     "voiceSettings": {
@@ -453,7 +453,7 @@
     "kind": "say",
     "tick": 780,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 40 otto (say)",
-    "context": "Otto goes home to spend his gold before the Giants arrive.",
+    "context": "Otto goes home to spend gold before the Giants arrive.",
     "line": 29,
     "audio": "29_Chapter_1.wav",
     "voiceSettings": {
@@ -642,7 +642,7 @@
     "kind": "say",
     "tick": 1180,
     "source": "episodes/episode-giantwake/takes/take-006/replay.json#orders round 60 juno (say)",
-    "context": "Codex's Core has lost its shield too, but Claude's Core is nearly gone.",
+    "context": "Codex's Core has lost its shield too, but Claude's Core is falling fast.",
     "focus": [
       "core0"
     ],

@@ -35,6 +35,12 @@
     for (const seg of CUT.segments) { if (t < seg.v0) break; g = seg.v1 <= seg.v0 ? seg.g1 : lerp(seg.g0, seg.g1, Math.min(1, (t - seg.v0) / (seg.v1 - seg.v0))); }
     return Math.min(lastTick, g * TPS);
   }
+  /** Game ticks to video seconds (cut only): when a moment of the match is on screen. */
+  function videoAt(tick) {
+    const g = tick / TPS;
+    for (const seg of CUT.segments) if (g <= seg.g1) return seg.g1 <= seg.g0 ? seg.v0 : lerp(seg.v0, seg.v1, Math.max(0, (g - seg.g0) / (seg.g1 - seg.g0)));
+    return CUT.gameEndV;
+  }
   const lineAt = (t) => (CUT ? CUT.lines.find((l) => t >= l.v0 && t < l.v1 + 0.25) ?? null : null);
 
   const mx = (x) => MAP.x + x * MAP.s, my = (y) => MAP.y + y * MAP.s;
@@ -255,7 +261,9 @@
       const box = { x: Math.min(MAP.x + RULES.width * MAP.s - w - 6, Math.max(MAP.x + 6, ax - w / 2)), y: down ? ay : ay - r - 24 - h, w, h };
       const step = down || box.y < MAP.y + 6 ? 1 : -1;
       if (box.y < MAP.y + 6) box.y = ay + r + 10;
+      const start = box.y;
       for (let guard = 0; guard < 8 && placed.some((p) => hit(box, p)); guard++) box.y += step * (h + 4);
+      if (box.y < MAP.y + 6) { box.y = down ? start : ay + r + 10; for (let guard = 0; guard < 8 && placed.some((p) => hit(box, p)); guard++) box.y += h + 4; }
       placed.push(box);
       spots[s.hero] = { x: down ? box.x + w / 2 : ax, y: down ? box.y + h / 2 : ay, down };
       ctx.globalAlpha = down ? 0.8 : 1;
@@ -535,9 +543,11 @@
   }
 
   function banner(tick) {
-    const b = [...feed].reverse().find((f) => f.big && f.tick <= tick && tick - f.tick < 3.2 * TPS * SPEED);
+    // In a cut the banner lasts 3.2 seconds of video, however slowly the match is running under it.
+    const ageOf = (f) => (CUT ? (videoT - videoAt(f.tick)) / 3.2 : (tick - f.tick) / (3.2 * TPS * SPEED));
+    const b = [...feed].reverse().find((f) => f.big && f.tick <= tick && ageOf(f) < 1);
     if (!b) return;
-    const age = (tick - b.tick) / (3.2 * TPS * SPEED), a = age < 0.1 ? age / 0.1 : age > 0.8 ? (1 - age) / 0.2 : 1;
+    const age = Math.max(0, ageOf(b)), a = age < 0.1 ? age / 0.1 : age > 0.8 ? (1 - age) / 0.2 : 1;
     const cx = MAP.x + (RULES.width * MAP.s) / 2, cy = MAP.y + 250;
     ctx.globalAlpha = Math.max(0, a);
     ctx.font = `800 44px ${FONT}`;
