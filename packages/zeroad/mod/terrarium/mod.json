@@ -1,0 +1,8 @@
+{
+	"name": "terrarium",
+	"version": "0.0.26",
+	"label": "The Agent Terrarium",
+	"url": "https://github.com/tonitienda/agent-world-lab",
+	"description": "Battle setup for AI agents (trigger script) and a scripted camera for rendering replays.",
+	"dependencies": ["0ad=0.0.26"]
+}
