@@ -3,7 +3,7 @@
 // game reports when the temple changes hands or a general falls, and title, rules and
 // result cards. No voices yet: this is the review cut that decides which lines go to ElevenLabs.
 //
-//   node --import tsx scripts/zeroad-video.ts production/zeroad-battle/<take> [--music path.mp3] [--target 240]
+//   node --import tsx scripts/zeroad-video.ts production/zeroad-battle/<take> [--music path.mp3] [--target 240] [--final episode-zeroad-battle]
 //
 // Writes <take>/video/beats.json (the edit decision list, every caption with its source event)
 // and <take>/video/first-cut.mp4.
@@ -113,6 +113,21 @@ for (let i = 0; i < edit.length;) {
   for (let m = 0; m < n; m++) edit[i + m]!.game = [a + (b - a) * m / n, a + (b - a) * (m + 1) / n];
   i = k + 1;
 }
+// --final <episode>: each beat lasts as long as its recorded line (narration-manifest + ElevenLabs audio).
+const finalEpisode = option('--final');
+const voice: (string | undefined)[] = [];
+if (finalEpisode) {
+  const manifest = JSON.parse(readFileSync(resolve('production', finalEpisode, 'narration-manifest.json'), 'utf8')) as {beat: number; text: string; speaker: string; audio: string}[];
+  for (const [i, b] of edit.entries()) {
+    const line = manifest.find(l => l.beat === i);
+    if (!line) throw Error(`No narration line for beat ${i}`);
+    if (line.speaker !== 'presenter' && line.text !== b.text) throw Error(`Beat ${i} changed since the manifest was written`);
+    const file = resolve('production/public', finalEpisode, 'audio', line.audio);
+    const d = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file], {encoding: 'utf8'}));
+    voice[i] = file;
+    b.seconds = Math.max(b.kind === 'title' || b.kind === 'rules' || b.kind === 'result' ? 5 : 2.5, d + 0.55);
+  }
+}
 mkdirSync(video, {recursive: true});
 writeFileSync(join(video, 'beats.json'), JSON.stringify(edit, null, 1));
 if (argv.includes('--plan')) { console.log(edit.map(b => `${(b.game[0] / 1000).toFixed(0).padStart(4)}s ${b.kind.padEnd(8)} ${(b.speaker ?? '').padEnd(5)} ${b.seconds.toFixed(1)}  ${b.text.slice(0, 110)}`).join('\n')); }
@@ -209,9 +224,23 @@ console.log('');
 writeFileSync(join(work, 'list.txt'), clips.map(c => `file '${c}'`).join('\n'));
 const silent = join(work, 'silent.mp4');
 execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', join(work, 'list.txt'), '-c', 'copy', silent]);
-const out = join(video, 'first-cut.mp4');
+const out = join(video, finalEpisode ? 'final.mp4' : 'first-cut.mp4');
 const length = edit.reduce((a, b) => a + b.seconds, 0);
-if (existsSync(music)) execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', silent, '-stream_loop', '-1', '-i', music, '-filter_complex',
+if (finalEpisode) {
+  // Voices start 0.25 s into their beat; the music sits under them.
+  const inputs: string[] = [], parts: string[] = [];
+  let at = 0;
+  for (const [i, b] of edit.entries()) {
+    inputs.push('-i', voice[i]!);
+    const ms = Math.round((at + 0.25) * 1000);
+    parts.push(`[${i + 2}:a]aresample=48000,adelay=${ms}|${ms},apad[v${i}]`);
+    at += b.seconds;
+  }
+  const mix = `${edit.map((_, i) => `[v${i}]`).join('')}amix=inputs=${edit.length}:normalize=0:duration=longest[voices]`;
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', silent, '-stream_loop', '-1', '-i', music, ...inputs, '-filter_complex',
+    `${parts.join(';')};${mix};[1:a]aresample=48000,volume=0.12,afade=t=out:st=${(length - 3).toFixed(2)}:d=3[m];[voices][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]`,
+    '-map', '0:v', '-map', '[a]', '-t', length.toFixed(2), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', out]);
+} else if (existsSync(music)) execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', silent, '-stream_loop', '-1', '-i', music, '-filter_complex',
   `[1:a]volume=0.35,afade=t=out:st=${(length - 3).toFixed(2)}:d=3[a]`, '-map', '0:v', '-map', '[a]', '-t', length.toFixed(2), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', out]);
 else execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', silent, '-c', 'copy', out]);
-console.log(`first cut: ${out} (${length.toFixed(0)} s)`);
+console.log(`${finalEpisode ? 'final cut' : 'first cut'}: ${out} (${length.toFixed(0)} s)`);
