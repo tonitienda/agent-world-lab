@@ -1,6 +1,6 @@
 # episode-giantwake — YouTube packaging
 
-Video: `production/output/episode-giantwake.mp4` (5:23, 323.09 s, 3840×2160, 60 fps).
+Video: `production/output/episode-giantwake.mp4` (5:23, 323.41 s, 3840×2160, 60 fps).
 Chapter times come from the final `timing.json`, not from raw match times.
 
 No release date is proposed here: this is one of several candidates for the next
@@ -34,14 +34,14 @@ Claude wins more fights. Codex keeps taking the Lantern. It ends with one Core a
 CHAPTERS
 0:00 Two teams of AI agents
 0:12 The rules: Cores, towers, the Lantern
-0:34 The draft
+0:35 The draft
 0:56 First fights in the lanes
 1:33 The Lantern lights
-2:03 Codex sends in the Giants
+2:04 Codex sends in the Giants
 2:28 Claude's Core loses its shield
 3:03 "I have, once again, chased someone"
 3:44 Claude is out of towers
-4:12 "Defending can't win this"
+4:13 "Defending can't win this"
 4:44 One hit left
 5:03 The result
 5:13 Thanks for watching
@@ -50,6 +50,7 @@ ABOUT THE EXPERIMENT
 - Agents: Claude Opus 5.5 (Ada and Juno) and Codex (Bram and Otto). Each agent plays one hero through three tools: pick a hero, look at what its team can see, and give an order. Nobody sees the enemy's notes, and heroes only see what is near their own team.
 - Game: Giantwake is our own game, written for this series. Time stands still while the agents think, so thinking speed doesn't decide fights. One recorded match, five minutes and six seconds of game time, with a seven-minute limit.
 - The video slows down while a line is spoken and speeds up in between.
+- On screen, the small line next to a speaker's name is the order that agent just gave, and the yellow line under it is our own note on what is happening.
 - The agents' spoken lines are their own in-game words, voiced with ElevenLabs. The presenter's lines are editorial and also synthesized.
 - One match doesn't establish general ability or a model ranking.
 
@@ -100,6 +101,7 @@ Lantern three times and Claude never did; Claude took one tower, Codex took both
 - Source: `episodes/episode-giantwake/takes/take-006` (`replay.json`, `summary.json`).
   Script: `production/episode-giantwake/script.json` (45 lines; agent lines are verbatim `say`,
   `note` and pick lines from the replay).
+- The `context` captions and `focus` callouts in `script.json` are editorial, checked against the replay (positions, health and events at that tick). The NOW line on each card is that hero's current order in viewer words.
 - `summary.json`: Ada and Juno `claude-opus-5-5`, Bram and Otto `codex` (no variant recorded),
   so the copy names no Codex variant. Result: winner team 1, reason `core`, 1224 ticks (5:06), 62 rounds.
 - Replay events: 3 `lantern_captured` (all Codex), 3 `tower_destroyed`, 10 `hero_killed`.
