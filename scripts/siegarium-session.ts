@@ -27,7 +27,7 @@ const { values: flags } = parseArgs({
     "codex-model": { type: "string" },
     classes: { type: "string", default: "bulwark,slinger,sapper,mender" },
     "round-timeout": { type: "string", default: "120" },
-    budget: { type: "string", default: "10" },
+    budget: { type: "string", default: "6" },
     out: { type: "string" },
   },
 });
@@ -96,6 +96,10 @@ if (match.agentSeats.length === 0) {
     if (flags["self-test"]) await playScripted(servers);
     else await playModels(servers);
   } finally {
+    if (!match.over && !match.replay.orders.some((o) => o.say)) {
+      console.error("FAIL: no player ever gave an order. See the transcripts and stderr logs in " + out);
+      process.exit(1);
+    }
     if (!match.over) { console.log("players stopped before the end; heroes finish on their last orders"); match.begin(); match.finish(); }
     await session.close();
   }
