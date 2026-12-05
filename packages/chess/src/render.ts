@@ -102,6 +102,8 @@ export type FrameOptions = {
   /** Rejected move on show: square to cross out, the piece(s) it meant to move, and its index in replay.illegal. */
   illegal?: { square: string | null; index: number; from?: string[] };
   thinking?: Side;
+  /** The caption is addressed to the opponent ("Codex to Claude") rather than said to viewers. */
+  toOpponent?: boolean;
   /** Video time in seconds, for looping animations. */
   clock?: number;
   /** White's win chance (0-100) for the win bar; omit to hide it. */
@@ -307,7 +309,10 @@ function panel(replay: ChessReplay, ply: number, t: number, options: FrameOption
       ? replay.players[speaker].label
       : Object.values(replay.players).find((p) => p.kind === "agent")?.label;
     out.push(`<rect x="${x + 24}" y="${boxTop}" width="${w - 48}" height="${996 - boxTop}" rx="12" fill="${over ? "#3a2f12" : COLORS.card}"/>`);
-    if (!over && agentLabel) out.push(`<text x="${x + 48}" y="${boxTop + 36}" font-size="18" fill="${COLORS.muted}" ${FONT}>${esc(agentLabel)} says</text>`);
+    const heading = options.toOpponent && speaker
+      ? `${agentLabel} to ${replay.players[speaker === "white" ? "black" : "white"].label}`
+      : `${agentLabel} says`;
+    if (!over && agentLabel) out.push(`<text x="${x + 48}" y="${boxTop + 36}" font-size="18" fill="${options.toOpponent ? COLORS.accent : COLORS.muted}" ${FONT}>${esc(heading)}</text>`);
     lines.forEach((line, i) =>
       out.push(over
         ? `<text x="${x + 48}" y="${900 + i * 34}" font-size="32" font-weight="700" fill="${COLORS.accent}" ${FONT}>${esc(line)}</text>`

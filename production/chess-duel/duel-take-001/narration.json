@@ -1,0 +1,206 @@
+{
+  "duration": 272.6153846153844,
+  "intro": {
+    "start": 0,
+    "duration": 7
+  },
+  "outro": {
+    "start": 254.61538461538441,
+    "duration": 8
+  },
+  "end": {
+    "start": 262.6153846153844,
+    "duration": 10
+  },
+  "cues": [
+    {
+      "ply": 8,
+      "text": "Playing an Open Sicilian as black; developing now.",
+      "start": 12.199999999999998,
+      "duration": 3.6769230769230767,
+      "kind": "rationale"
+    },
+    {
+      "ply": 12,
+      "text": "English Attack. I'll go e5.",
+      "start": 18.27692307692308,
+      "duration": 2.523076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 18,
+      "text": "King to safety before the pawn storm.",
+      "start": 24.400000000000013,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 19,
+      "text": "With our kings on opposite sides, I can push the kingside pawns without opening up my own king.",
+      "start": 29.892307692307707,
+      "duration": 7.523076923076922,
+      "kind": "rationale"
+    },
+    {
+      "ply": 20,
+      "text": "Opposite castling. Race on. Nbd7 standard.",
+      "start": 39.615384615384635,
+      "duration": 2.9076923076923076,
+      "kind": "rationale"
+    },
+    {
+      "ply": 25,
+      "text": "Both knights are under attack. Moving mine to d5 keeps the pressure on f6 and gives me a pawn recapture if Black trades there.",
+      "start": 45.52307692307695,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 26,
+      "text": "Take the d5 knight before it settles in.",
+      "start": 55.95384615384618,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 27,
+      "text": "I’ll take back with the pawn.",
+      "start": 61.830769230769256,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 30,
+      "text": "Their queen was eyeing my loose b4 pawn. a5 protects it and threatens a4 to boot the b3 knight.",
+      "start": 68.13846153846154,
+      "duration": 7.907692307692307,
+      "kind": "rationale"
+    },
+    {
+      "ply": 32,
+      "text": "Still in the sharp Najdorf race; pushing my queenside pawns at their king.",
+      "start": 77.24615384615383,
+      "duration": 5.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 33,
+      "text": "My king’s on c1. I’ll use a1.",
+      "start": 85.24615384615382,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 34,
+      "text": "The d7 knight was only held by my queen, which I want to swing to the queenside. On c5 it's backed by d6 and stares at b3 and e4.",
+      "start": 90.7384615384615,
+      "duration": 11.753846153846153,
+      "kind": "rationale"
+    },
+    {
+      "ply": 35,
+      "text": "If the d-pawn takes back, my d5 pawn gets a lane to advance.",
+      "start": 104.69230769230764,
+      "duration": 5.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 36,
+      "text": "Recapture. Bishop pair is mine now.",
+      "start": 112.49230769230762,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 39,
+      "text": "I’ll take the bishop and invite a queen trade.",
+      "start": 118.7999999999999,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 40,
+      "text": "I miscounted on d6: after the recaptures I'm a piece down for a pawn. A queen trade would leave me a plain lost ending, so the queen heads to a5 to back up ...b3 against the c1 king.",
+      "start": 125.06153846153835,
+      "duration": 15.215384615384615,
+      "kind": "rationale"
+    },
+    {
+      "ply": 42,
+      "text": "Down a piece, I need open lines more than pawns. b3 hits a2 and c2 at once, and if the a-file opens, my queen and rook come down it.",
+      "start": 141.47692307692296,
+      "duration": 11.753846153846153,
+      "kind": "rationale"
+    },
+    {
+      "ply": 44,
+      "text": "If a2 takes back, the a-file opens and my queen grabs the a1 knight with check. If the knight takes instead, it hits my queen, but their king's cover is still thin.",
+      "start": 154.4307692307691,
+      "duration": 12.907692307692306,
+      "kind": "rationale"
+    },
+    {
+      "ply": 46,
+      "text": "With the a2 pawn gone, nothing guards the b3 knight, and my queen now sits right next to their king. Ra8 lines up behind it.",
+      "start": 168.5384615384614,
+      "duration": 10.215384615384615,
+      "kind": "rationale"
+    },
+    {
+      "ply": 48,
+      "text": "If the queen takes on c4, Rfc8 pins it to the king on the c-file. If the knight moves, its cover goes and my queen gets closer to their king.",
+      "start": 179.953846153846,
+      "duration": 12.138461538461538,
+      "kind": "rationale"
+    },
+    {
+      "ply": 49,
+      "text": "If Black pins my queen with a rook on c8, my bishop can recapture there after the rook exchanges.",
+      "start": 192.69230769230754,
+      "duration": 7.907692307692307,
+      "kind": "rationale"
+    },
+    {
+      "ply": 50,
+      "text": "Their queen and king share the c-file, so the queen can't step off it. Best case for them is giving it up for a rook.",
+      "start": 201.19999999999985,
+      "duration": 10.215384615384615,
+      "kind": "rationale"
+    },
+    {
+      "ply": 51,
+      "text": "I’ll trade my queen for both rooks.",
+      "start": 213.61538461538444,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 52,
+      "text": "The pin worked: their queen went for my rook. Recapturing now with check.",
+      "start": 219.10769230769213,
+      "duration": 5.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 53,
+      "text": "My bishop can take the second rook.",
+      "start": 226.90769230769212,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 54,
+      "text": "I'd missed that the bishop covered c8, but nothing defends b3 now. Taking it gets me roughly back to level material.",
+      "start": 232.3999999999998,
+      "duration": 8.676923076923076,
+      "kind": "rationale"
+    },
+    {
+      "ply": 55,
+      "text": "Black’s pawns are still on f7, g7 and h7, and my rook covers the whole back rank.",
+      "start": 243.27692307692288,
+      "duration": 7.138461538461538,
+      "kind": "rationale"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ export type Segment =
       illegal?: { input: string; square: string | null; index: number; from: string[] };
       /** Side shown as "thinking" in its player card. */
       thinking?: Side;
+      /** The caption is a line said to the opponent, not commentary for viewers. */
+      toOpponent?: boolean;
     };
 
 /** A narration line to voice, placed on the video timeline. */
@@ -48,6 +50,10 @@ export type Pacing = {
   wordsPerSecond: number;
   narrationPad: number;
   narrationMin: number;
+  /** Voice every rationale (true), or only those at turning points and rejected moves (a tighter cut). */
+  allRationales?: boolean;
+  /** With allRationales false: captures and castling ("info" callouts) don't count as turning points for the voice. */
+  quietInfo?: boolean;
 };
 
 export const DEFAULT_PACING: Pacing = {
@@ -176,15 +182,17 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
 
     // The agent's own words before its move: the longer rationale when it offered one (always worth
     // voicing), else the short intention at turning points.
-    const said = agent ? record.rationale ?? (key ? record.intention : undefined) : undefined;
+    const turning = rejected.length > 0 || (callout !== null && !(pacing.quietInfo && callout.tone === "info"));
+    const voiced = pacing.allRationales === false && !turning ? undefined : record.rationale;
+    const said = agent ? voiced ?? (turning ? record.intention : undefined) : undefined;
     if (said) {
       const voice = voicing.cues?.[ply] ?? wordsIn(said) / pacing.wordsPerSecond;
       const duration = Math.max(pacing.narrationMin, voice + pacing.narrationPad);
-      cues.push({ ply, text: said, start: clock, duration, kind: record.rationale ? "rationale" : "intention" });
+      cues.push({ ply, text: said, start: clock, duration, kind: voiced ? "rationale" : "intention" });
       push({ kind: "board", duration, ply: ply - 1, animate: false, caption: said, thinking: record.side });
     }
 
-    const caption = agent && (key || record.rationale) ? record.intention : undefined;
+    const caption = agent && (key || voiced) ? record.intention : undefined;
     push({ kind: "board", duration: key ? pacing.keySlide : pacing.quietSlide, ply, animate: true, caption });
     push({ kind: "board", duration: key ? pacing.keyHold : pacing.quietHold, ply, animate: false, caption, callout: callout ?? undefined });
 
@@ -193,7 +201,7 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
       const voice = voicing.messages?.[ply] ?? wordsIn(record.message) / pacing.wordsPerSecond;
       const duration = Math.max(pacing.narrationMin, voice + pacing.narrationPad);
       cues.push({ ply, text: record.message, start: clock, duration, kind: "message" });
-      push({ kind: "board", duration, ply, animate: false, caption: record.message });
+      push({ kind: "board", duration, ply, animate: false, caption: record.message, toOpponent: true });
     }
   });
 
