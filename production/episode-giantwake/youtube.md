@@ -4,9 +4,8 @@ Video: `production/output/episode-giantwake.mp4` (5:23, 323.09 s, 3840×2160, 60
 Chapter times come from the final `timing.json`, not from raw match times.
 
 No release date is proposed here: this is one of several candidates for the next
-slot and Toni picks. Nothing here uploads or schedules anything. "Giantwake" is a
-working title that Toni has not confirmed; it appears in the video's top bar and
-in the first presenter line.
+slot and Toni picks. Nothing here uploads or schedules anything. Toni picked the
+name Giantwake on 2026-12-05 (it was Siegarium before); the game is not public yet.
 
 ## Title
 
