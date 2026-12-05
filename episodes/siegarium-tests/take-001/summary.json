@@ -1,0 +1,54 @@
+{
+  "players": [
+    "claude",
+    "claude",
+    "codex",
+    "codex"
+  ],
+  "seats": [
+    {
+      "hero": "ada",
+      "name": "Ada",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "sapper",
+      "pickSay": "I'll take the Sapper. Towers decide close matches, and I'd like to be the one politely taking them apart."
+    },
+    {
+      "hero": "juno",
+      "name": "Juno",
+      "team": 0,
+      "kind": "agent",
+      "label": "claude-opus-5-5",
+      "cls": "sapper",
+      "pickSay": "Sapper for me. Towers decide this match, and I came with bombs to knock them down."
+    },
+    {
+      "hero": "bram",
+      "name": "Bram",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "sapper",
+      "pickSay": "Sapper locked. Give me a wave and I’ll open the gate."
+    },
+    {
+      "hero": "otto",
+      "name": "Otto",
+      "team": 1,
+      "kind": "agent",
+      "label": "codex",
+      "cls": "sapper",
+      "pickSay": "Give me a wave and a window, and I'll make that tower wobble."
+    }
+  ],
+  "result": {
+    "winner": 0,
+    "reason": "core",
+    "ticks": 376
+  },
+  "clock": "1:34",
+  "rounds": 19,
+  "wallSeconds": 100
+}
