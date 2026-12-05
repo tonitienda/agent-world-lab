@@ -34,9 +34,9 @@ const [command, folderArg] = positionals;
 if (!["script", "render"].includes(command) || !folderArg) throw new Error("usage: giantwake-episode.ts script|render production/<episode> [options]");
 const folder = resolve(folderArg), episode = basename(folder);
 
-type ScriptLine = { presenter?: string; card?: string; highlight?: string[]; at?: string; pick?: string; say?: string; note?: string; round?: number; slow?: number; settings?: { stability: number; similarityBoost: number } };
+type ScriptLine = { presenter?: string; card?: string; highlight?: string[]; context?: string; focus?: string[]; at?: string; pick?: string; say?: string; note?: string; round?: number; slow?: number; settings?: { stability: number; similarityBoost: number } };
 type Script = { replay: string; speed?: number; slow?: number; lines: ScriptLine[] };
-type ManifestLine = { speaker: string; voice: "presenter" | "agent"; text: string; kind: string; card?: string; highlight?: string[]; tick?: number; source?: string; slow?: number;
+type ManifestLine = { speaker: string; voice: "presenter" | "agent"; text: string; kind: string; card?: string; highlight?: string[]; context?: string; focus?: string[]; tick?: number; source?: string; slow?: number;
   line: number; audio: string; voiceSettings: { stability: number; similarityBoost: number } };
 
 const script: Script = JSON.parse(readFileSync(join(folder, "script.json"), "utf8"));
@@ -49,7 +49,7 @@ function buildManifest(): ManifestLine[] {
   let phase: "before" | "match" | "after" = "before";
   return script.lines.map((l, i) => {
     const n = i + 1;
-    const base = { ...(l.slow !== undefined ? { slow: l.slow } : {}), line: n, audio: `${n}_Chapter_1.wav`, voiceSettings: l.settings ?? { stability: 0.4, similarityBoost: 0.75 } };
+    const base = { ...(l.slow !== undefined ? { slow: l.slow } : {}), ...(l.context ? { context: l.context } : {}), ...(l.focus ? { focus: l.focus } : {}), line: n, audio: `${n}_Chapter_1.wav`, voiceSettings: l.settings ?? { stability: 0.4, similarityBoost: 0.75 } };
     const where = (what: string) => new Error(`script.json line ${n}: ${what}`);
     if (l.presenter !== undefined) {
       if (l.card && ["opening", "rules", "draft"].includes(l.card) && phase !== "before") throw where(`a ${l.card} card must come before the match`);
@@ -108,7 +108,7 @@ const cut: Cut = { duration: 0, gameStartV: 0, gameEndV: 0, segments: [], lines:
 let v = 0.6, g = 0;
 const speak = (m: ManifestLine, moving: boolean) => {
   const d = seconds(m);
-  cut.lines.push({ v0: v, v1: v + d, who: m.speaker, text: m.text.replace(/\[[^\]]*\]\s*/g, ""), kind: m.kind, ...(m.card ? { card: m.card } : {}), ...(m.highlight ? { highlight: m.highlight } : {}), line: m.line });
+  cut.lines.push({ v0: v, v1: v + d, who: m.speaker, text: m.text.replace(/\[[^\]]*\]\s*/g, ""), kind: m.kind, ...(m.card ? { card: m.card } : {}), ...(m.highlight ? { highlight: m.highlight } : {}), ...(m.context ? { context: m.context } : {}), ...(m.focus ? { focus: m.focus } : {}), line: m.line });
   if (moving) { const g1 = Math.min(endG, g + (d + GAP) * (m.slow ?? SLOW)); cut.segments.push({ v0: v, v1: v + d + GAP, g0: g, g1 }); g = g1; }
   v += d + GAP;
 };

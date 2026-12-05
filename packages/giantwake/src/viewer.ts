@@ -9,7 +9,7 @@ export type Cut = {
   gameStartV: number;
   gameEndV: number;
   segments: { v0: number; v1: number; g0: number; g1: number }[];
-  lines: { v0: number; v1: number; who: string; text: string; kind: string; card?: string; highlight?: string[]; line: number }[];
+  lines: { v0: number; v1: number; who: string; text: string; kind: string; card?: string; highlight?: string[]; context?: string; focus?: string[]; line: number }[];
 };
 
 export function viewerHtml(replay: Replay, options: { speed?: number; cut?: Cut; scale?: number } = {}): string {

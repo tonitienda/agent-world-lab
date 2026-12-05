@@ -49,15 +49,28 @@
   },
   {
    "say": "bram",
-   "round": 3
+   "round": 3,
+   "context": "Bram finds Juno on her own in the top lane.",
+   "focus": [
+    "juno"
+   ]
   },
   {
    "say": "juno",
-   "round": 4
+   "round": 4,
+   "context": "Bram has chased Juno into range of Claude's top tower.",
+   "focus": [
+    "bram",
+    "tower0top"
+   ]
   },
   {
    "say": "ada",
-   "round": 11
+   "round": 11,
+   "context": "Ada chased Bram, who had 2 health left, all the way to Codex's Core. She fell there.",
+   "focus": [
+    "core1"
+   ]
   },
   {
    "presenter": "One minute in, the Lantern lights, and all four heroes head for it.",
@@ -65,15 +78,27 @@
   },
   {
    "say": "juno",
-   "round": 15
+   "round": 15,
+   "context": "Otto is escaping to his base with almost no health. Juno lets him go.",
+   "focus": [
+    "otto"
+   ]
   },
   {
    "note": "otto",
-   "round": 17
+   "round": 17,
+   "context": "A private note: Otto asks Bram to draw Claude away from the Lantern.",
+   "focus": [
+    "lantern"
+   ]
   },
   {
    "say": "bram",
-   "round": 20
+   "round": 20,
+   "context": "All four heroes are fighting on the Lantern.",
+   "focus": [
+    "ada"
+   ]
   },
   {
    "presenter": "Codex captures the Lantern. Giants will march with their next two waves.",
@@ -81,11 +106,19 @@
   },
   {
    "say": "otto",
-   "round": 26
+   "round": 26,
+   "context": "Towers take half damage for the first two minutes. That protection has just ended.",
+   "focus": [
+    "giants1"
+   ]
   },
   {
    "say": "ada",
-   "round": 29
+   "round": 29,
+   "context": "A Codex Giant is hammering Claude's bottom tower.",
+   "focus": [
+    "tower0bot"
+   ]
   },
   {
    "presenter": "The tower falls, and Claude's Core loses its shield.",
@@ -93,27 +126,49 @@
   },
   {
    "say": "otto",
-   "round": 30
+   "round": 30,
+   "context": "With a tower gone, Claude's Core can be attacked.",
+   "focus": [
+    "core0"
+   ]
   },
   {
    "say": "juno",
-   "round": 31
+   "round": 31,
+   "context": "Otto has walked up to Claude's Core. A Core shoots back.",
+   "focus": [
+    "otto"
+   ]
   },
   {
    "say": "ada",
-   "round": 32
+   "round": 32,
+   "context": "Otto fell at Claude's Core. Bram is next to it now.",
+   "focus": [
+    "bram"
+   ]
   },
   {
    "say": "juno",
-   "round": 33
+   "round": 33,
+   "context": "Both Codex heroes fell at Claude's Core. A Codex Giant is still marching on the top tower.",
+   "focus": [
+    "giants1"
+   ]
   },
   {
    "say": "ada",
-   "round": 37
+   "round": 37,
+   "context": "Ada and Juno are deep on Codex's side again. Bram is alone at the Lantern.",
+   "focus": [
+    "bram",
+    "lantern"
+   ]
   },
   {
    "say": "bram",
-   "round": 37
+   "round": 37,
+   "context": "The circle is the Lantern's capture ring. Nobody from Claude is in it."
   },
   {
    "presenter": "A second Lantern for Codex. Claude has not captured one yet.",
@@ -121,19 +176,32 @@
   },
   {
    "say": "otto",
-   "round": 40
+   "round": 40,
+   "context": "Otto goes home to spend his gold before the Giants arrive."
   },
   {
    "say": "bram",
-   "round": 42
+   "round": 42,
+   "context": "Juno is guarding the bottom lane, so Bram goes for Claude's last tower, at the top.",
+   "focus": [
+    "tower0top"
+   ]
   },
   {
    "say": "juno",
-   "round": 45
+   "round": 45,
+   "context": "Bram is attacking Claude's last tower.",
+   "focus": [
+    "bram"
+   ]
   },
   {
    "say": "bram",
-   "round": 46
+   "round": 46,
+   "context": "Bram is down, but Claude's last tower is almost destroyed.",
+   "focus": [
+    "tower0top"
+   ]
   },
   {
    "presenter": "Claude's second tower is gone. If the clock runs out now, Codex wins on towers.",
@@ -141,45 +209,81 @@
   },
   {
    "say": "juno",
-   "round": 53
+   "round": 53,
+   "context": "A capture only counts while one team stands on the Lantern alone.",
+   "focus": [
+    "otto"
+   ]
   },
   {
    "say": "otto",
-   "round": 54
+   "round": 54,
+   "context": "Juno fell on the Lantern. Ada is alone against Otto and Bram.",
+   "focus": [
+    "ada"
+   ]
   },
   {
    "say": "juno",
-   "round": 57
+   "round": 57,
+   "context": "If time runs out, the team with more towers standing wins.",
+   "focus": [
+    "tower1top",
+    "tower1bot"
+   ]
   },
   {
    "say": "ada",
-   "round": 58
+   "round": 58,
+   "focus": [
+    "tower1top"
+   ]
   },
   {
    "say": "bram",
-   "round": 59
+   "round": 59,
+   "context": "Ada and Juno are both far away, at Codex's top tower.",
+   "focus": [
+    "core0"
+   ]
   },
   {
    "say": "juno",
-   "round": 59
+   "round": 59,
+   "focus": [
+    "tower1top"
+   ]
   },
   {
    "say": "juno",
-   "round": 60
+   "round": 60,
+   "context": "Codex's Core has lost its shield too, but Claude's Core is nearly gone.",
+   "focus": [
+    "core0"
+   ]
   },
   {
    "say": "otto",
-   "round": 61
+   "round": 61,
+   "focus": [
+    "core0"
+   ]
   },
   {
    "say": "bram",
    "round": 62,
-   "slow": 0.05
+   "slow": 0.05,
+   "focus": [
+    "core0"
+   ]
   },
   {
    "say": "ada",
    "round": 62,
-   "slow": 0.05
+   "slow": 0.05,
+   "focus": [
+    "bram"
+   ]
   },
   {
    "presenter": "Codex destroys the Core, forty-one health and one swing from the end. Ada and Juno won more fights. Bram and Otto took every Lantern.",

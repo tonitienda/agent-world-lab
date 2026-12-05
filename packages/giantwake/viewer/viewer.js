@@ -198,16 +198,30 @@
     }
   }
 
+  // Minions are small arrowheads that point the way their team marches; Giants are big horned heads with a label.
+  function minionShape(x, y, r, dir) {
+    ctx.beginPath(); ctx.moveTo(x + dir * r * 1.25, y); ctx.lineTo(x - dir * r * 0.95, y - r); ctx.lineTo(x - dir * r * 0.35, y); ctx.lineTo(x - dir * r * 0.95, y + r); ctx.closePath();
+  }
+  function giantShape(x, y, r, team) {
+    ctx.fillStyle = TEAM_LIGHT[team]; ctx.strokeStyle = "#141310"; ctx.lineWidth = Math.max(2, r * 0.12); ctx.lineJoin = "round";
+    for (const side of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + side * r * 0.35, y - r * 0.75); ctx.lineTo(x + side * r * 1.05, y - r * 1.45); ctx.lineTo(x + side * r * 0.95, y - r * 0.35); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    ctx.fillStyle = TEAM[team]; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#141310"; for (const side of [-1, 1]) { ctx.beginPath(); ctx.arc(x + side * r * 0.36, y - r * 0.12, r * 0.14, 0, 7); ctx.fill(); }
+    ctx.lineWidth = Math.max(2, r * 0.13); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x - r * 0.38, y + r * 0.42); ctx.lineTo(x + r * 0.38, y + r * 0.42); ctx.stroke();
+  }
   function drawCreep(u, time) {
-    const team = teamOfId(u.id), giant = u.id[0] === "g", x = mx(u.x), y = my(u.y), r = (giant ? 1.7 : 0.75) * MAP.s;
-    if (u.flags & 4) { ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, r + 4, 0, 7); ctx.stroke(); }
-    ctx.fillStyle = TEAM[team]; ctx.strokeStyle = "#141310"; ctx.lineWidth = giant ? 4 : 2.5;
-    ctx.beginPath();
-    if (giant) { for (let i = 0; i < 5; i++) { const a = (i * 2 * Math.PI) / 5 - Math.PI / 2; ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath(); }
-    else ctx.arc(x, y, r, 0, 7);
-    ctx.fill(); ctx.stroke();
-    if (giant) { ctx.fillStyle = TEAM_LIGHT[team]; ctx.beginPath(); ctx.arc(x, y, r * 0.35, 0, 7); ctx.fill(); bar(x - 26, y - r - 14, 52, 7, u.hp / u.maxHp, TEAM_LIGHT[team]); }
-    else if (u.hp < u.maxHp) bar(x - 10, y - r - 8, 20, 4, u.hp / u.maxHp, TEAM_LIGHT[team]);
+    const team = teamOfId(u.id), giant = u.id[0] === "g", x = mx(u.x), y = my(u.y), r = (giant ? 2.1 : 0.85) * MAP.s;
+    if (u.flags & 4) { ctx.strokeStyle = GOLD; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, r + 5, 0, 7); ctx.stroke(); }
+    if (giant) {
+      ctx.fillStyle = "#00000055"; ctx.beginPath(); ctx.ellipse(x, y + r * 0.9, r, r * 0.35, 0, 0, 7); ctx.fill();
+      giantShape(x, y + Math.sin(time * 5 + u.x) * 1.5, r, team);
+      bar(x - 30, y - r * 1.5 - 12, 60, 8, u.hp / u.maxHp, TEAM_LIGHT[team], "#000000aa");
+      text("GIANT", x, y - r * 1.5 - 17, 15, TEAM_LIGHT[team], { align: "center", weight: 800, stroke: "#141310" });
+    } else {
+      ctx.fillStyle = TEAM[team]; ctx.strokeStyle = "#141310"; ctx.lineWidth = 2.5; ctx.lineJoin = "round";
+      minionShape(x, y, r, team === 0 ? 1 : -1); ctx.fill(); ctx.stroke();
+      if (u.hp < u.maxHp) bar(x - 10, y - r - 8, 20, 4, u.hp / u.maxHp, TEAM_LIGHT[team]);
+    }
     if (u.flags & 1) text("✦", x, y - r - 6, 16, "#ffe37a", { align: "center" });
   }
 
@@ -223,7 +237,80 @@
     if (u.flags & 2) { ctx.strokeStyle = "#8fe07a"; ctx.lineWidth = 4; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.arc(x, y + r * 0.5, r * 0.9, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
     if (u.flags & 1) for (let i = 0; i < 3; i++) { const a = time * 5 + (i * 2 * Math.PI) / 3; text("✦", x + Math.cos(a) * r, y - r - 4 + Math.sin(a) * 5, 18, "#ffe37a", { align: "center" }); }
     bar(x - 30, y - r - 18, 60, 8, u.hp / u.maxHp, u.hp / u.maxHp < 0.3 ? "#e5484d" : "#7ddc6f", "#000000aa");
-    text(s.name, x, y - r - 24, 20, INK, { align: "center", weight: 700, stroke: "#141310" });
+  }
+
+  // Name tags are drawn last, above everything, and step aside so they never cover each other.
+  // A hero that is down keeps a grey tag at its own Core, so a voice always has a place on the map.
+  function heroTags(frame, units, speaker) {
+    const placed = [], spots = {};
+    const hit = (a, b) => a.x < b.x + b.w + 4 && b.x < a.x + a.w + 4 && a.y < b.y + b.h + 3 && b.y < a.y + a.h + 3;
+    const list = seats.map((s, seat) => ({ s, seat, u: units.get(s.hero) })).filter((t) => t.u).sort((a, b) => (a.s.hero === speaker) - (b.s.hero === speaker) || a.u.y - b.u.y);
+    for (const { s, seat, u } of list) {
+      const down = u.flags & 16, talking = s.hero === speaker, size = talking ? 21 : 17, r = 1.75 * MAP.s;
+      const str = down ? `${s.name} · back in ${Math.ceil(frame.h[seat][2] / TPS)}s` : s.name;
+      ctx.font = `800 ${size}px ${FONT}`;
+      const w = ctx.measureText(str).width + 20, h = size + 10;
+      const core = RULES.cores[s.team];
+      const ax = down ? mx(core.x) : mx(u.x), ay = down ? my(core.y) + 3 * MAP.s + 34 : my(u.y);
+      const box = { x: Math.min(MAP.x + RULES.width * MAP.s - w - 6, Math.max(MAP.x + 6, ax - w / 2)), y: down ? ay : ay - r - 24 - h, w, h };
+      const step = down || box.y < MAP.y + 6 ? 1 : -1;
+      if (box.y < MAP.y + 6) box.y = ay + r + 10;
+      for (let guard = 0; guard < 8 && placed.some((p) => hit(box, p)); guard++) box.y += step * (h + 4);
+      placed.push(box);
+      spots[s.hero] = { x: down ? box.x + w / 2 : ax, y: down ? box.y + h / 2 : ay, down };
+      ctx.globalAlpha = down ? 0.8 : 1;
+      rounded(box.x, box.y, w, h, h / 2); ctx.fillStyle = talking ? INK : down ? "#2a2722" : "#141310e0"; ctx.fill();
+      ctx.strokeStyle = TEAM[s.team]; ctx.lineWidth = talking ? 4 : 2; ctx.stroke();
+      text(str, box.x + w / 2, box.y + h - 8, size, talking ? "#141310" : down ? MUTED : INK, { align: "center", weight: 800 });
+      ctx.globalAlpha = 1;
+    }
+    return spots;
+  }
+
+  // ---- What a hero is doing: its current order in viewer words, and where that points ----
+  const ordersBySeat = seats.map((_, seat) => REPLAY.orders.filter((o) => o.seat === seat));
+  function orderAt(seat, tick) { let cur = null; for (const o of ordersBySeat[seat]) { if (o.tick > tick) break; cur = o; } return cur; }
+  const laneWord = (lane) => (lane === "top" ? "top" : "bottom");
+  function placeName(x, y, team) {
+    const spots = [[RULES.lantern.pos, "the Lantern"], [RULES.cores[team], `${REPLAY.teams[team]}'s Core`], [RULES.cores[1 - team], `${REPLAY.teams[1 - team]}'s Core`]];
+    for (const lane of ["top", "bot"]) for (const t of [0, 1]) spots.push([RULES.towers[lane][t], `${REPLAY.teams[t]}'s ${laneWord(lane)} tower`]);
+    let best = null, bd = 13;
+    for (const [p, name] of spots) { const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = name; } }
+    return best ?? (y < 20 ? "the top lane" : y > 40 ? "the bottom lane" : "the garden");
+  }
+  function intent(seat, tick, units) {
+    const s = seats[seat], u = units.get(s.hero), o = orderAt(seat, tick)?.order;
+    if (!u || (u.flags & 16)) return { text: "Down, waiting to come back", pos: null };
+    if (!o) return { text: "Getting ready", pos: null };
+    const enemy = 1 - s.team;
+    if (o.stance === "attack" && o.target) {
+      const t = units.get(o.target), kind = kindOfId(o.target);
+      const pos = t && !(t.flags & 16) ? { x: t.x, y: t.y } : null;
+      if (kind === "hero") return { text: `Chasing ${heroName(o.target)}`, pos };
+      return { text: `Attacking ${label(o.target)}`, pos };
+    }
+    if (o.stance === "capture") return { text: "Going for the Lantern", pos: RULES.lantern.pos };
+    if (o.stance === "retreat") return { text: o.buy?.length ? "Going home to heal and shop" : "Going home to heal", pos: RULES.cores[s.team] };
+    if (o.stance === "push") {
+      const lane = o.lane ?? (u.y < 30 ? "top" : "bot"), tower = units.get(`tower${enemy}${lane}`);
+      const pos = tower && !(tower.flags & 16) ? RULES.towers[lane][enemy] : RULES.cores[enemy];
+      return { text: `Pushing the ${laneWord(lane)} lane`, pos };
+    }
+    if (o.stance === "move" && o.x !== undefined) return { text: `Moving to ${placeName(o.x, o.y, s.team)}`, pos: { x: o.x, y: o.y } };
+    return { text: "Holding position", pos: null };
+  }
+  function legend() {
+    const x = MAP.x + 16, y = MAP.y + RULES.height * MAP.s - 46, w = 392, h = 32;
+    ctx.globalAlpha = 0.9; rounded(x, y, w, h, 16); ctx.fillStyle = "#141310cc"; ctx.fill(); ctx.globalAlpha = 1;
+    ctx.strokeStyle = "#141310"; ctx.lineWidth = 2; ctx.lineJoin = "round";
+    ctx.fillStyle = TEAM[0]; minionShape(x + 22, y + 16, 8, 1); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = TEAM[1]; minionShape(x + 44, y + 16, 8, -1); ctx.fill(); ctx.stroke();
+    text("minions", x + 60, y + 21, 15, INK, { weight: 700 });
+    giantShape(x + 150, y + 18, 9, 1); text("Giant", x + 168, y + 21, 15, INK, { weight: 700 });
+    ctx.fillStyle = "#141310"; ctx.strokeStyle = "#ffb04a"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 236, y + 16, 7, 0, 7); ctx.fill(); ctx.stroke();
+    text("bomb", x + 250, y + 21, 15, INK, { weight: 700 });
+    ctx.fillStyle = TEAM_DARK[0]; ctx.strokeStyle = TEAM_LIGHT[0]; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + 314, y + 7); ctx.lineTo(x + 323, y + 16); ctx.lineTo(x + 314, y + 25); ctx.lineTo(x + 305, y + 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+    text("tower", x + 330, y + 21, 15, INK, { weight: 700 });
   }
 
   // ---- Effects from events ----
@@ -333,13 +420,24 @@
     text("takedowns / falls / assists", x + w - 18, y + 215, 11, MUTED, { align: "right" });
     // Items
     let ix = x + 18, iy = y + 228;
-    for (const item of items ? items.split(",") : []) {
-      const label = ITEM_NAME[item]; ctx.font = `600 13px ${FONT}`;
+    const owned = new Map();
+    for (const item of items ? items.split(",") : []) owned.set(item, (owned.get(item) ?? 0) + 1);
+    for (const [item, count] of owned) {
+      const label = count > 1 ? `${ITEM_NAME[item]} ×${count}` : ITEM_NAME[item]; ctx.font = `600 13px ${FONT}`;
       const tw = ctx.measureText(label).width + 16;
       if (ix + tw > x + w - 14) { ix = x + 18; iy += 26; }
       rounded(ix, iy, tw, 21, 10); ctx.fillStyle = "#3a3529"; ctx.fill();
       text(label, ix + 8, iy + 15, 13, GOLD, { weight: 600 });
       ix += tw + 6;
+    }
+    // What the hero is doing right now
+    if (tick > 0) {
+      const now = intent(seat, tick, units);
+      rounded(x + 14, y + 284, w - 28, 30, 8); ctx.fillStyle = "#26231d"; ctx.fill();
+      text("NOW", x + 24, y + 304, 12, MUTED, { weight: 800 });
+      let size = 16;
+      for (ctx.font = `700 ${size}px ${FONT}`; size > 12 && ctx.measureText(now.text).width > w - 84; ctx.font = `700 ${size}px ${FONT}`) size -= 0.5;
+      text(now.text, x + 62, y + 305, size, down ? MUTED : TEAM_LIGHT[team], { weight: 700 });
     }
     // Speech
     if (CUT) {
@@ -349,22 +447,22 @@
       if (cur) {
         const speaking = videoT < cur.v1 + 0.25;
         if (speaking) { rounded(x + 3, y + 3, w - 6, h - 6, 14); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); }
-        let cy = Math.max(y + 296, iy + 52);
+        let cy = y + 342;
         if (cur.kind === "note") { text(`to ${seats[seat ^ 1].name}, privately`, x + 20, cy - 4, 14, TEAM_LIGHT[team], { weight: 700 }); cy += 22; }
         ctx.globalAlpha = speaking ? 1 : 0.45;
-        for (const l of wrap(`“${cur.text}”`, w - 40, 19, 600).slice(0, 7)) { text(l, x + 20, cy, 19, INK, { weight: 600 }); cy += 25; }
+        for (const l of wrap(`“${cur.text}”`, w - 40, 18, 600).slice(0, 6)) { text(l, x + 20, cy, 18, INK, { weight: 600 }); cy += 23; }
         ctx.globalAlpha = 1;
       }
       return;
     }
     const said = says[seat].filter((o) => o.tick <= tick);
     const lastSay = [...said].reverse().find((o) => o.say), lastNote = [...said].reverse().find((o) => o.note);
-    let ty = Math.max(y + 296, iy + 52);
+    let ty = y + 342;
     const pick = tick <= 0 && s.pickSay ? s.pickSay : null;
     const line = pick ?? lastSay?.say;
     if (line) {
       const fresh = lastSay && !pick ? Math.min(1, (tick - lastSay.tick) / 3) : 1;
-      const lines = wrap(`“${line}”`, w - 40, 19, 600).slice(0, 6);
+      const lines = wrap(`“${line}”`, w - 40, 19, 600).slice(0, 5);
       ctx.globalAlpha = 0.45 + 0.55 * fresh;
       for (const l of lines) { text(l, x + 20, ty, 19, INK, { weight: 600 }); ty += 25; }
       ctx.globalAlpha = 1;
@@ -414,9 +512,12 @@
         const cw = ctx.measureText(name).width + 28;
         rounded(x + 28, y + 22, cw, 30, 15); ctx.fillStyle = color; ctx.fill();
         text(name, x + 42, y + 43, 17, "#141310", { weight: 800 });
+        if (seat !== undefined && tick > 0 && videoT >= CUT.gameStartV && videoT <= CUT.gameEndV) text(intent(seat, tick, lastUnits).text, x + 28 + cw + 14, y + 44, 19, TEAM_LIGHT[seats[seat].team], { weight: 700 });
+        let top = y + 92;
+        if (line.context) { text(wrap(line.context, w - 60, 19, 600)[0], x + 30, y + 80, 19, "#d9c88f", { weight: 600 }); top = y + 118; }
         const lines = wrap(line.text, w - 60, 31, 700).slice(0, 4);
-        const size = lines.length > 3 ? 26 : 31;
-        wrap(line.text, w - 60, size, 700).slice(0, 4).forEach((l, i) => text(l, x + 30, y + 92 + i * (size + 8), size, INK, { weight: 700 }));
+        const size = lines.length > 3 ? (line.context ? 23 : 26) : line.context && lines.length > 2 ? 27 : 31;
+        wrap(line.text, w - 60, size, 700).slice(0, 4).forEach((l, i) => text(l, x + 30, top + i * (size + 7), size, INK, { weight: 700 }));
         return;
       }
     }
@@ -494,8 +595,22 @@
     ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx(x), my(y), r * MAP.s + 6 + 8 * pulse, 0, 7); ctx.stroke();
     ctx.font = `800 24px ${FONT}`;
     const w = ctx.measureText(labelText).width + 28, ly = my(y) - r * MAP.s - 52;
-    rounded(mx(x) - w / 2, ly, w, 36, 18); ctx.fillStyle = "#141310ee"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
-    text(labelText, mx(x), ly + 26, 24, INK, { align: "center", weight: 800 });
+    const lx = Math.min(MAP.x + RULES.width * MAP.s - w - 8, Math.max(MAP.x + 8, mx(x) - w / 2));
+    rounded(lx, ly, w, 36, 18); ctx.fillStyle = "#141310ee"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+    text(labelText, lx + w / 2, ly + 26, 24, INK, { align: "center", weight: 800 });
+  }
+  function focusOn(line, time, units) {
+    for (const id of line.focus ?? []) {
+      if (id === "lantern") { callout(RULES.lantern.pos.x, RULES.lantern.pos.y, RULES.lantern.radius, "The Lantern", time); continue; }
+      const giants = /^giants([01])$/.exec(id);
+      const targets = giants ? [...units.values()].filter((u) => u.id[0] === "g" && teamOfId(u.id) === Number(giants[1]) && !(u.flags & 16)) : [units.get(id)].filter(Boolean);
+      for (const u of targets) {
+        const kind = kindOfId(u.id);
+        if ((u.flags & 16) && kind === "hero") continue;
+        const name = kind === "hero" ? `${heroName(u.id)}, ${Math.max(0, Math.round(u.hp))} health` : kind === "giant" ? `${REPLAY.teams[teamOfId(u.id)]}'s Giant` : `${label(u.id)}${u.flags & 16 ? " (fallen)" : `, ${Math.max(0, Math.round(u.hp))} health`}`;
+        callout(u.x, u.y, kind === "core" ? 4 : kind === "tower" ? 2.6 : 2.4, name, time, TEAM[teamOfId(u.id)]);
+      }
+    }
   }
   function highlights(line, time) {
     for (const h of line.highlight ?? []) {
@@ -539,12 +654,13 @@
     } else if (t > CUT.gameEndV) outro(t - CUT.gameEndV, frame);
   }
 
-  let videoT = 0;
+  let videoT = 0, lastUnits = new Map();
   function renderAt(t) {
     ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     videoT = t;
     const tick = tickAt(t);
     const { a: frame, f, units } = sample(tick);
+    lastUnits = units;
     const time = t;
     ctx.fillStyle = "#12110e"; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(ground, 0, 0, W, H);
@@ -562,16 +678,30 @@
     for (const u of all) if (kindOfId(u.id) === "hero") drawHero(u, time);
     drawShots(frame, f, units);
     for (const fx of effects) { const age = tick - fx.tick; if (age >= 0 && age < fx.ticks) fx.draw(age / fx.ticks, units); }
-    const spoken = lineAt(t);
-    if (spoken) {
-      const who = units.get(spoken.who);
-      if (who && !(who.flags & 16) && t >= CUT.gameStartV) {
+    const spoken = lineAt(t), inMatch = !CUT || (t >= CUT.gameStartV && t <= CUT.gameEndV);
+    const speakerSeat = spoken && inMatch ? seatOf[spoken.who] : undefined;
+    if (speakerSeat !== undefined) {
+      const who = units.get(spoken.who), now = intent(speakerSeat, tick, units);
+      if (who && !(who.flags & 16)) {
+        // Where the speaker is headed: a dashed arrow to the target of its order.
+        if (now.pos && Math.hypot(now.pos.x - who.x, now.pos.y - who.y) > 5) {
+          const ax = mx(who.x), ay = my(who.y), bx = mx(now.pos.x), by = my(now.pos.y), ang = Math.atan2(by - ay, bx - ax), gap = 1.75 * MAP.s + 16;
+          const ex = bx - Math.cos(ang) * 22, ey = by - Math.sin(ang) * 22;
+          ctx.strokeStyle = TEAM_LIGHT[seats[speakerSeat].team]; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.globalAlpha = 0.85;
+          ctx.setLineDash([12, 10]); ctx.lineDashOffset = -time * 40;
+          ctx.beginPath(); ctx.moveTo(ax + Math.cos(ang) * gap, ay + Math.sin(ang) * gap); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
+          ctx.beginPath(); ctx.moveTo(ex + Math.cos(ang) * 16, ey + Math.sin(ang) * 16); ctx.lineTo(ex + Math.cos(ang + 2.5) * 14, ey + Math.sin(ang + 2.5) * 14); ctx.lineTo(ex + Math.cos(ang - 2.5) * 14, ey + Math.sin(ang - 2.5) * 14); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = 1;
+        }
         const pulse = 0.5 + 0.5 * Math.sin(time * 6);
-        ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.setLineDash([10, 7]); ctx.lineDashOffset = -time * 30;
+        ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.setLineDash([10, 7]); ctx.lineDashOffset = -time * 30;
         ctx.beginPath(); ctx.arc(mx(who.x), my(who.y), 1.75 * MAP.s + 12 + 3 * pulse, 0, 7); ctx.stroke(); ctx.setLineDash([]);
       }
-      highlights(spoken, time);
     }
+    if (spoken) highlights(spoken, time);
+    const spots = inMatch ? heroTags(frame, units, speakerSeat !== undefined ? spoken.who : null) : {};
+    if (spoken && inMatch) focusOn(spoken, time, units);
+    if (inMatch) legend();
     ctx.restore();
     banner(tick);
     topBar(frame, units, tick);
@@ -579,6 +709,13 @@
     heroCard(0, 10, 104, cw, ch, frame, units, tick); heroCard(1, 10, 104 + ch + 10, cw, ch, frame, units, tick);
     heroCard(2, W - cw - 10, 104, cw, ch, frame, units, tick); heroCard(3, W - cw - 10, 104 + ch + 10, cw, ch, frame, units, tick);
     feedPanel(tick);
+    // A thin line from the speaker's card to where that hero is on the map.
+    if (speakerSeat !== undefined && spots[spoken.who]) {
+      const spot = spots[spoken.who], left = speakerSeat < 2, cx = left ? 10 + cw : W - cw - 10, cy = 104 + (speakerSeat % 2) * (ch + 10) + 58;
+      ctx.strokeStyle = INK; ctx.globalAlpha = 0.6; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(spot.x + (left ? -1 : 1) * (spot.down ? 0 : 1.75 * MAP.s + 16), spot.y); ctx.stroke();
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
     if (CUT) cutCards(t, frame);
     else {
       if (t < INTRO) intro(t);
