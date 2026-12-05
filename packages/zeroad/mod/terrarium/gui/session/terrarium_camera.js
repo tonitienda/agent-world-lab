@@ -2,14 +2,16 @@
 // Reads terrarium/camera.json (written by scripts/zeroad-render.ts) and, only in
 // a visual replay, hides the interface, slows the simulation so a software
 // renderer keeps up, and moves the camera along the keyframes by game time.
-// camera.json: {"simRate": 0.25, "end": ms, "statusBars": bool,
-//   "keys": [{"t": ms, "x": .., "z": .., "rotY": rad, "zoom": .., "rotX": rad}, ...]}
+// camera.json: {"simRate": 0.25, "end": ms, "statusBars": bool, "focusFactor": 1,
+//   "keys": [{"t": ms, "x": .., "z": .., "rotY": rad, "zoom": .., "rotX": rad}, ...]} (x, z: the point to look at)
 
 var g_Terrarium = {
 	"config": Engine.FileExists("terrarium/camera.json") ? Engine.ReadJSONFile("terrarium/camera.json") : undefined,
 	"started": false,
 	"lastLog": 0,
-	"frames": 0
+	"frames": 0,
+	"lastTime": -1,
+	"lastAdvance": Date.now()
 };
 
 g_Terrarium.lerp = function(a, b, f) { return a + (b - a) * f; };
@@ -54,7 +56,9 @@ g_Terrarium.tick = function()
 	}
 	const time = state.timeElapsed;
 	const cam = this.at(time);
-	Engine.SetCameraData(cam.x, 0, cam.z, cam.rotX, cam.rotY, cam.zoom);
+	// Keys give the point to look at; the camera stands back from it along its heading.
+	const back = cam.zoom * Math.cos(cam.rotX) * (this.config.focusFactor || 1);
+	Engine.SetCameraData(cam.x - Math.sin(cam.rotY) * back, 0, cam.z - Math.cos(cam.rotY) * back, cam.rotX, cam.rotY, cam.zoom);
 	++this.frames;
 	const now = Date.now();
 	if (now - this.lastLog > 5000)
@@ -62,7 +66,16 @@ g_Terrarium.tick = function()
 		print("TERRARIUM t=" + time + " fps=" + Engine.GetFPS() + " frames=" + this.frames + "\n");
 		this.lastLog = now;
 	}
-	if (this.config.end && time >= this.config.end)
+	// The replay may stop short of camera.end: quit once game time stands still for five seconds.
+	// Every change of game time is logged with the wall clock, so the screen capture can be
+	// retimed to game time exactly (the game slows down unevenly under software rendering).
+	if (time != this.lastTime)
+	{
+		this.lastTime = time;
+		this.lastAdvance = now;
+		print("TERRARIUM sync " + now + " " + time + "\n");
+	}
+	if (this.config.end && time >= this.config.end || now - this.lastAdvance > 5000)
 	{
 		print("TERRARIUM end t=" + time + "\n");
 		Engine.Exit();
