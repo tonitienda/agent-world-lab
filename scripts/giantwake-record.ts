@@ -1,14 +1,14 @@
-// Renders a Siegarium replay to MP4 with the replay viewer: the quick review cut, no voices.
-// Usage: tsx scripts/siegarium-record.ts <replay.json or session folder> [--out file.mp4] [--speed 1.5]
+// Renders a Giantwake replay to MP4 with the replay viewer: the quick review cut, no voices.
+// Usage: tsx scripts/giantwake-record.ts <replay.json or session folder> [--out file.mp4] [--speed 1.5]
 //        [--fps 30] [--workers 4] [--html-only] [--still seconds]
 // Also writes replay.html next to the replay: open it in a browser to watch and scrub.
 // Needs ffmpeg on PATH and the Playwright Chromium.
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import type { Replay } from "../packages/siegarium/src/index.js";
-import { viewerHtml } from "../packages/siegarium/src/viewer.js";
-import { renderStill, renderVideo } from "./siegarium-render.js";
+import type { Replay } from "../packages/giantwake/src/index.js";
+import { viewerHtml } from "../packages/giantwake/src/viewer.js";
+import { renderStill, renderVideo } from "./giantwake-render.js";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -21,7 +21,7 @@ const { values, positionals } = parseArgs({
     still: { type: "string" },
   },
 });
-if (positionals.length !== 1) throw new Error("usage: siegarium-record.ts <replay.json or session folder> [options]");
+if (positionals.length !== 1) throw new Error("usage: giantwake-record.ts <replay.json or session folder> [options]");
 const input = resolve(positionals[0]);
 const replayFile = statSync(input).isDirectory() ? join(input, "replay.json") : input;
 const replay: Replay = JSON.parse(readFileSync(replayFile, "utf8"));

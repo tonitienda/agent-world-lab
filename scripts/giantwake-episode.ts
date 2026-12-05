@@ -1,8 +1,8 @@
-// Turns one recorded Siegarium match into an episode: the spoken script, then the final video.
+// Turns one recorded Giantwake match into an episode: the spoken script, then the final video.
 //
-//   tsx scripts/siegarium-episode.ts script production/<episode>     script.json → narration-manifest.json, recording-sheet.md
+//   tsx scripts/giantwake-episode.ts script production/<episode>     script.json → narration-manifest.json, recording-sheet.md
 //   npm run narration -- <episode>   (scripts/elevenlabs-narration.mjs)  voices → production/public/<episode>/audio
-//   tsx scripts/siegarium-episode.ts render production/<episode> [--preview] [--still seconds] [--music file.mp3]
+//   tsx scripts/giantwake-episode.ts render production/<episode> [--preview] [--still seconds] [--music file.mp3]
 //
 // script.json is the edit decision list, written by hand after watching the match:
 //   { "replay": "episodes/<episode>/takes/take-00N/replay.json", "speed": 2, "slow": 0.35, "lines": [
@@ -21,9 +21,9 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import type { Replay } from "../packages/siegarium/src/index.js";
-import { viewerHtml, type Cut } from "../packages/siegarium/src/viewer.js";
-import { renderStill, renderVideo } from "./siegarium-render.js";
+import type { Replay } from "../packages/giantwake/src/index.js";
+import { viewerHtml, type Cut } from "../packages/giantwake/src/viewer.js";
+import { renderStill, renderVideo } from "./giantwake-render.js";
 
 const root = resolve(import.meta.dirname, "..");
 const { values, positionals } = parseArgs({
@@ -31,7 +31,7 @@ const { values, positionals } = parseArgs({
   options: { preview: { type: "boolean", default: false }, still: { type: "string" }, music: { type: "string" }, workers: { type: "string" }, out: { type: "string" } },
 });
 const [command, folderArg] = positionals;
-if (!["script", "render"].includes(command) || !folderArg) throw new Error("usage: siegarium-episode.ts script|render production/<episode> [options]");
+if (!["script", "render"].includes(command) || !folderArg) throw new Error("usage: giantwake-episode.ts script|render production/<episode> [options]");
 const folder = resolve(folderArg), episode = basename(folder);
 
 type ScriptLine = { presenter?: string; card?: string; highlight?: string[]; at?: string; pick?: string; say?: string; note?: string; round?: number; slow?: number; settings?: { stability: number; similarityBoost: number } };
@@ -81,7 +81,7 @@ if (command === "script") {
   const voices = JSON.parse(readFileSync(join(root, "production/voices.json"), "utf8")).speakers as Record<string, { name: string }>;
   const name = (hero: string) => replay.seats.find((s) => s.hero === hero)?.name ?? hero;
   const count = (who: string) => manifest.filter((m) => m.speaker === who).length;
-  const sheet = [`# Siegarium: recording sheet`, "",
+  const sheet = [`# Giantwake: recording sheet`, "",
     `${manifest.length} clips: presenter ${count("presenter")}, ${replay.seats.map((s) => `${s.name} ${count(s.hero)}`).join(", ")}. Agent lines are verbatim from the match (\`${script.replay}\`, source on each line); presenter lines are editorial and must not be attributed to an agent.`, "",
     ...manifest.flatMap((m) => [
       `**${m.line}. ${m.voice === "presenter" ? "PRESENTER" : `AGENT · ${name(m.speaker)}`} (${voices[m.speaker]?.name ?? "no voice set"})** · ${m.card ? `card: ${m.card}` : tickToClock(m.tick!)}${m.kind === "note" ? " · private note to partner" : ""} · \`${m.audio}\`  `,

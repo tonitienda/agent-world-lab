@@ -1,4 +1,4 @@
-// Siegarium replay viewer. Plain canvas, no dependencies: the page embeds the replay as
+// Giantwake replay viewer. Plain canvas, no dependencies: the page embeds the replay as
 // window.REPLAY. Opened in a browser it plays with simple controls; the recorder drives it
 // frame by frame through window.sg.capture(seconds).
 (() => {
@@ -11,7 +11,7 @@
   // The final cut renders the same 1920x1080 layout at a higher pixel density.
   const SCALE = Number(window.SG_SCALE ?? 1);
   canvas.width = W * SCALE; canvas.height = H * SCALE;
-  // A cut (from scripts/siegarium-episode.ts) maps video time to game time and carries the spoken lines.
+  // A cut (from scripts/giantwake-episode.ts) maps video time to game time and carries the spoken lines.
   const CUT = window.CUT ?? null;
   const MAP = { x: 345, y: 104, s: 12.3 };
   const TEAM = ["#d97757", "#10a37f"], TEAM_DARK = ["#7a3d2a", "#0a5c48"], TEAM_LIGHT = ["#f3c2b0", "#9be3cd"];
@@ -379,7 +379,7 @@
   function topBar(frame, units, tick) {
     rounded(10, 10, W - 20, 82, 16); ctx.fillStyle = PANEL; ctx.fill(); ctx.strokeStyle = PANEL_EDGE; ctx.lineWidth = 2; ctx.stroke();
     text(clock(Math.max(0, tick)), W / 2, 62, 46, INK, { align: "center", weight: 800 });
-    text(`SIEGARIUM · ${clock(RULES.maxTicks)} limit`, W / 2, 82, 12, MUTED, { align: "center", weight: 600 });
+    text(`GIANTWAKE · ${clock(RULES.maxTicks)} limit`, W / 2, 82, 12, MUTED, { align: "center", weight: 600 });
     for (const team of [0, 1]) {
       const dir = team === 0 ? 1 : -1, edge = team === 0 ? 34 : W - 34, align = team === 0 ? "left" : "right";
       const kills = seats.map((s, i) => (s.team === team ? frame.h[i][5] : 0)).reduce((a, b) => a + b, 0);
@@ -449,7 +449,7 @@
   function intro(t) {
     const a = t < INTRO - 1 ? 1 : Math.max(0, INTRO - t);
     ctx.globalAlpha = a * 0.86; ctx.fillStyle = "#0f0e0c"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a;
-    text("SIEGARIUM", W / 2, 190, 110, INK, { align: "center", weight: 800 });
+    text("GIANTWAKE", W / 2, 190, 110, INK, { align: "center", weight: 800 });
     text("Two lanes · four heroes · one Core each", W / 2, 244, 30, MUTED, { align: "center", weight: 600 });
     seats.forEach((s, i) => {
       const appear = Math.min(1, Math.max(0, (t - 0.6 - i * 0.5) / 0.5));
@@ -511,7 +511,7 @@
       const fade = Math.min(1, (CUT.gameStartV - t) / 0.6);
       if (card.card === "opening") {
         ctx.globalAlpha = fade; ctx.fillStyle = "#0f0e0c"; ctx.globalAlpha = 0.9 * fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = fade;
-        text("SIEGARIUM", W / 2, 470, 150, INK, { align: "center", weight: 800 });
+        text("GIANTWAKE", W / 2, 470, 150, INK, { align: "center", weight: 800 });
         ctx.fillStyle = TEAM[0]; ctx.fillRect(W / 2 - 330, 510, 320, 8); ctx.fillStyle = TEAM[1]; ctx.fillRect(W / 2 + 10, 510, 320, 8);
         text(`${REPLAY.teams[0]}  vs  ${REPLAY.teams[1]}`, W / 2, 590, 44, MUTED, { align: "center", weight: 700 });
         text("Two lanes · four heroes · one Core each", W / 2, 650, 28, MUTED, { align: "center", weight: 600 });

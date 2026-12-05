@@ -43,7 +43,7 @@ function blank(id: string, kind: UnitKind, team: Team, pos: Vec, stats: { hp: nu
 
 /** Seats 0 and 1 are team 0 (left), seats 2 and 3 are team 1 (right). */
 export function createMatch(heroes: HeroSetup[]): MatchState {
-  if (heroes.length !== 4) throw new Error("Siegarium is 2v2: four heroes are required");
+  if (heroes.length !== 4) throw new Error("Giantwake is 2v2: four heroes are required");
   const units: Unit[] = [];
   for (const team of [0, 1] as Team[]) {
     units.push(blank(`core${team}`, "core", team, R.cores[team], R.core));

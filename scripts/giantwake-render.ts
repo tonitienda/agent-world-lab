@@ -1,5 +1,5 @@
-// Renders a Siegarium viewer page (replay, optionally with a cut) to a silent MP4, frame by frame,
-// in headless Chromium. Shared by siegarium-record.ts and siegarium-episode.ts.
+// Renders a Giantwake viewer page (replay, optionally with a cut) to a silent MP4, frame by frame,
+// in headless Chromium. Shared by giantwake-record.ts and giantwake-episode.ts.
 import { spawn } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -38,7 +38,7 @@ export async function renderVideo(htmlFile: string, out: string, options: Render
   await first.close();
   const total = Math.ceil(duration * fps);
   const workers = Math.max(1, Math.min(options.workers ?? Math.min(6, availableParallelism()), total));
-  const tmp = mkdtempSync(join(tmpdir(), "siegarium-"));
+  const tmp = mkdtempSync(join(tmpdir(), "giantwake-"));
   console.log(`rendering ${total} frames (${duration.toFixed(1)} s at ${fps} fps, ${width}x${height}) with ${workers} workers`);
   const started = Date.now();
   let done = 0;

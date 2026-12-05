@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SiegariumMatch, type Seat } from "../src/index.js";
+import { GiantwakeMatch, type Seat } from "../src/index.js";
 import { callTool } from "../src/session.js";
 
 const seats = (kinds: Seat["kind"][]): Seat[] => kinds.map((kind, i) => ({ name: ["Ada", "Juno", "Bram", "Otto"][i], team: i < 2 ? "Claude" : "Codex", kind }));
 
 test("a round waits for every agent, then all of them get the same moment", async () => {
-  const match = new SiegariumMatch({ seats: seats(["agent", "agent", "agent", "agent"]) });
+  const match = new GiantwakeMatch({ seats: seats(["agent", "agent", "agent", "agent"]) });
   const picks = ["bulwark", "slinger", "sapper", "mender"].map((cls, seat) => callTool(match, seat, "pick_hero", { class: cls, say: "My pick." }));
   await Promise.all(picks);
   let settled = 0;
@@ -21,7 +21,7 @@ test("a round waits for every agent, then all of them get the same moment", asyn
 });
 
 test("a silent seat repeats its order after the timeout and is no longer waited for after two rounds", async () => {
-  const match = new SiegariumMatch({ seats: seats(["agent", "agent", "pusher", "roamer"]), roundTimeoutMs: 30 });
+  const match = new GiantwakeMatch({ seats: seats(["agent", "agent", "pusher", "roamer"]), roundTimeoutMs: 30 });
   await Promise.all([match.pick(0, "bulwark"), match.pick(1, "mender")]);
   await match.order(0, { stance: "hold" }, "One.");
   await match.order(0, { stance: "hold" }, "Two.");
@@ -32,7 +32,7 @@ test("a silent seat repeats its order after the timeout and is no longer waited 
 });
 
 test("fog hides enemies and refuses orders against them; notes reach only the partner", async () => {
-  const match = new SiegariumMatch({ seats: seats(["agent", "agent", "agent", "agent"]) });
+  const match = new GiantwakeMatch({ seats: seats(["agent", "agent", "agent", "agent"]) });
   assert.equal((await Promise.race([match.pick(0, "slinger"), match.pick(1, "slinger")])).ok, false, "partners cannot share a class");
   await Promise.all([match.pick(1, "mender"), match.pick(2, "slinger"), match.pick(3, "mender")]);
   const results = await Promise.all([
@@ -50,13 +50,13 @@ test("fog hides enemies and refuses orders against them; notes reach only the pa
 });
 
 test("tool arguments from a model are validated", async () => {
-  const match = new SiegariumMatch({ seats: seats(["agent", "pusher", "pusher", "roamer"]) });
+  const match = new GiantwakeMatch({ seats: seats(["agent", "pusher", "pusher", "roamer"]) });
   assert.match(JSON.stringify(await callTool(match, 0, "order", { stance: "fly", say: "Up." })), /stance/);
   assert.match(JSON.stringify(await callTool(match, 0, "nope", {})), /Unknown tool/);
 });
 
 test("a match of bots finishes on its own and records a result", () => {
-  const match = new SiegariumMatch({ seats: seats(["pusher", "roamer", "pusher", "roamer"]) });
+  const match = new GiantwakeMatch({ seats: seats(["pusher", "roamer", "pusher", "roamer"]) });
   match.finish();
   assert.ok(match.over && match.replay.result);
   assert.equal(match.replay.frames.at(-1)!.t, match.replay.result.ticks);

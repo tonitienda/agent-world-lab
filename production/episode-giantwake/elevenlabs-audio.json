@@ -8,7 +8,7 @@
       "speaker": "presenter",
       "name": "Bella",
       "voiceId": "hpp4J3VqNfWAUOO0d1Us",
-      "text": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Siegarium, and we built it for them.",
+      "text": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Giantwake, and we built it for them.",
       "modelId": "eleven_v4",
       "outputFormat": "mp3_44100_128",
       "voiceSettings": {

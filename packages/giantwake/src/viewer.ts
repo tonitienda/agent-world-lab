@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import type { Replay } from "./match.js";
 
 /** A self-contained HTML page that plays a replay; nothing is loaded from outside. */
-/** A cut maps video seconds to game seconds and lists the spoken lines; see scripts/siegarium-episode.ts. */
+/** A cut maps video seconds to game seconds and lists the spoken lines; see scripts/giantwake-episode.ts. */
 export type Cut = {
   duration: number;
   gameStartV: number;
@@ -17,7 +17,7 @@ export function viewerHtml(replay: Replay, options: { speed?: number; cut?: Cut;
   const data = JSON.stringify(replay).replace(/</g, "\\u003c");
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siegarium replay</title>
+<title>Giantwake replay</title>
 <style>
   html, body { margin: 0; background: #12110e; color: #f4f1e8; font: 14px system-ui, sans-serif; }
   #stage { display: block; width: 100vw; max-width: calc((100vh - 44px) * 16 / 9); height: auto; margin: 0 auto; }

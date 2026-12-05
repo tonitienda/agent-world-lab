@@ -1,10 +1,10 @@
 {
- "replay": "episodes/episode-siegarium/takes/take-006/replay.json",
+ "replay": "episodes/episode-giantwake/takes/take-006/replay.json",
  "speed": 4,
  "slow": 0.35,
  "lines": [
   {
-   "presenter": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Siegarium, and we built it for them.",
+   "presenter": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Giantwake, and we built it for them.",
    "card": "opening"
   },
   {

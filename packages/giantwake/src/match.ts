@@ -14,7 +14,7 @@ export type MatchOptions = {
   roundTimeoutMs?: number;
   /** Classes for bot seats, and for agents that never pick. */
   defaultClasses?: HeroClass[];
-  onRound?: (match: SiegariumMatch) => void;
+  onRound?: (match: GiantwakeMatch) => void;
 };
 
 /** [id, x, y, hp, maxHp, flags]; flags: 1 stunned, 2 rooted, 4 rallied, 8 guarded, 16 down. */
@@ -33,7 +33,7 @@ export type Frame = {
 };
 export type OrderRecord = { tick: number; round: number; seat: number; hero: string; order: Order | null; say?: string; note?: string; problems: string[]; late?: boolean; thinkMs?: number };
 export type Replay = {
-  game: "siegarium";
+  game: "giantwake";
   version: 1;
   rules: typeof R;
   teams: [string, string];
@@ -48,11 +48,11 @@ type Pos = [number, number];
 const p1 = (v: Vec): Pos => [Math.round(v.x * 10) / 10, Math.round(v.y * 10) / 10];
 const secs = (ticks: number) => Math.ceil(ticks / R.tps);
 
-export type View = ReturnType<SiegariumMatch["view"]>;
+export type View = ReturnType<GiantwakeMatch["view"]>;
 export type RoundResult = { ok: boolean; problems: string[]; happened: string[]; view: View };
 type Waiting = { order: Order; say?: string; note?: string; at: number; resolve: (r: RoundResult) => void };
 
-export class SiegariumMatch {
+export class GiantwakeMatch {
   readonly seats: Seat[];
   readonly teams: [string, string];
   readonly replay: Replay;
@@ -71,7 +71,7 @@ export class SiegariumMatch {
   private roundOpenedAt = Date.now();
   private readonly roundTimeoutMs: number;
   private readonly defaults: HeroClass[];
-  private readonly onRound: (match: SiegariumMatch) => void;
+  private readonly onRound: (match: GiantwakeMatch) => void;
 
   constructor(options: MatchOptions) {
     if (options.seats.length !== 4) throw new Error("four seats are required");
@@ -82,7 +82,7 @@ export class SiegariumMatch {
     this.onRound = options.onRound ?? (() => undefined);
     this.bots = this.seats.map((seat, i) => (seat.kind === "agent" ? null : createBot(seat.kind, i)));
     this.replay = {
-      game: "siegarium", version: 1, rules: R, teams: this.teams,
+      game: "giantwake", version: 1, rules: R, teams: this.teams,
       seats: this.seats.map((seat, i) => ({ hero: heroId(seat.name), name: seat.name, team: (i < 2 ? 0 : 1) as Team, kind: seat.kind, ...(seat.label ? { label: seat.label } : {}), cls: null })),
       frames: [], events: [], orders: [], result: null,
     };

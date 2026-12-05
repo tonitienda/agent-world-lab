@@ -1,9 +1,9 @@
-// Runs one Siegarium match: four seats, two per team, each played by Claude, Codex or a CPU bot.
+// Runs one Giantwake match: four seats, two per team, each played by Claude, Codex or a CPU bot.
 //
-//   npm run siegarium:session -- --players pusher,roamer,pusher,roamer   bots only, instant
-//   npm run siegarium:session -- --self-test                             bots through real MCP adapters
-//   npm run siegarium:session                                            Ada+Juno (Claude) vs Bram+Otto (Codex)
-//   npm run siegarium:session -- --players claude,pusher,roamer,pusher   one model, three bots
+//   npm run giantwake:session -- --players pusher,roamer,pusher,roamer   bots only, instant
+//   npm run giantwake:session -- --self-test                             bots through real MCP adapters
+//   npm run giantwake:session                                            Ada+Juno (Claude) vs Bram+Otto (Codex)
+//   npm run giantwake:session -- --players claude,pusher,roamer,pusher   one model, three bots
 //
 // Flags: --claude-model id, --codex-model id, --classes a,b,c,d (for bots), --round-timeout seconds,
 // --budget usd (per Claude player), --out dir. Writes replay.json (for the viewer and the recorder),
@@ -14,8 +14,8 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { briefing, clock, createBot, eventCaption, SiegariumMatch, type BotKind, type HeroClass, type Order, type Seat } from "../packages/siegarium/src/index.js";
-import { startSession } from "../packages/siegarium/src/session.js";
+import { briefing, clock, createBot, eventCaption, GiantwakeMatch, type BotKind, type HeroClass, type Order, type Seat } from "../packages/giantwake/src/index.js";
+import { startSession } from "../packages/giantwake/src/session.js";
 import { characterBrief, lookupCharacter } from "../src/characters.js";
 
 const root = resolve(import.meta.dirname, "..");
@@ -23,7 +23,7 @@ const { values: flags } = parseArgs({
   options: {
     players: { type: "string", default: "claude,claude,codex,codex" },
     "self-test": { type: "boolean", default: false },
-    "claude-model": { type: "string", default: process.env.SIEGARIUM_CLAUDE_MODEL ?? "claude-opus-5-5" },
+    "claude-model": { type: "string", default: process.env.GIANTWAKE_CLAUDE_MODEL ?? "claude-opus-5-5" },
     "codex-model": { type: "string" },
     classes: { type: "string", default: "bulwark,slinger,sapper,mender" },
     "round-timeout": { type: "string", default: "120" },
@@ -40,16 +40,16 @@ const seats: Seat[] = players.map((p, i) => ({
   name: CAST[i].name, team: TEAMS[i < 2 ? 0 : 1], kind: isModel(p) || p === "self" ? "agent" : (p as BotKind),
   label: p === "claude" ? flags["claude-model"] : p === "codex" ? flags["codex-model"] ?? "codex" : "cpu",
 }));
-const out = resolve(flags.out ?? join(root, "data/siegarium-sessions", new Date().toISOString().replace(/[:.]/g, "-")));
+const out = resolve(flags.out ?? join(root, "data/giantwake-sessions", new Date().toISOString().replace(/[:.]/g, "-")));
 mkdirSync(out, { recursive: true });
 
-const save = (match: SiegariumMatch) => {
+const save = (match: GiantwakeMatch) => {
   const file = join(out, "replay.json");
   writeFileSync(file + ".tmp", JSON.stringify(match.replay));
   renameSync(file + ".tmp", file);
 };
 let printed = 0;
-const match = new SiegariumMatch({
+const match = new GiantwakeMatch({
   seats,
   defaultClasses: flags.classes!.split(",") as HeroClass[],
   roundTimeoutMs: Number(flags["round-timeout"]) * 1000,
@@ -66,7 +66,7 @@ const match = new SiegariumMatch({
 function goal(seat: number): string {
   const me = CAST[seat], partner = CAST[seat ^ 1], foes = seat < 2 ? [CAST[2], CAST[3]] : [CAST[0], CAST[1]];
   return [
-    `You are playing Siegarium, a 2v2 lane-and-tower arena, live for a recorded show. You are ${me.name}. Your partner is ${partner.name}; together you are the ${seat < 2 ? "left" : "right"} team. ` +
+    `You are playing Giantwake, a 2v2 lane-and-tower arena, live for a recorded show. You are ${me.name}. Your partner is ${partner.name}; together you are the ${seat < 2 ? "left" : "right"} team. ` +
     `Your opponents are ${foes[0].name} and ${foes[1].name}. Use only the agent-world tools; do not run commands or read files.`,
     `## How to play\n\n1. Call pick_hero once to choose your class.\n2. Then call order again and again until the result says status "over". Each order covers the next 5 seconds; its result tells you what happened and shows the new situation. ` +
     `There is no need to call observe between orders.\n3. When the match is over, say one closing line and stop.\n\n` +
@@ -89,9 +89,9 @@ if (match.agentSeats.length === 0) {
     const a = args as { say?: string; note?: string; stance?: string; class?: string };
     if (a?.say) console.log(`[${seats[seat].name}] ${tool} ${a.class ?? a.stance ?? ""}: ${a.say}${a.note ? `  (note: ${a.note})` : ""}`);
   });
-  const servers = seats.map((_, seat) => ({ command: process.execPath, args: ["--import", "tsx", join(root, "src/mcp/siegarium.ts")], cwd: root,
-    env: { SIEGARIUM_SESSION_URL: session.url, SIEGARIUM_SESSION_TOKEN: session.tokens[seat] } }));
-  console.log(`Siegarium match: ${out}`);
+  const servers = seats.map((_, seat) => ({ command: process.execPath, args: ["--import", "tsx", join(root, "src/mcp/giantwake.ts")], cwd: root,
+    env: { GIANTWAKE_SESSION_URL: session.url, GIANTWAKE_SESSION_TOKEN: session.tokens[seat] } }));
+  console.log(`Giantwake match: ${out}`);
   try {
     if (flags["self-test"]) await playScripted(servers);
     else await playModels(servers);

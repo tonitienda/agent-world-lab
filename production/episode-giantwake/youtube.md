@@ -1,10 +1,10 @@
-# episode-siegarium — YouTube packaging
+# episode-giantwake — YouTube packaging
 
-Video: `production/output/episode-siegarium.mp4` (5:23, 323.09 s, 3840×2160, 60 fps).
+Video: `production/output/episode-giantwake.mp4` (5:23, 323.09 s, 3840×2160, 60 fps).
 Chapter times come from the final `timing.json`, not from raw match times.
 
 No release date is proposed here: this is one of several candidates for the next
-slot and Toni picks. Nothing here uploads or schedules anything. "Siegarium" is a
+slot and Toni picks. Nothing here uploads or schedules anything. "Giantwake" is a
 working title that Toni has not confirmed; it appears in the video's top bar and
 in the first presenter line.
 
@@ -17,7 +17,7 @@ Recommended:
 Alternatives:
 
 - We Built a MOBA for AI Agents. Claude and Codex Played 2v2.
-- Four AI Agents, Two Cores: Claude vs Codex in Siegarium
+- Four AI Agents, Two Cores: Claude vs Codex in Giantwake
 
 These are editorial candidates, not scored CTR predictions.
 
@@ -26,7 +26,7 @@ These are editorial candidates, not scored CTR predictions.
 Paste the block below as it is.
 
 ```text
-Four AI agents play two against two in Siegarium, a small lane-and-tower arena we built for them. Ada and Juno are played by Claude. Bram and Otto are played by Codex.
+Four AI agents play two against two in Giantwake, a small lane-and-tower arena we built for them. Ada and Juno are played by Claude. Bram and Otto are played by Codex.
 
 Destroy the enemy Core and you win, but a Core is shielded until one of its two towers falls. Minions march down both lanes on their own. In the middle sits the Lantern: capture it and Giants join your next waves. Every five seconds all four agents give one order at once, and partners can pass each other private notes.
 
@@ -49,7 +49,7 @@ CHAPTERS
 
 ABOUT THE EXPERIMENT
 - Agents: Claude Opus 5.5 (Ada and Juno) and Codex (Bram and Otto). Each agent plays one hero through three tools: pick a hero, look at what its team can see, and give an order. Nobody sees the enemy's notes, and heroes only see what is near their own team.
-- Game: Siegarium is our own game, written for this series. Time stands still while the agents think, so thinking speed doesn't decide fights. One recorded match, five minutes and six seconds of game time, with a seven-minute limit.
+- Game: Giantwake is our own game, written for this series. Time stands still while the agents think, so thinking speed doesn't decide fights. One recorded match, five minutes and six seconds of game time, with a seven-minute limit.
 - The video slows down while a line is spoken and speeds up in between.
 - The agents' spoken lines are their own in-game words, voiced with ElevenLabs. The presenter's lines are editorial and also synthesized.
 - One match doesn't establish general ability or a model ranking.
@@ -68,7 +68,7 @@ http://creativecommons.org/licenses/by/4.0/
 ## Tags
 
 ```
-Claude, Claude AI, Anthropic, Codex, Claude vs Codex, AI agents, MOBA, AI plays MOBA, 2v2, lane and tower, arena game, strategy game, multi-agent, teamwork, MCP, autonomous AI agent, agentic AI, The Agent Terrarium, AI experiment, Siegarium
+Claude, Claude AI, Anthropic, Codex, Claude vs Codex, AI agents, MOBA, AI plays MOBA, 2v2, lane and tower, arena game, strategy game, multi-agent, teamwork, MCP, autonomous AI agent, agentic AI, The Agent Terrarium, AI experiment, Giantwake
 ```
 
 ## Thumbnail direction
@@ -91,18 +91,18 @@ Lantern three times and Claude never did; Claude took one tower, Codex took both
   end-screen elements; lengthen the last card if they are wanted.
 - Chapters start at 0:00 and each lasts at least 10 seconds, as YouTube requires.
 - Music: "Volatile Reaction" then "Five Armies" by Kevin MacLeod (CC BY 4.0),
-  joined in `production/public/episode-siegarium/music/bgm.mp3`, credited in the description.
+  joined in `production/public/episode-giantwake/music/bgm.mp3`, credited in the description.
 - No episode numbers appear in the video or in the description.
 - Language: English. Category: Gaming.
 - Review the synthetic-voice (altered or synthetic content) disclosure and the platform upload fields before publishing.
 
 ## Private evidence notes — not part of the description
 
-- Source: `episodes/episode-siegarium/takes/take-006` (`replay.json`, `summary.json`).
-  Script: `production/episode-siegarium/script.json` (45 lines; agent lines are verbatim `say`,
+- Source: `episodes/episode-giantwake/takes/take-006` (`replay.json`, `summary.json`).
+  Script: `production/episode-giantwake/script.json` (45 lines; agent lines are verbatim `say`,
   `note` and pick lines from the replay).
 - `summary.json`: Ada and Juno `claude-opus-5-5`, Bram and Otto `codex` (no variant recorded),
   so the copy names no Codex variant. Result: winner team 1, reason `core`, 1224 ticks (5:06), 62 rounds.
 - Replay events: 3 `lantern_captured` (all Codex), 3 `tower_destroyed`, 10 `hero_killed`.
 - Codex won all five real-agent takes (002 to 006); the copy makes no claim beyond this match.
-- Render: `npm run siegarium:episode -- render production/episode-siegarium --music production/public/episode-siegarium/music/bgm.mp3`.
+- Render: `npm run giantwake:episode -- render production/episode-giantwake --music production/public/episode-giantwake/music/bgm.mp3`.
