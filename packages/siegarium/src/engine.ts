@@ -57,7 +57,7 @@ export function createMatch(heroes: HeroSetup[]): MatchState {
     units.push(u);
   });
   if (new Set(units.map((u) => u.id)).size !== units.length) throw new Error("Hero names must be distinct");
-  return { tick: 0, units, bombs: [], lantern: { progress: [0, 0], dormant: 0, giantWaves: [0, 0], captures: [0, 0] }, wave: 0, nextId: 1, over: false, winner: null, reason: null, shots: [], aggro: {} };
+  return { tick: 0, units, bombs: [], lantern: { progress: [0, 0], dormant: R.lantern.firstLitTicks, giantWaves: [0, 0], captures: [0, 0] }, wave: 0, nextId: 1, over: false, winner: null, reason: null, shots: [], aggro: {} };
 }
 
 export const heroes = (s: MatchState) => s.units.filter((u) => u.hero).sort((a, b) => a.hero!.seat - b.hero!.seat);
@@ -146,7 +146,7 @@ function strike(src: Unit, to: Unit): Hit {
   if (isCreep(src) && src.rally > 0) amount *= 1 + ABILITY.rally.damageBonus;
   if (isStructure(to)) {
     if (src.kind === "giant") amount *= R.giant.structureBonus;
-    if (src.hero) amount *= CLASSES[src.hero.cls].structureBonus * (src.hero.items.includes("siegekit") ? 1.6 : 1);
+    if (src.hero) amount *= CLASSES[src.hero.cls].structureBonus * (src.hero.items.includes("siegekit") ? 1.4 : 1);
   }
   return { src, to, amount };
 }

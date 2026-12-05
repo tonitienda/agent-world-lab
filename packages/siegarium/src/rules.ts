@@ -20,13 +20,13 @@ export const RULES = {
     bot: [v(8, 30), v(16, 50), v(84, 50), v(92, 30)],
   } as Record<Lane, Vec[]>,
   spawns: [[v(11, 27), v(11, 33)], [v(89, 27), v(89, 33)]],
-  lantern: { pos: v(50, 30), radius: 5, captureTicks: 24, dormantTicks: 240, giantWaves: 2, gold: 40 },
+  lantern: { pos: v(50, 30), radius: 5, firstLitTicks: 240, captureTicks: 40, dormantTicks: 240, giantWaves: 2, gold: 40 },
   wave: { firstTick: 20, periodTicks: 80, size: 3, growth: 0.06 },
   minion: { hp: 70, damage: 8, range: 2.5, period: 4, speed: 4.5, aggro: 8 },
-  giant: { hp: 320, damage: 28, range: 3, period: 4, speed: 4, structureBonus: 2 },
+  giant: { hp: 280, damage: 26, range: 3, period: 4, speed: 4, structureBonus: 1.5 },
   /** Towers are fortified early on: they take `fortifiedFactor` of all damage until `fortifiedTicks`. */
-  tower: { hp: 1100, damage: 40, range: 12, period: 4, radius: 2, fortifiedTicks: 360, fortifiedFactor: 0.5 },
-  core: { hp: 1600, damage: 30, range: 10, period: 4, radius: 3 },
+  tower: { hp: 1800, damage: 40, range: 12, period: 4, radius: 2, fortifiedTicks: 480, fortifiedFactor: 0.5 },
+  core: { hp: 3000, damage: 45, range: 10, period: 4, radius: 3 },
   hero: {
     speed: 6.5,
     vision: 16,
@@ -76,7 +76,7 @@ export const ABILITY = {
   mend: { heal: 90, autoBelow: 0.7 },
   snare: { rootTicks: 10, damage: 25 },
   charge: { fuseTicks: 6, radius: 4.5, damage: 85, structureDamage: 120 },
-  rally: { radius: 9, ticks: 24, damageBonus: 0.6, speedBonus: 0.4 },
+  rally: { radius: 9, ticks: 24, damageBonus: 0.4, speedBonus: 0.4 },
 };
 
 export const CLASSES: Record<HeroClass, ClassSpec> = {
@@ -109,7 +109,7 @@ export const CLASSES: Record<HeroClass, ClassSpec> = {
     hp: 360, damage: 22, range: 4, period: 4, structureBonus: 1.5,
     abilities: [
       { name: "Charge", cooldownSeconds: 12, range: 9, does: "Throws a bomb to a unit or point within 9. After 1.5 s it deals 85 to enemy units and 120 to enemy towers and an exposed Core within 4.5. Without a target it picks a structure, else a hero." },
-      { name: "Rally", cooldownSeconds: 20, range: ABILITY.rally.radius, does: "Allied minions and Giants within 9 deal 60% more damage and move 40% faster for 6 s. Fires once minions are near." },
+      { name: "Rally", cooldownSeconds: 20, range: ABILITY.rally.radius, does: "Allied minions and Giants within 9 deal 40% more damage and move 40% faster for 6 s. Fires once minions are near." },
     ],
   },
 };
@@ -120,5 +120,5 @@ export const ITEMS: Record<ItemId, ItemSpec> = {
   plate: { name: "Plate", cost: 60, max: 3, does: "+90 max health" },
   boots: { name: "Boots", cost: 50, max: 2, does: "+1 move speed" },
   hourglass: { name: "Hourglass", cost: 70, max: 2, does: "abilities recharge 15% faster" },
-  siegekit: { name: "Siege Kit", cost: 80, max: 1, does: "+60% damage to towers and Cores" },
+  siegekit: { name: "Siege Kit", cost: 80, max: 1, does: "+40% damage to towers and Cores" },
 };

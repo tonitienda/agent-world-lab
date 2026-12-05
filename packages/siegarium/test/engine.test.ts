@@ -73,7 +73,8 @@ test("a Core is shielded until one of its towers falls", () => {
 test("standing alone on the Lantern captures it and brings Giants", () => {
   const s = fresh();
   setOrder(s, 1, { stance: "capture" });
-  const events = run(s, 200);
+  for (const seat of [2, 3]) setOrder(s, seat, { stance: "hold" });
+  const events = run(s, 700);
   const captured = events.find((e) => e.type === "lantern_captured");
   assert.ok(captured && captured.type === "lantern_captured" && captured.team === 0);
   const wave = events.find((e) => e.type === "wave" && e.tick > captured.tick);
@@ -86,7 +87,7 @@ test("an enemy hero on the Lantern blocks the capture", () => {
   setOrder(s, 1, { stance: "capture" });
   setOrder(s, 3, { stance: "capture" });
   for (const u of [heroAt(s, 1), heroAt(s, 3)]) { u.hp = u.maxHp = 100000; u.damage = 0; }
-  assert.ok(!run(s, 160).some((e) => e.type === "lantern_captured"));
+  assert.ok(!run(s, 500).some((e) => e.type === "lantern_captured"));
 });
 
 test("pushing backs out of tower fire once no minion is left to take it", () => {
