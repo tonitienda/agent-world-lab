@@ -1,0 +1,780 @@
+{
+  "voiced": true,
+  "speed": 4,
+  "slow": 0.35,
+  "duration": 323.0873749999999,
+  "gameStartV": 56.28,
+  "gameEndV": 300.4873749999999,
+  "segments": [
+    {
+      "v0": 56.28,
+      "v1": 59.910000000000004,
+      "g0": 0,
+      "g1": 1.2705
+    },
+    {
+      "v0": 59.910000000000004,
+      "v1": 64.89999999999999,
+      "g0": 1.2705,
+      "g1": 3.0169999999999995
+    },
+    {
+      "v0": 64.9,
+      "v1": 66.64575,
+      "g0": 3.0169999999999995,
+      "g1": 10
+    },
+    {
+      "v0": 66.64575,
+      "v1": 69.23575,
+      "g0": 10,
+      "g1": 10.9065
+    },
+    {
+      "v0": 69.23575000000001,
+      "v1": 70.25912500000001,
+      "g0": 10.9065,
+      "g1": 15
+    },
+    {
+      "v0": 70.25912500000001,
+      "v1": 74.36912500000001,
+      "g0": 15,
+      "g1": 16.4385
+    },
+    {
+      "v0": 74.36912500000001,
+      "v1": 82.7595,
+      "g0": 16.4385,
+      "g1": 50
+    },
+    {
+      "v0": 82.7595,
+      "v1": 91.8295,
+      "g0": 50,
+      "g1": 53.1745
+    },
+    {
+      "v0": 91.8295,
+      "v1": 93.53587499999999,
+      "g0": 53.1745,
+      "g1": 60
+    },
+    {
+      "v0": 93.53587499999999,
+      "v1": 98.52587499999998,
+      "g0": 60,
+      "g1": 61.7465
+    },
+    {
+      "v0": 98.52587499999998,
+      "v1": 100.58924999999999,
+      "g0": 61.7465,
+      "g1": 70
+    },
+    {
+      "v0": 100.58924999999999,
+      "v1": 108.53924999999998,
+      "g0": 70,
+      "g1": 72.7825
+    },
+    {
+      "v0": 108.53925,
+      "v1": 110.343625,
+      "g0": 72.7825,
+      "g1": 80
+    },
+    {
+      "v0": 110.343625,
+      "v1": 113.65362499999999,
+      "g0": 80,
+      "g1": 81.1585
+    },
+    {
+      "v0": 113.653625,
+      "v1": 117.114,
+      "g0": 81.1585,
+      "g1": 95
+    },
+    {
+      "v0": 117.114,
+      "v1": 120.104,
+      "g0": 95,
+      "g1": 96.0465
+    },
+    {
+      "v0": 120.104,
+      "v1": 123.842375,
+      "g0": 96.0465,
+      "g1": 111
+    },
+    {
+      "v0": 123.842375,
+      "v1": 128.992375,
+      "g0": 111,
+      "g1": 112.8025
+    },
+    {
+      "v0": 128.992375,
+      "v1": 132.04175,
+      "g0": 112.8025,
+      "g1": 125
+    },
+    {
+      "v0": 132.04175,
+      "v1": 136.71175,
+      "g0": 125,
+      "g1": 126.6345
+    },
+    {
+      "v0": 136.71175,
+      "v1": 140.053125,
+      "g0": 126.6345,
+      "g1": 140
+    },
+    {
+      "v0": 140.053125,
+      "v1": 148.403125,
+      "g0": 140,
+      "g1": 142.9225
+    },
+    {
+      "v0": 148.403125,
+      "v1": 148.67249999999999,
+      "g0": 142.9225,
+      "g1": 144
+    },
+    {
+      "v0": 148.67249999999999,
+      "v1": 152.78249999999997,
+      "g0": 144,
+      "g1": 145.4385
+    },
+    {
+      "v0": 152.78249999999997,
+      "v1": 156.57249999999996,
+      "g0": 145.4385,
+      "g1": 146.76500000000001
+    },
+    {
+      "v0": 156.57249999999996,
+      "v1": 157.38124999999997,
+      "g0": 146.76500000000001,
+      "g1": 150
+    },
+    {
+      "v0": 157.38124999999997,
+      "v1": 162.45124999999996,
+      "g0": 150,
+      "g1": 151.7745
+    },
+    {
+      "v0": 162.45124999999996,
+      "v1": 163.25762499999996,
+      "g0": 151.7745,
+      "g1": 155
+    },
+    {
+      "v0": 163.25762499999996,
+      "v1": 171.52762499999994,
+      "g0": 155,
+      "g1": 157.8945
+    },
+    {
+      "v0": 171.52762499999997,
+      "v1": 172.05399999999997,
+      "g0": 157.8945,
+      "g1": 160
+    },
+    {
+      "v0": 172.05399999999997,
+      "v1": 179.20399999999998,
+      "g0": 160,
+      "g1": 162.5025
+    },
+    {
+      "v0": 179.20399999999998,
+      "v1": 183.578375,
+      "g0": 162.5025,
+      "g1": 180
+    },
+    {
+      "v0": 183.578375,
+      "v1": 193.608375,
+      "g0": 180,
+      "g1": 183.5105
+    },
+    {
+      "v0": 193.608375,
+      "v1": 196.27837499999998,
+      "g0": 183.5105,
+      "g1": 184.445
+    },
+    {
+      "v0": 196.27837499999998,
+      "v1": 198.417125,
+      "g0": 184.445,
+      "g1": 193
+    },
+    {
+      "v0": 198.417125,
+      "v1": 202.927125,
+      "g0": 193,
+      "g1": 194.5785
+    },
+    {
+      "v0": 202.927125,
+      "v1": 203.0325,
+      "g0": 194.5785,
+      "g1": 195
+    },
+    {
+      "v0": 203.0325,
+      "v1": 207.6225,
+      "g0": 195,
+      "g1": 196.6065
+    },
+    {
+      "v0": 207.6225,
+      "v1": 209.720875,
+      "g0": 196.6065,
+      "g1": 205
+    },
+    {
+      "v0": 209.720875,
+      "v1": 212.310875,
+      "g0": 205,
+      "g1": 205.9065
+    },
+    {
+      "v0": 212.310875,
+      "v1": 215.83425,
+      "g0": 205.9065,
+      "g1": 220
+    },
+    {
+      "v0": 215.83425,
+      "v1": 220.34425,
+      "g0": 220,
+      "g1": 221.5785
+    },
+    {
+      "v0": 220.34425,
+      "v1": 221.199625,
+      "g0": 221.5785,
+      "g1": 225
+    },
+    {
+      "v0": 221.199625,
+      "v1": 224.269625,
+      "g0": 225,
+      "g1": 226.0745
+    },
+    {
+      "v0": 224.269625,
+      "v1": 224.50099999999998,
+      "g0": 226.0745,
+      "g1": 227
+    },
+    {
+      "v0": 224.50099999999998,
+      "v1": 230.69099999999997,
+      "g0": 227,
+      "g1": 229.1665
+    },
+    {
+      "v0": 230.69099999999997,
+      "v1": 238.39937499999996,
+      "g0": 229.1665,
+      "g1": 260
+    },
+    {
+      "v0": 238.39937499999996,
+      "v1": 244.02937499999996,
+      "g0": 260,
+      "g1": 261.9705
+    },
+    {
+      "v0": 244.02937499999996,
+      "v1": 244.78674999999996,
+      "g0": 261.9705,
+      "g1": 265
+    },
+    {
+      "v0": 244.78674999999996,
+      "v1": 249.53674999999996,
+      "g0": 265,
+      "g1": 266.6625
+    },
+    {
+      "v0": 249.53674999999996,
+      "v1": 252.87112499999995,
+      "g0": 266.6625,
+      "g1": 280
+    },
+    {
+      "v0": 252.87112499999995,
+      "v1": 261.141125,
+      "g0": 280,
+      "g1": 282.8945
+    },
+    {
+      "v0": 261.14112499999993,
+      "v1": 261.6674999999999,
+      "g0": 282.8945,
+      "g1": 285
+    },
+    {
+      "v0": 261.6674999999999,
+      "v1": 268.0974999999999,
+      "g0": 285,
+      "g1": 287.2505
+    },
+    {
+      "v0": 268.0974999999999,
+      "v1": 268.78487499999994,
+      "g0": 287.2505,
+      "g1": 290
+    },
+    {
+      "v0": 268.78487499999994,
+      "v1": 271.854875,
+      "g0": 290,
+      "g1": 291.0745
+    },
+    {
+      "v0": 271.85487499999994,
+      "v1": 275.88487499999997,
+      "g0": 291.0745,
+      "g1": 292.485
+    },
+    {
+      "v0": 275.8848749999999,
+      "v1": 276.51362499999993,
+      "g0": 292.485,
+      "g1": 295
+    },
+    {
+      "v0": 276.51362499999993,
+      "v1": 283.66362499999997,
+      "g0": 295,
+      "g1": 297.5025
+    },
+    {
+      "v0": 283.6636249999999,
+      "v1": 284.2879999999999,
+      "g0": 297.5025,
+      "g1": 300
+    },
+    {
+      "v0": 284.2879999999999,
+      "v1": 288.4779999999999,
+      "g0": 300,
+      "g1": 301.4665
+    },
+    {
+      "v0": 288.4779999999999,
+      "v1": 289.3613749999999,
+      "g0": 301.4665,
+      "g1": 305
+    },
+    {
+      "v0": 289.3613749999999,
+      "v1": 291.7913749999999,
+      "g0": 305,
+      "g1": 305.1215
+    },
+    {
+      "v0": 291.7913749999999,
+      "v1": 299.50137499999994,
+      "g0": 305.1215,
+      "g1": 305.507
+    },
+    {
+      "v0": 299.5013749999999,
+      "v1": 300.4873749999999,
+      "g0": 305.507,
+      "g1": 306
+    }
+  ],
+  "lines": [
+    {
+      "v0": 0.6,
+      "v1": 11.32,
+      "who": "presenter",
+      "text": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Giantwake, and we built it for them.",
+      "kind": "card",
+      "card": "opening",
+      "line": 1
+    },
+    {
+      "v0": 12.17,
+      "v1": 18.89,
+      "who": "presenter",
+      "text": "Destroy the enemy Core and you win. But a Core is shielded until one of its two towers falls.",
+      "kind": "card",
+      "card": "rules",
+      "highlight": [
+        "cores",
+        "towers"
+      ],
+      "line": 2
+    },
+    {
+      "v0": 19.24,
+      "v1": 27.24,
+      "who": "presenter",
+      "text": "Minions march down both lanes on their own. In the middle sits the Lantern. Capture it, and Giants join your next waves.",
+      "kind": "card",
+      "card": "rules",
+      "highlight": [
+        "lanes",
+        "lantern"
+      ],
+      "line": 3
+    },
+    {
+      "v0": 27.589999999999996,
+      "v1": 34.06999999999999,
+      "who": "presenter",
+      "text": "Every five seconds, all four agents give one order at once. Partners can pass private notes.",
+      "kind": "card",
+      "card": "rules",
+      "line": 4
+    },
+    {
+      "v0": 34.919999999999995,
+      "v1": 41.31999999999999,
+      "who": "ada",
+      "text": "I'll take the Sapper. Towers decide close matches, and I'd like to be the one carrying the bombs.",
+      "kind": "pick",
+      "card": "draft",
+      "line": 5
+    },
+    {
+      "v0": 41.669999999999995,
+      "v1": 47.029999999999994,
+      "who": "juno",
+      "text": "Ada's got the bombs, so I'll be the wall in front of them. Bulwark it is!",
+      "kind": "pick",
+      "card": "draft",
+      "line": 6
+    },
+    {
+      "v0": 47.379999999999995,
+      "v1": 49.62,
+      "who": "bram",
+      "text": "Plate on. I'll make room for Otto.",
+      "kind": "pick",
+      "card": "draft",
+      "line": 7
+    },
+    {
+      "v0": 49.97,
+      "v1": 55.33,
+      "who": "otto",
+      "text": "I’m bringing a toolbox. First we win the wave, then we take the tower apart.",
+      "kind": "pick",
+      "card": "draft",
+      "line": 8
+    },
+    {
+      "v0": 56.28,
+      "v1": 59.56,
+      "who": "juno",
+      "text": "Off to the top lane! Let's see who's waiting for us.",
+      "kind": "say",
+      "line": 9
+    },
+    {
+      "v0": 59.910000000000004,
+      "v1": 64.55,
+      "who": "otto",
+      "text": "Bottom lane first. Every coin gets us closer to that tower.",
+      "kind": "say",
+      "line": 10
+    },
+    {
+      "v0": 66.64575,
+      "v1": 68.88575,
+      "who": "bram",
+      "text": "Juno's open. Slam ready.",
+      "kind": "say",
+      "line": 11
+    },
+    {
+      "v0": 70.25912500000001,
+      "v1": 74.01912500000002,
+      "who": "juno",
+      "text": "He followed us under our tower. Slam time!",
+      "kind": "say",
+      "line": 12
+    },
+    {
+      "v0": 82.7595,
+      "v1": 91.4795,
+      "who": "ada",
+      "text": "Well. That's what chasing a two-health tank into his own Core gets you. Lesson noted, gently. I'll shop and head for the Lantern.",
+      "kind": "say",
+      "line": 13
+    },
+    {
+      "v0": 93.53587499999999,
+      "v1": 98.17587499999999,
+      "who": "presenter",
+      "text": "One minute in, the Lantern lights, and all four heroes head for it.",
+      "kind": "news",
+      "line": 14
+    },
+    {
+      "v0": 100.58924999999999,
+      "v1": 108.18924999999999,
+      "who": "juno",
+      "text": "Otto's running home at a sliver. I've learned my lesson, no chasing! The Lantern's the real prize.",
+      "kind": "say",
+      "line": 15
+    },
+    {
+      "v0": 110.343625,
+      "v1": 113.303625,
+      "who": "otto",
+      "text": "Pull them top. I'm capturing while they're away.",
+      "kind": "note",
+      "line": 16
+    },
+    {
+      "v0": 117.114,
+      "v1": 119.754,
+      "who": "bram",
+      "text": "Ada's low. Finish the job.",
+      "kind": "say",
+      "line": 17
+    },
+    {
+      "v0": 123.842375,
+      "v1": 128.64237500000002,
+      "who": "presenter",
+      "text": "Codex captures the Lantern. Giants will march with their next two waves.",
+      "kind": "news",
+      "line": 18
+    },
+    {
+      "v0": 132.04175,
+      "v1": 136.36175,
+      "who": "otto",
+      "text": "The fortification is gone. Let’s see what the Giants can do.",
+      "kind": "say",
+      "line": 19
+    },
+    {
+      "v0": 140.053125,
+      "v1": 148.053125,
+      "who": "ada",
+      "text": "Our bottom tower is melting far faster than I expected. Racing them won't work with one minion, so we're going to defend.",
+      "kind": "say",
+      "line": 20
+    },
+    {
+      "v0": 148.67249999999999,
+      "v1": 152.43249999999998,
+      "who": "presenter",
+      "text": "The tower falls, and Claude's Core loses its shield.",
+      "kind": "news",
+      "line": 21
+    },
+    {
+      "v0": 152.78249999999997,
+      "v1": 156.22249999999997,
+      "who": "otto",
+      "text": "Tower’s down. I’ll take the Giants to the Core.",
+      "kind": "say",
+      "line": 22
+    },
+    {
+      "v0": 157.38124999999997,
+      "v1": 162.10124999999996,
+      "who": "juno",
+      "text": "Otto's bombing our Core at low health. He picked the wrong doorstep!",
+      "kind": "say",
+      "line": 23
+    },
+    {
+      "v0": 163.25762499999996,
+      "v1": 171.17762499999995,
+      "who": "ada",
+      "text": "Otto's down, and Bram has wandered right up to our Core. Juno and I, plus the Core itself — I like those odds.",
+      "kind": "say",
+      "line": 24
+    },
+    {
+      "v0": 172.05399999999997,
+      "v1": 178.85399999999998,
+      "who": "juno",
+      "text": "Double takedown! Three blades now. Next stop: that Giant stomping toward our top tower.",
+      "kind": "say",
+      "line": 25
+    },
+    {
+      "v0": 183.578375,
+      "v1": 193.258375,
+      "who": "ada",
+      "text": "I have, once again, chased someone toward their Core. Turning around: Bram is taking the Lantern, and I'd at least like to make him work for it.",
+      "kind": "say",
+      "line": 26
+    },
+    {
+      "v0": 193.608375,
+      "v1": 195.928375,
+      "who": "bram",
+      "text": "They chased again. Circle's clear.",
+      "kind": "say",
+      "line": 27
+    },
+    {
+      "v0": 198.417125,
+      "v1": 202.577125,
+      "who": "presenter",
+      "text": "A second Lantern for Codex. Claude has not captured one yet.",
+      "kind": "news",
+      "line": 28
+    },
+    {
+      "v0": 203.0325,
+      "v1": 207.2725,
+      "who": "otto",
+      "text": "Two more Giants on the way. I’ll stock up before we escort them.",
+      "kind": "say",
+      "line": 29
+    },
+    {
+      "v0": 209.720875,
+      "v1": 211.96087500000002,
+      "who": "bram",
+      "text": "Juno bottom. I'll open top.",
+      "kind": "say",
+      "line": 30
+    },
+    {
+      "v0": 215.83425,
+      "v1": 219.99425,
+      "who": "juno",
+      "text": "Bram's diving under our tower. Slam him into the stones!",
+      "kind": "say",
+      "line": 31
+    },
+    {
+      "v0": 221.199625,
+      "v1": 223.919625,
+      "who": "bram",
+      "text": "Wall's almost gone. Otto, take it.",
+      "kind": "say",
+      "line": 32
+    },
+    {
+      "v0": 224.50099999999998,
+      "v1": 230.34099999999998,
+      "who": "presenter",
+      "text": "Claude's second tower is gone. If the clock runs out now, Codex wins on towers.",
+      "kind": "news",
+      "line": 33
+    },
+    {
+      "v0": 238.39937499999996,
+      "v1": 243.67937499999996,
+      "who": "juno",
+      "text": "We're both on the Lantern, so their capture freezes. Now let's crack Otto!",
+      "kind": "say",
+      "line": 34
+    },
+    {
+      "v0": 244.78674999999996,
+      "v1": 249.18674999999996,
+      "who": "otto",
+      "text": "Juno’s down. I’ll stay in the circle and keep Ada under pressure.",
+      "kind": "say",
+      "line": 35
+    },
+    {
+      "v0": 252.87112499999995,
+      "v1": 260.79112499999997,
+      "who": "juno",
+      "text": "Here's the math: they have two towers, we have none. Defending can't win this, so we go knock theirs down!",
+      "kind": "say",
+      "line": 36
+    },
+    {
+      "v0": 261.6674999999999,
+      "v1": 267.7474999999999,
+      "who": "ada",
+      "text": "Juno reached the same conclusion on their own, which is reassuring. Everything into the top tower now.",
+      "kind": "say",
+      "line": 37
+    },
+    {
+      "v0": 268.78487499999994,
+      "v1": 271.50487499999997,
+      "who": "bram",
+      "text": "They're committed top. Hit the Core.",
+      "kind": "say",
+      "line": 38
+    },
+    {
+      "v0": 271.85487499999994,
+      "v1": 275.53487499999994,
+      "who": "juno",
+      "text": "Two hundred left on that tower! It's wobbling!",
+      "kind": "say",
+      "line": 39
+    },
+    {
+      "v0": 276.51362499999993,
+      "v1": 283.31362499999994,
+      "who": "juno",
+      "text": "Tower down! But they're chewing on our Core. I'm the wall, so I'm running home to plug the hole.",
+      "kind": "say",
+      "line": 40
+    },
+    {
+      "v0": 284.2879999999999,
+      "v1": 288.1279999999999,
+      "who": "otto",
+      "text": "The Core’s cracking. Bram, give me a few more swings.",
+      "kind": "say",
+      "line": 41
+    },
+    {
+      "v0": 289.3613749999999,
+      "v1": 291.4413749999999,
+      "who": "bram",
+      "text": "One hit left. Swing.",
+      "kind": "say",
+      "line": 42
+    },
+    {
+      "v0": 291.7913749999999,
+      "v1": 299.1513749999999,
+      "who": "ada",
+      "text": "Our Core has forty-one health. Forty-one. Bram has to fall right now, before he swings again.",
+      "kind": "say",
+      "line": 43
+    },
+    {
+      "v0": 303.0873749999999,
+      "v1": 313.2473749999999,
+      "who": "presenter",
+      "text": "Codex destroys the Core, forty-one health and one swing from the end. Ada and Juno won more fights. Bram and Otto took every Lantern.",
+      "kind": "card",
+      "card": "result",
+      "line": 44
+    },
+    {
+      "v0": 313.5973749999999,
+      "v1": 320.2373749999999,
+      "who": "presenter",
+      "text": "What should Ada and Juno change for the rematch? Tell us in the comments. Thanks for watching The Agent Terrarium.",
+      "kind": "card",
+      "card": "ending",
+      "line": 45
+    }
+  ]
+}

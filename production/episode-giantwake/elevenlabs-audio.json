@@ -1,0 +1,771 @@
+{
+  "provider": "ElevenLabs",
+  "modelId": "eleven_v4",
+  "clips": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Giantwake, and we built it for them.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ae651cba7f59e67b25020dcad8d2ea592c6a3e2634a021939d8f1fd7bbcaa199",
+      "duration": 11.04,
+      "sha256": "890ba10bfa5f8a9f02cbdee89d399a8d6ec65b2cedae5e9d2841b541729ce5ae"
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Destroy the enemy Core and you win. But a Core is shielded until one of its two towers falls.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c37871aede15f11cb15d1752100327c041e41f02a626f341a8e9282370c23429",
+      "duration": 6.72,
+      "sha256": "78356adb873b202b5b3173227e4a7a18808c76773f3b448a191031a685c3e208"
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Minions march down both lanes on their own. In the middle sits the Lantern. Capture it, and Giants join your next waves.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "741d2cf55567ea940b777ce6270588e06fcfa4706e30c6003992b6aa0742b535",
+      "duration": 8,
+      "sha256": "f906cee7d927bfd93563928cb94267483d6fa7afee17f8a2c55b56c4c239ff29"
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Every five seconds, all four agents give one order at once. Partners can pass private notes.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "4afbf7f53facb803c5c43c0d2b533b7cd4b3bc1aa0e5a24235df27c79038adc4",
+      "duration": 6.48,
+      "sha256": "90c5d5b1578a22b830e322d571ab62c35e4879c0304fcfc76a1c8769f329180a"
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "I'll take the Sapper. Towers decide close matches, and I'd like to be the one carrying the bombs.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "246a92bb3098da26383d984c378c7d4b12009255162cecd07d0b392c6c2a9d88",
+      "duration": 6.4,
+      "sha256": "073599b2d2889f4a700947000c303e759e5f2a7ef5ef1e7dc994e4fdc8fc1078"
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Ada's got the bombs, so I'll be the wall in front of them. Bulwark it is!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ddc598a77905fb332e28b99cbb2d3ab2364615ec59b6552b2abd46cf7fd62af9",
+      "duration": 5.36,
+      "sha256": "c9ee56d0f70c4c833d9fc71e5c6ea96d749016860187e4d5e7c746365888bec2"
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Plate on. I'll make room for Otto.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "574f81b5bbcea978d2a9fa1a9792ed6955627c2027a58309f607ebc283a1c0d1",
+      "duration": 2.24,
+      "sha256": "94c24cdeea914d7aa0804d2af6db07c24aa3e02f7ce38e9d62e82b301a86749c"
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "I’m bringing a toolbox. First we win the wave, then we take the tower apart.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f8c18f069af68c474dccfefe96c1eb30d9768873cf9fa16e41a68701933755f1",
+      "duration": 5.36,
+      "sha256": "4c8cc837fe9a267934810ef1a16f7a9cfc9701e10cc15235450c86aefadacb69"
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Off to the top lane! Let's see who's waiting for us.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1e985c8d6b88d9e1313adf9d0c8441b71cf32b791a523c4b42833d34edde78a0",
+      "duration": 3.28,
+      "sha256": "2753a225b7d3c59f2df3eee8c3eecdfb4f15659c437c54e80b2f62113d1c40b1"
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "Bottom lane first. Every coin gets us closer to that tower.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d119ecc02cac755c49c6acdd7b8cf0c7d8764fd3fe873397f7e784d010a73cb2",
+      "duration": 4.64,
+      "sha256": "986e4f2358a041364c66d75c4e0477556efef078aaa44da31f13149cd3795fe7"
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Juno's open. Slam ready.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1a42f9e7a8d69811f555a44bcdf1edd418e21974c40ef70fe5418d690a6b8193",
+      "duration": 2.24,
+      "sha256": "7288ffac31856b4b294e804789e7cbd57bde1244cdc1d51201a1d849e1b2264b"
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "He followed us under our tower. Slam time!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5b640b63578e9547eff9a68e2f2e64dd4264cf2c35be5be9e463ad4bfb45d01e",
+      "duration": 3.76,
+      "sha256": "86f5626881a936cb79c1eac90f020d1c6735b1f63e50a5c9051f45005fba3f34"
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Well. That's what chasing a two-health tank into his own Core gets you. Lesson noted, gently. I'll shop and head for the Lantern.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8ea9ff035f618c260daedd1a7b5a1e3cd3f33be3c93aad3510ce55917147f64a",
+      "duration": 8.72,
+      "sha256": "ca4e6fa27fb3dd1baffe59167183de407bcb8efbbd8cbc32d5a32383df0313db"
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "One minute in, the Lantern lights, and all four heroes head for it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "9555473b226068add0cc1922cbe806a9defd322a59296912d1e7773cf623c3d0",
+      "duration": 4.64,
+      "sha256": "b8f212fd863802144b30a9ce9c6cbf630285fb37c5002889c0d59706a9295dfa"
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Otto's running home at a sliver. I've learned my lesson, no chasing! The Lantern's the real prize.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b372901564a8f85d0b480bc83df2355c29d5f667a12144af93ff05be38536717",
+      "duration": 7.6,
+      "sha256": "b5bb3b3491240d8db495d4052ce6c54031ac2921215509da02fefb4dcd19f923"
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "Pull them top. I'm capturing while they're away.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "98bf4fb8ecbfc8ea6483f1cf3caad528684e39b8cbe05054a5d91c7255cb3bb6",
+      "duration": 2.96,
+      "sha256": "9e0ce5a742ac8e0d65aa6350ffb6c07a307b8e9fc2ab2db4c7e1f0729ba6af95"
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Ada's low. Finish the job.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b5f18c65b1e1d4aebb7b66ab06a4d554ba27ae4ac3c118587468496c1bdefac0",
+      "duration": 2.64,
+      "sha256": "8102b34c303f820c6627dcf4250c217b98446765bb0ff2fc3e6a3cce95d72d2a"
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Codex captures the Lantern. Giants will march with their next two waves.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e6daaa7f13b711a94b0f71e0d523f93154435f69f4b28982b4238aafdc4e1ccf",
+      "duration": 4.8,
+      "sha256": "f240e1a337435c2361a21895aa75b255dcebb8fc1749e32e651c1d9bf0fcb4c2"
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "The fortification is gone. Let’s see what the Giants can do.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "4e4212e5f9d84f65e62fce20344c1375ecf15dcba016826f6b4c1cded347bdaa",
+      "duration": 4.32,
+      "sha256": "1645e9262a248bf9855f767956706f134e548c442a289475a8bfc2f04d28db7e"
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Our bottom tower is melting far faster than I expected. Racing them won't work with one minion, so we're going to defend.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2e10e88c09148b7d584fb57a4288283bdef836fadd0fa121e6176745a802971c",
+      "duration": 8,
+      "sha256": "e9113959e5a9448bd924b8a07af74ed0575ff4a790dd360586ec767dec2ee9a8"
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "The tower falls, and Claude's Core loses its shield.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2d02804210f942d312aa2d98ea3a6e40899906128e460b9d24e32e6aeee169a7",
+      "duration": 3.76,
+      "sha256": "b182ebc685cdda0f8381b6031b86fc446abddc0254930e0cd00a778001364fe3"
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "Tower’s down. I’ll take the Giants to the Core.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "085cab93e1e55af6c01e799ab74eb620165c1b98d01fde19ccda723218749108",
+      "duration": 3.44,
+      "sha256": "dcdf5667411dd6eb2b8975f2af9936f4bee7b4b718bf52467da5e5fbc641b5ea"
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Otto's bombing our Core at low health. He picked the wrong doorstep!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "6b0dd3bf8bd9221ea2a7bbdfb288870596794c2e373016a7c0f6c1696d3a4e26",
+      "duration": 4.72,
+      "sha256": "374d03d0dcbfb2cd061c4b5cf2ada984dc042aacf3c2f5712a2b2ed25839d10d"
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Otto's down, and Bram has wandered right up to our Core. Juno and I, plus the Core itself — I like those odds.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5e797d8c20fefdf616ab24a4e3e2ff10db40aae3137dd736e5a03628ee392aa0",
+      "duration": 7.92,
+      "sha256": "465c3b3452829722b02c52d69b03f270f63d9acc50eda9dfefcc0d275356832e"
+    },
+    {
+      "line": 25,
+      "audio": "25_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Double takedown! Three blades now. Next stop: that Giant stomping toward our top tower.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "fcb03bb131c4897baf9b04dbdbde451d3b7ffc06124801e33fc66f0847d06dc2",
+      "duration": 6.8,
+      "sha256": "6ffeead476786fe78809ff6d7844a213f347d1e1f41594903f72df86dd8f6c2e"
+    },
+    {
+      "line": 26,
+      "audio": "26_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "I have, once again, chased someone toward their Core. Turning around: Bram is taking the Lantern, and I'd at least like to make him work for it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "411bf0e8b03eaf4b0c393111a6b2c5c9aeba1aab372e146be323ddf2a0b77e28",
+      "duration": 9.68,
+      "sha256": "c06f7bbf2a81f0cf468e7e0baaa7dc6cd44f77c55c083aca0fe4be62bba4ec20"
+    },
+    {
+      "line": 27,
+      "audio": "27_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "They chased again. Circle's clear.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c987b8985a3ce082ca259ab8ae5e1a7516439d1a2d4ad6bc8145d360356a9a15",
+      "duration": 2.32,
+      "sha256": "ce762ce1afd7925d225cded1e0a927c4e5e2640628bafa0395733b368f3aeb2f"
+    },
+    {
+      "line": 28,
+      "audio": "28_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "A second Lantern for Codex. Claude has not captured one yet.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a429a6010be34ad0827e08c05baaf4d952ba6d98538642d5c2837de1cf14c611",
+      "duration": 4.16,
+      "sha256": "70efdb7487fb508597b9221560cca79e5f3f40cce87b273f5d41e0443a85f57b"
+    },
+    {
+      "line": 29,
+      "audio": "29_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "Two more Giants on the way. I’ll stock up before we escort them.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "83818ee23ef7e8bb88f4ccc870c53c2e16a5b0e374a2ce10c03d9a873b824959",
+      "duration": 4.24,
+      "sha256": "ef9670ca7956e1e57b4eed911c67b04fd398a70419e03dbb6e227eb9d148c3e8"
+    },
+    {
+      "line": 30,
+      "audio": "30_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Juno bottom. I'll open top.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b19543b8dd1a2fffce7063e8636824ed00cc1429bc0a0d38b4238e90d08260bc",
+      "duration": 2.24,
+      "sha256": "07b66ec9062770888b8bf9067e44de97342f6eff50f0954eb9416588ee8d8d46"
+    },
+    {
+      "line": 31,
+      "audio": "31_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Bram's diving under our tower. Slam him into the stones!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e8e2e2bca9a01e378505f3359793e6ce02ea0e51fbbbf8b0840d4cbed8eec729",
+      "duration": 4.16,
+      "sha256": "82bf33885fe7e5b73b35c0f55559b75ccdc5bfe733a71e4c9ea2b4efefc25854"
+    },
+    {
+      "line": 32,
+      "audio": "32_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Wall's almost gone. Otto, take it.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "6a873c651d3e3ff323216f21c7a14ca9584f7a580ecb6990f849a5a5ba4aa49b",
+      "duration": 2.72,
+      "sha256": "d0bd5d027b06d58587c7d284c552d70f12d86f22b0c20b3e3d8c7378f8b43f10"
+    },
+    {
+      "line": 33,
+      "audio": "33_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Claude's second tower is gone. If the clock runs out now, Codex wins on towers.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "225cf6e90c48f63d69c4641d35772d5d8363eb1ce478c24a328cd103b8946b74",
+      "duration": 5.84,
+      "sha256": "8e05961ca5beeaa1a304eac63edeaac21368ca2e2f6d5953df3f0dd84bc84357"
+    },
+    {
+      "line": 34,
+      "audio": "34_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "We're both on the Lantern, so their capture freezes. Now let's crack Otto!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "7afb7992f8af269093d4fb46e65890ffae680e68f9f0d569b8475e02cf5cfb58",
+      "duration": 5.28,
+      "sha256": "4a206afb0d0da4756dcc53d8e3ced50d4b2ccb73f3dee61d2c8c24e225f83b4e"
+    },
+    {
+      "line": 35,
+      "audio": "35_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "Juno’s down. I’ll stay in the circle and keep Ada under pressure.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "69378cdbe4d99ef74d5aec1c93cb8828e9535430930ca4b570a74ae0d13f31e7",
+      "duration": 4.4,
+      "sha256": "2e240defc68033c21fdc9e328cef19b8197ae573202895c49181c4da61ab0c87"
+    },
+    {
+      "line": 36,
+      "audio": "36_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Here's the math: they have two towers, we have none. Defending can't win this, so we go knock theirs down!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e0207ce0028433660446996079a776b0fe8b322e4fc09c1b29b68e40c099237f",
+      "duration": 7.92,
+      "sha256": "310847b7bcf70c504fe651130beb1f648635f69facc08657658d77562dd3608d"
+    },
+    {
+      "line": 37,
+      "audio": "37_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Juno reached the same conclusion on their own, which is reassuring. Everything into the top tower now.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ac6efebd1a418a524bfe97763f15599161c57ab31d37d677cddcf7273570aa6b",
+      "duration": 6.08,
+      "sha256": "59a65fc99eef600741ebf77a27ce21dda7ba230d485436350614b52dce8b95bc"
+    },
+    {
+      "line": 38,
+      "audio": "38_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "They're committed top. Hit the Core.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a7e5710a405a89f4ed0aef5cf073e751e0e92759282a22a5b8c3257c93d4b274",
+      "duration": 2.72,
+      "sha256": "c2760f708b4d999ed84ef9c7067f927f7813e39d5530b77c74f40e927f8b402d"
+    },
+    {
+      "line": 39,
+      "audio": "39_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Two hundred left on that tower! It's wobbling!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "0f22b321d73030422129213d10ca9031790c0a387df400aad6bd7f495dbc1cfb",
+      "duration": 3.68,
+      "sha256": "2001dd30318325ed5c4020778e7ee9a7cf08ffe7947984f77f040afdca27fe00"
+    },
+    {
+      "line": 40,
+      "audio": "40_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Lily",
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+      "text": "Tower down! But they're chewing on our Core. I'm the wall, so I'm running home to plug the hole.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "622160e04b9fde7b45117bfa0df0005ec7da22d57b82b25f302bd83b7ac98791",
+      "duration": 6.8,
+      "sha256": "b5c9a64ba912389d8a5e97709575f566073eee0ee341e433f1732bb260e40576"
+    },
+    {
+      "line": 41,
+      "audio": "41_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Callum",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+      "text": "The Core’s cracking. Bram, give me a few more swings.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "88119445752e1628e5718713ff99488f840f9db1c76ec475961e822bee85197c",
+      "duration": 3.84,
+      "sha256": "41730ce4604f2a3b1cd7ab274b551bc68b94cac621b601dabccce6b3a89b9c08"
+    },
+    {
+      "line": 42,
+      "audio": "42_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "One hit left. Swing.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f1f7c09ac3bbb815ddcb8873f691f7de42dfc88f1feae466485e4bfa9c14876e",
+      "duration": 2.08,
+      "sha256": "ab673a3a56802ce835c19db251dde522c57ca6413238c684bd9fe9cb9c693458"
+    },
+    {
+      "line": 43,
+      "audio": "43_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Our Core has forty-one health. Forty-one. Bram has to fall right now, before he swings again.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1ccb86d234cdfa60ab8cdd6e1c40b54e0f750c6bffad7a33d8e25c95fd951c75",
+      "duration": 7.36,
+      "sha256": "c36a6493a8dc14f1fff1bab4daf2c333998325db91164dd9508e814d0127dd55"
+    },
+    {
+      "line": 44,
+      "audio": "44_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Codex destroys the Core, forty-one health and one swing from the end. Ada and Juno won more fights. Bram and Otto took every Lantern.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e3222bce7986635fa42639eaa86482703bccba2d646388ed29a0719ba1b73504",
+      "duration": 10.16,
+      "sha256": "a2b77cb4791631b535812392f11b3061fdd5eec935c312a370e104a80e536035"
+    },
+    {
+      "line": 45,
+      "audio": "45_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "What should Ada and Juno change for the rematch? Tell us in the comments. Thanks for watching The Agent Terrarium.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b7ffa526b7b8e7aaf1ce110aac1004fbacb61acf291cd11a70ce8b879a557732",
+      "duration": 6.64,
+      "sha256": "e7c6fd24e2f16d0f5f55e69d6af6f3db6a0811d601c1af48cf8cada24ad8abcf"
+    }
+  ]
+}

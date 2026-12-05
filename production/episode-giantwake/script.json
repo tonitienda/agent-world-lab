@@ -1,0 +1,193 @@
+{
+ "replay": "episodes/episode-giantwake/takes/take-006/replay.json",
+ "speed": 4,
+ "slow": 0.35,
+ "lines": [
+  {
+   "presenter": "Two teams of AI agents. Ada and Juno are played by Claude. Bram and Otto are played by Codex. The game is Giantwake, and we built it for them.",
+   "card": "opening"
+  },
+  {
+   "presenter": "Destroy the enemy Core and you win. But a Core is shielded until one of its two towers falls.",
+   "card": "rules",
+   "highlight": [
+    "cores",
+    "towers"
+   ]
+  },
+  {
+   "presenter": "Minions march down both lanes on their own. In the middle sits the Lantern. Capture it, and Giants join your next waves.",
+   "card": "rules",
+   "highlight": [
+    "lanes",
+    "lantern"
+   ]
+  },
+  {
+   "presenter": "Every five seconds, all four agents give one order at once. Partners can pass private notes.",
+   "card": "rules"
+  },
+  {
+   "pick": "ada"
+  },
+  {
+   "pick": "juno"
+  },
+  {
+   "pick": "bram"
+  },
+  {
+   "pick": "otto"
+  },
+  {
+   "say": "juno",
+   "round": 1
+  },
+  {
+   "say": "otto",
+   "round": 1
+  },
+  {
+   "say": "bram",
+   "round": 3
+  },
+  {
+   "say": "juno",
+   "round": 4
+  },
+  {
+   "say": "ada",
+   "round": 11
+  },
+  {
+   "presenter": "One minute in, the Lantern lights, and all four heroes head for it.",
+   "at": "1:00"
+  },
+  {
+   "say": "juno",
+   "round": 15
+  },
+  {
+   "note": "otto",
+   "round": 17
+  },
+  {
+   "say": "bram",
+   "round": 20
+  },
+  {
+   "presenter": "Codex captures the Lantern. Giants will march with their next two waves.",
+   "at": "1:51"
+  },
+  {
+   "say": "otto",
+   "round": 26
+  },
+  {
+   "say": "ada",
+   "round": 29
+  },
+  {
+   "presenter": "The tower falls, and Claude's Core loses its shield.",
+   "at": "2:24"
+  },
+  {
+   "say": "otto",
+   "round": 30
+  },
+  {
+   "say": "juno",
+   "round": 31
+  },
+  {
+   "say": "ada",
+   "round": 32
+  },
+  {
+   "say": "juno",
+   "round": 33
+  },
+  {
+   "say": "ada",
+   "round": 37
+  },
+  {
+   "say": "bram",
+   "round": 37
+  },
+  {
+   "presenter": "A second Lantern for Codex. Claude has not captured one yet.",
+   "at": "3:13"
+  },
+  {
+   "say": "otto",
+   "round": 40
+  },
+  {
+   "say": "bram",
+   "round": 42
+  },
+  {
+   "say": "juno",
+   "round": 45
+  },
+  {
+   "say": "bram",
+   "round": 46
+  },
+  {
+   "presenter": "Claude's second tower is gone. If the clock runs out now, Codex wins on towers.",
+   "at": "3:47"
+  },
+  {
+   "say": "juno",
+   "round": 53
+  },
+  {
+   "say": "otto",
+   "round": 54
+  },
+  {
+   "say": "juno",
+   "round": 57
+  },
+  {
+   "say": "ada",
+   "round": 58
+  },
+  {
+   "say": "bram",
+   "round": 59
+  },
+  {
+   "say": "juno",
+   "round": 59
+  },
+  {
+   "say": "juno",
+   "round": 60
+  },
+  {
+   "say": "otto",
+   "round": 61
+  },
+  {
+   "say": "bram",
+   "round": 62,
+   "slow": 0.05
+  },
+  {
+   "say": "ada",
+   "round": 62,
+   "slow": 0.05
+  },
+  {
+   "presenter": "Codex destroys the Core, forty-one health and one swing from the end. Ada and Juno won more fights. Bram and Otto took every Lantern.",
+   "card": "result"
+  },
+  {
+   "presenter": "What should Ada and Juno change for the rematch? Tell us in the comments. Thanks for watching The Agent Terrarium.",
+   "card": "ending"
+  }
+ ]
+}
