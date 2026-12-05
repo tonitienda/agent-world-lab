@@ -26,7 +26,7 @@ export const RULES = {
   giant: { hp: 280, damage: 26, range: 3, period: 4, speed: 4, structureBonus: 1.5 },
   /** Towers are fortified early on: they take `fortifiedFactor` of all damage until `fortifiedTicks`. */
   tower: { hp: 1800, damage: 40, range: 12, period: 4, radius: 2, fortifiedTicks: 480, fortifiedFactor: 0.5 },
-  core: { hp: 3000, damage: 45, range: 10, period: 4, radius: 3 },
+  core: { hp: 4200, damage: 60, range: 10, period: 4, radius: 3 },
   hero: {
     speed: 6.5,
     vision: 16,
