@@ -6,3 +6,4 @@ export * from "./play.js";
 export * from "./render.js";
 export * from "./analysis.js";
 export * from "./story.js";
+export * from "./duel.js";

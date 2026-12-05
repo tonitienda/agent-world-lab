@@ -25,7 +25,14 @@ Chess matches between LLM agents and UCI engines, recorded as replays and MP4s.
   has stats and a win-chance graph). Measured voice-over lengths (`Voicing`) replace the
   reading-speed estimate, and cards stretch to fit their line.
 
+- `DuelReferee` holds one board for two agents (Claude vs Codex). Each agent connects through
+  its own seat, `src/mcp/chess-duel.ts`, which adds `wait_for_opponent`, draw offers
+  (`offerDraw` on a move, then `accept_draw`) and an optional sporting `message` to the
+  opponent that travels with a move and is kept in the replay.
+
 ```sh
+npm run chess:duel                                               # Claude vs Codex, coin toss for colours, then video
+npm run chess:duel -- --white codex --black claude:claude-opus-5-5
 npm run chess:record -- data/chess/rec-001 --engines 1500,2000   # engine vs engine video
 npm run chess:play -- --elo 1500 --side white                    # Claude vs Stockfish, then video
 ```

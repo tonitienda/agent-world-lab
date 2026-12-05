@@ -40,9 +40,10 @@ export function rationalesFromTranscript(transcript: string): (string | undefine
   return accepted;
 }
 
-export function withRationales(replay: ChessReplay, transcript: string): ChessReplay {
+/** `side` picks whose moves the transcript belongs to; by default the only agent's. */
+export function withRationales(replay: ChessReplay, transcript: string, side?: "white" | "black"): ChessReplay {
   const said = rationalesFromTranscript(transcript);
-  const agent = (["white", "black"] as const).find((s) => replay.players[s].kind === "agent");
+  const agent = side ?? (["white", "black"] as const).find((s) => replay.players[s].kind === "agent");
   let k = 0;
   const moves = replay.moves.map((m) => {
     if (m.side !== agent) return m;

@@ -31,6 +31,7 @@
     "integration:orchestration": "tsx scripts/emergence-integration.ts",
     "integration:pipeline": "tsx scripts/emergence-integration.ts --guided",
     "chess:play": "tsx scripts/chess-session.ts",
+    "chess:duel": "tsx scripts/chess-duel.ts",
     "chess:youtube": "node --import tsx scripts/chess-youtube.ts",
     "chess:record": "tsx packages/chess/examples/record.ts",
     "chess:mcp": "tsx src/mcp/chess.ts",

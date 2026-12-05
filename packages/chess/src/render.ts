@@ -301,7 +301,11 @@ function panel(replay: ChessReplay, ply: number, t: number, options: FrameOption
   });
 
   if (footer) {
-    const agentLabel = Object.values(replay.players).find((p) => p.kind === "agent")?.label;
+    // Whoever is speaking: the side thinking, else the side that just moved (two agents can share a board).
+    const speaker = options.thinking ?? replay.moves[ply - 1]?.side;
+    const agentLabel = speaker && replay.players[speaker].kind === "agent"
+      ? replay.players[speaker].label
+      : Object.values(replay.players).find((p) => p.kind === "agent")?.label;
     out.push(`<rect x="${x + 24}" y="${boxTop}" width="${w - 48}" height="${996 - boxTop}" rx="12" fill="${over ? "#3a2f12" : COLORS.card}"/>`);
     if (!over && agentLabel) out.push(`<text x="${x + 48}" y="${boxTop + 36}" font-size="18" fill="${COLORS.muted}" ${FONT}>${esc(agentLabel)} says</text>`);
     lines.forEach((line, i) =>

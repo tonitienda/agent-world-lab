@@ -28,7 +28,7 @@ export type ScriptLine = {
 const TERMINATIONS: Record<Termination, string> = {
   checkmate: "checkmate", stalemate: "stalemate", resignation: "resignation", "move-limit": "the move limit",
   "insufficient-material": "insufficient material", "threefold-repetition": "repetition", "fifty-move-rule": "the fifty-move rule",
-  "illegal-move-forfeit": "forfeit, after too many illegal moves",
+  "illegal-move-forfeit": "forfeit, after too many illegal moves", agreement: "agreement",
 };
 
 export function presenterLines(replay: ChessReplay): { intro: string; outro: string; end: string } {

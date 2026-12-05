@@ -17,6 +17,8 @@ export type MoveRecord = {
   intention?: string;
   /** Longer public reasoning, when the agent offers it (make_move's rationale, or text it wrote before the move). */
   rationale?: string;
+  /** A line the mover addressed to its opponent (agent-vs-agent games), shown to the opponent with the move. */
+  message?: string;
 };
 
 export type IllegalAttempt = { ply: number; side: Side; input: string; reason: string; at: string };
@@ -28,6 +30,7 @@ export type Termination =
   | "insufficient-material"
   | "fifty-move-rule"
   | "resignation"
+  | "agreement"
   | "illegal-move-forfeit"
   | "move-limit";
 
@@ -83,7 +86,7 @@ export class ChessMatch {
   }
 
   /** Plays `input` for the side to move. Illegal input leaves the position untouched. */
-  play(input: string, extra: { intention?: string; rationale?: string } = {}): PlayOutcome {
+  play(input: string, extra: { intention?: string; rationale?: string; message?: string } = {}): PlayOutcome {
     if (this.result) return { ok: false, reason: "The game is over", illegalStreak: 0, result: this.result };
     const side = this.turn;
     const parsed = parseMove(this.chess, input);
@@ -107,6 +110,7 @@ export class ChessMatch {
       thinkMs: now - this.lastMoveAt,
       ...(extra.intention ? { intention: extra.intention } : {}),
       ...(extra.rationale?.trim() ? { rationale: extra.rationale.trim() } : {}),
+      ...(extra.message?.trim() ? { message: extra.message.trim() } : {}),
     };
     this.lastMoveAt = now;
     this.illegalStreak = 0;
@@ -117,6 +121,11 @@ export class ChessMatch {
 
   resign(side: Side) {
     if (!this.result) this.result = { winner: other(side), termination: "resignation" };
+  }
+
+  /** Ends the game drawn by mutual agreement (the caller checks that an offer was accepted). */
+  agreeDraw() {
+    if (!this.result) this.result = { winner: null, termination: "agreement" };
   }
 
   /** UCI move list from the start position, as engines expect it. */
