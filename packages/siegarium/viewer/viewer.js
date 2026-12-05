@@ -349,7 +349,7 @@
       if (cur) {
         const speaking = videoT < cur.v1 + 0.25;
         if (speaking) { rounded(x + 3, y + 3, w - 6, h - 6, 14); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); }
-        let cy = y + 296;
+        let cy = Math.max(y + 296, iy + 52);
         if (cur.kind === "note") { text(`to ${seats[seat ^ 1].name}, privately`, x + 20, cy - 4, 14, TEAM_LIGHT[team], { weight: 700 }); cy += 22; }
         ctx.globalAlpha = speaking ? 1 : 0.45;
         for (const l of wrap(`“${cur.text}”`, w - 40, 19, 600).slice(0, 7)) { text(l, x + 20, cy, 19, INK, { weight: 600 }); cy += 25; }
@@ -359,7 +359,7 @@
     }
     const said = says[seat].filter((o) => o.tick <= tick);
     const lastSay = [...said].reverse().find((o) => o.say), lastNote = [...said].reverse().find((o) => o.note);
-    let ty = y + 296;
+    let ty = Math.max(y + 296, iy + 52);
     const pick = tick <= 0 && s.pickSay ? s.pickSay : null;
     const line = pick ?? lastSay?.say;
     if (line) {
