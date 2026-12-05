@@ -214,7 +214,7 @@
 
   // ---- Effects from events ----
   const effects = [];
-  const float = (tick, id, str, color) => effects.push({ tick, ticks: 5, draw(p, units) { const u = units.get(id); if (!u) return; ctx.globalAlpha = 1 - p * p; text(str, mx(u.x), my(u.y) - 52 - 26 * ease(p), 22, color, { align: "center", weight: 800, stroke: "#141310" }); ctx.globalAlpha = 1; } });
+  const float = (tick, id, str, color) => effects.push({ tick, ticks: 5, draw(p, units) { const u = units.get(id); if (!u || (u.flags & 16)) return; ctx.globalAlpha = 1 - p * p; text(str, mx(u.x), my(u.y) - 52 - 26 * ease(p), 22, color, { align: "center", weight: 800, stroke: "#141310" }); ctx.globalAlpha = 1; } });
   const ring = (tick, pos, radius, color, ticks = 3, fill = false) => effects.push({ tick, ticks, draw(p) { ctx.globalAlpha = 1 - p; ctx.strokeStyle = color; ctx.lineWidth = 6 * (1 - p) + 2; ctx.beginPath(); ctx.arc(mx(pos.x), my(pos.y), radius * MAP.s * (0.25 + 0.75 * ease(p)), 0, 7); if (fill) { ctx.fillStyle = color + "44"; ctx.fill(); } ctx.stroke(); ctx.globalAlpha = 1; } });
   for (const e of REPLAY.events) {
     if (e.type === "cast") {
