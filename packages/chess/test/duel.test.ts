@@ -68,3 +68,21 @@ test("two-agent story voices both sides and lands a message to the opponent afte
   assert.match(presenterLines(replay).intro, /Claude has white, Codex has black/);
   assert.match(presenterLines(replay).outro, /Codex wins by resignation after 1 moves\. Illegal moves tried: Claude 0, Codex 0\./);
 });
+
+test("a several-game episode keeps a running score across colour swaps", async () => {
+  const { episodeCards } = await import("../../../scripts/chess-duel-episode.js");
+  const game = (white: string, black: string, winner: "white" | "black" | null) => {
+    const referee = new DuelReferee({ white: { id: "a", kind: "agent", label: white }, black: { id: "b", kind: "agent", label: black } });
+    referee.move("white", { move: "e4", intention: "x" });
+    if (winner === "black") referee.resign("white");
+    else if (winner === "white") referee.resign("black");
+    else { referee.move("black", { move: "e5", intention: "y", offerDraw: true }); referee.acceptDraw("white"); }
+    return referee.match.replay();
+  };
+  const cards = episodeCards([game("Codex", "Claude Opus 5.5", "white"), game("Claude Opus 5.5", "Codex", "white"), game("Codex", "Claude Opus 5.5", "black")]);
+  assert.match(cards[0].intro, /^Codex versus Claude: three games, one board/);
+  assert.match(cards[0].outro, /Codex leads, 1 to 0\.$/);
+  assert.match(cards[1].outro, /It's 1 all\.$/);
+  assert.match(cards[2].intro, /^The decider\./);
+  assert.match(cards[2].outro, /Claude takes the match, 2 to 1\.$/);
+});
