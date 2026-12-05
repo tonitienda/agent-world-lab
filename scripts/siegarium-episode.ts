@@ -12,6 +12,7 @@
 //     { "say": "juno", "round": 12 },                                the line the agent spoke with that round's order, verbatim
 //     { "note": "bram", "round": 14 },                               the private note to the partner, verbatim
 //     { "presenter": "…", "at": "1:20" },                            an editorial line at a game clock time
+//     any match line may set "slow" (game speed while it is spoken) to stretch a moment
 //     { "presenter": "…", "card": "result" } ] }                     after the match
 // Agent lines are never rewritten: the text always comes from the replay.
 // While a line is spoken the match runs in slow motion; between lines it runs at `speed`.
@@ -33,9 +34,9 @@ const [command, folderArg] = positionals;
 if (!["script", "render"].includes(command) || !folderArg) throw new Error("usage: siegarium-episode.ts script|render production/<episode> [options]");
 const folder = resolve(folderArg), episode = basename(folder);
 
-type ScriptLine = { presenter?: string; card?: string; highlight?: string[]; at?: string; pick?: string; say?: string; note?: string; round?: number; settings?: { stability: number; similarityBoost: number } };
+type ScriptLine = { presenter?: string; card?: string; highlight?: string[]; at?: string; pick?: string; say?: string; note?: string; round?: number; slow?: number; settings?: { stability: number; similarityBoost: number } };
 type Script = { replay: string; speed?: number; slow?: number; lines: ScriptLine[] };
-type ManifestLine = { speaker: string; voice: "presenter" | "agent"; text: string; kind: string; card?: string; highlight?: string[]; tick?: number; source?: string;
+type ManifestLine = { speaker: string; voice: "presenter" | "agent"; text: string; kind: string; card?: string; highlight?: string[]; tick?: number; source?: string; slow?: number;
   line: number; audio: string; voiceSettings: { stability: number; similarityBoost: number } };
 
 const script: Script = JSON.parse(readFileSync(join(folder, "script.json"), "utf8"));
@@ -48,7 +49,7 @@ function buildManifest(): ManifestLine[] {
   let phase: "before" | "match" | "after" = "before";
   return script.lines.map((l, i) => {
     const n = i + 1;
-    const base = { line: n, audio: `${n}_Chapter_1.wav`, voiceSettings: l.settings ?? { stability: 0.4, similarityBoost: 0.75 } };
+    const base = { ...(l.slow !== undefined ? { slow: l.slow } : {}), line: n, audio: `${n}_Chapter_1.wav`, voiceSettings: l.settings ?? { stability: 0.4, similarityBoost: 0.75 } };
     const where = (what: string) => new Error(`script.json line ${n}: ${what}`);
     if (l.presenter !== undefined) {
       if (l.card && ["opening", "rules", "draft"].includes(l.card) && phase !== "before") throw where(`a ${l.card} card must come before the match`);
@@ -108,7 +109,7 @@ let v = 0.6, g = 0;
 const speak = (m: ManifestLine, moving: boolean) => {
   const d = seconds(m);
   cut.lines.push({ v0: v, v1: v + d, who: m.speaker, text: m.text.replace(/\[[^\]]*\]\s*/g, ""), kind: m.kind, ...(m.card ? { card: m.card } : {}), ...(m.highlight ? { highlight: m.highlight } : {}), line: m.line });
-  if (moving) { const g1 = Math.min(endG, g + (d + GAP) * SLOW); cut.segments.push({ v0: v, v1: v + d + GAP, g0: g, g1 }); g = g1; }
+  if (moving) { const g1 = Math.min(endG, g + (d + GAP) * (m.slow ?? SLOW)); cut.segments.push({ v0: v, v1: v + d + GAP, g0: g, g1 }); g = g1; }
   v += d + GAP;
 };
 const before = manifest.filter((m) => m.card && ["opening", "rules", "draft"].includes(m.card));
@@ -123,7 +124,8 @@ for (const m of during) {
   if (anchor > g) { cut.segments.push({ v0: v, v1: v + (anchor - g) / SPEED, g0: g, g1: anchor }); v += (anchor - g) / SPEED; g = anchor; }
   speak(m, true);
 }
-if (endG > g) { cut.segments.push({ v0: v, v1: v + (endG - g) / SPEED, g0: g, g1: endG }); v += (endG - g) / SPEED; g = endG; }
+// A finish that is only moments away plays out slowly instead of snapping past.
+if (endG > g) { const pace = endG - g < 3 ? 0.5 : SPEED; cut.segments.push({ v0: v, v1: v + (endG - g) / pace, g0: g, g1: endG }); v += (endG - g) / pace; g = endG; }
 cut.gameEndV = v;
 v += 2.6;
 for (const m of after) speak(m, false);
