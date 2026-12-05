@@ -38,7 +38,7 @@ Chapters
 5:14 Two new queens
 5:23 Game 2 result
 5:31 Game 3: the decider
-6:49 Claude's king walks to c1
+6:49 The final attack
 7:13 Final result
 
 Music: "Clean Soul" Kevin MacLeod (incompetech.com)
