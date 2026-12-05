@@ -1,0 +1,409 @@
+diff --git a/OpenRA.Mods.Common/Traits/Player/ExternalBotBridge.cs b/OpenRA.Mods.Common/Traits/Player/ExternalBotBridge.cs
+index 998a147b6..3d75e70ea 100644
+--- a/OpenRA.Mods.Common/Traits/Player/ExternalBotBridge.cs
++++ b/OpenRA.Mods.Common/Traits/Player/ExternalBotBridge.cs
+@@ -62,6 +62,12 @@ public sealed class ExternalBotBridge : ITick, IBot, INotifyCreated
+ 		/// </summary>
+ 		internal static readonly ConcurrentDictionary<string, ExternalBotBridge> Sessions = new();
+ 
++		/// <summary>
++		/// Agent seats, keyed "sessionId@PlayerName" (e.g. "a1b2c3@Multi0"). A session
++		/// with two rl-agent players has two seats; each agent addresses its own seat.
++		/// </summary>
++		internal static readonly ConcurrentDictionary<string, ExternalBotBridge> Seats = new();
++
+ 		/// <summary>
+ 		/// True when running in multi-session mode (RLSessionManager manages lifecycle).
+ 		/// When false, the bridge manages its own gRPC server and calls Game.Exit() on teardown.
+@@ -178,6 +184,12 @@ public sealed class ExternalBotBridge : ITick, IBot, INotifyCreated
+ 		/// <summary>Session/episode ID used as the routing key for gRPC calls.</summary>
+ 		public string SessionId => episodeId;
+ 
++		/// <summary>Lockstep: this seat no longer takes turns (left, or its player won or lost).</summary>
++		internal bool IsOutOfMatch => SessionDone.IsSet || (player != null && player.WinState != WinState.Undefined);
++
++		/// <summary>Seat ID ("sessionId@PlayerName") that addresses this agent player.</summary>
++		public string SeatId => player != null ? $"{episodeId}@{player.InternalName}" : episodeId;
++
+ 		public ExternalBotBridge(ExternalBotBridgeInfo info, ActorInitializer init)
+ 		{
+ 			this.info = info;
+@@ -254,8 +266,10 @@ public void Activate(Player p)
+ 			observationSerializer = new ObservationSerializer(world, player, episodeId);
+ 			actionHandler = new ActionHandler(world, player);
+ 
+-			// Register in the session registry
+-			Sessions[episodeId] = this;
++			// Register in the session registry. The first agent player keeps the plain
++			// session ID (backward compatible); every agent player gets a seat ID.
++			Sessions.TryAdd(episodeId, this);
++			Seats[SeatId] = this;
+ 
+ 			// Pause game until RL agent connects (gives LLM time to plan)
+ 			if (MultiSessionMode)
+@@ -298,7 +312,8 @@ public void Activate(Player p)
+ 		/// </summary>
+ 		internal void Deactivate()
+ 		{
+-			Sessions.TryRemove(episodeId, out _);
++			Sessions.TryRemove(new KeyValuePair<string, ExternalBotBridge>(episodeId, this));
++			Seats.TryRemove(new KeyValuePair<string, ExternalBotBridge>(SeatId, this));
+ 			SessionDone.Set();
+ 			TickRequested.Set(); // Wake tick loop so it can exit
+ 
+@@ -869,6 +884,9 @@ void UpdateMovingUnits()
+ 				OnAgentConnected();
+ 
+ 			var n = Math.Max(1, Math.Min(ticks, 5000));
++			if (MultiSessionMode && RLSessionManager.LockstepMinTicks > 0
++				&& RLSessionManager.SessionStates.TryGetValue(episodeId, out var minState) && minState.Seats.Count > 1)
++				n = Math.Max(n, Math.Min(RLSessionManager.LockstepMinTicks, 5000));
+ 
+ 			// Configure server-side interrupt detection
+ 			interruptCheckInterval = Math.Max(0, checkEventsEvery);
+@@ -922,6 +940,13 @@ void UpdateMovingUnits()
+ 					throw new RpcException(new Status(StatusCode.NotFound,
+ 						$"Session state not found for {episodeId}"));
+ 
++				// Two or more agent players share this world: advance in lockstep.
++				// Every live seat must submit its move before the world ticks; the
++				// round ends when any seat's target tick or interrupt is reached,
++				// and every seat then gets its own observation back.
++				if (state.Seats.Count > 1)
++					return await RLSessionManager.AdvanceLockstep(state, this, tcs, ct);
++
+ 				var workItem = RLSessionManager.SubmitWork(state, this);
+ 				if (workItem == null)
+ 					throw new RpcException(new Status(StatusCode.ResourceExhausted,
+@@ -935,6 +960,16 @@ void UpdateMovingUnits()
+ 
+ 				// Wait for the worker to finish ticking (non-blocking await)
+ 				await workItem.Completed.Task;
++
++				// If the world stopped without this bridge completing the advance
++				// (game ended and paused the world), answer with the final state.
++				if (!tcs.Task.IsCompleted)
++				{
++					state.TickLock.Wait();
++					try { CompleteRoundEarly(); }
++					finally { state.TickLock.Release(); }
++				}
++
+ 				return await tcs.Task;
+ 			}
+ 			else
+@@ -947,6 +982,62 @@ void UpdateMovingUnits()
+ 			}
+ 		}
+ 
++		/// <summary>
++		/// Lockstep: complete this seat's pending advance at the current tick when the
++		/// shared round stopped before its own target (another seat's target or
++		/// interrupt was reached first, or the game ended).
++		/// Must only be called while no worker is ticking the world.
++		/// </summary>
++		internal void CompleteRoundEarly()
++		{
++			var advTcs = pendingAdvanceResult;
++			if (advTcs == null)
++				return;
++
++			var target = pendingFastAdvanceTarget;
++			pendingAdvanceResult = null;
++			pendingFastAdvanceTarget = 0;
++			var reason = pendingInterruptReason;
++			pendingInterruptReason = null;
++
++			try
++			{
++				var obs = observationSerializer.Serialize(world.WorldTick);
++				obs.ActualTicksAdvanced = world.WorldTick - fastAdvanceStartTick;
++				if (world.IsGameOver)
++				{
++					obs.Done = true;
++					obs.Result = player.WinState == WinState.Won ? "win" : "lose";
++				}
++				else if (reason != null || (target > 0 && world.WorldTick < target))
++				{
++					obs.Interrupted = true;
++					obs.InterruptReason = reason ?? "round_end";
++				}
++
++				var shroud = player?.Shroud;
++				if (shroud != null)
++				{
++					var totalCells = world.Map.AllCells.Count();
++					var exploredCells = world.Map.AllCells.Count(c => shroud.IsExplored(c));
++					obs.ExploredPercent = totalCells > 0 ? (float)exploredCells / totalCells * 100f : 0f;
++				}
++
++				advTcs.TrySetResult(obs);
++			}
++			catch (Exception e)
++			{
++				advTcs.TrySetException(e);
++			}
++		}
++
++		/// <summary>Lockstep: a seat withdrew from the round before it ran (call cancelled).</summary>
++		internal void CancelPendingAdvance()
++		{
++			pendingAdvanceResult?.TrySetCanceled();
++			pendingAdvanceResult = null;
++		}
++
+ 		/// <summary>
+ 		/// Get a snapshot of the current game state for unary GetState RPC.
+ 		/// </summary>
+@@ -1001,7 +1092,11 @@ internal static ExternalBotBridge LookupSession(string sessionId)
+ 		{
+ 			if (!string.IsNullOrEmpty(sessionId))
+ 			{
+-				Sessions.TryGetValue(sessionId, out var bridge);
++				ExternalBotBridge bridge;
++				if (sessionId.Contains('@'))
++					Seats.TryGetValue(sessionId, out bridge);
++				else
++					Sessions.TryGetValue(sessionId, out bridge);
+ 				return bridge;
+ 			}
+ 
+diff --git a/OpenRA.Mods.Common/Traits/Player/RLBridgeService.cs b/OpenRA.Mods.Common/Traits/Player/RLBridgeService.cs
+index dd6063bc1..39c6ea335 100644
+--- a/OpenRA.Mods.Common/Traits/Player/RLBridgeService.cs
++++ b/OpenRA.Mods.Common/Traits/Player/RLBridgeService.cs
+@@ -146,7 +146,7 @@ static async Task<ExternalBotBridge> WaitForBridge(string sessionId, Cancellatio
+ 						$"Bridge not activated within 300s (session_id={request.SessionId})"));
+ 
+ 				// Touch activity timestamp to prevent reaper from cleaning up active sessions
+-				if (RLSessionManager.SessionStates.TryGetValue(request.SessionId, out var sessionState))
++				if (RLSessionManager.SessionStates.TryGetValue(bridge.SessionId, out var sessionState))
+ 					sessionState.TouchActivity();
+ 
+ 				return await bridge.RequestFastAdvance(
+diff --git a/OpenRA.Mods.Common/Traits/Player/RLSessionManager.cs b/OpenRA.Mods.Common/Traits/Player/RLSessionManager.cs
+index ee9ac91f5..980126580 100644
+--- a/OpenRA.Mods.Common/Traits/Player/RLSessionManager.cs
++++ b/OpenRA.Mods.Common/Traits/Player/RLSessionManager.cs
+@@ -16,10 +16,12 @@
+ using System.Linq;
+ using System.Threading;
+ using System.Threading.Tasks;
++using Grpc.Core;
+ using OpenRA.Network;
+ using OpenRA.Primitives;
+ using OpenRA.Support;
+ using OpenRA.Traits;
++using RLProto = OpenRA.Mods.Common.RL;
+ 
+ namespace OpenRA.Mods.Common.Traits
+ {
+@@ -69,6 +71,14 @@ internal sealed class SessionState
+ 			public void TouchActivity() { LastActivityTicks = DateTime.UtcNow.Ticks; }
+ 			public TimeSpan IdleTime => DateTime.UtcNow - new DateTime(Interlocked.Read(ref LastActivityTicks));
+ 
++			/// <summary>Agent players (rl-agent bridges) in this world. Two or more = lockstep.</summary>
++			public readonly List<ExternalBotBridge> Seats = new();
++
++			/// <summary>Lockstep round state, guarded by RoundGate.</summary>
++			public readonly object RoundGate = new();
++			public readonly HashSet<ExternalBotBridge> RoundArrived = new();
++			public TaskCompletionSource<bool> Round = new(TaskCreationOptions.RunContinuationsAsynchronously);
++
+ 			public SessionState(OrderManager om, World w)
+ 			{
+ 				OrderManager = om;
+@@ -76,6 +86,112 @@ public SessionState(OrderManager om, World w)
+ 			}
+ 		}
+ 
++		/// <summary>
++		/// Lockstep: smallest number of ticks a shared round advances (RL_LOCKSTEP_MIN_TICKS).
++		/// Stops one agent from forcing the other into very short turns. 0 = no minimum.
++		/// </summary>
++		internal static readonly int LockstepMinTicks =
++			int.TryParse(Environment.GetEnvironmentVariable("RL_LOCKSTEP_MIN_TICKS"), out var lmt) ? Math.Max(0, lmt) : 0;
++
++		/// <summary>Minutes without a FastAdvance before the reaper destroys a session (RL_SESSION_IDLE_MINUTES, default 5).</summary>
++		static readonly double SessionIdleMinutes =
++			double.TryParse(Environment.GetEnvironmentVariable("RL_SESSION_IDLE_MINUTES"), System.Globalization.NumberStyles.Float,
++				System.Globalization.CultureInfo.InvariantCulture, out var sim) && sim > 0 ? sim : 5;
++
++		/// <summary>
++		/// Lockstep advance for a world with several agent players. The seat's
++		/// commands are already queued; this waits until every live seat has
++		/// submitted, ticks the world once for all of them, then completes the
++		/// seats whose own target was not the one that ended the round.
++		/// </summary>
++		internal static async Task<RLProto.GameObservation> AdvanceLockstep(
++			SessionState state, ExternalBotBridge seat,
++			TaskCompletionSource<RLProto.GameObservation> seatResult, CancellationToken ct)
++		{
++			// Game already over: nothing to wait for, answer with the final state.
++			if (state.World.IsGameOver)
++			{
++				state.TickLock.Wait();
++				try { seat.CompleteRoundEarly(); }
++				finally { state.TickLock.Release(); }
++				return await seatResult.Task;
++			}
++
++			TaskCompletionSource<bool> round;
++			var runsRound = false;
++			lock (state.RoundGate)
++			{
++				state.RoundArrived.Add(seat);
++				round = state.Round;
++
++				// Seats that left or whose player already won or lost do not hold up the round
++				if (state.Seats.All(s => s.IsOutOfMatch || state.RoundArrived.Contains(s)))
++				{
++					runsRound = true;
++					state.RoundArrived.Clear();
++					state.Round = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
++				}
++			}
++
++			if (!runsRound)
++			{
++				Log.Write("rl-bridge", $"Lockstep: {seat.SeatId} waiting for the other seats");
++				using var reg = ct.Register(() =>
++				{
++					var withdrew = false;
++					lock (state.RoundGate)
++					{
++						// Only withdraw if the round has not started yet
++						if (state.Round == round && state.RoundArrived.Remove(seat))
++							withdrew = true;
++					}
++
++					if (withdrew)
++					{
++						Log.Write("rl-bridge", $"Lockstep: {seat.SeatId} withdrew (call cancelled)");
++						seat.CancelPendingAdvance();
++					}
++				});
++
++				// The seat's own result can also end early: session destroyed or game over.
++				await Task.WhenAny(round.Task, seatResult.Task);
++				return await seatResult.Task;
++			}
++
++			try
++			{
++				var workItem = SubmitWork(state, seat);
++				if (workItem == null)
++					throw new RpcException(new Status(StatusCode.ResourceExhausted, "All worker slots busy, retry later"));
++
++				await workItem.Completed.Task;
++
++				// Only touch bridges once the worker has stopped ticking the world
++				state.TickLock.Wait();
++				try
++				{
++					foreach (var s in state.Seats)
++						s.CompleteRoundEarly();
++				}
++				finally
++				{
++					state.TickLock.Release();
++				}
++
++				Log.Write("rl-bridge", $"Lockstep: round complete at tick {state.World.WorldTick}");
++				round.TrySetResult(true);
++			}
++			catch (Exception e)
++			{
++				round.TrySetException(e);
++				foreach (var s in state.Seats)
++					s.CancelPendingAdvance();
++				throw;
++			}
++
++			return await seatResult.Task;
++		}
++
+ 		/// <summary>Session state registry, keyed by session ID.</summary>
+ 		internal static readonly ConcurrentDictionary<string, SessionState> SessionStates = new();
+ 
+@@ -131,7 +247,7 @@ public static void Initialize(ModData md)
+ 					Thread.Sleep(30_000); // Check every 30s
+ 					try
+ 					{
+-						var maxIdle = TimeSpan.FromMinutes(5);
++						var maxIdle = TimeSpan.FromMinutes(SessionIdleMinutes);
+ 						foreach (var kvp in SessionStates)
+ 						{
+ 							if (kvp.Value.IdleTime > maxIdle)
+@@ -275,9 +391,21 @@ public static string CreateSession(string mapName, string bots, int seed)
+ 		/// </summary>
+ 		public static void DestroySession(string sessionId)
+ 		{
++			// A seat ID ("session@Player") belongs to one agent of a shared match:
++			// that agent leaving must not tear the match down for the others.
++			if (sessionId.Contains('@'))
++			{
++				Log.Write("rl-bridge", $"DestroySession ignored for seat {sessionId} (destroy the session ID instead)");
++				return;
++			}
++
+ 			if (ExternalBotBridge.Sessions.TryGetValue(sessionId, out var bridge))
+ 				bridge.Deactivate();
+ 
++			if (SessionStates.TryGetValue(sessionId, out var seated))
++				foreach (var seat in seated.Seats)
++					seat.Deactivate();
++
+ 			if (SessionStates.TryRemove(sessionId, out var state))
+ 			{
+ 				// Wait for any in-flight work to finish before disposing
+@@ -334,8 +462,21 @@ static void TickSession(SessionState state, ExternalBotBridge bridge)
+ 
+ 				var didTick = orderManager.TryTick();
+ 				if (didTick)
++				{
+ 					world.Tick();
+ 
++					// MissionObjectives ends the game through Game.RunAfterDelay, which only
++					// runs for the main client's world. Sessions here are not that world, so
++					// end the game directly once every combatant has won or lost.
++					if (!world.IsGameOver && world.Players.Any(p => p.WinState != WinState.Undefined)
++						&& world.Players.All(p => p.NonCombatant || p.WinState != WinState.Undefined || !p.HasObjectives))
++					{
++						Log.Write("rl-bridge", $"All players decided at tick {world.WorldTick}: " +
++							string.Join(", ", world.Players.Where(p => !p.NonCombatant).Select(p => $"{p.InternalName}={p.WinState}")));
++						world.EndGame();
++					}
++				}
++
+ 				tickCount++;
+ 
+ 				// Once fast-forward is done, stop ticking
+@@ -495,18 +636,24 @@ static void InitSession(string sessionId, string mapName, string bots, int seed)
+ 			// hasn't been populated yet, causing NOT_FOUND.
+ 			SessionStates[sessionId] = new SessionState(orderManager, world);
+ 
+-			// 8. Find the ExternalBotBridge
++			// 8. Find the ExternalBotBridge(s). The first one keeps the plain session ID;
++			// every one is a seat. Two or more seats advance in lockstep.
+ 			ExternalBotBridge bridge = null;
++			var sessionState = SessionStates[sessionId];
+ 			foreach (var player in world.Players)
+ 			{
+ 				var b = player.PlayerActor.TraitOrDefault<ExternalBotBridge>();
+ 				if (b != null && b.IsEnabled)
+ 				{
+-					bridge = b;
+-					break;
++					bridge ??= b;
++					sessionState.Seats.Add(b);
+ 				}
+ 			}
+ 
++			if (sessionState.Seats.Count > 1)
++				Log.Write("rl-bridge", $"Session {sessionId}: {sessionState.Seats.Count} agent seats, lockstep on: " +
++					string.Join(", ", sessionState.Seats.Select(s => s.SeatId)));
++
+ 			if (bridge == null)
+ 			{
+ 				Log.Write("rl-bridge", $"Session {sessionId}: ExternalBotBridge not found");
