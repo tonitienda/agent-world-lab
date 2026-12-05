@@ -1,0 +1,135 @@
+0 A.D. battle ready: /Users/toni/Projects/agent-world-lab-zeroad/data/zeroad-sessions/take-001
+  Ada: --mcp-config /Users/toni/Projects/agent-world-lab-zeroad/data/zeroad-sessions/take-001/mcp-ada.json
+  Bram: --mcp-config /Users/toni/Projects/agent-world-lab-zeroad/data/zeroad-sessions/take-001/mcp-bram.json
+[R1 Ada] give_orders: We march for the temple at once, swordsmen and spearmen to take it, javelins and horse just behind. Scipio stays to the rear, close enough to inspire but not to be caught.
+[R1 Ada] train: I am spending nearly everything on ten more swordsmen, because holding that temple will come down to sheer weight of heavy infantry.
+[R1 Bram] give_orders: Temple confirmed at three eighty-four, three eighty-four. Infantry takes the center, with horse on the east and Hannibal behind the line.
+round 1 done at 12 s: Ada 45, Bram 45; temple 0 [500,0,0]
+[R1 Ada] reacts: The legions are moving. Let us see whether Bram races us to the middle or waits for us to come to him.
+[R1 Ada] diary: He came out in one big blob of 45. If he keeps it that way, I want my javelins on his flank, not his front.
+[R1 Bram] reacts: The field is clear between us and the temple. Let’s see who gets there first.
+[R1 Bram] diary: If Rome brings Scipio to the front, the horse has a job.
+[R2 Ada] give_orders: Bram's horsemen have raced ahead to the temple, so my spearmen go straight at them; that is exactly the fight triarii are made for. The javelins stay tucked behind.
+[R2 Bram] train: Ten per batch. I’m sending ten archers through the camp queue to keep arrows coming when the front lines meet.
+[R2 Bram] train: We have food and wood for two more spears. I’ll put them in the queue to guard the archers.
+round 2 done at 24 s: Ada 42, Bram 44; temple 0 [248,8,244]
+[R2 Bram] reacts: Eight horse are in position east of the temple. The infantry is still on the march.
+[R2 Bram] diary: Scipio is closing fast. I want his cavalry to meet our spears first.
+[R2 Ada] reacts: His cavalry got to the temple first, which is bold, but horses standing still near spearmen is a gift I intend to accept.
+[R3 Bram] give_orders: Rome has nine missile troops left. Horse, hit their eastern edge while our infantry keeps the temple steps crowded.
+[R3 Ada] give_orders: Hannibal has walked right up to the temple, so I am sending my eight horsemen straight at him while the swordsmen hold the line. It is a gamble, but a short one.
+round 3 done at 36 s: Ada 29, Bram 40; temple 2 [0,0,500]
+[R3 Bram] reacts: Three Roman missile troops down. We’re halfway to taking the temple.
+[R3 Bram] diary: Scipio still has eight horse with him. My cavalry stays close enough for the spears to help.
+[R3 Ada] reacts: I lost three velites to his slingers before I could blink, which was careless of me. Now we see if the horsemen can make it worthwhile.
+[R3 Ada] diary: If the cavalry reaches Hannibal, this ends early. If they bounce off his spearmen, I've thrown away my flank. I'm honestly unsure.
+[R4 Bram] give_orders: Scipio is exposed at three ninety, four thirteen. Horse, take him now while Hannibal pulls behind the missile line.
+[R4 Ada] give_orders: His horsemen have slipped round to Scipio, so the general rides home while the spearmen turn to catch them. Everyone else keeps pressing toward Hannibal himself.
+round 4 done at 48 s: Ada 17, Bram 37; temple 2 [146,0,354]
+[R4 Bram] reacts: Captured. The temple is ours and Rome has lost sixteen troops.
+[R4 Bram] diary: Six riders can make Scipio run. Every step he takes north is a step away from the temple.
+[R4 Ada] reacts: Bram mirrored my own idea and sent his cavalry for my general. Credit where it is due; that was well done.
+[R4 Ada] diary: The trade is going badly. I need Scipio alive above all; the temple can wait for the recruits.
+[R5 Ada] give_orders: Scipio shelters under the walls of our camp, where the arrows and the fresh recruits can help him. Spearmen and javelins chase back north to trap the raiders against him.
+[R5 Ada] train: Two more swordsmen with what we have left; every blade standing around the camp is one more guard for Scipio.
+[R5 Bram] give_orders: Four Roman riders are on Hannibal. He falls back to camp, swords cover the road, and spears secure the temple.
+[R5 Bram] train: We have wood for three more spearmen. I’m adding them to the queue to shore up the temple approach.
+round 5 done at 60 s: Ada 22, Bram 37; temple 2 [0,0,500]
+[R5 Bram] reacts: Scipio is back at his camp. Hannibal took a hit, and our swords are between him and the temple.
+[R5 Bram] diary: The clock is ours if we can keep somebody on those steps.
+[R5 Ada] reacts: Hannibal is hurt and backing away with only seven guards, and my last few riders are on his heels. Meanwhile his horsemen are on mine.
+[R5 Ada] diary: It is a race of two assassinations now. My camp should shoot; his horses are exposed there.
+[R6 Ada] give_orders: Hannibal has broken away from his bodyguard and is riding alone, so my last four horsemen chase him down while the swordsmen pin his guards in place.
+[R6 Bram] give_orders: Four riders are still following Hannibal. Spears and archers, intercept at four thirty-five, two thirty-seven. Horse, clear the Roman bowmen.
+round 6 done at 72 s: Ada 18, Bram 37; temple 2 [234,0,266]
+[R6 Bram] reacts: Restored. The temple is fully ours again. Rome has ten fresh infantry coming from camp.
+[R6 Ada] reacts: Hannibal is alone and wounded, and four Roman riders are behind him. This is the moment the whole day was built around.
+[R6 Ada] diary: His camp may shoot my riders. Worth it anyway.
+[R7 Bram] give_orders: Four Roman riders at our camp. Hannibal moves north through the spears, while our horse doubles back toward the temple.
+[R7 Ada] give_orders: The riders stay on Hannibal even under his own walls. At home, twelve fresh swordsmen go after the Carthaginian horse that has been circling Scipio all morning.
+round 7 done at 84 s: Ada 14, Bram 47; temple 2 [446,0,54]
+[R7 Bram] reacts: Roman bowmen cleared. Four enemy riders are still on Hannibal, and our archers are coming into range.
+[R7 Bram] diary: If those riders follow him north, they run straight into eleven spears.
+[R7 Ada] reacts: Hannibal has run all the way home and my horsemen followed him through the gate. Either this ends now or I have lost my cavalry.
+[R8 Bram] give_orders: Pursuit cleared. Spears and recruits march north to cover the horse, and Hannibal stays south with three swords on guard.
+[R8 Ada] give_orders: My riders died at Hannibal's gate, so the plan changes. Twelve swordsmen march to deny him the temple, while Scipio stays safely home under the camp's protection.
+[R8 Ada] -> Your Hannibal hides well behind his walls, Bram. Rome can be patient. The temple is not yours yet.
+round 8 done at 96 s: Ada 14, Bram 49; temple 2 [445,0,55]
+[R8 Bram] reacts: Clear. All four pursuers are down, and our horse is back on the temple steps.
+[R8 Bram] diary: Ada has one shooter left. I’ll let her infantry cross open ground into our archers.
+[R8 Ada] reacts: Four horsemen against a fortress was, in hindsight, optimistic. We fight on for the temple with what we have.
+[R8 Ada] diary: He has 47 to my 14, and somehow he trained a lot more. A draw is my realistic hope; losing Scipio is the one thing I can't allow.
+[R9 Bram] -> Bring your twelve to three eighty-four, three eighty-four. We’ll count again when they arrive.
+[R9 Ada] give_orders: The swordsmen go for his six horsemen at the temple before the main Carthaginian column arrives; if we can clear them, the temple stays neutral a little longer.
+round 9 done at 108 s: Ada 14, Bram 49; temple 2 [358,0,142]
+[R9 Bram] reacts: Twelve Roman infantry are a hundred metres north of the horse. Our spears and archers are closing from the south.
+[R9 Ada] reacts: His column is coming back north, thirty-seven strong. My twelve swordsmen have a narrow window to do some good.
+[R10 Bram] give_orders: Rome has twelve on the north steps. Spears close the gap, archers keep firing, and our horse pulls out east.
+[R10 Ada] give_orders: Fighting thirty-seven men at the temple is hopeless, but Hannibal sits near his camp with only three guards. My swordsmen slip west around the battle to go and visit him.
+[R10 Ada] -> Counting is a fine Carthaginian habit, Bram. Rome prefers to visit.
+round 10 done at 120 s: Ada 7, Bram 52; temple 0 [500,0,0]
+[R10 Bram] reacts: Contact. Rome reached the steps with twelve, and twenty-one archers have a shot from the south.
+[R10 Bram] diary: Once the steps are clear, I want a garrison inside.
+[R10 Ada] reacts: The temple is his for now, I will admit that plainly. But his general is wounded and lightly guarded, and that is the only door still open to me.
+[R10 Ada] diary: Long shot. If his army chases my swordsmen, at least they aren't standing on the temple.
+[R11 Ada] give_orders: Five swordsmen are left, and they are caught in the open anyway, so they may as well keep running straight for Hannibal and make him nervous.
+[R11 Bram] give_orders: Seven Romans down at the steps. Horse, take the temple while spears and archers finish the five still in range.
+round 11 done at 132 s: Ada 2, Bram 52; temple 0 [32,0,468]
+[R11 Ada] reacts: The temple has drifted back to neutral, which is a small mercy. My five swordsmen are making their last charge.
+[R11 Bram] reacts: Seven of the twelve fell. The scramble pulled us off the temple, and it’s neutral again.
+round 12 done at 144 s: Ada 2, Bram 52; temple 2 [0,0,500]
+[R12 Bram] reacts: Cleared. All twelve are down, and we’re six points from reclaiming the temple.
+[R12 Bram] diary: Scipio can sit at camp. Once we have the steps, the clock works for us.
+[R12 Ada] reacts: Every Roman soldier on the field has fallen; only Scipio and one velite remain at camp. The temple will be Bram's, and I will not pretend otherwise.
+[R12 Ada] diary: Lesson learned: I split my cavalry from my spears and fed squads in piecemeal. Bram kept his army whole. Scipio stays home now; dignity, at least.
+[R13 Ada] -> Well fought, Bram. You kept your army together while I scattered mine across the field. Scipio will stay home and take notes.
+[R13 Bram] give_orders: Temple ownership confirmed. Eleven spears go inside to hold it, while the archers set up on the north approach.
+round 13 done at 156 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R13 Ada] reacts: Bram has the temple, cleanly earned. Scipio waits at camp, still alive and reflecting on his choices.
+[R13 Bram] reacts: Reclaimed. The temple is fully Carthaginian, and Scipio is still at his camp.
+[R14 Bram] -> Well fought, Ada. Hannibal is staying put too. We’ll let the temple settle it.
+[R14 Ada] give_orders: Bram's whole army is coming north for Scipio, which means Hannibal sits nearly alone. So Scipio rides wide to the west, around them, toward his rival.
+round 14 done at 168 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R14 Bram] reacts: Eleven spears are inside, and the archers have reached the north approach.
+[R14 Bram] diary: The gate is manned. I’ll watch for fresh troops out of Rome’s camp.
+[R14 Ada] reacts: If they are coming to my house, I may as well go and call at theirs. Scipio rides out.
+[R14 Ada] diary: A general duel is the only win left. Hannibal is at 69% with three guards. Scipio at 89%. Not good odds, but not zero.
+[R15 Ada] give_orders: Scipio keeps well west of the temple and the Carthaginian archers, sweeping south along the edge of the field toward Hannibal's camp.
+[R15 Bram] give_orders: Scipio is alone on the west flank. Horse, intercept, and archers turn west to cover his route toward Hannibal.
+round 15 done at 180 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R15 Ada] reacts: Bram says the temple will settle it. Respectfully, Scipio would like a word with Hannibal first.
+[R15 Bram] reacts: Scipio left camp alone. He’s at two seventy, five oh five and moving southwest.
+[R15 Bram] diary: He can outrun the infantry. Six horse can make him change course.
+[R16 Ada] give_orders: His horsemen are on Scipio's heels, so there is no more time for clever routes. Scipio turns and charges straight at Hannibal.
+[R16 Bram] give_orders: Scipio is fifty metres ahead of our riders. Hannibal shifts east again while the archers cut across toward our camp.
+round 16 done at 192 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R16 Ada] reacts: Two generals, one field, and a great many Carthaginians in between. Here we go.
+[R16 Bram] reacts: Halfway through. The temple is solid, and Scipio is south of the archers.
+[R17 Ada] give_orders: Hannibal is running east rather than face Scipio, so the chase goes on. A general who runs is a general who can still be caught.
+[R17 Bram] give_orders: Scipio is closing from the west. Hannibal rides northeast along open ground, and the archers move to cut him off.
+round 17 done at 204 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R17 Ada] reacts: Hannibal declines the duel and gallops away. I find that quietly flattering.
+[R17 Bram] reacts: Scipio is a hundred and forty metres behind Hannibal. Our horse has nearly reached him.
+[R17 Bram] diary: I need a wide loop. The horse can catch him if he slows for a swing.
+[R18 Ada] give_orders: Scipio has nearly closed the gap now, only twenty metres behind Hannibal. Everything rides on the next few seconds.
+[R18 Bram] give_orders: Scipio is twenty-five metres back. Hannibal keeps riding north, the swords swing at Scipio, and our horse stays on him.
+round 18 done at 216 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R18 Ada] reacts: Twenty metres. I am trying very hard to sound calm about this.
+[R18 Bram] reacts: Scipio closed the gap. Hannibal is still at sixty-nine percent, and the swords are right beside Scipio.
+[R19 Ada] give_orders: Scipio has caught Hannibal at last and the blades are crossing. His whole army is racing to help, so this must end quickly or not at all.
+[R19 Bram] give_orders: Archers are eighty metres west. Hannibal rides through their line at five fifty, three twenty, and they turn on Scipio.
+round 19 done at 228 s: Ada 2, Bram 41; temple 2 [0,0,500]
+[R19 Ada] reacts: Hannibal is bleeding now, and so is Scipio. The cavalry of Carthage is closing around them both.
+[R19 Ada] diary: Twenty metres on paper, and a whole bodyguard in practice. I'm all in.
+[R19 Bram] reacts: Both generals took hits. Our six riders are in contact, and the archers are close enough to join.
+[R19 Bram] diary: I’m bringing Hannibal straight through the bow line. Scipio can follow if he wants.
+[R20 Ada] give_orders: Scipio is surrounded and badly wounded, and retreat would only mean dying tired. He keeps his sword pointed at Hannibal to the very end.
+round 20 done at 232 s: Ada 0, Bram 41; temple 2 [0,0,500]
+[R20 Bram] reacts: Scipio is down to sixteen percent. Hannibal is still moving, and every archer has a clear shot.
+[R20 Bram] diary: The orders are already in. Let the bow line finish it.
+[R20 Ada] reacts: Sixteen percent against fifty-four, inside the whole Carthaginian army. I believe this is what historians call a gallant end.
+bram exited 0 (battle over)
+ada exited 0 (battle over)
+result {"winner":"Bram","reason":"general","time":232200,"survivors":{"Ada":0,"Bram":41},"temple":"Bram"}
+replay: /Users/toni/Library/Application Support/0ad/replays/0.0.26/2026-12-05_0004
+artifacts: /Users/toni/Projects/agent-world-lab-zeroad/data/zeroad-sessions/take-001

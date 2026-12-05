@@ -1,0 +1,236 @@
+{
+  "scenario": {
+    "seed": 7,
+    "biome": "generic/aegean",
+    "size": 192,
+    "mapName": "The Temple Field",
+    "roundSeconds": 12,
+    "timeLimit": 360,
+    "roundTimeoutSeconds": 300,
+    "temple": "structures/athen/temple",
+    "resources": {
+      "food": 600,
+      "wood": 600,
+      "stone": 0,
+      "metal": 300
+    },
+    "seats": [
+      {
+        "username": "ada",
+        "leader": "Ada",
+        "family": "claude",
+        "character": "ada",
+        "color": {
+          "r": 217,
+          "g": 119,
+          "b": 87
+        },
+        "civ": "rome",
+        "nation": "Rome",
+        "general": "Scipio",
+        "army": [
+          {
+            "squad": "swords",
+            "template": "units/rome/infantry_swordsman_a",
+            "count": 12,
+            "label": "swordsmen (hastati, heavy melee infantry)"
+          },
+          {
+            "squad": "spears",
+            "template": "units/rome/infantry_spearman_a",
+            "count": 12,
+            "label": "spearmen (triarii, melee infantry, strong against cavalry)"
+          },
+          {
+            "squad": "javelins",
+            "template": "units/rome/infantry_javelineer_a",
+            "count": 12,
+            "label": "javelin skirmishers (velites, short-range missile infantry)"
+          },
+          {
+            "squad": "horse",
+            "template": "units/rome/cavalry_spearman_a",
+            "count": 8,
+            "label": "spear cavalry (equites)"
+          },
+          {
+            "squad": "general",
+            "template": "units/rome/hero_scipio",
+            "count": 1,
+            "general": true,
+            "label": "Scipio, your general (mounted hero; nearby troops fight better)"
+          }
+        ]
+      },
+      {
+        "username": "bram",
+        "leader": "Bram",
+        "family": "codex",
+        "character": "bram",
+        "color": {
+          "r": 16,
+          "g": 163,
+          "b": 127
+        },
+        "civ": "cart",
+        "nation": "Carthage",
+        "general": "Hannibal",
+        "army": [
+          {
+            "squad": "swords",
+            "template": "units/cart/infantry_swordsman_gaul_a",
+            "count": 12,
+            "label": "Gallic swordsmen (mercenary heavy melee infantry)"
+          },
+          {
+            "squad": "spears",
+            "template": "units/cart/infantry_spearman_a",
+            "count": 12,
+            "label": "spearmen (Libyan hoplites, melee infantry, strong against cavalry)"
+          },
+          {
+            "squad": "slingers",
+            "template": "units/cart/infantry_slinger_iber_a",
+            "count": 12,
+            "label": "Balearic slingers (missile infantry, longer range than javelins)"
+          },
+          {
+            "squad": "horse",
+            "template": "units/cart/cavalry_swordsman_iber_a",
+            "count": 8,
+            "label": "Iberian sword cavalry"
+          },
+          {
+            "squad": "general",
+            "template": "units/cart/hero_hannibal",
+            "count": 1,
+            "general": true,
+            "label": "Hannibal, your general (mounted hero; nearby troops fight better)"
+          }
+        ]
+      }
+    ]
+  },
+  "attributes": {
+    "mapType": "random",
+    "map": "maps/random/mainland",
+    "script": "mainland.js",
+    "gameSpeed": 1,
+    "settings": {
+      "Name": "Mainland",
+      "mapName": "The Temple Field",
+      "mapType": "random",
+      "Script": "mainland.js",
+      "Size": 192,
+      "Seed": 7,
+      "AISeed": 0,
+      "Biome": "generic/aegean",
+      "CircularMap": true,
+      "RevealMap": true,
+      "Ceasefire": 0,
+      "CheatsEnabled": false,
+      "PopulationCap": 300,
+      "VictoryConditions": [],
+      "TriggerScripts": [
+        "scripts/TriggerHelper.js",
+        "scripts/TerrariumBattle.js"
+      ],
+      "PlayerData": [
+        {
+          "Name": "Ada",
+          "Civ": "rome",
+          "Color": {
+            "r": 217,
+            "g": 119,
+            "b": 87
+          },
+          "AI": "",
+          "Team": -1
+        },
+        {
+          "Name": "Bram",
+          "Civ": "cart",
+          "Color": {
+            "r": 16,
+            "g": 163,
+            "b": 127
+          },
+          "AI": "",
+          "Team": -1
+        }
+      ],
+      "TerrariumBattle": {
+        "clearing": 30,
+        "armyDistance": 70,
+        "timeLimit": 360,
+        "temple": "structures/athen/temple",
+        "sides": [
+          {
+            "player": 1,
+            "resources": {
+              "food": 600,
+              "wood": 600,
+              "stone": 0,
+              "metal": 300
+            },
+            "army": [
+              {
+                "template": "units/rome/infantry_swordsman_a",
+                "count": 12
+              },
+              {
+                "template": "units/rome/infantry_spearman_a",
+                "count": 12
+              },
+              {
+                "template": "units/rome/infantry_javelineer_a",
+                "count": 12
+              },
+              {
+                "template": "units/rome/cavalry_spearman_a",
+                "count": 8
+              },
+              {
+                "template": "units/rome/hero_scipio",
+                "count": 1,
+                "general": true
+              }
+            ]
+          },
+          {
+            "player": 2,
+            "resources": {
+              "food": 600,
+              "wood": 600,
+              "stone": 0,
+              "metal": 300
+            },
+            "army": [
+              {
+                "template": "units/cart/infantry_swordsman_gaul_a",
+                "count": 12
+              },
+              {
+                "template": "units/cart/infantry_spearman_a",
+                "count": 12
+              },
+              {
+                "template": "units/cart/infantry_slinger_iber_a",
+                "count": 12
+              },
+              {
+                "template": "units/cart/cavalry_swordsman_iber_a",
+                "count": 8
+              },
+              {
+                "template": "units/cart/hero_hannibal",
+                "count": 1,
+                "general": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
