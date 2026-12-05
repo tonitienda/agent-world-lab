@@ -3,7 +3,16 @@ import { resolve } from "node:path";
 import type { Replay } from "./match.js";
 
 /** A self-contained HTML page that plays a replay; nothing is loaded from outside. */
-export function viewerHtml(replay: Replay, options: { speed?: number } = {}): string {
+/** A cut maps video seconds to game seconds and lists the spoken lines; see scripts/siegarium-episode.ts. */
+export type Cut = {
+  duration: number;
+  gameStartV: number;
+  gameEndV: number;
+  segments: { v0: number; v1: number; g0: number; g1: number }[];
+  lines: { v0: number; v1: number; who: string; text: string; kind: string; card?: string; highlight?: string[]; line: number }[];
+};
+
+export function viewerHtml(replay: Replay, options: { speed?: number; cut?: Cut; scale?: number } = {}): string {
   const script = readFileSync(resolve(import.meta.dirname, "../viewer/viewer.js"), "utf8");
   const data = JSON.stringify(replay).replace(/</g, "\\u003c");
   return `<!doctype html>
@@ -21,7 +30,7 @@ export function viewerHtml(replay: Replay, options: { speed?: number } = {}): st
 <body>
 <canvas id="stage" width="1920" height="1080"></canvas>
 <div class="controls"><button id="play">Play</button><input id="scrub" type="range" min="0" step="0.01" value="0"></div>
-<script>window.REPLAY = ${data}; window.SG_SPEED = ${Number(options.speed ?? 1.5)}; if (location.search.includes("capture")) document.body.classList.add("capture");</script>
+<script>window.REPLAY = ${data}; window.SG_SPEED = ${Number(options.speed ?? 1.5)}; window.SG_SCALE = ${Number(options.scale ?? 1)}; window.CUT = ${options.cut ? JSON.stringify(options.cut).replace(/</g, "\\u003c") : "null"}; if (location.search.includes("capture")) document.body.classList.add("capture");</script>
 <script>${script.replace(/<\/script/g, "<\\/script")}</script>
 </body></html>
 `;

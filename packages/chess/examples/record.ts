@@ -55,7 +55,10 @@ const voicing: Voicing = {};
 if (process.env.CHESS_VOICE) {
   const folder = process.env.CHESS_VOICE;
   const audio = join(dirname(folder), "public", basename(folder), "audio");
-  const manifest: { kind: string; ply: number | null; audio: string }[] = JSON.parse(readFileSync(join(folder, "narration-manifest.json"), "utf8"));
+  // CHESS_VOICE_GAME: in a several-game episode, only that game's lines (manifest `game`) time this video.
+  const game = process.env.CHESS_VOICE_GAME ? Number(process.env.CHESS_VOICE_GAME) : null;
+  const manifest: { kind: string; ply: number | null; audio: string; game?: number }[] = (JSON.parse(readFileSync(join(folder, "narration-manifest.json"), "utf8")) as { kind: string; ply: number | null; audio: string; game?: number }[])
+    .filter((line) => game === null || line.game === game);
   voicing.cues = {};
   voicing.messages = {};
   for (const line of manifest) {

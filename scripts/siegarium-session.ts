@@ -74,7 +74,7 @@ function goal(seat: number): string {
     `Give every order a short, lively "say" line for the audience, and use "note" to plan with your partner: you win or lose together. Read the notes your partner sends you (partner.noteToYou).`,
     `## Rules\n\n${briefing()}`,
     `## Advice\n\nGold and levels decide fights, so stay near dying enemy minions early. Never fight under an enemy tower without your minions. Go home to heal and shop before you are taken down, not after. ` +
-    `A tower falls fastest when a wave, a Giant or both heroes arrive together. Watch the clock: if no Core falls, towers standing decide the match.`,
+    `A tower falls fastest when a wave, a Giant or both heroes arrive together. Giants are how towers and Cores fall, so do not let the enemy take the Lantern for free: contest it, or punish them elsewhere while they stand on it. An exposed Core needs defenders at home. Watch the clock: if no Core falls, towers standing decide the match.`,
     characterBrief(me),
   ].join("\n\n");
 }

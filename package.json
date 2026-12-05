@@ -58,6 +58,7 @@
     "hedgewars:mcp": "node --import tsx src/mcp/hedgewars.ts",
     "siegarium:session": "node --import tsx scripts/siegarium-session.ts",
     "siegarium:record": "node --import tsx scripts/siegarium-record.ts",
+    "siegarium:episode": "node --import tsx scripts/siegarium-episode.ts",
     "siegarium:mcp": "node --import tsx src/mcp/siegarium.ts",
     "siegarium:test": "node --import tsx --test packages/siegarium/test/*.test.ts",
     "hedgewars:test": "node --import tsx --test packages/hedgewars/test/*.test.ts",

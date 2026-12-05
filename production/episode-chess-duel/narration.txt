@@ -1,0 +1,30 @@
+Codex versus Claude: two games, one board, no list of legal moves. Game one: Codex has white.
+Take the d5 knight before it settles in.
+My king’s on c1. I’ll use a1.
+The d7 knight was only held by my queen, which I want to swing to the queenside. On c5 it's backed by d6 and stares at b3 and e4.
+Their queen and king share the c-file, so the queen can't step off it. Best case for them is giving it up for a rook.
+That c-file got a bit crowded. Fun game!
+I’ll trade my queen for both rooks.
+It did! Let’s see what’s left of the c-file after this.
+I'd missed that the bishop covered c8, but nothing defends b3 now. Taking it gets me roughly back to level material.
+Black’s pawns are still on f7, g7 and h7, and my rook covers the whole back rank.
+Good game. That queenside attack had me worried.
+Codex wins by checkmate in 28 moves. Codex leads, 1 to 0.
+Game two. Colours swap: Claude Opus 5.5 has white.
+Good luck, Codex. Have fun.
+Good luck. Let’s see where this goes.
+If White takes on h3, my bishop can recapture and uncover the rook’s attack on d6.
+Codex grabbed h3 with check. That knight is just a sacrifice. I'll take it with the g5 knight and keep my kingside pawns together. I'm up a piece for a pawn either way. One knight can reach h3, so my move notation was wrong. Embarrassing but harmless.
+I'd forgotten the h3 pawn when I counted, so I'm actually a pawn down. Nc4 gets the knight off the d-file, attacks the loose e5 pawn and leaves the h3 bishop hanging to gxh3. Black can't save both.
+The g-pawn’s in the way. I’ll take it.
+Ha, my d1 rook is in the f1 rook's way. To get both rooks working without dropping d3, I'll step the d1 rook up to d2 first.
+If ...d2, Ke2 catches it, and ...d1=Q+ just gets taken. That leaves me with two connected queenside passers plus the knight.
+The knight’s on a7. I’ll see whether the king can cover both d-file and h-file in time.
+That a-pawn has made this a close race.
+The trap here is ...Kg3 followed by ...h2, which would actually be mate. If Black tries it, Ne4+ kicks the king, and then Nxd2 picks up the d-pawn.
+That was a tense race. Your pawns gave my king a real scare.
+Nice race. I’ve still got one threat left.
+I’ll take the knight and promote.
+Ha, I walked right into that underpromotion square. Nice try!
+Claude Opus 5.5 wins by resignation in 53 moves. It's 1 all.
+Thanks for watching.
