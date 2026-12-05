@@ -53,7 +53,7 @@ export function createMatch(heroes: HeroSetup[]): MatchState {
     const team = (seat < 2 ? 0 : 1) as Team;
     const spec = CLASSES[setup.cls];
     const u = blank(heroId(setup.name), "hero", team, R.spawns[team][seat % 2], { ...spec, speed: R.hero.speed });
-    u.hero = { seat, name: setup.name, cls: setup.cls, level: 1, xp: 0, gold: 0, items: [], abilityCd: [0, 0], respawn: 0, order: { stance: "hold" }, casts: [], kills: 0, deaths: 0, assists: 0, hurtBy: {} };
+    u.hero = { seat, name: setup.name, cls: setup.cls, level: 1, xp: 0, gold: 0, items: [], abilityCd: [0, 0], respawn: 0, order: { stance: "hold" }, casts: [], shopping: [], kills: 0, deaths: 0, assists: 0, hurtBy: {} };
     units.push(u);
   });
   if (new Set(units.map((u) => u.id)).size !== units.length) throw new Error("Hero names must be distinct");
@@ -120,10 +120,11 @@ export function setOrder(s: MatchState, seat: number, order: Order, events: Matc
     else if (h.cls === "slinger" && c.ability === 2 && (typeof c.x !== "number" || typeof c.y !== "number")) problems.push("cast: Dash needs x and y");
     else casts.push({ ...c });
   }
+  h.shopping = [];
   for (const item of order.buy ?? []) {
     const spec = ITEMS[item];
     if (!spec) problems.push(`buy: unknown item ${String(item)}`);
-    else if (u.alive && !atBase(u)) problems.push(`buy ${item}: you must be at your base (or waiting to respawn)`);
+    else if (u.alive && !atBase(u)) h.shopping.push(item);
     else if (count(h.items, item) >= spec.max) problems.push(`buy ${item}: you already carry the maximum (${spec.max})`);
     else if (h.gold < spec.cost) problems.push(`buy ${item}: costs ${spec.cost}, you have ${Math.floor(h.gold)}`);
     else {
@@ -399,6 +400,17 @@ export function step(s: MatchState): MatchEvent[] {
       u.cooldown = 0;
       events.push({ tick: s.tick, type: "respawned", hero: u.id });
     } else if (u.alive && atBase(u)) u.hp = Math.min(u.maxHp, u.hp + u.maxHp * R.hero.baseRegen);
+    // The shopping list of the standing order is filled as soon as the hero is home.
+    while (h.shopping.length > 0 && (!u.alive || atBase(u))) {
+      const item = h.shopping[0], spec = ITEMS[item];
+      if (h.gold < spec.cost) break;
+      h.shopping.shift();
+      if (count(h.items, item) >= spec.max) continue;
+      h.gold -= spec.cost;
+      h.items.push(item);
+      recompute(u);
+      events.push({ tick: s.tick, type: "bought", hero: u.id, item });
+    }
   }
   if (s.tick >= R.wave.firstTick && (s.tick - R.wave.firstTick) % R.wave.periodTicks === 0) spawnWave(s, events);
 

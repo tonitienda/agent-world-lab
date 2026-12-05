@@ -125,8 +125,11 @@ test("items are bought at base only and change the hero", () => {
   assert.equal(ada.maxHp, before + 90);
   assert.equal(ada.hero!.gold, 80);
   assert.equal(events.filter((e) => e.type === "bought").length, 2);
-  ada.pos = { x: 50, y: 30 };
-  assert.match(setOrder(s, 0, { stance: "hold", buy: ["boots"] }).join(), /at your base/);
+  // Away from base the purchase waits until she is home.
+  ada.pos = { x: 30, y: 30 };
+  assert.deepEqual(setOrder(s, 0, { stance: "retreat", buy: ["boots"] }), []);
+  assert.ok(!ada.hero!.items.includes("boots"));
+  assert.ok(run(s, 40).some((e) => e.type === "bought" && e.item === "boots"));
 });
 
 test("a fallen hero returns at base and the killer is paid", () => {

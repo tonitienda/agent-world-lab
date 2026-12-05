@@ -40,7 +40,7 @@ export const toolDefinitions = {
         x: z.number().optional(),
         y: z.number().optional(),
       })).max(2).optional().describe("Abilities to use this round."),
-      buy: z.array(z.enum(items)).max(4).optional().describe("Items to buy now. Only works at your base or while waiting to respawn."),
+      buy: z.array(z.enum(items)).max(4).optional().describe("Items to buy, in order. Bought at once if you are at your base or waiting to respawn; otherwise bought when you arrive there during this order, so it pairs well with retreat."),
       say,
       note,
     }),

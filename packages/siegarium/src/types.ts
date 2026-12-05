@@ -41,6 +41,8 @@ export type HeroInfo = {
   order: Order;
   /** Casts of the current order not yet carried out. */
   casts: Cast[];
+  /** Items ordered away from base; bought on arrival there, while this order stands. */
+  shopping: ItemId[];
   kills: number;
   deaths: number;
   assists: number;
