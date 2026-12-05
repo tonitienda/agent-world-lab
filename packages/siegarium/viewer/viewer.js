@@ -8,6 +8,11 @@
   const W = 1920, H = 1080;
   const canvas = document.getElementById("stage");
   const ctx = canvas.getContext("2d");
+  // The final cut renders the same 1920x1080 layout at a higher pixel density.
+  const SCALE = Number(window.SG_SCALE ?? 1);
+  canvas.width = W * SCALE; canvas.height = H * SCALE;
+  // A cut (from scripts/siegarium-episode.ts) maps video time to game time and carries the spoken lines.
+  const CUT = window.CUT ?? null;
   const MAP = { x: 345, y: 104, s: 12.3 };
   const TEAM = ["#d97757", "#10a37f"], TEAM_DARK = ["#7a3d2a", "#0a5c48"], TEAM_LIGHT = ["#f3c2b0", "#9be3cd"];
   const INK = "#f4f1e8", MUTED = "#a39f93", PANEL = "#1d1b17", PANEL_EDGE = "#34312a", GOLD = "#e9c46a";
@@ -22,7 +27,15 @@
   const lastTick = frames[frames.length - 1].t;
   const INTRO = 8, OUTRO = 9;
   const gameSeconds = lastTick / TPS / SPEED;
-  const duration = INTRO + gameSeconds + OUTRO;
+  const duration = CUT ? CUT.duration : INTRO + gameSeconds + OUTRO;
+  /** Video seconds to game ticks. */
+  function tickAt(t) {
+    if (!CUT) return Math.min(gameSeconds, Math.max(0, t - INTRO)) * TPS * SPEED;
+    let g = 0;
+    for (const seg of CUT.segments) { if (t < seg.v0) break; g = seg.v1 <= seg.v0 ? seg.g1 : lerp(seg.g0, seg.g1, Math.min(1, (t - seg.v0) / (seg.v1 - seg.v0))); }
+    return Math.min(lastTick, g * TPS);
+  }
+  const lineAt = (t) => (CUT ? CUT.lines.find((l) => t >= l.v0 && t < l.v1 + 0.25) ?? null : null);
 
   const mx = (x) => MAP.x + x * MAP.s, my = (y) => MAP.y + y * MAP.s;
   const clock = (tick) => `${Math.floor(tick / TPS / 60)}:${String(Math.floor(tick / TPS) % 60).padStart(2, "0")}`;
@@ -30,7 +43,7 @@
   const kindOfId = (id) => (id in seatOf ? "hero" : id.startsWith("core") ? "core" : id.startsWith("tower") ? "tower" : id[0] === "g" ? "giant" : "minion");
   const heroName = (id) => (id in seatOf ? seats[seatOf[id]].name : id);
   const ease = (t) => 1 - (1 - t) ** 3;
-  const lerp = (a, b, t) => a + (b - a) * t;
+  function lerp(a, b, t) { return a + (b - a) * t; }
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
   // ---- Event captions (viewer wording) ----
@@ -101,9 +114,10 @@
 
   // ---- Static map, drawn once ----
   const ground = document.createElement("canvas");
-  ground.width = W; ground.height = H;
+  ground.width = W * SCALE; ground.height = H * SCALE;
   (() => {
     const g = ground.getContext("2d");
+    g.scale(SCALE, SCALE);
     const mw = RULES.width * MAP.s, mh = RULES.height * MAP.s;
     g.save();
     g.beginPath(); g.roundRect(MAP.x, MAP.y, mw, mh, 22); g.clip();
@@ -328,6 +342,21 @@
       ix += tw + 6;
     }
     // Speech
+    if (CUT) {
+      // The final cut shows only what is spoken: this hero's current or latest voiced line.
+      const mine = CUT.lines.filter((l) => l.who === s.hero && l.v0 <= videoT);
+      const cur = mine[mine.length - 1];
+      if (cur) {
+        const speaking = videoT < cur.v1 + 0.25;
+        if (speaking) { rounded(x + 3, y + 3, w - 6, h - 6, 14); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke(); }
+        let cy = y + 296;
+        if (cur.kind === "note") { text(`to ${seats[seat ^ 1].name}, privately`, x + 20, cy - 4, 14, TEAM_LIGHT[team], { weight: 700 }); cy += 22; }
+        ctx.globalAlpha = speaking ? 1 : 0.45;
+        for (const l of wrap(`“${cur.text}”`, w - 40, 19, 600).slice(0, 7)) { text(l, x + 20, cy, 19, INK, { weight: 600 }); cy += 25; }
+        ctx.globalAlpha = 1;
+      }
+      return;
+    }
     const said = says[seat].filter((o) => o.tick <= tick);
     const lastSay = [...said].reverse().find((o) => o.say), lastNote = [...said].reverse().find((o) => o.note);
     let ty = y + 296;
@@ -376,6 +405,21 @@
   function feedPanel(tick) {
     const x = MAP.x, y = 854, w = RULES.width * MAP.s, h = 216;
     rounded(x, y, w, h, 16); ctx.fillStyle = PANEL; ctx.fill(); ctx.strokeStyle = PANEL_EDGE; ctx.lineWidth = 2; ctx.stroke();
+    if (CUT) {
+      const line = lineAt(videoT);
+      if (line) {
+        const seat = seatOf[line.who], color = seat === undefined ? "#f6dfa0" : TEAM[seats[seat].team];
+        const name = seat === undefined ? "NARRATOR" : seats[seat].name.toUpperCase() + (line.kind === "note" ? `  →  ${seats[seat ^ 1].name.toUpperCase()}, PRIVATELY` : "");
+        ctx.font = `800 17px ${FONT}`;
+        const cw = ctx.measureText(name).width + 28;
+        rounded(x + 28, y + 22, cw, 30, 15); ctx.fillStyle = color; ctx.fill();
+        text(name, x + 42, y + 43, 17, "#141310", { weight: 800 });
+        const lines = wrap(line.text, w - 60, 31, 700).slice(0, 4);
+        const size = lines.length > 3 ? 26 : 31;
+        wrap(line.text, w - 60, size, 700).slice(0, 4).forEach((l, i) => text(l, x + 30, y + 92 + i * (size + 8), size, INK, { weight: 700 }));
+        return;
+      }
+    }
     const recent = feed.filter((f) => f.tick <= tick).slice(-5);
     if (recent.length === 0) { text("Destroy the enemy Core. It is shielded until one of its towers falls.", x + w / 2, y + 118, 22, MUTED, { align: "center", weight: 600 }); return; }
     recent.forEach((f, i) => {
@@ -444,13 +488,66 @@
   }
 
   // ---- One video frame ----
+  // ---- Final cut: cards before and after the match, and what a line points at ----
+  function callout(x, y, r, labelText, time, color = "#f6dfa0") {
+    const pulse = 0.5 + 0.5 * Math.sin(time * 4);
+    ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(mx(x), my(y), r * MAP.s + 6 + 8 * pulse, 0, 7); ctx.stroke();
+    ctx.font = `800 24px ${FONT}`;
+    const w = ctx.measureText(labelText).width + 28, ly = my(y) - r * MAP.s - 52;
+    rounded(mx(x) - w / 2, ly, w, 36, 18); ctx.fillStyle = "#141310ee"; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+    text(labelText, mx(x), ly + 26, 24, INK, { align: "center", weight: 800 });
+  }
+  function highlights(line, time) {
+    for (const h of line.highlight ?? []) {
+      if (h === "cores") for (const team of [0, 1]) callout(RULES.cores[team].x, RULES.cores[team].y, 4, `${REPLAY.teams[team]}'s Core`, time, TEAM[team]);
+      if (h === "towers") for (const lane of ["top", "bot"]) for (const team of [0, 1]) callout(RULES.towers[lane][team].x, RULES.towers[lane][team].y, 2.6, "Tower", time, TEAM[team]);
+      if (h === "lantern") callout(RULES.lantern.pos.x, RULES.lantern.pos.y, RULES.lantern.radius, "The Lantern", time);
+      if (h === "lanes") { text("TOP LANE", mx(50), my(10) + 9, 26, "#f6dfa0", { align: "center", weight: 800, stroke: "#141310", strokeWidth: 6 }); text("BOTTOM LANE", mx(50), my(50) + 9, 26, "#f6dfa0", { align: "center", weight: 800, stroke: "#141310", strokeWidth: 6 }); }
+    }
+  }
+  function cutCards(t, frame) {
+    if (t < CUT.gameStartV) {
+      const card = [...CUT.lines].reverse().find((l) => l.card && l.v0 <= t) ?? CUT.lines[0];
+      const fade = Math.min(1, (CUT.gameStartV - t) / 0.6);
+      if (card.card === "opening") {
+        ctx.globalAlpha = fade; ctx.fillStyle = "#0f0e0c"; ctx.globalAlpha = 0.9 * fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = fade;
+        text("SIEGARIUM", W / 2, 470, 150, INK, { align: "center", weight: 800 });
+        ctx.fillStyle = TEAM[0]; ctx.fillRect(W / 2 - 330, 510, 320, 8); ctx.fillStyle = TEAM[1]; ctx.fillRect(W / 2 + 10, 510, 320, 8);
+        text(`${REPLAY.teams[0]}  vs  ${REPLAY.teams[1]}`, W / 2, 590, 44, MUTED, { align: "center", weight: 700 });
+        text("Two lanes · four heroes · one Core each", W / 2, 650, 28, MUTED, { align: "center", weight: 600 });
+        ctx.globalAlpha = 1;
+      } else if (card.card === "draft") {
+        ctx.globalAlpha = 0.86 * fade; ctx.fillStyle = "#0f0e0c"; ctx.fillRect(0, 0, W, H);
+        ctx.globalAlpha = fade; text("THE DRAFT", W / 2, 200, 84, INK, { align: "center", weight: 800 });
+        text("Each agent picks a hero without seeing the others", W / 2, 252, 28, MUTED, { align: "center", weight: 600 });
+        seats.forEach((s, i) => {
+          const pick = CUT.lines.find((l) => l.card === "draft" && l.who === s.hero);
+          const shown = pick && pick.v0 <= t, active = pick && t >= pick.v0 && t < pick.v1 + 0.25;
+          const cw = 400, x = [90, 510, 1010, 1430][i], y = 330;
+          ctx.globalAlpha = fade * (shown ? 1 : 0.35);
+          rounded(x, y, cw, 440, 20); ctx.fillStyle = PANEL; ctx.fill(); ctx.strokeStyle = active ? INK : TEAM[s.team]; ctx.lineWidth = active ? 7 : 4; ctx.stroke();
+          ctx.fillStyle = TEAM[s.team]; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x + cw / 2, y + 90, 56, 0, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = TEAM_LIGHT[s.team]; ctx.beginPath(); ctx.arc(x + cw / 2, y + 90, 42, 0, 7); ctx.fill();
+          if (shown) glyph(s.cls, x + cw / 2, y + 90, 46); else text("?", x + cw / 2, y + 112, 60, "#1b1915", { align: "center", weight: 800 });
+          text(s.name, x + cw / 2, y + 196, 46, INK, { align: "center", weight: 800 });
+          text(shown ? CLASS_TITLE[s.cls] : "choosing…", x + cw / 2, y + 232, 26, TEAM_LIGHT[s.team], { align: "center", weight: 700 });
+          text(`Team ${REPLAY.teams[s.team]}`, x + cw / 2, y + 260, 16, MUTED, { align: "center", weight: 600 });
+          if (shown) wrap(`“${pick.text}”`, cw - 48, 20, 600).slice(0, 6).forEach((l, k) => text(l, x + cw / 2, y + 304 + k * 27, 20, INK, { align: "center", weight: 600 }));
+        });
+        ctx.globalAlpha = 1;
+      }
+    } else if (t > CUT.gameEndV) outro(t - CUT.gameEndV, frame);
+  }
+
+  let videoT = 0;
   function renderAt(t) {
-    const game = Math.min(gameSeconds, Math.max(0, t - INTRO));
-    const tick = game * TPS * SPEED;
+    ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    videoT = t;
+    const tick = tickAt(t);
     const { a: frame, f, units } = sample(tick);
     const time = t;
     ctx.fillStyle = "#12110e"; ctx.fillRect(0, 0, W, H);
-    ctx.drawImage(ground, 0, 0);
+    ctx.drawImage(ground, 0, 0, W, H);
     ctx.save();
     rounded(MAP.x, MAP.y, RULES.width * MAP.s, RULES.height * MAP.s, 22); ctx.clip();
     drawLantern(frame, time);
@@ -465,6 +562,16 @@
     for (const u of all) if (kindOfId(u.id) === "hero") drawHero(u, time);
     drawShots(frame, f, units);
     for (const fx of effects) { const age = tick - fx.tick; if (age >= 0 && age < fx.ticks) fx.draw(age / fx.ticks, units); }
+    const spoken = lineAt(t);
+    if (spoken) {
+      const who = units.get(spoken.who);
+      if (who && !(who.flags & 16) && t >= CUT.gameStartV) {
+        const pulse = 0.5 + 0.5 * Math.sin(time * 6);
+        ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.setLineDash([10, 7]); ctx.lineDashOffset = -time * 30;
+        ctx.beginPath(); ctx.arc(mx(who.x), my(who.y), 1.75 * MAP.s + 12 + 3 * pulse, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      }
+      highlights(spoken, time);
+    }
     ctx.restore();
     banner(tick);
     topBar(frame, units, tick);
@@ -472,8 +579,11 @@
     heroCard(0, 10, 104, cw, ch, frame, units, tick); heroCard(1, 10, 104 + ch + 10, cw, ch, frame, units, tick);
     heroCard(2, W - cw - 10, 104, cw, ch, frame, units, tick); heroCard(3, W - cw - 10, 104 + ch + 10, cw, ch, frame, units, tick);
     feedPanel(tick);
-    if (t < INTRO) intro(t);
-    if (t > INTRO + gameSeconds) outro(t - INTRO - gameSeconds, frame);
+    if (CUT) cutCards(t, frame);
+    else {
+      if (t < INTRO) intro(t);
+      if (t > INTRO + gameSeconds) outro(t - INTRO - gameSeconds, frame);
+    }
   }
 
   window.sg = { duration, renderAt, capture(t, quality = 0.92) { renderAt(t); return canvas.toDataURL("image/jpeg", quality); } };
