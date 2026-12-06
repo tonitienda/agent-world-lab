@@ -239,7 +239,9 @@ for (const [i, b] of edit.entries()) {
     const filter = isCard(b)
       ? `[0:v]setpts=(PTS-STARTPTS)/${sp},fps=30,tpad=stop_mode=clone:stop_duration=${b.seconds}[v];[v][2:v]overlay=0:0,format=yuv420p[out]`
       : `[0:v]setpts=(PTS-STARTPTS)/${sp},fps=30,tpad=stop_mode=clone:stop_duration=${b.seconds}[m];[1:v]setpts=(PTS-STARTPTS)/${sp},fps=30,scale=444:252,tpad=stop_mode=clone:stop_duration=${b.seconds}[p];[m][p]overlay=1456:158[mp];[mp][2:v]overlay=0:0,format=yuv420p[out]`;
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', ss, '-i', camFiles[p.cam]!, '-ss', ss, '-i', camFiles[1 - p.cam]!, '-loop', '1', '-i', png,
+    // Stop reading before the very end, where the game shows its replay-finished dialog.
+    const len = Math.max(0.2, (footage.to - 500 - p.start) / 1000).toFixed(3);
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-ss', ss, '-t', len, '-i', camFiles[p.cam]!, '-ss', ss, '-t', len, '-i', camFiles[1 - p.cam]!, '-loop', '1', '-i', png,
       '-filter_complex', filter, '-map', '[out]', '-t', b.seconds.toFixed(3), '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', clip]);
     clips.push(clip);
     process.stdout.write(`\rbeat ${i + 1}/${edit.length}`);
