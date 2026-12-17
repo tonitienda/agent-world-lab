@@ -17,7 +17,7 @@ const render = process.argv.includes('--render');
 // Tight cut: voice reasoning only at real turning points; lines to the opponent always land.
 // Codex won games 1 and 2, so game 3 is no decider.
 const NEXT = ['Next: colours swap, new shuffle', 'Next: game three, for pride'];
-const PACING = {allRationales: false, quietInfo: true, maxRationaleWords: 32, quietSlide: 0.25, quietHold: 0.15};
+const PACING = {allRationales: false, quietInfo: true, maxRationaleWords: 32, captionVoicedOnly: true, quietSlide: 0.25, quietHold: 0.15};
 
 const run = (args, env = {}) => execFileSync(process.execPath, args, {cwd: root, env: {...process.env, ...env}, stdio: 'inherit'});
 const videoDirs = takes.map((_, i) => `data/chess-rematch-episode/game-${i + 1}`);
@@ -38,6 +38,8 @@ function recordGames(withVoice) {
     });
   });
   run(['--import', 'tsx', 'scripts/chess-duel-episode.ts', production, ...videoDirs]);
+  // Move knocks, check bells, result stings: a stem timed from each game's move events.
+  run(['--import', 'tsx', 'scripts/chess-sfx.ts', production, ...videoDirs]);
 }
 
 const voiced = process.argv.includes('--with-audio');

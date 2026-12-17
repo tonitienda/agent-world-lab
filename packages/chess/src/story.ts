@@ -56,6 +56,8 @@ export type Pacing = {
   quietInfo?: boolean;
   /** Longer rationales than this fall back to the one-line intention (a tighter cut). */
   maxRationaleWords?: number;
+  /** Show an agent's intention on screen after its move only when that intention is voiced, so every "says" box is heard. */
+  captionVoicedOnly?: boolean;
 };
 
 export const DEFAULT_PACING: Pacing = {
@@ -195,7 +197,7 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
       push({ kind: "board", duration, ply: ply - 1, animate: false, caption: said, thinking: record.side });
     }
 
-    const caption = agent && (key || voiced) ? record.intention : undefined;
+    const caption = agent && (pacing.captionVoicedOnly ? said === record.intention : key || voiced) ? record.intention : undefined;
     push({ kind: "board", duration: key ? pacing.keySlide : pacing.quietSlide, ply, animate: true, caption });
     push({ kind: "board", duration: key ? pacing.keyHold : pacing.quietHold, ply, animate: false, caption, callout: callout ?? undefined });
 

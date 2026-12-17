@@ -79,8 +79,21 @@ const slot = (kind: string) => {
   let start = 0;
   for (const s of story.segments) { if (s.kind === kind) return { start, duration: s.duration }; start += s.duration; }
 };
+// Sound-effect events on the same frame-snapped clock as the video: a piece lands at the end of its slide.
+const events: { at: number; kind: "intro" | "move" | "illegal" | "outro"; ply?: number; san?: string }[] = [];
+{
+  let at = 0;
+  for (const seg of story.segments) {
+    const start = Math.round(at * FPS) / FPS;
+    at += seg.duration;
+    const end = Math.round(at * FPS) / FPS;
+    if (seg.kind === "intro" || seg.kind === "outro") events.push({ at: start, kind: seg.kind });
+    else if (seg.kind === "board" && seg.illegal) events.push({ at: start, kind: "illegal" });
+    else if (seg.kind === "board" && seg.animate && seg.ply > 0) events.push({ at: end, kind: "move", ply: seg.ply, san: replay.moves[seg.ply - 1].san });
+  }
+}
 writeFileSync(join(outDir, "narration.json"), JSON.stringify({
-  duration: story.duration, intro: slot("intro"), outro: slot("outro"), end: slot("end"), cues: story.cues,
+  duration: story.duration, intro: slot("intro"), outro: slot("outro"), end: slot("end"), cues: story.cues, events,
 }, null, 2));
 
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);

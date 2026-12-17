@@ -171,13 +171,42 @@
       "audio": false
     }
   ],
-  "music": null,
-  "effects": null,
+  "music": {
+    "file": "bgm.mp3",
+    "volume": 0.08,
+    "fadeIn": 1,
+    "fadeOut": 4,
+    "attribution": {
+      "title": "Volatile Reaction; Five Armies",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com",
+      "license": "Creative Commons: By Attribution 4.0 License",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "text": "\"Volatile Reaction\" and \"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+    },
+    "duration": 318.249796
+  },
+  "effects": {
+    "file": "chess-sfx.wav",
+    "volume": 0.7,
+    "duck": true,
+    "duration": 301.100021
+  },
   "sourceAudio": [
     {
       "id": "board",
       "audio": false
     }
   ],
-  "credits": []
+  "credits": [
+    {
+      "kind": "music",
+      "title": "Volatile Reaction; Five Armies",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com",
+      "license": "Creative Commons: By Attribution 4.0 License",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "text": "\"Volatile Reaction\" and \"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
 }
