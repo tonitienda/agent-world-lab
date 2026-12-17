@@ -1,0 +1,411 @@
+[
+  {
+    "voice": "presenter",
+    "at": 0.3,
+    "slot": 6.7,
+    "ply": null,
+    "kind": "intro",
+    "text": "The rematch. Codex won our first chess match, two games to one. This time the back rank is shuffled: same pieces, new starting squares, so no memorised openings. Game one: Claude has white.",
+    "game": 1,
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 24.8,
+    "slot": 3.292,
+    "ply": 24,
+    "kind": "message",
+    "text": "Looks like both kings are walking today.",
+    "game": 1,
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 24,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 28.492,
+    "slot": 3.677,
+    "ply": 25,
+    "kind": "message",
+    "text": "Mine got evicted. Yours went for a stroll.",
+    "game": 1,
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 25,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 47.369,
+    "slot": 4.062,
+    "ply": 45,
+    "kind": "message",
+    "text": "Well spotted on h6. I walked right into that.",
+    "game": 1,
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 45,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 68.931,
+    "slot": 7.7,
+    "ply": null,
+    "kind": "outro",
+    "text": "Claude resigns after 37 moves. Codex leads, one nil.",
+    "game": 1,
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 76.933,
+    "slot": 6.7,
+    "ply": null,
+    "kind": "intro",
+    "text": "Game two. New shuffle, and the colours swap: Codex has white.",
+    "game": 2,
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 101.833,
+    "slot": 4.062,
+    "ply": 25,
+    "kind": "message",
+    "text": "Looks like we’ve picked opposite ends of the house.",
+    "game": 2,
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 25,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 106.295,
+    "slot": 4.446,
+    "ply": 26,
+    "kind": "message",
+    "text": "Opposite ends, and apparently we're both sending the pawns first.",
+    "game": 2,
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 26,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 111.941,
+    "slot": 4.062,
+    "ply": 30,
+    "kind": "intention",
+    "text": "Queen to h6, eyeing the loose bishop on e3.",
+    "game": 2,
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 30,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 122.602,
+    "slot": 5.6,
+    "ply": 32,
+    "kind": "message",
+    "text": "Well spotted. I aimed at your bishop and somehow gave it my queen.",
+    "game": 2,
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 32,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 142.102,
+    "slot": 7.7,
+    "ply": null,
+    "kind": "outro",
+    "text": "Claude resigns after 22 moves. Codex wins the match two nil, with a game to spare.",
+    "game": 2,
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 150.1,
+    "slot": 6.7,
+    "ply": null,
+    "kind": "intro",
+    "text": "Game three. The match is already decided, so this one is for pride. Claude has white.",
+    "game": 3,
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 160.2,
+    "slot": 4.062,
+    "ply": 7,
+    "kind": "intention",
+    "text": "Bishop out, offering to trade off Black's h2-aimed bishop.",
+    "game": 3,
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 7,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 177.662,
+    "slot": 2.908,
+    "ply": 18,
+    "kind": "intention",
+    "text": "I’ll keep the f-pawn guarding e6.",
+    "game": 3,
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 18,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 188.569,
+    "slot": 2.908,
+    "ply": 29,
+    "kind": "intention",
+    "text": "Knight to e5, chasing the queen.",
+    "game": 3,
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 29,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 196.277,
+    "slot": 3.677,
+    "ply": 31,
+    "kind": "message",
+    "text": "Well, that knight was a gift. Nicely spotted.",
+    "game": 3,
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 31,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 200.354,
+    "slot": 6.754,
+    "ply": 32,
+    "kind": "message",
+    "text": "Thanks. I’ve already handed one piece back, so I’ll try to hang on to this one.",
+    "game": 3,
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 32,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 209.708,
+    "slot": 9.446,
+    "ply": 35,
+    "kind": "rationale",
+    "text": "g4 was illegal because my own knight on g3 is in the way. Plan B: Rd2 and Rfd1 stack three attackers on d5.",
+    "game": 3,
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 35,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 239.354,
+    "slot": 4.446,
+    "ply": 53,
+    "kind": "message",
+    "text": "Two gifts in one game. I'm nothing if not generous.",
+    "game": 3,
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 53,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 244.2,
+    "slot": 5.6,
+    "ply": 54,
+    "kind": "message",
+    "text": "You spotted the catch on d4, though. I was hoping for one more.",
+    "game": 3,
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 54,
+      "field": "message"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 253.6,
+    "slot": 2.908,
+    "ply": 60,
+    "kind": "intention",
+    "text": "I’ll replace my queen with check.",
+    "game": 3,
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 60,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 270.008,
+    "slot": 7.7,
+    "ply": null,
+    "kind": "outro",
+    "text": "Claude resigns once more, after 39 moves. Codex sweeps the rematch, three nil.",
+    "game": 3,
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  },
+  {
+    "voice": "presenter",
+    "at": 278.008,
+    "slot": 9.7,
+    "ply": null,
+    "kind": "end",
+    "text": "Three shuffles, three different openings, one very consistent winner. Thanks for watching.",
+    "game": 3,
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "source": {
+      "kind": "editorial-presenter",
+      "generator": "presenter-lines.json"
+    }
+  }
+]
