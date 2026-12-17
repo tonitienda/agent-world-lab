@@ -1,0 +1,183 @@
+{
+  "duration": 301.1,
+  "schedule": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "at": 0.3,
+      "start": 0.3,
+      "duration": 14.56
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "at": 33.26,
+      "start": 33.26,
+      "duration": 2.4
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "at": 36.66,
+      "start": 36.66,
+      "duration": 3.44
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "at": 55.9,
+      "start": 55.9,
+      "duration": 3.76
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "at": 77.76,
+      "start": 77.76,
+      "duration": 5.12
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "at": 85.767,
+      "start": 85.767,
+      "duration": 4.96
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "at": 110.667,
+      "start": 110.667,
+      "duration": 2.64
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "at": 114.307,
+      "start": 114.307,
+      "duration": 4.56
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "at": 120.667,
+      "start": 120.667,
+      "duration": 4.24
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "at": 132.107,
+      "start": 132.107,
+      "duration": 5.04
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "at": 151.647,
+      "start": 151.647,
+      "duration": 6.4
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "at": 159.633,
+      "start": 159.633,
+      "duration": 6.64
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "at": 170.273,
+      "start": 170.273,
+      "duration": 4.56
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "at": 188.833,
+      "start": 188.833,
+      "duration": 2.64
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "at": 200.073,
+      "start": 200.073,
+      "duration": 2.8
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "at": 208.273,
+      "start": 208.273,
+      "duration": 3.68
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "at": 212.953,
+      "start": 212.953,
+      "duration": 4.96
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "at": 221.113,
+      "start": 221.113,
+      "duration": 11.36
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "at": 253.273,
+      "start": 253.273,
+      "duration": 4.08
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "at": 258.353,
+      "start": 258.353,
+      "duration": 4.32
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "at": 267.073,
+      "start": 267.073,
+      "duration": 2.24
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "at": 283.413,
+      "start": 283.413,
+      "duration": 6.8
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "at": 291.413,
+      "start": 291.413,
+      "duration": 6.16
+    }
+  ],
+  "cameras": [
+    {
+      "id": "board",
+      "file": "board.mp4",
+      "duration": 301.1,
+      "audio": false
+    }
+  ],
+  "music": null,
+  "effects": null,
+  "sourceAudio": [
+    {
+      "id": "board",
+      "audio": false
+    }
+  ],
+  "credits": []
+}

@@ -8,7 +8,9 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // Playwright is a global tool here (and on the Mac), not a dependency of this repository.
-const { chromium } = createRequire(import.meta.url)("playwright") as { chromium: { launch(): Promise<any> } };
+const { chromium } = createRequire(import.meta.url)("playwright") as { chromium: { launch(options?: object): Promise<any> } };
+// Pages that draw local image files (e.g. OpenTTD screenshots) onto their canvas need file URLs to count as one origin.
+const LAUNCH = { args: ["--allow-file-access-from-files"] };
 
 export type RenderOptions = { fps?: number; workers?: number; width?: number; height?: number; crf?: number; quality?: number };
 
@@ -24,7 +26,7 @@ const jpeg = async (page: any, t: number, quality: number) =>
 
 /** One frame of the page at a video time, as JPEG. */
 export async function renderStill(htmlFile: string, seconds: number, options: RenderOptions = {}): Promise<Buffer> {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(LAUNCH);
   try { return await jpeg(await open(browser, htmlFile, options.width ?? 1920, options.height ?? 1080), seconds, options.quality ?? 0.92); }
   finally { await browser.close(); }
 }
@@ -32,7 +34,7 @@ export async function renderStill(htmlFile: string, seconds: number, options: Re
 /** The whole page as video. Returns its duration in seconds. */
 export async function renderVideo(htmlFile: string, out: string, options: RenderOptions = {}): Promise<number> {
   const fps = options.fps ?? 30, width = options.width ?? 1920, height = options.height ?? 1080, quality = options.quality ?? 0.92;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(LAUNCH);
   const first = await open(browser, htmlFile, width, height);
   const duration: number = await first.evaluate("window.sg.duration");
   await first.close();

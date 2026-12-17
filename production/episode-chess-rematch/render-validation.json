@@ -1,0 +1,105 @@
+{
+  "file": "/home/user/agent-world-lab/production/output/episode-chess-rematch.mp4",
+  "duration": 301.1,
+  "frames": 9033,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "aac",
+  "blackIntervals": [],
+  "decoded": true,
+  "narrationWindows": [
+    {
+      "line": 1,
+      "meanDb": -20.8
+    },
+    {
+      "line": 2,
+      "meanDb": -20.7
+    },
+    {
+      "line": 3,
+      "meanDb": -20.6
+    },
+    {
+      "line": 4,
+      "meanDb": -20.7
+    },
+    {
+      "line": 5,
+      "meanDb": -19.9
+    },
+    {
+      "line": 6,
+      "meanDb": -21.5
+    },
+    {
+      "line": 7,
+      "meanDb": -21.1
+    },
+    {
+      "line": 8,
+      "meanDb": -20.5
+    },
+    {
+      "line": 9,
+      "meanDb": -21
+    },
+    {
+      "line": 10,
+      "meanDb": -20.9
+    },
+    {
+      "line": 11,
+      "meanDb": -20.5
+    },
+    {
+      "line": 12,
+      "meanDb": -21.5
+    },
+    {
+      "line": 13,
+      "meanDb": -21.3
+    },
+    {
+      "line": 14,
+      "meanDb": -20.8
+    },
+    {
+      "line": 15,
+      "meanDb": -20.5
+    },
+    {
+      "line": 16,
+      "meanDb": -20.6
+    },
+    {
+      "line": 17,
+      "meanDb": -20.8
+    },
+    {
+      "line": 18,
+      "meanDb": -21.3
+    },
+    {
+      "line": 19,
+      "meanDb": -20.7
+    },
+    {
+      "line": 20,
+      "meanDb": -20.3
+    },
+    {
+      "line": 21,
+      "meanDb": -20.4
+    },
+    {
+      "line": 22,
+      "meanDb": -20.9
+    },
+    {
+      "line": 23,
+      "meanDb": -20.7
+    }
+  ]
+}
