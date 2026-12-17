@@ -56,9 +56,20 @@ export type Pacing = {
   quietInfo?: boolean;
   /** Longer rationales than this fall back to the one-line intention (a tighter cut). */
   maxRationaleWords?: number;
-  /** Show an agent's intention on screen after its move only when that intention is voiced, so every "says" box is heard. */
-  captionVoicedOnly?: boolean;
+  /** Show a caption only while its words are voiced: the move slides repeat the line just said, never an unvoiced one. */
+  voicedCaptionsOnly?: boolean;
 };
+
+/** A sound effect on the video timeline: a piece landing, a capture, a rejected move, a card. */
+export type SoundKind = "card" | "move" | "capture" | "castle" | "check" | "mate" | "illegal" | "outro";
+export type SoundCue = { at: number; kind: SoundKind };
+
+function soundFor(san: string): SoundKind {
+  if (san.includes("#")) return "mate";
+  if (san.includes("+")) return "check";
+  if (san.startsWith("O-O")) return "castle";
+  return san.includes("x") ? "capture" : "move";
+}
 
 export const DEFAULT_PACING: Pacing = {
   intro: 7,
@@ -156,6 +167,7 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
   const intro = card(pacing.intro, voicing.intro);
   const segments: Segment[] = [{ kind: "intro", duration: intro }];
   const cues: NarrationCue[] = [];
+  const sounds: SoundCue[] = [{ at: 0, kind: "card" }];
   let clock = intro;
   const push = (segment: Segment) => {
     segments.push(segment);
@@ -176,6 +188,7 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
     for (const attempt of rejected) {
       const from = illegalOrigins(before, attempt.input);
       // Two pieces of the named type that both reach the square: the notation didn't say which.
+      sounds.push({ at: clock + 0.1, kind: "illegal" });
       const which = from.length > 1 && !/^[a-h]/.test(attempt.input) ? ` (which ${NAMES[new Chess(before).get(from[0] as never)!.type]}?)` : "";
       push({
         kind: "board", duration: pacing.illegal, ply: ply - 1, animate: false, thinking: record.side,
@@ -197,8 +210,9 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
       push({ kind: "board", duration, ply: ply - 1, animate: false, caption: said, thinking: record.side });
     }
 
-    const caption = agent && (pacing.captionVoicedOnly ? said === record.intention : key || voiced) ? record.intention : undefined;
+    const caption = pacing.voicedCaptionsOnly ? said : agent && (key || voiced) ? record.intention : undefined;
     push({ kind: "board", duration: key ? pacing.keySlide : pacing.quietSlide, ply, animate: true, caption });
+    sounds.push({ at: clock, kind: soundFor(record.san) });
     push({ kind: "board", duration: key ? pacing.keyHold : pacing.quietHold, ply, animate: false, caption, callout: callout ?? undefined });
 
     // A line said to the opponent lands with the move, over the new position.
@@ -211,7 +225,8 @@ export function buildStory(replay: ChessReplay, analysis: Analysis | null, pacin
   });
 
   push({ kind: "board", duration: 2, ply: replay.moves.length, animate: false });
+  sounds.push({ at: clock, kind: "outro" });
   push({ kind: "outro", duration: card(pacing.outro, voicing.outro) });
   if (pacing.end > 0) push({ kind: "end", duration: card(pacing.end, voicing.end) });
-  return { segments, cues, duration: clock };
+  return { segments, cues, sounds, duration: clock };
 }

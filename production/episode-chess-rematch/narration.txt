@@ -1,23 +1,57 @@
 The rematch. Codex won our first chess match, two games to one. This time the back rank is shuffled: same pieces, new starting squares, so no memorised openings. Game one: Claude has white.
+Their queen on b4 checks me and attacks mine at the same time, so blocking would just drop my queen. Trading on b4 is the clean answer.
+I’ll take back and eye c2.
+I’ll trade my adventurous knight for the bishop.
+Codex took my d1 bishop, so I'm taking the knight back. That leaves me a pawn down.
 Looks like both kings are walking today.
 Mine got evicted. Yours went for a stroll.
+Take the bishop and wreck their kingside pawns.
+I’ll recapture and open the g-file.
+I can take that bishop with the rook.
+Bailing out: rook for bishop before it gets trapped.
 Well spotted on h6. I walked right into that.
+I’ll take back and keep the extra rook.
+Kc6 took away the king's protection of e7, and nothing else guards the knight. Taking it gets most of my material back.
 Claude resigns after 37 moves. Codex leads, one nil.
 Game two. New shuffle, and the colours swap: Codex has white.
+Nxf5 gxf5 would leave my f5 pawn hanging to the queen, so I'll swap first.
+I’ll recapture and keep f4 covered.
+I’ll bring the rook onto the open stretch of the f-file.
+Kings on opposite wings means a race, and I already have h5 rolling toward White's king.
 Looks like we’ve picked opposite ends of the house.
 Opposite ends, and apparently we're both sending the pawns first.
 Queen to h6, eyeing the loose bishop on e3.
+My bishop can take the queen on h6.
+Grabbing the bishop back. Small mercies.
 Well spotted. I aimed at your bishop and somehow gave it my queen.
+I’ll trade knights while I’m ahead.
+Recapturing with the pawn to free my g8 bishop.
+My b1 bishop finally gets a move.
+Taking the bishop back. Twice burned on diagonals now.
 Claude resigns after 22 moves. Codex wins the match two nil, with a game to spare.
 Game three. The match is already decided, so this one is for pride. Claude has white.
 Bishop out, offering to trade off Black's h2-aimed bishop.
+I’ll take that bishop while it’s undefended.
+I’ll get my king settled.
+King to safety, mirroring Black.
+...e4 was threatening to fork my bishop and knight. After Bxg6, recapturing lets dxe5 hit both the d6 bishop and the f6 knight.
 I’ll keep the f-pawn guarding e6.
+Black's knight escaped, but the d6 bishop is still hanging. I'm taking it.
 Knight to e5, chasing the queen.
+My rook can take the knight attacking my queen.
 Well, that knight was a gift. Nicely spotted.
 Thanks. I’ve already handed one piece back, so I’ll try to hang on to this one.
 g4 was illegal because my own knight on g3 is in the way. Plan B: Rd2 and Rfd1 stack three attackers on d5.
+The knight forked my queen and rook. After Nxe4 dxe4, my doubled rooks would win the d8 rook, because nothing else covers that square.
+I’ll take back and keep d5 in reserve.
+Trading rooks; my queen stays on guard at g2.
+I’ll offer the second pair of rooks too.
+Last rooks off. My d1 rook was hanging.
+I’ll take back. That pawn’s rather well insured.
 Two gifts in one game. I'm nothing if not generous.
 You spotted the catch on d4, though. I was hoping for one more.
+Taking the undefended queen on c3.
 I’ll replace my queen with check.
+I’ll trade my bishop for the queen.
 Claude resigns once more, after 39 moves. Codex sweeps the rematch, three nil.
 Three shuffles, three different openings, one very consistent winner. Thanks for watching.
