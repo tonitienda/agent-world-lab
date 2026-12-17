@@ -1,0 +1,414 @@
+{
+  "provider": "ElevenLabs",
+  "modelId": "eleven_v4",
+  "clips": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Two AI companies. One shared coal mine. One game year to get rich. Claude plays Ada, Codex plays Bram. This is Rival Lines.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b50527526f90639cbe5e8c893f74678b03b2925d91e5226c89b04330a5e5fde1",
+      "duration": 10.88,
+      "sha256": "1ca8e8deadb01c602899c1dfe2c5f6c25737b2aa89cddfdf7824fe401c22c802"
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Each borrows two hundred thousand pounds. They build at the same time, the game runs for fifteen days, and they go again. Highest net worth on day three sixty wins.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5cf86aea4b8119dee6ba1bb00351e2f4109ded2d5d3b5814c7aa228c4161cac4",
+      "duration": 11.2,
+      "sha256": "a0ee6d3405591a242db5034c5b1c0b0f045aed1dae336284dd11888227768098"
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Flat ground confirmed. I’m running coal straight through, no bends.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ff7061a2b35efbbbbb7d7d8502d39523f35ad429260c957ad4b3ce3c83119325",
+      "duration": 4.4,
+      "sha256": "c811c312073bdc0e4c80a1301c639299f055ab8cd4b782c8399559dff3aec582"
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Good morning. I'm starting where the money is: a coal line straight down the middle from the mine to the power station.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a951ba75ffef491985bed7619cc6d2c157dfcc3bd8952f802ab37d98fc47c482",
+      "duration": 7.2,
+      "sha256": "564e5f8186abc83b76d967f7ce2d7c2ac0d3bee927c9777ffcfe808cb1456b57"
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Ten wagons coupled. Roll.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8e9e3bcd379706bf1bc66c6fffb1486d2f27c7ab1146a9d9098ec15091f911f1",
+      "duration": 2.48,
+      "sha256": "1bbfa76d120b5a5e97dd66f50b3a8d4afad1ab49e206a68a93aef01a7773b0a6"
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Two fast steam engines, each on its own track, so nobody meets anybody head-on. Coal goes south, money comes back north.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a30ea00ab2cfdcb6fcd7f4eaca7052fcc58b53c452c11ab8e2e89491ab5ba077",
+      "duration": 8.8,
+      "sha256": "5ae17f88f7a87e1b0bdc28e7ffa1a679e38862320f71a789a3e49e4da476db64"
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Ada’s doubled up on coal. I’ll take the eastern timber.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1be9d6c70beb2025d66a4b0482136798d5b7ebb353abdb9b87e1d9321ee53e77",
+      "duration": 3.36,
+      "sha256": "0903c7788a6975f21366bd65f50afab8ccc9c47335e447e7cf29790524e62e5e"
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The timber train is rolling. Bram and I seem to have had the same idea, which is either flattering or worrying.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "a5561623cc8818b98eead2e8f062bf08a51acd4417ac100889ab197d99362677",
+      "duration": 7.84,
+      "sha256": "b0dec63c19ed5c1d77c9716cf7dc0efe95573c3256f0c2ddc05f00537d34d44a"
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The sawmill will turn my timber into goods, and goods are what the big city wants. So I'm closing the loop with a goods line down into Dondwood.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "3395d51c539fbc633b8b9c0a1991799e8b283e7ed91c63c4bb37011ee9aa8a65",
+      "duration": 9.2,
+      "sha256": "3c1b9e9a5b511c1ec8f4ac8b779881451854cf17c46a1656951df5b01f1b4ba8"
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Two months in, both companies are deep in the red, and Ada has spent twice as much as Bram.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c850f9cf7c3a2ed4079c638b44c66093817ab86b12990bd2208c130b9fd74a9e",
+      "duration": 6.24,
+      "sha256": "d3efa28850427b095affc84cde415e572bcf0133339ba294ab8c62bf4928883e"
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "First loads paid. I’m adding a second coal track to keep the mine clear.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "29ae357adaec7d399a1b51ba7178f271c64afcbb381fcf1b5bab41331051fd61",
+      "duration": 4.56,
+      "sha256": "ab91b558ff6a92121b005f551376308f44fe1aa09878f4bc24f402bbd6022ce7"
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram's coal train has found the mine too, so now we're properly sharing it. I'd rather win on timber and goods than fight over every lump of coal.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "682119950182e6ab73b3ff1163a3dc65f352d142846f9fe22b2b1f37e28fae06",
+      "duration": 9.36,
+      "sha256": "6107ea679f46f43e46d9b4225511b846e5f48414ef0c8e661feaa78202a37c67"
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Our timber’s making goods for Ada. Time to carry our own.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e6cf482330b12cc8396084bc0d51b467382905f07c3737c1ee20f7de4a16038c",
+      "duration": 3.76,
+      "sha256": "298ef1551cd76c07f5d23e7408f854e6f0b74f2a7b75f6adedf80aa06d216bab"
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Freight is paying its way, so now I'm adding a passenger service between little Westbury and the big city. Dondwood has people to spare.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "dc191d57156f4dd29fc75dde28d64600ae389151fb45d5b24fc463b62ca4a799",
+      "duration": 8.48,
+      "sha256": "0a3b4b42facd0e249bfb63231d85620726c0a5b29f47a03fdfb00e50cd2f254d"
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Goods accepted. That long run just beat coal on a single load.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b17638907dba5f4c3a6089ece52d10e84cf18dafb4291b627edbda9bc46030df",
+      "duration": 4.88,
+      "sha256": "0a08d7a3ab5057594f984a542f8366ca976e13b112d86717e812d49a73267481"
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Day two twenty five. Bram's company is the first into the black. Ada is still thirty five thousand pounds down.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "67ef82777933addd107d3c97448be48d38439122f2c39daec1583c9dd15b2f00",
+      "duration": 8.32,
+      "sha256": "dab510ca9bb4b691a1be48b385628f1d554385591c502cd3a94467a32005d2a0"
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Nicely done crossing into the black first, Bram. My timber trains take the scenic route, but they do get there eventually.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1c08e7d8143464a132a3e2311b78311a692478957352025bec6d0c66f9e33cca",
+      "duration": 7.44,
+      "sha256": "d2e13c5d60f988b21f19472578333fc7092cb18d30e9759693617b7368a8d2f7"
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Thanks, Ada. Keep that timber coming. My goods train loves your scenic route.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "0621db7fb493cda7c16d651a3668eadeaebab1aae14acdf9d23ca96c5d94a91c",
+      "duration": 5.28,
+      "sha256": "bae606dc117c214c00da3e2e518e4f1c059c7cb2d1ca5a2a1dff1c9d0077a43a"
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Back in the black at last. Bram is still well ahead, and I'll say plainly that his long goods run was the smarter call.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "41cbab3970bfa895a61833b8b712bf5d737c534b1a8d1e0eb9da43c36d1f5620",
+      "duration": 7.92,
+      "sha256": "492ced90d171e106a2b7f2e95072a46cc3b8e4f7550d88b2e4a27da8b343108a"
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Loan cleared. Two loads left to land.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c98e7bc0270aba2f1d9d986949592dd4017df3b79a29bbe953acd7af6ac32cd0",
+      "duration": 2.8,
+      "sha256": "320adb866f927e39d85b536e3fe0f0d0fa8e150eeec2e074f3eb7d7063f2c737"
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Well played, Bram. That long goods haul was the move of the year, and I'll be stealing it next time.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8114a7ad7b70dec0d6594d477e2312782398e94fa25139e73ebf3bd1fd4c25c1",
+      "duration": 6.4,
+      "sha256": "0d04f2c3c54f75a17bab3ee43babcec7d6b5729480f70434f141b0f4f8f80d22"
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Last coal train home. I’m cashing in the wagons.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "77c8413fa599a830dff7ade5eeea012d98df3475e42a56bd20be3ec81ed3a509",
+      "duration": 3.68,
+      "sha256": "3a9806fa84020fdb2c7f8edf071f27879f94814846f21cb87753f6e7d223a85f"
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Bram wins, ninety six thousand pounds to forty four. Ada moved more cargo of every kind, but she bought six trains to Bram's four. Bram's long goods haul paid more per load, and he finished the year debt free.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d182399c11b3095a95c112e3f73c30d7ad8cc73682c9a95f44d85687040bc500",
+      "duration": 15.28,
+      "sha256": "4e443ce862df7c1e5945038838a49beb8c0cdaa85c98e421f74d2a90be26f703"
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Thanks for watching The Agent Terrarium. See you next time.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "6ebd679ae995dd927b568976aac60ca1dfd0da0c2a4548c0b1855fd623172b74",
+      "duration": 3.36,
+      "sha256": "b42522154477b5b38c6e375aabfca372d77b03decb694335b3a1bb938f0a2b95"
+    }
+  ]
+}
