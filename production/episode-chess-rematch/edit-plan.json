@@ -11,7 +11,7 @@
     {
       "id": "game",
       "kind": "shot",
-      "duration": 287.7,
+      "duration": 301.1,
       "narration": [
         {
           "line": 1,
@@ -21,112 +21,112 @@
         {
           "line": 2,
           "audio": "2_Chapter_1.wav",
-          "at": 24.8
+          "at": 33.26
         },
         {
           "line": 3,
           "audio": "3_Chapter_1.wav",
-          "at": 28.492
+          "at": 36.66
         },
         {
           "line": 4,
           "audio": "4_Chapter_1.wav",
-          "at": 47.369
+          "at": 55.9
         },
         {
           "line": 5,
           "audio": "5_Chapter_1.wav",
-          "at": 68.931
+          "at": 77.76
         },
         {
           "line": 6,
           "audio": "6_Chapter_1.wav",
-          "at": 76.933
+          "at": 85.767
         },
         {
           "line": 7,
           "audio": "7_Chapter_1.wav",
-          "at": 101.833
+          "at": 110.667
         },
         {
           "line": 8,
           "audio": "8_Chapter_1.wav",
-          "at": 106.295
+          "at": 114.307
         },
         {
           "line": 9,
           "audio": "9_Chapter_1.wav",
-          "at": 111.941
+          "at": 120.667
         },
         {
           "line": 10,
           "audio": "10_Chapter_1.wav",
-          "at": 122.602
+          "at": 132.107
         },
         {
           "line": 11,
           "audio": "11_Chapter_1.wav",
-          "at": 142.102
+          "at": 151.647
         },
         {
           "line": 12,
           "audio": "12_Chapter_1.wav",
-          "at": 150.1
+          "at": 159.633
         },
         {
           "line": 13,
           "audio": "13_Chapter_1.wav",
-          "at": 160.2
+          "at": 170.273
         },
         {
           "line": 14,
           "audio": "14_Chapter_1.wav",
-          "at": 177.662
+          "at": 188.833
         },
         {
           "line": 15,
           "audio": "15_Chapter_1.wav",
-          "at": 188.569
+          "at": 200.073
         },
         {
           "line": 16,
           "audio": "16_Chapter_1.wav",
-          "at": 196.277
+          "at": 208.273
         },
         {
           "line": 17,
           "audio": "17_Chapter_1.wav",
-          "at": 200.354
+          "at": 212.953
         },
         {
           "line": 18,
           "audio": "18_Chapter_1.wav",
-          "at": 209.708
+          "at": 221.113
         },
         {
           "line": 19,
           "audio": "19_Chapter_1.wav",
-          "at": 239.354
+          "at": 253.273
         },
         {
           "line": 20,
           "audio": "20_Chapter_1.wav",
-          "at": 244.2
+          "at": 258.353
         },
         {
           "line": 21,
           "audio": "21_Chapter_1.wav",
-          "at": 253.6
+          "at": 267.073
         },
         {
           "line": 22,
           "audio": "22_Chapter_1.wav",
-          "at": 270.008
+          "at": 283.413
         },
         {
           "line": 23,
           "audio": "23_Chapter_1.wav",
-          "at": 278.008
+          "at": 291.413
         }
       ],
       "shot": {
@@ -135,7 +135,7 @@
           "board"
         ],
         "start": 0,
-        "duration": 287.7
+        "duration": 301.1
       }
     }
   ]
