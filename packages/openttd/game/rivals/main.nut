@@ -110,6 +110,8 @@ class TerrariumRivals extends GSController {
             this.Check(GSCompany.SetLoanAmount(a.loan));
             GSCompany.SetName(a.names[c]);
             GSCompany.SetPresidentName(a.presidents[c]);
+            // House colours match the show's scoreboards: Claude orange, Codex green.
+            GSCompany.SetPrimaryLiveryColour(GSCompany.LS_DEFAULT, c == 0 ? GSCompany.COLOUR_ORANGE : GSCompany.COLOUR_DARK_GREEN);
             local hx = c == 0 ? a.hq.x : m(a.hq.x) - 1;
             local placed = null;
             for (local dy = 0; dy <= 8 && placed == null; dy += 2) foreach (sy in [1, -1]) {
