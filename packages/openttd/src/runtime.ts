@@ -25,19 +25,24 @@ export class OpenTTDRuntime {
   private requests: unknown[] = [];
   private closing?: Promise<void>;
   constructor(readonly root: string, readonly folder: string, readonly options: {
-    mapSize?: 64 | 128; seed?: number; initialCash?: number; river?: boolean; title?: string; goalFile?: string;
+    mapSize?: 64 | 128 | 256; seed?: number; initialCash?: number; river?: boolean; title?: string; goalFile?: string;
+    /** Another game script (e.g. "Terrarium Rivals"); the caller then sets up the world itself. */
+    gameScript?: string; companies?: number; towns?: number;
   } = {}) {}
 
   async start(): Promise<Observation> {
-    const binary = join(this.root, 'data/openttd-runtime/OpenTTD.app/Contents/MacOS/openttd');
-    const assets = resolve(dirname(binary), '../Resources');
+    // OPENTTD_BINARY/OPENTTD_ASSETS/OPENTTD_OPENGFX point at a non-macOS build (e.g. a Linux source build).
+    const binary = process.env.OPENTTD_BINARY ?? join(this.root, 'data/openttd-runtime/OpenTTD.app/Contents/MacOS/openttd');
+    const assets = process.env.OPENTTD_ASSETS ?? resolve(dirname(binary), '../Resources');
     const home = join(this.folder, 'world');
     await mkdir(home, {recursive: true});
     for (const directory of ['lang', 'baseset', 'game', 'ai'])
       await cp(join(assets, directory), join(home, directory), {recursive: true});
     for (const directory of ['game', 'ai'])
       await cp(join(this.root, 'packages/openttd', directory), join(home, directory), {recursive: true});
-    await cp(join(this.root, 'data/openttd-runtime/opengfx-8.0.tar'), join(home, 'baseset/opengfx.tar'));
+    const gfx = process.env.OPENTTD_OPENGFX ?? join(this.root, 'data/openttd-runtime/opengfx-8.0.tar');
+    if ((await stat(gfx)).isDirectory()) await cp(gfx, join(home, 'baseset/opengfx'), {recursive: true});
+    else await cp(gfx, join(home, 'baseset/opengfx.tar'));
     const size = this.options.mapSize ?? 64;
     const seed = this.options.seed ?? 7;
     const initialCash = this.options.initialCash ?? 20000;
@@ -71,7 +76,7 @@ map_x = ${Math.log2(size)}
 map_y = ${Math.log2(size)}
 heightmap_height = 2
 starting_year = 1950
-custom_town_number = 2
+custom_town_number = ${this.options.towns ?? 2}
 generation_seed = ${seed}
 [difficulty]
 number_towns = 4
@@ -88,7 +93,7 @@ inflation = false
 command_pause_level = 3
 freeform_edges = true
 [game_scripts]
-"Terrarium Bridge" =
+"${this.options.gameScript ?? 'Terrarium Bridge'}" =
 [ai_players]
 none =
 `;
@@ -113,7 +118,13 @@ none =
     }
     this.client = new AdminClient(adminPort, password);
     await this.client.connect();
-    await this.client.rcon('start_ai "Terrarium Idle"');
+    for (let i = 0; i < (this.options.companies ?? 1); i++) await this.client.rcon('start_ai "Terrarium Idle"');
+    if (this.options.gameScript) {
+      const geometry = await this.request('geometry');
+      this.recording.northHeight = geometry.data.north_height;
+      this.recording.southHeight = geometry.data.south_height;
+      return {} as any;
+    }
     const state = await this.request('bootstrap', {loan: initialCash});
     if (!state.ok || state.data.balance !== initialCash || state.data.loan !== initialCash) throw new Error('Initial budget fixture failed');
     const geometry = await this.request('geometry');

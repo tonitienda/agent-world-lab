@@ -67,7 +67,10 @@
     "giantwake:mcp": "node --import tsx src/mcp/giantwake.ts",
     "giantwake:test": "node --import tsx --test packages/giantwake/test/*.test.ts",
     "hedgewars:test": "node --import tsx --test packages/hedgewars/test/*.test.ts",
-    "zeroad:session": "tsx scripts/zeroad-session.ts"
+    "zeroad:session": "tsx scripts/zeroad-session.ts",
+    "openttd:rivals": "node --import tsx scripts/openttd-rivals.ts",
+    "openttd:rivals-shots": "node --import tsx scripts/openttd-rivals-shots.ts",
+    "openttd:rivals-mcp": "node --import tsx src/mcp/openttd-rivals.ts"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.77.0",
