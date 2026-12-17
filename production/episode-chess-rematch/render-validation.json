@@ -11,7 +11,7 @@
   "narrationWindows": [
     {
       "line": 1,
-      "meanDb": -20.7
+      "meanDb": -20.8
     },
     {
       "line": 2,
@@ -19,15 +19,15 @@
     },
     {
       "line": 3,
-      "meanDb": -20.6
+      "meanDb": -20.7
     },
     {
       "line": 4,
-      "meanDb": -20.5
+      "meanDb": -20.6
     },
     {
       "line": 5,
-      "meanDb": -20.8
+      "meanDb": -21
     },
     {
       "line": 6,
@@ -35,11 +35,11 @@
     },
     {
       "line": 7,
-      "meanDb": -20.4
+      "meanDb": -20.5
     },
     {
       "line": 8,
-      "meanDb": -20
+      "meanDb": -20.1
     },
     {
       "line": 9,
@@ -51,11 +51,11 @@
     },
     {
       "line": 11,
-      "meanDb": -20.7
+      "meanDb": -20.8
     },
     {
       "line": 12,
-      "meanDb": -20.6
+      "meanDb": -20.7
     },
     {
       "line": 13,
@@ -63,7 +63,7 @@
     },
     {
       "line": 14,
-      "meanDb": -20
+      "meanDb": -20.1
     },
     {
       "line": 15,
@@ -71,7 +71,7 @@
     },
     {
       "line": 16,
-      "meanDb": -20.9
+      "meanDb": -21.2
     },
     {
       "line": 17,
@@ -79,11 +79,11 @@
     },
     {
       "line": 18,
-      "meanDb": -20.5
+      "meanDb": -20.6
     },
     {
       "line": 19,
-      "meanDb": -20.5
+      "meanDb": -20.6
     },
     {
       "line": 20,
@@ -103,11 +103,11 @@
     },
     {
       "line": 24,
-      "meanDb": -20.5
+      "meanDb": -20.4
     },
     {
       "line": 25,
-      "meanDb": -20.6
+      "meanDb": -20.4
     },
     {
       "line": 26,
@@ -147,11 +147,11 @@
     },
     {
       "line": 35,
-      "meanDb": -20.7
+      "meanDb": -20.8
     },
     {
       "line": 36,
-      "meanDb": -20.8
+      "meanDb": -20.9
     },
     {
       "line": 37,
@@ -163,7 +163,7 @@
     },
     {
       "line": 39,
-      "meanDb": -20.4
+      "meanDb": -20.3
     },
     {
       "line": 40,
@@ -175,23 +175,23 @@
     },
     {
       "line": 42,
-      "meanDb": -20.5
+      "meanDb": -20.6
     },
     {
       "line": 43,
-      "meanDb": -20.7
+      "meanDb": -20.8
     },
     {
       "line": 44,
-      "meanDb": -21
+      "meanDb": -21.2
     },
     {
       "line": 45,
-      "meanDb": -20.1
+      "meanDb": -20.2
     },
     {
       "line": 46,
-      "meanDb": -20.5
+      "meanDb": -20.4
     },
     {
       "line": 47,
@@ -203,15 +203,15 @@
     },
     {
       "line": 49,
-      "meanDb": -20.7
+      "meanDb": -20.8
     },
     {
       "line": 50,
-      "meanDb": -20.5
+      "meanDb": -20.6
     },
     {
       "line": 51,
-      "meanDb": -20.5
+      "meanDb": -20.6
     },
     {
       "line": 52,
@@ -219,7 +219,7 @@
     },
     {
       "line": 53,
-      "meanDb": -19.8
+      "meanDb": -19.9
     },
     {
       "line": 54,
@@ -231,11 +231,11 @@
     },
     {
       "line": 56,
-      "meanDb": -20.7
+      "meanDb": -20.9
     },
     {
       "line": 57,
-      "meanDb": -20.3
+      "meanDb": -20.6
     }
   ]
 }

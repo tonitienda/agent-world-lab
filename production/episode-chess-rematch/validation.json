@@ -410,19 +410,19 @@
     }
   ],
   "music": {
-    "file": "bgm.mp3",
-    "volume": 0.14,
+    "file": "volatile-reaction.mp3",
+    "volume": 0.09,
     "fadeIn": 2,
     "fadeOut": 4,
     "attribution": {
-      "title": "Volatile Reaction; Five Armies",
+      "title": "Volatile Reaction",
       "artist": "Kevin MacLeod",
       "source": "https://incompetech.com/music/royalty-free/",
       "license": "Creative Commons: By Attribution 4.0 License",
       "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "text": "Music: \"Volatile Reaction\" and \"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+      "text": "\"Volatile Reaction\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
     },
-    "duration": 318.201633
+    "duration": 165.355125
   },
   "effects": {
     "volume": 0.7,
@@ -439,12 +439,12 @@
   "credits": [
     {
       "kind": "music",
-      "title": "Volatile Reaction; Five Armies",
+      "title": "Volatile Reaction",
       "artist": "Kevin MacLeod",
       "source": "https://incompetech.com/music/royalty-free/",
       "license": "Creative Commons: By Attribution 4.0 License",
       "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "text": "Music: \"Volatile Reaction\" and \"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+      "text": "\"Volatile Reaction\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
     }
   ]
 }
