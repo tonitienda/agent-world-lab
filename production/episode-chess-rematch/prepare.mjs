@@ -15,6 +15,8 @@ const takes = ['game-001', 'game-002', 'game-003'].filter(t => existsSync(resolv
 const generateAudio = process.argv.includes('--generate-audio');
 const render = process.argv.includes('--render');
 // Tight cut: voice reasoning only at real turning points; lines to the opponent always land.
+// Codex won games 1 and 2, so game 3 is no decider.
+const NEXT = ['Next: colours swap, new shuffle', 'Next: game three, for pride'];
 const PACING = {allRationales: false, quietInfo: true, maxRationaleWords: 32, quietSlide: 0.25, quietHold: 0.15};
 
 const run = (args, env = {}) => execFileSync(process.execPath, args, {cwd: root, env: {...process.env, ...env}, stdio: 'inherit'});
@@ -31,7 +33,7 @@ function recordGames(withVoice) {
     run(['--import', 'tsx', 'packages/chess/examples/record.ts', dir, resolve(root, 'production/chess-rematch', take, 'replay.json')], {
       CHESS_TITLE: `Rematch · Game ${i + 1} · ${short(replay.players.white)} vs ${short(replay.players.black)}`,
       CHESS_PACING: JSON.stringify(last ? PACING : {...PACING, end: 0}),
-      ...(last ? {} : {CHESS_NEXT: i === takes.length - 2 && takes.length > 2 ? 'Next: the decider' : 'Next: colours swap'}),
+      ...(last ? {} : {CHESS_NEXT: NEXT[i]}),
       ...(withVoice ? {CHESS_VOICE: production, CHESS_VOICE_GAME: String(i + 1)} : {CHESS_VOICE: ''}),
     });
   });

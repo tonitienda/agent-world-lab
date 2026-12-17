@@ -1,0 +1,143 @@
+{
+  "duration": 201.8153846153845,
+  "intro": {
+    "start": 0,
+    "duration": 7
+  },
+  "outro": {
+    "start": 183.8153846153845,
+    "duration": 8
+  },
+  "end": {
+    "start": 191.8153846153845,
+    "duration": 10
+  },
+  "cues": [
+    {
+      "ply": 8,
+      "text": "With c7 moved, my bishop on b8 eyes h2 along the long diagonal, and d5 next can challenge White's centre.",
+      "start": 12.199999999999998,
+      "duration": 8.292307692307691,
+      "kind": "rationale"
+    },
+    {
+      "ply": 14,
+      "text": "White's b1 bishop eyes f5 and h7, so a knight on f5 needs a guard. g6 gives it one and keeps my kingside tidy.",
+      "start": 24.0923076923077,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 18,
+      "text": "d4 is defended twice (c3 and Bf2), so I can't grab it yet. h5 rules out g4 kicking my knight, and it might give my rook some air down the h-file later.",
+      "start": 36.32307692307693,
+      "duration": 12.907692307692306,
+      "kind": "rationale"
+    },
+    {
+      "ply": 20,
+      "text": "Nxf5 gxf5 would leave my f5 pawn hanging to the queen, so I'll swap first.",
+      "start": 50.43076923076924,
+      "duration": 6.369230769230769,
+      "kind": "rationale"
+    },
+    {
+      "ply": 21,
+      "text": "I’ll recapture and keep f4 covered.",
+      "start": 59.000000000000014,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 23,
+      "text": "I’ll bring the rook onto the open stretch of the f-file.",
+      "start": 64.70769230769231,
+      "duration": 4.8307692307692305,
+      "kind": "intention"
+    },
+    {
+      "ply": 24,
+      "text": "Kings on opposite wings means a race, and I already have h5 rolling toward White's king.",
+      "start": 71.73846153846154,
+      "duration": 6.753846153846153,
+      "kind": "rationale"
+    },
+    {
+      "ply": 25,
+      "text": "Looks like we’ve picked opposite ends of the house.",
+      "start": 81.29230769230767,
+      "duration": 4.061538461538461,
+      "kind": "message"
+    },
+    {
+      "ply": 26,
+      "text": "g5 threatens g4 against the queen, and it frees h7 so my buried g8 bishop can challenge the b1-h7 diagonal.",
+      "start": 85.35384615384613,
+      "duration": 8.292307692307691,
+      "kind": "rationale"
+    },
+    {
+      "ply": 26,
+      "text": "Opposite ends, and apparently we're both sending the pawns first.",
+      "start": 94.24615384615382,
+      "duration": 4.4461538461538455,
+      "kind": "message"
+    },
+    {
+      "ply": 30,
+      "text": "Nothing defends the e3 bishop, and taking it would come with check down the g1 diagonal. f7 stays covered by my g8 bishop, so Qxf7 would just lose their queen for a bishop and pawn.",
+      "start": 100.49230769230765,
+      "duration": 14.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 31,
+      "text": "My bishop can take the queen on h6.",
+      "start": 116.7538461538461,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 32,
+      "text": "I attacked the bishop along the diagonal and forgot that the diagonal runs both ways. At least the rook takes it back, so I'm down a queen for a bishop instead of a whole queen.",
+      "start": 122.63076923076916,
+      "duration": 14.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 32,
+      "text": "Well spotted. I aimed at your bishop and somehow gave it my queen.",
+      "start": 138.8923076923076,
+      "duration": 5.6,
+      "kind": "message"
+    },
+    {
+      "ply": 35,
+      "text": "I’ll trade knights while I’m ahead.",
+      "start": 145.6923076923076,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 36,
+      "text": "Recapturing with the pawn to free my g8 bishop.",
+      "start": 150.7999999999999,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 39,
+      "text": "My b1 bishop finally gets a move.",
+      "start": 158.26153846153835,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 40,
+      "text": "Second blunder in a row. Once the d3 knight left, the b1 bishop's diagonal to h7 was wide open, and I put my rook straight onto it. At least my g8 bishop can take back.",
+      "start": 163.75384615384604,
+      "duration": 14.061538461538461,
+      "kind": "rationale"
+    }
+  ]
+}
