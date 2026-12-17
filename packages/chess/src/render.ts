@@ -395,9 +395,29 @@ export function renderIntro(replay: ChessReplay, options: CardOptions = {}): str
       out.push(`<text x="${x + 340}" y="${630 + j * 30}" font-size="22" text-anchor="middle" fill="${COLORS.text}" ${FONT}>${esc(line)}</text>`));
   });
   out.push(`<text x="960" y="530" font-size="56" font-weight="700" text-anchor="middle" fill="${COLORS.accent}" ${FONT}>vs</text>`);
-  out.push(`<text x="960" y="820" font-size="26" text-anchor="middle" fill="${COLORS.muted}" ${FONT}>Illegal moves are rejected and counted. The bar shows who is winning.</text>`);
+  const backRank = shuffledBackRank(replay.startFen);
+  if (backRank) {
+    // A shuffled start (rematch twist): show white's back rank as a strip of eight squares.
+    const size = 64, left = 960 - size * 4, top = 772;
+    out.push(`<text x="960" y="${top - 18}" font-size="26" font-weight="700" text-anchor="middle" fill="${COLORS.accent}" ${FONT}>Shuffled start · the same order for both sides</text>`);
+    [...backRank].forEach((letter, i) => {
+      const x = left + i * size;
+      out.push(`<rect x="${x}" y="${top}" width="${size}" height="${size}" fill="${i % 2 ? COLORS.light : COLORS.dark}"/>`);
+      out.push(`<text x="${x + size / 2}" y="${top + size / 2 + BOARD_GLYPHS.dy * BOARD_GLYPHS.size * size}" font-size="${BOARD_GLYPHS.size * size}" text-anchor="middle" ${GLYPH_FONT} fill="#fbfbf8" stroke="#2a2a2a" stroke-width="1.2">${GLYPHS[letter.toLowerCase()]}</text>`);
+    });
+  }
+  out.push(`<text x="960" y="${backRank ? 920 : 820}" font-size="26" text-anchor="middle" fill="${COLORS.muted}" ${FONT}>Illegal moves are rejected and counted. The bar shows who is winning.</text>`);
   out.push(`</g>`);
   return svg(out);
+}
+
+/** White's back rank (e.g. "RQNBKNBR") when a game starts from a non-standard first rank with all pieces home, else null. */
+export function shuffledBackRank(fen: string): string | null {
+  const [placement, , , , , move] = fen.split(" ");
+  const ranks = placement.split("/");
+  const rank1 = ranks[7];
+  if (move !== "1" || !/^[RNBQK]{8}$/.test(rank1) || rank1 === "RNBQKBNR" || ranks[0] !== rank1.toLowerCase()) return null;
+  return rank1;
 }
 
 export function renderOutro(replay: ChessReplay, analysis: Analysis | null, options: CardOptions = {}): string {
