@@ -295,7 +295,7 @@ export class RivalsMatch {
 
   private advancing = false;
   private maybeAdvance() {
-    if (this.advancing || !this.ready.every(Boolean)) return;
+    if (this.advancing || this.over || !this.ready.every(Boolean)) return;
     this.advancing = true;
     if (this.timer) { clearTimeout(this.timer); this.timer = undefined; }
     void this.lock.run(() => this.advanceTurn()).catch(error => {

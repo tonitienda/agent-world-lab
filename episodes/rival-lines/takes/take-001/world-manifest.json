@@ -1,0 +1,22 @@
+{
+  "engine": "OpenTTD 15.3",
+  "seed": 6,
+  "options": {
+    "mapSize": 128,
+    "seed": 6,
+    "gameScript": "Terrarium Rivals",
+    "companies": 2,
+    "towns": 0,
+    "goalFile": "scripts/openttd-rivals.ts"
+  },
+  "gamePort": 50474,
+  "config": "[network]\nserver_admin_port = 50473\nserver_port = 50474\nallow_insecure_admin_login = true\nserver_game_type = local\nmin_active_clients = 0\npause_on_join = false\nadmin_password = <redacted>\nserver_name = The Agent Terrarium\nclient_name = Terrarium Observer\n[misc]\ntransparency_options = 4\n[server_bind_addresses]\n127.0.0.1 =\n[game_creation]\nmap_x = 7\nmap_y = 7\nheightmap_height = 2\nstarting_year = 1950\ncustom_town_number = 0\ngeneration_seed = 6\n[difficulty]\nnumber_towns = 4\nindustry_density = 0\nvehicle_breakdowns = 0\ndisasters = false\n[economy]\ntown_layout = 3\ntown_growth_rate = 0\nlarger_towns = 1\ninitial_city_size = 4\ninflation = false\n[construction]\ncommand_pause_level = 3\nfreeform_edges = true\n[game_scripts]\n\"Terrarium Rivals\" =\n[ai_players]\nnone =\n",
+  "hashes": {
+    "packages/openttd/game/terrarium/main.nut": "0bb71e513e01c5feedd5b50491419c0ad7b63ef664319b10b680980d88e2f8d4",
+    "packages/openttd/game/terrarium/info.nut": "b65df0349370e361c49157762548d281270eb894fb5a70bc0ade5259dff6f3ae",
+    "packages/openttd/src/runtime.ts": "22b94886270b85423a861d93e5e4a2ca9e4d4d0c9676a15767151003ac0d9ea3",
+    "packages/openttd/src/session.ts": "3bbbe2bf5e2db0dd9de18e38ce58efc507bb669776e31c5c4bab28b110a07162",
+    "scripts/openttd-rivals.ts": "4ab6dc845c72d4017f956222d1631fa28d93cf6044186e49d917df4ca3b97724"
+  },
+  "startedAt": "2026-12-17T21:30:16.450Z"
+}

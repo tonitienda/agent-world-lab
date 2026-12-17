@@ -1,0 +1,60 @@
+{
+  "days": 360,
+  "winner": "Bram",
+  "companies": [
+    {
+      "seat": "Ada",
+      "balance": 24846,
+      "company": 0,
+      "crashed": 0,
+      "delivered": {
+        "coal": 2400,
+        "goods": 1240,
+        "mill_goods": 1240,
+        "mine_coal": 2400,
+        "passengers": 878,
+        "wood": 1588
+      },
+      "expenses": -14621,
+      "fleet_profit": 176115,
+      "fleet_value": 108701,
+      "income": 187605,
+      "loan": 90000,
+      "name": "Ada Transport",
+      "net_worth": 43547,
+      "stations": 10,
+      "vehicles": 6
+    },
+    {
+      "seat": "Bram",
+      "balance": 63411,
+      "company": 1,
+      "crashed": 0,
+      "delivered": {
+        "coal": 1800,
+        "goods": 750,
+        "mill_goods": 750,
+        "mine_coal": 1800,
+        "passengers": 0,
+        "wood": 1440
+      },
+      "expenses": -7767,
+      "fleet_profit": 97247,
+      "fleet_value": 32530,
+      "income": 176551,
+      "loan": 0,
+      "name": "Bram Freight",
+      "net_worth": 95941,
+      "stations": 8,
+      "vehicles": 2
+    }
+  ],
+  "actions": [
+    65,
+    51
+  ],
+  "calls": [
+    118,
+    158
+  ]
+}
