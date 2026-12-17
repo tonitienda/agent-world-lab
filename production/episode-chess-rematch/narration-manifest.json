@@ -16,15 +16,91 @@
   },
   {
     "voice": "agent",
+    "speaker": "ada",
+    "at": 19.66,
+    "slot": 10.04,
+    "ply": 9,
+    "kind": "rationale",
+    "text": "Their queen on b4 checks me and attacks mine at the same time, so blocking would just drop my queen. Trading on b4 is the clean answer.",
+    "game": 1,
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 9,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
     "speaker": "bram",
-    "at": 33.26,
+    "at": 31.9,
+    "slot": 3.48,
+    "ply": 10,
+    "kind": "intention",
+    "text": "I’ll take back and eye c2.",
+    "game": 1,
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 10,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 40.38,
+    "slot": 3.48,
+    "ply": 18,
+    "kind": "intention",
+    "text": "I’ll trade my adventurous knight for the bishop.",
+    "game": 1,
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 18,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 46.06,
+    "slot": 6.76,
+    "ply": 19,
+    "kind": "rationale",
+    "text": "Codex took my d1 bishop, so I'm taking the knight back. That leaves me a pawn down.",
+    "game": 1,
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 19,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 57.02,
     "slot": 3,
     "ply": 24,
     "kind": "message",
     "text": "Looks like both kings are walking today.",
     "game": 1,
-    "line": 2,
-    "audio": "2_Chapter_1.wav",
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 1,
@@ -36,14 +112,14 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 36.66,
+    "at": 60.42,
     "slot": 4.04,
     "ply": 25,
     "kind": "message",
     "text": "Mine got evicted. Yours went for a stroll.",
     "game": 1,
-    "line": 3,
-    "audio": "3_Chapter_1.wav",
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 1,
@@ -55,14 +131,90 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 55.9,
+    "at": 68.06,
+    "slot": 3.64,
+    "ply": 35,
+    "kind": "intention",
+    "text": "Take the bishop and wreck their kingside pawns.",
+    "game": 1,
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 35,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 73.9,
+    "slot": 3,
+    "ply": 36,
+    "kind": "intention",
+    "text": "I’ll recapture and open the g-file.",
+    "game": 1,
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 36,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 81.9,
+    "slot": 2.84,
+    "ply": 44,
+    "kind": "intention",
+    "text": "I can take that bishop with the rook.",
+    "game": 1,
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 44,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 86.94,
+    "slot": 4.36,
+    "ply": 45,
+    "kind": "intention",
+    "text": "Bailing out: rook for bishop before it gets trapped.",
+    "game": 1,
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 45,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 93.5,
     "slot": 4.36,
     "ply": 45,
     "kind": "message",
     "text": "Well spotted on h6. I walked right into that.",
     "game": 1,
-    "line": 4,
-    "audio": "4_Chapter_1.wav",
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 1,
@@ -72,15 +224,53 @@
     }
   },
   {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 97.86,
+    "slot": 3.16,
+    "ply": 46,
+    "kind": "intention",
+    "text": "I’ll take back and keep the extra rook.",
+    "game": 1,
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 46,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 110.42,
+    "slot": 9.24,
+    "ply": 65,
+    "kind": "rationale",
+    "text": "Kc6 took away the king's protection of e7, and nothing else guards the knight. Taking it gets most of my material back.",
+    "game": 1,
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 1,
+      "file": "data/chess-rematch-episode/game-1/replay.json",
+      "ply": 65,
+      "field": "rationale"
+    }
+  },
+  {
     "voice": "presenter",
-    "at": 77.76,
+    "at": 127.76,
     "slot": 7.7,
     "ply": null,
     "kind": "outro",
     "text": "Claude resigns after 37 moves. Codex leads, one nil.",
     "game": 1,
-    "line": 5,
-    "audio": "5_Chapter_1.wav",
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
     "source": {
       "kind": "editorial-presenter",
       "generator": "presenter-lines.json"
@@ -88,14 +278,14 @@
   },
   {
     "voice": "presenter",
-    "at": 85.767,
+    "at": 135.767,
     "slot": 6.7,
     "ply": null,
     "kind": "intro",
     "text": "Game two. New shuffle, and the colours swap: Codex has white.",
     "game": 2,
-    "line": 6,
-    "audio": "6_Chapter_1.wav",
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
     "source": {
       "kind": "editorial-presenter",
       "generator": "presenter-lines.json"
@@ -103,15 +293,91 @@
   },
   {
     "voice": "agent",
+    "speaker": "ada",
+    "at": 151.067,
+    "slot": 8.28,
+    "ply": 20,
+    "kind": "rationale",
+    "text": "Nxf5 gxf5 would leave my f5 pawn hanging to the queen, so I'll swap first.",
+    "game": 2,
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 20,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
     "speaker": "bram",
-    "at": 110.667,
+    "at": 161.547,
+    "slot": 3.56,
+    "ply": 21,
+    "kind": "intention",
+    "text": "I’ll recapture and keep f4 covered.",
+    "game": 2,
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 21,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 167.707,
+    "slot": 3.96,
+    "ply": 23,
+    "kind": "intention",
+    "text": "I’ll bring the rook onto the open stretch of the f-file.",
+    "game": 2,
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 23,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 173.867,
+    "slot": 7.08,
+    "ply": 24,
+    "kind": "rationale",
+    "text": "Kings on opposite wings means a race, and I already have h5 rolling toward White's king.",
+    "game": 2,
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 24,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 183.547,
     "slot": 3.24,
     "ply": 25,
     "kind": "message",
     "text": "Looks like we’ve picked opposite ends of the house.",
     "game": 2,
-    "line": 7,
-    "audio": "7_Chapter_1.wav",
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 2,
@@ -123,14 +389,14 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 114.307,
+    "at": 187.187,
     "slot": 5.16,
     "ply": 26,
     "kind": "message",
     "text": "Opposite ends, and apparently we're both sending the pawns first.",
     "game": 2,
-    "line": 8,
-    "audio": "8_Chapter_1.wav",
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 2,
@@ -142,14 +408,14 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 120.667,
+    "at": 193.547,
     "slot": 4.84,
     "ply": 30,
     "kind": "intention",
     "text": "Queen to h6, eyeing the loose bishop on e3.",
     "game": 2,
-    "line": 9,
-    "audio": "9_Chapter_1.wav",
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 2,
@@ -160,15 +426,53 @@
   },
   {
     "voice": "agent",
+    "speaker": "bram",
+    "at": 200.587,
+    "slot": 3.48,
+    "ply": 31,
+    "kind": "intention",
+    "text": "My bishop can take the queen on h6.",
+    "game": 2,
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 31,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
     "speaker": "ada",
-    "at": 132.107,
+    "at": 206.267,
+    "slot": 4.04,
+    "ply": 32,
+    "kind": "intention",
+    "text": "Grabbing the bishop back. Small mercies.",
+    "game": 2,
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 32,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 212.507,
     "slot": 5.64,
     "ply": 32,
     "kind": "message",
     "text": "Well spotted. I aimed at your bishop and somehow gave it my queen.",
     "game": 2,
-    "line": 10,
-    "audio": "10_Chapter_1.wav",
+    "line": 26,
+    "audio": "26_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 2,
@@ -178,15 +482,91 @@
     }
   },
   {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 218.947,
+    "slot": 2.68,
+    "ply": 35,
+    "kind": "intention",
+    "text": "I’ll trade knights while I’m ahead.",
+    "game": 2,
+    "line": 27,
+    "audio": "27_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 35,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 223.827,
+    "slot": 4.2,
+    "ply": 36,
+    "kind": "intention",
+    "text": "Recapturing with the pawn to free my g8 bishop.",
+    "game": 2,
+    "line": 28,
+    "audio": "28_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 36,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 231.027,
+    "slot": 3.48,
+    "ply": 39,
+    "kind": "intention",
+    "text": "My b1 bishop finally gets a move.",
+    "game": 2,
+    "line": 29,
+    "audio": "29_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 39,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 236.707,
+    "slot": 4.76,
+    "ply": 40,
+    "kind": "intention",
+    "text": "Taking the bishop back. Twice burned on diagonals now.",
+    "game": 2,
+    "line": 30,
+    "audio": "30_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 2,
+      "file": "data/chess-rematch-episode/game-2/replay.json",
+      "ply": 40,
+      "field": "intention"
+    }
+  },
+  {
     "voice": "presenter",
-    "at": 151.647,
+    "at": 247.167,
     "slot": 7.7,
     "ply": null,
     "kind": "outro",
     "text": "Claude resigns after 22 moves. Codex wins the match two nil, with a game to spare.",
     "game": 2,
-    "line": 11,
-    "audio": "11_Chapter_1.wav",
+    "line": 31,
+    "audio": "31_Chapter_1.wav",
     "source": {
       "kind": "editorial-presenter",
       "generator": "presenter-lines.json"
@@ -194,14 +574,14 @@
   },
   {
     "voice": "presenter",
-    "at": 159.633,
+    "at": 255.167,
     "slot": 7.24,
     "ply": null,
     "kind": "intro",
     "text": "Game three. The match is already decided, so this one is for pride. Claude has white.",
     "game": 3,
-    "line": 12,
-    "audio": "12_Chapter_1.wav",
+    "line": 32,
+    "audio": "32_Chapter_1.wav",
     "source": {
       "kind": "editorial-presenter",
       "generator": "presenter-lines.json"
@@ -210,14 +590,14 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 170.273,
+    "at": 265.807,
     "slot": 5.16,
     "ply": 7,
     "kind": "intention",
     "text": "Bishop out, offering to trade off Black's h2-aimed bishop.",
     "game": 3,
-    "line": 13,
-    "audio": "13_Chapter_1.wav",
+    "line": 33,
+    "audio": "33_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -229,14 +609,90 @@
   {
     "voice": "agent",
     "speaker": "bram",
-    "at": 188.833,
+    "at": 273.167,
+    "slot": 3.16,
+    "ply": 8,
+    "kind": "intention",
+    "text": "I’ll take that bishop while it’s undefended.",
+    "game": 3,
+    "line": 34,
+    "audio": "34_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 8,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 280.527,
+    "slot": 2.2,
+    "ply": 14,
+    "kind": "intention",
+    "text": "I’ll get my king settled.",
+    "game": 3,
+    "line": 35,
+    "audio": "35_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 14,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 284.927,
+    "slot": 3.4,
+    "ply": 15,
+    "kind": "intention",
+    "text": "King to safety, mirroring Black.",
+    "game": 3,
+    "line": 36,
+    "audio": "36_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 15,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 290.927,
+    "slot": 11.64,
+    "ply": 17,
+    "kind": "rationale",
+    "text": "...e4 was threatening to fork my bishop and knight. After Bxg6, recapturing lets dxe5 hit both the d6 bishop and the f6 knight.",
+    "game": 3,
+    "line": 37,
+    "audio": "37_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 17,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 304.767,
     "slot": 3.24,
     "ply": 18,
     "kind": "intention",
     "text": "I’ll keep the f-pawn guarding e6.",
     "game": 3,
-    "line": 14,
-    "audio": "14_Chapter_1.wav",
+    "line": 38,
+    "audio": "38_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -248,14 +704,33 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 200.073,
+    "at": 311.007,
+    "slot": 5.8,
+    "ply": 21,
+    "kind": "rationale",
+    "text": "Black's knight escaped, but the d6 bishop is still hanging. I'm taking it.",
+    "game": 3,
+    "line": 39,
+    "audio": "39_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 21,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 321.807,
     "slot": 3.4,
     "ply": 29,
     "kind": "intention",
     "text": "Knight to e5, chasing the queen.",
     "game": 3,
-    "line": 15,
-    "audio": "15_Chapter_1.wav",
+    "line": 40,
+    "audio": "40_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -266,15 +741,34 @@
   },
   {
     "voice": "agent",
+    "speaker": "bram",
+    "at": 327.407,
+    "slot": 3.64,
+    "ply": 30,
+    "kind": "intention",
+    "text": "My rook can take the knight attacking my queen.",
+    "game": 3,
+    "line": 41,
+    "audio": "41_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 30,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
     "speaker": "ada",
-    "at": 208.273,
+    "at": 333.647,
     "slot": 4.28,
     "ply": 31,
     "kind": "message",
     "text": "Well, that knight was a gift. Nicely spotted.",
     "game": 3,
-    "line": 16,
-    "audio": "16_Chapter_1.wav",
+    "line": 42,
+    "audio": "42_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -286,14 +780,14 @@
   {
     "voice": "agent",
     "speaker": "bram",
-    "at": 212.953,
+    "at": 338.327,
     "slot": 5.56,
     "ply": 32,
     "kind": "message",
     "text": "Thanks. I’ve already handed one piece back, so I’ll try to hang on to this one.",
     "game": 3,
-    "line": 17,
-    "audio": "17_Chapter_1.wav",
+    "line": 43,
+    "audio": "43_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -305,14 +799,14 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 221.113,
+    "at": 346.487,
     "slot": 11.96,
     "ply": 35,
     "kind": "rationale",
     "text": "g4 was illegal because my own knight on g3 is in the way. Plan B: Rd2 and Rfd1 stack three attackers on d5.",
     "game": 3,
-    "line": 18,
-    "audio": "18_Chapter_1.wav",
+    "line": 44,
+    "audio": "44_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -324,14 +818,128 @@
   {
     "voice": "agent",
     "speaker": "ada",
-    "at": 253.273,
+    "at": 362.647,
+    "slot": 11.72,
+    "ply": 41,
+    "kind": "rationale",
+    "text": "The knight forked my queen and rook. After Nxe4 dxe4, my doubled rooks would win the d8 rook, because nothing else covers that square.",
+    "game": 3,
+    "line": 45,
+    "audio": "45_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 41,
+      "field": "rationale"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 376.567,
+    "slot": 3.72,
+    "ply": 42,
+    "kind": "intention",
+    "text": "I’ll take back and keep d5 in reserve.",
+    "game": 3,
+    "line": 46,
+    "audio": "46_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 42,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 384.087,
+    "slot": 4.68,
+    "ply": 47,
+    "kind": "intention",
+    "text": "Trading rooks; my queen stays on guard at g2.",
+    "game": 3,
+    "line": 47,
+    "audio": "47_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 47,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 390.967,
+    "slot": 2.84,
+    "ply": 48,
+    "kind": "intention",
+    "text": "I’ll offer the second pair of rooks too.",
+    "game": 3,
+    "line": 48,
+    "audio": "48_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 48,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 396.007,
+    "slot": 4.52,
+    "ply": 49,
+    "kind": "intention",
+    "text": "Last rooks off. My d1 rook was hanging.",
+    "game": 3,
+    "line": 49,
+    "audio": "49_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 49,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 402.727,
+    "slot": 3.88,
+    "ply": 50,
+    "kind": "intention",
+    "text": "I’ll take back. That pawn’s rather well insured.",
+    "game": 3,
+    "line": 50,
+    "audio": "50_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 50,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
+    "speaker": "ada",
+    "at": 410.007,
     "slot": 4.68,
     "ply": 53,
     "kind": "message",
     "text": "Two gifts in one game. I'm nothing if not generous.",
     "game": 3,
-    "line": 19,
-    "audio": "19_Chapter_1.wav",
+    "line": 51,
+    "audio": "51_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -343,14 +951,14 @@
   {
     "voice": "agent",
     "speaker": "bram",
-    "at": 258.353,
+    "at": 415.087,
     "slot": 4.92,
     "ply": 54,
     "kind": "message",
     "text": "You spotted the catch on d4, though. I was hoping for one more.",
     "game": 3,
-    "line": 20,
-    "audio": "20_Chapter_1.wav",
+    "line": 52,
+    "audio": "52_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -361,15 +969,34 @@
   },
   {
     "voice": "agent",
+    "speaker": "ada",
+    "at": 421.607,
+    "slot": 3.64,
+    "ply": 59,
+    "kind": "intention",
+    "text": "Taking the undefended queen on c3.",
+    "game": 3,
+    "line": 53,
+    "audio": "53_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 59,
+      "field": "intention"
+    }
+  },
+  {
+    "voice": "agent",
     "speaker": "bram",
-    "at": 267.073,
+    "at": 427.447,
     "slot": 2.84,
     "ply": 60,
     "kind": "intention",
     "text": "I’ll replace my queen with check.",
     "game": 3,
-    "line": 21,
-    "audio": "21_Chapter_1.wav",
+    "line": 54,
+    "audio": "54_Chapter_1.wav",
     "source": {
       "kind": "recorded-public-commentary",
       "game": 3,
@@ -379,15 +1006,34 @@
     }
   },
   {
+    "voice": "agent",
+    "speaker": "bram",
+    "at": 439.287,
+    "slot": 2.84,
+    "ply": 78,
+    "kind": "intention",
+    "text": "I’ll trade my bishop for the queen.",
+    "game": 3,
+    "line": 55,
+    "audio": "55_Chapter_1.wav",
+    "source": {
+      "kind": "recorded-public-commentary",
+      "game": 3,
+      "file": "data/chess-rematch-episode/game-3/replay.json",
+      "ply": 78,
+      "field": "intention"
+    }
+  },
+  {
     "voice": "presenter",
-    "at": 283.413,
+    "at": 446.627,
     "slot": 7.7,
     "ply": null,
     "kind": "outro",
     "text": "Claude resigns once more, after 39 moves. Codex sweeps the rematch, three nil.",
     "game": 3,
-    "line": 22,
-    "audio": "22_Chapter_1.wav",
+    "line": 56,
+    "audio": "56_Chapter_1.wav",
     "source": {
       "kind": "editorial-presenter",
       "generator": "presenter-lines.json"
@@ -395,14 +1041,14 @@
   },
   {
     "voice": "presenter",
-    "at": 291.413,
+    "at": 454.627,
     "slot": 9.7,
     "ply": null,
     "kind": "end",
     "text": "Three shuffles, three different openings, one very consistent winner. Thanks for watching.",
     "game": 3,
-    "line": 23,
-    "audio": "23_Chapter_1.wav",
+    "line": 57,
+    "audio": "57_Chapter_1.wav",
     "source": {
       "kind": "editorial-presenter",
       "generator": "presenter-lines.json"
