@@ -1,20 +1,24 @@
 {
   "version": 2,
-  "title": "Claude vs Codex: the chess rematch",
   "fps": 30,
   "music": {
-    "file": "bgm.mp3",
-    "volume": 0.08,
-    "fadeIn": 1,
+    "file": "five-armies-loop.mp3",
+    "volume": 0.143,
+    "fadeIn": 2,
     "fadeOut": 4,
     "attribution": {
-      "title": "Volatile Reaction; Five Armies",
+      "title": "Five Armies",
       "artist": "Kevin MacLeod",
-      "source": "https://incompetech.com",
+      "source": "https://incompetech.com/music/royalty-free/",
       "license": "Creative Commons: By Attribution 4.0 License",
       "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-      "text": "\"Volatile Reaction\" and \"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+      "text": "\"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
     }
+  },
+  "effects": {
+    "volume": 0.7,
+    "duck": true,
+    "file": "effects.wav"
   },
   "cameras": [
     {
@@ -26,7 +30,7 @@
     {
       "id": "game",
       "kind": "shot",
-      "duration": 301.1,
+      "duration": 464.3333333333333,
       "narration": [
         {
           "line": 1,
@@ -36,112 +40,282 @@
         {
           "line": 2,
           "audio": "2_Chapter_1.wav",
-          "at": 33.26
+          "at": 19.66
         },
         {
           "line": 3,
           "audio": "3_Chapter_1.wav",
-          "at": 36.66
+          "at": 31.9
         },
         {
           "line": 4,
           "audio": "4_Chapter_1.wav",
-          "at": 55.9
+          "at": 40.38
         },
         {
           "line": 5,
           "audio": "5_Chapter_1.wav",
-          "at": 77.76
+          "at": 46.06
         },
         {
           "line": 6,
           "audio": "6_Chapter_1.wav",
-          "at": 85.767
+          "at": 57.02
         },
         {
           "line": 7,
           "audio": "7_Chapter_1.wav",
-          "at": 110.667
+          "at": 60.42
         },
         {
           "line": 8,
           "audio": "8_Chapter_1.wav",
-          "at": 114.307
+          "at": 68.06
         },
         {
           "line": 9,
           "audio": "9_Chapter_1.wav",
-          "at": 120.667
+          "at": 73.9
         },
         {
           "line": 10,
           "audio": "10_Chapter_1.wav",
-          "at": 132.107
+          "at": 81.9
         },
         {
           "line": 11,
           "audio": "11_Chapter_1.wav",
-          "at": 151.647
+          "at": 86.94
         },
         {
           "line": 12,
           "audio": "12_Chapter_1.wav",
-          "at": 159.633
+          "at": 93.5
         },
         {
           "line": 13,
           "audio": "13_Chapter_1.wav",
-          "at": 170.273
+          "at": 97.86
         },
         {
           "line": 14,
           "audio": "14_Chapter_1.wav",
-          "at": 188.833
+          "at": 110.42
         },
         {
           "line": 15,
           "audio": "15_Chapter_1.wav",
-          "at": 200.073
+          "at": 127.76
         },
         {
           "line": 16,
           "audio": "16_Chapter_1.wav",
-          "at": 208.273
+          "at": 135.767
         },
         {
           "line": 17,
           "audio": "17_Chapter_1.wav",
-          "at": 212.953
+          "at": 151.067
         },
         {
           "line": 18,
           "audio": "18_Chapter_1.wav",
-          "at": 221.113
+          "at": 161.547
         },
         {
           "line": 19,
           "audio": "19_Chapter_1.wav",
-          "at": 253.273
+          "at": 167.707
         },
         {
           "line": 20,
           "audio": "20_Chapter_1.wav",
-          "at": 258.353
+          "at": 173.867
         },
         {
           "line": 21,
           "audio": "21_Chapter_1.wav",
-          "at": 267.073
+          "at": 183.547
         },
         {
           "line": 22,
           "audio": "22_Chapter_1.wav",
-          "at": 283.413
+          "at": 187.187
         },
         {
           "line": 23,
           "audio": "23_Chapter_1.wav",
-          "at": 291.413
+          "at": 193.547
+        },
+        {
+          "line": 24,
+          "audio": "24_Chapter_1.wav",
+          "at": 200.587
+        },
+        {
+          "line": 25,
+          "audio": "25_Chapter_1.wav",
+          "at": 206.267
+        },
+        {
+          "line": 26,
+          "audio": "26_Chapter_1.wav",
+          "at": 212.507
+        },
+        {
+          "line": 27,
+          "audio": "27_Chapter_1.wav",
+          "at": 218.947
+        },
+        {
+          "line": 28,
+          "audio": "28_Chapter_1.wav",
+          "at": 223.827
+        },
+        {
+          "line": 29,
+          "audio": "29_Chapter_1.wav",
+          "at": 231.027
+        },
+        {
+          "line": 30,
+          "audio": "30_Chapter_1.wav",
+          "at": 236.707
+        },
+        {
+          "line": 31,
+          "audio": "31_Chapter_1.wav",
+          "at": 247.167
+        },
+        {
+          "line": 32,
+          "audio": "32_Chapter_1.wav",
+          "at": 255.167
+        },
+        {
+          "line": 33,
+          "audio": "33_Chapter_1.wav",
+          "at": 265.807
+        },
+        {
+          "line": 34,
+          "audio": "34_Chapter_1.wav",
+          "at": 273.167
+        },
+        {
+          "line": 35,
+          "audio": "35_Chapter_1.wav",
+          "at": 280.527
+        },
+        {
+          "line": 36,
+          "audio": "36_Chapter_1.wav",
+          "at": 284.927
+        },
+        {
+          "line": 37,
+          "audio": "37_Chapter_1.wav",
+          "at": 290.927
+        },
+        {
+          "line": 38,
+          "audio": "38_Chapter_1.wav",
+          "at": 304.767
+        },
+        {
+          "line": 39,
+          "audio": "39_Chapter_1.wav",
+          "at": 311.007
+        },
+        {
+          "line": 40,
+          "audio": "40_Chapter_1.wav",
+          "at": 321.807
+        },
+        {
+          "line": 41,
+          "audio": "41_Chapter_1.wav",
+          "at": 327.407
+        },
+        {
+          "line": 42,
+          "audio": "42_Chapter_1.wav",
+          "at": 333.647
+        },
+        {
+          "line": 43,
+          "audio": "43_Chapter_1.wav",
+          "at": 338.327
+        },
+        {
+          "line": 44,
+          "audio": "44_Chapter_1.wav",
+          "at": 346.487
+        },
+        {
+          "line": 45,
+          "audio": "45_Chapter_1.wav",
+          "at": 362.647
+        },
+        {
+          "line": 46,
+          "audio": "46_Chapter_1.wav",
+          "at": 376.567
+        },
+        {
+          "line": 47,
+          "audio": "47_Chapter_1.wav",
+          "at": 384.087
+        },
+        {
+          "line": 48,
+          "audio": "48_Chapter_1.wav",
+          "at": 390.967
+        },
+        {
+          "line": 49,
+          "audio": "49_Chapter_1.wav",
+          "at": 396.007
+        },
+        {
+          "line": 50,
+          "audio": "50_Chapter_1.wav",
+          "at": 402.727
+        },
+        {
+          "line": 51,
+          "audio": "51_Chapter_1.wav",
+          "at": 410.007
+        },
+        {
+          "line": 52,
+          "audio": "52_Chapter_1.wav",
+          "at": 415.087
+        },
+        {
+          "line": 53,
+          "audio": "53_Chapter_1.wav",
+          "at": 421.607
+        },
+        {
+          "line": 54,
+          "audio": "54_Chapter_1.wav",
+          "at": 427.447
+        },
+        {
+          "line": 55,
+          "audio": "55_Chapter_1.wav",
+          "at": 439.287
+        },
+        {
+          "line": 56,
+          "audio": "56_Chapter_1.wav",
+          "at": 446.627
+        },
+        {
+          "line": 57,
+          "audio": "57_Chapter_1.wav",
+          "at": 454.627
         }
       ],
       "shot": {
@@ -150,13 +324,8 @@
           "board"
         ],
         "start": 0,
-        "duration": 301.1
+        "duration": 464.3333333333333
       }
     }
-  ],
-  "effects": {
-    "file": "chess-sfx.wav",
-    "volume": 0.7,
-    "duck": true
-  }
+  ]
 }

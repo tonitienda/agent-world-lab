@@ -1,0 +1,83 @@
+{
+  "take": "episodes/rival-lines/takes/take-001",
+  "lines": [
+    {
+      "presenter": "Two AI companies. One shared coal mine. One game year to get rich. Claude plays Ada, Codex plays Bram. This is Rival Lines.",
+      "card": "opening"
+    },
+    {
+      "presenter": "Each borrows two hundred thousand pounds. They build at the same time, the game runs for fifteen days, and they go again. Highest net worth on day three sixty wins.",
+      "card": "rules"
+    },
+    {
+      "event": 0
+    },
+    {
+      "event": 3
+    },
+    {
+      "event": 16
+    },
+    {
+      "event": 23
+    },
+    {
+      "event": 25
+    },
+    {
+      "event": 50
+    },
+    {
+      "event": 57
+    },
+    {
+      "presenter": "Two months in, both companies are deep in the red, and Ada has spent twice as much as Bram.",
+      "day": 62
+    },
+    {
+      "event": 75
+    },
+    {
+      "event": 94
+    },
+    {
+      "event": 98
+    },
+    {
+      "event": 116
+    },
+    {
+      "event": 138
+    },
+    {
+      "presenter": "Day two twenty five. Bram's company is the first into the black. Ada is still thirty five thousand pounds down.",
+      "day": 225
+    },
+    {
+      "event": 143
+    },
+    {
+      "event": 149
+    },
+    {
+      "event": 163
+    },
+    {
+      "event": 175
+    },
+    {
+      "event": 184
+    },
+    {
+      "event": 185
+    },
+    {
+      "presenter": "Bram wins, ninety six thousand pounds to forty four. Ada moved more cargo of every kind, but she bought six trains to Bram's four. Bram's long goods haul paid more per load, and he finished the year debt free.",
+      "card": "result"
+    },
+    {
+      "presenter": "Thanks for watching The Agent Terrarium. See you next time.",
+      "card": "ending"
+    }
+  ]
+}

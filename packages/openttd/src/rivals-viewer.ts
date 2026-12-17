@@ -146,7 +146,7 @@ function caption(line, t) {
   const maxW = 1000, lines = wrap(line.text, maxW, 30);
   const h = 70 + lines.length * 40, w = maxW + 60, x = W / 2 - w / 2, y = H - 40 - h;
   panel(x, y, w, h, colour);
-  const tag = line.kind === 'message' ? name + '  →  message to ' + line.to : line.kind === 'say' && line.tool ? name + '  ·  ' + line.tool : name;
+  const tag = line.kind === 'message' ? name + '  →  message to ' + line.to : line.kind === 'say' && line.tool ? name + '  ' + line.tool : name;
   text(tag, x + 30, y + 44, 20, colour, 800);
   lines.forEach((l, i) => text(l, x + 30, y + 88 + i * 40, 30, '#faf9f5', 500));
   if (line.cost) text('−' + money(line.cost).replace('−', ''), x + w - 30, y + 44, 20, '#e8a598', 800, 'right');

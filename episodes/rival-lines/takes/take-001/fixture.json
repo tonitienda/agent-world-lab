@@ -1,0 +1,111 @@
+{
+  "forests": [
+    {
+      "id": 3,
+      "name": "Westbury Forest",
+      "position": {
+        "x": 22,
+        "y": 26
+      }
+    },
+    {
+      "id": 4,
+      "name": "Eastholm Forest",
+      "position": {
+        "x": 105,
+        "y": 26
+      }
+    }
+  ],
+  "hq": [
+    {
+      "x": 12,
+      "y": 60
+    },
+    {
+      "x": 114,
+      "y": 60
+    }
+  ],
+  "mine": {
+    "id": 0,
+    "name": "Dondwood Coal Mine",
+    "position": {
+      "x": 62,
+      "y": 18
+    }
+  },
+  "other_towns": [
+    {
+      "id": 0,
+      "name": "Dondwood",
+      "population": 6657,
+      "position": {
+        "x": 64,
+        "y": 92
+      }
+    }
+  ],
+  "power": {
+    "id": 1,
+    "name": "Dondwood Power Station",
+    "position": {
+      "x": 62,
+      "y": 76
+    }
+  },
+  "sawmill": {
+    "id": 2,
+    "name": "Dondwood Sawmill",
+    "position": {
+      "x": 62,
+      "y": 46
+    }
+  },
+  "towns": [
+    {
+      "id": 1,
+      "name": "Westbury",
+      "position": {
+        "x": 18,
+        "y": 100
+      }
+    },
+    {
+      "id": 2,
+      "name": "Eastholm",
+      "position": {
+        "x": 109,
+        "y": 100
+      }
+    }
+  ],
+  "seats": [
+    {
+      "name": "Ada",
+      "company": 0,
+      "side": "west",
+      "label": "claude-opus-5-5",
+      "companyName": "Ada Transport",
+      "president": "Ada"
+    },
+    {
+      "name": "Bram",
+      "company": 1,
+      "side": "east",
+      "label": "codex",
+      "companyName": "Bram Freight",
+      "president": "Bram"
+    }
+  ],
+  "spec": {
+    "days": 360,
+    "turnDays": 15,
+    "loan": 200000,
+    "maxVehicles": 14,
+    "turnTimeoutMs": 300000,
+    "maxActions": 260,
+    "maxCalls": 600
+  },
+  "startDate": 712223
+}

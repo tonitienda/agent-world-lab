@@ -154,6 +154,9 @@ function focus(m: ManifestLine): Camera {
   return NETWORK;
 }
 
+const ACTION: Record<string, string> = {build_rail: 'lays track', build_rail_station: 'builds a station', build_rail_depot: 'builds a depot',
+  buy_train: 'buys a train', start_stop_vehicle: 'starts a train', add_order: 'changes orders', send_to_depot: 'recalls a train',
+  sell_vehicle: 'sells a train', set_loan: 'repays the bank', end_turn: 'ends the turn', build_road: 'builds road', buy_road_vehicle: 'buys a truck'};
 const DAY = 0.16, BUILD = 0.12, SLOW_DAY = 0.55, GAP = 0.3;
 const cut: Cut = {duration: 0, shots: [], lines: [], result: json(join(take, 'result.json'))};
 let v = 0.4, c = 0;
@@ -162,7 +165,7 @@ const say = (m: ManifestLine, cam: Camera, from: number, to: number) => {
   const d = seconds(m);
   const e = m.event !== undefined ? eventList.find((x: any) => x.id === m.event) : undefined;
   cut.lines.push({v0: v, v1: v + d, who: m.speaker, text: m.text.replace(/\[[^\]]*\]\s*/g, ''), kind: m.kind, ...(m.card ? {card: m.card} : {}),
-    ...(e && m.kind === 'say' ? {tool: e.tool.replace(/_/g, ' '), ...(e.result?.cost ? {cost: e.result.cost} : {})} : {}),
+    ...(e && m.kind === 'say' ? {tool: ACTION[e.tool] ?? '', ...(e.result?.cost ? {cost: e.result.cost} : {})} : {}),
     ...(m.kind === 'message' ? {to: seats[1 - e.seat].name} : {})} as CutLine);
   shot(d + GAP, from, to, cam);
 };

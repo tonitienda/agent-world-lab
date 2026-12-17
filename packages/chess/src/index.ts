@@ -8,4 +8,3 @@ export * from "./analysis.js";
 export * from "./story.js";
 export * from "./duel.js";
 export * from "./shuffle.js";
-export * from "./sfx.js";
