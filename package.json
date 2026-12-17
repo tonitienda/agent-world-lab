@@ -75,7 +75,10 @@
     "rooms:session": "node --import tsx scripts/rooms-session.ts",
     "rooms:record": "node --import tsx scripts/rooms-record.ts",
     "rooms:mcp": "node --import tsx src/mcp/rooms.ts",
-    "rooms:test": "node --import tsx --test packages/rooms/test/*.test.ts"
+    "rooms:test": "node --import tsx --test packages/rooms/test/*.test.ts",
+    "openttd:rivals": "node --import tsx scripts/openttd-rivals.ts",
+    "openttd:rivals-shots": "node --import tsx scripts/openttd-rivals-shots.ts",
+    "openttd:rivals-mcp": "node --import tsx src/mcp/openttd-rivals.ts"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.77.0",
