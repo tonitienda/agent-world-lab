@@ -1,0 +1,309 @@
+{"id":0,"turn":1,"day":0,"at":"2026-12-17T21:30:40.964Z","seat":1,"tool":"build_rail_station","args":{"x":66,"y":14,"axis":"y","platforms":1,"length":6,"say":"Flat ground confirmed. I’m running coal straight through, no bends."},"ok":true,"result":{"ok":true,"cost":1995},"wallMs":24610}
+{"patch":0,"checkpoint":1}
+{"id":1,"turn":1,"day":0,"at":"2026-12-17T21:30:41.230Z","seat":1,"tool":"build_rail_station","args":{"x":66,"y":76,"axis":"y","platforms":1,"length":6},"ok":true,"result":{"ok":true,"cost":2085},"wallMs":24876}
+{"patch":1,"checkpoint":2}
+{"id":2,"turn":1,"day":0,"at":"2026-12-17T21:30:42.988Z","seat":1,"tool":"build_rail","args":{"points":[{"x":66,"y":19},{"x":66,"y":76}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":56,"cost":5430},"wallMs":26634}
+{"patch":2,"checkpoint":3}
+{"id":3,"turn":1,"day":0,"at":"2026-12-17T21:30:43.229Z","seat":0,"tool":"build_rail_station","args":{"x":59,"y":14,"axis":"y","platforms":2,"length":6,"say":"Good morning. I'm starting where the money is: a coal line straight down the middle from the mine to the power station."},"ok":true,"result":{"ok":true,"cost":3675},"wallMs":26875}
+{"patch":3,"checkpoint":4}
+{"id":4,"turn":1,"day":0,"at":"2026-12-17T21:30:43.493Z","seat":1,"tool":"build_rail_depot","args":{"x":66,"y":12,"front_x":66,"front_y":13},"ok":true,"result":{"ok":true,"cost":540},"wallMs":27139}
+{"patch":4,"checkpoint":5}
+{"id":5,"turn":1,"day":0,"at":"2026-12-17T21:30:43.770Z","seat":0,"tool":"build_rail_station","args":{"x":59,"y":73,"axis":"y","platforms":2,"length":6},"ok":true,"result":{"ok":true,"cost":3690},"wallMs":27416}
+{"patch":5,"checkpoint":6}
+{"id":6,"turn":1,"day":0,"at":"2026-12-17T21:30:44.010Z","seat":1,"tool":"build_rail","args":{"points":[{"x":66,"y":12},{"x":66,"y":14}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":90},"wallMs":27656}
+{"patch":6,"checkpoint":7}
+{"id":7,"turn":1,"day":0,"at":"2026-12-17T21:30:46.685Z","seat":0,"tool":"build_rail","args":{"points":[{"x":59,"y":20},{"x":59,"y":72}]},"ok":true,"result":{"ok":true,"already_there":0,"built_tiles":53,"cost":5070},"wallMs":30331}
+{"patch":7,"checkpoint":8}
+{"id":8,"turn":1,"day":0,"at":"2026-12-17T21:30:48.358Z","seat":0,"tool":"build_rail","args":{"points":[{"x":60,"y":20},{"x":60,"y":72}]},"ok":true,"result":{"ok":true,"already_there":0,"built_tiles":53,"cost":5025},"wallMs":32004}
+{"patch":8,"checkpoint":9}
+{"id":9,"turn":1,"day":0,"at":"2026-12-17T21:30:49.169Z","seat":1,"tool":"buy_train","args":{"depot_x":66,"depot_y":12,"locomotive":8,"wagon":29,"wagons":10},"ok":true,"result":{"ok":true,"cargo":{"coal":{"capacity":300,"load":0}},"cost":25544,"vehicle":0,"wagons":10},"wallMs":32815}
+{"patch":9,"checkpoint":10}
+{"id":10,"turn":1,"day":0,"at":"2026-12-17T21:30:50.518Z","seat":0,"tool":"build_rail_depot","args":{"x":61,"y":22,"front_x":60,"front_y":22},"ok":true,"result":{"ok":true,"cost":540},"wallMs":34164}
+{"patch":10,"checkpoint":11}
+{"id":11,"turn":1,"day":0,"at":"2026-12-17T21:30:51.086Z","seat":0,"tool":"build_rail_depot","args":{"x":58,"y":22,"front_x":59,"front_y":22},"ok":true,"result":{"ok":true,"cost":540},"wallMs":34732}
+{"patch":11,"checkpoint":12}
+{"id":12,"turn":1,"day":0,"at":"2026-12-17T21:30:52.890Z","seat":0,"tool":"build_rail","args":{"points":[{"x":61,"y":22},{"x":60,"y":22},{"x":60,"y":21}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":36536}
+{"patch":12,"checkpoint":13}
+{"id":13,"turn":1,"day":0,"at":"2026-12-17T21:30:53.350Z","seat":0,"tool":"build_rail","args":{"points":[{"x":58,"y":22},{"x":59,"y":22},{"x":59,"y":21}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":36996}
+{"patch":13,"checkpoint":14}
+{"id":14,"turn":1,"day":0,"at":"2026-12-17T21:30:53.649Z","seat":1,"tool":"add_order","args":{"vehicle":0,"x":66,"y":14,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":37295}
+{"patch":14,"checkpoint":15}
+{"id":15,"turn":1,"day":0,"at":"2026-12-17T21:30:53.933Z","seat":1,"tool":"add_order","args":{"vehicle":0,"x":66,"y":76,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":37579}
+{"patch":15,"checkpoint":16}
+{"id":16,"turn":1,"day":0,"at":"2026-12-17T21:30:54.165Z","seat":1,"tool":"start_stop_vehicle","args":{"vehicle":0,"say":"Ten wagons coupled. Roll."},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":37811}
+{"patch":16,"checkpoint":17}
+{"id":17,"turn":1,"day":0,"at":"2026-12-17T21:30:55.808Z","seat":0,"tool":"buy_train","args":{"depot_x":61,"depot_y":22,"locomotive":9,"wagon":29,"wagons":10},"ok":true,"result":{"ok":true,"cargo":{"coal":{"capacity":300,"load":0}},"cost":32575,"vehicle":11,"wagons":10},"wallMs":39454}
+{"patch":17,"checkpoint":18}
+{"id":18,"turn":1,"day":0,"at":"2026-12-17T21:30:56.675Z","seat":0,"tool":"buy_train","args":{"depot_x":58,"depot_y":22,"locomotive":9,"wagon":29,"wagons":10},"ok":true,"result":{"ok":true,"cargo":{"coal":{"capacity":300,"load":0}},"cost":32575,"vehicle":22,"wagons":10},"wallMs":40321}
+{"patch":18,"checkpoint":19}
+{"id":19,"turn":1,"day":0,"at":"2026-12-17T21:30:59.597Z","seat":0,"tool":"add_order","args":{"vehicle":11,"x":60,"y":16,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":43243}
+{"patch":19,"checkpoint":20}
+{"id":20,"turn":1,"day":0,"at":"2026-12-17T21:31:00.452Z","seat":0,"tool":"add_order","args":{"vehicle":11,"x":60,"y":75,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":44098}
+{"patch":20,"checkpoint":21}
+{"id":21,"turn":1,"day":0,"at":"2026-12-17T21:31:00.997Z","seat":0,"tool":"add_order","args":{"vehicle":22,"x":59,"y":16,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":44643}
+{"patch":21,"checkpoint":22}
+{"id":22,"turn":1,"day":0,"at":"2026-12-17T21:31:01.454Z","seat":0,"tool":"add_order","args":{"vehicle":22,"x":59,"y":75,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":45100}
+{"patch":22,"checkpoint":23}
+{"id":23,"turn":1,"day":0,"at":"2026-12-17T21:31:03.693Z","seat":0,"tool":"start_stop_vehicle","args":{"vehicle":11,"say":"Two fast steam engines, each on its own track, so nobody meets anybody head-on. Coal goes south, money comes back north."},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":47339}
+{"patch":23,"checkpoint":24}
+{"id":24,"turn":1,"day":0,"at":"2026-12-17T21:31:03.967Z","seat":0,"tool":"start_stop_vehicle","args":{"vehicle":22},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":47613}
+{"patch":24,"checkpoint":25}
+{"id":25,"turn":1,"day":0,"at":"2026-12-17T21:31:05.584Z","seat":1,"tool":"build_rail_station","args":{"x":110,"y":23,"axis":"y","platforms":1,"length":5,"say":"Ada’s doubled up on coal. I’ll take the eastern timber."},"ok":true,"result":{"ok":true,"cost":1605},"wallMs":49230}
+{"patch":25,"checkpoint":26}
+{"id":26,"turn":1,"day":0,"at":"2026-12-17T21:31:05.856Z","seat":1,"tool":"build_rail_station","args":{"x":68,"y":47,"axis":"x","platforms":1,"length":5},"ok":true,"result":{"ok":true,"cost":1605},"wallMs":49502}
+{"patch":26,"checkpoint":27}
+{"id":27,"turn":1,"day":0,"at":"2026-12-17T21:31:07.353Z","seat":0,"tool":"end_turn","args":{"say":"The coal line is running. Let's see whether my trains actually find their platforms before I get too pleased with myself."},"ok":true,"wallMs":50999}
+{"id":28,"turn":1,"day":0,"at":"2026-12-17T21:31:07.639Z","seat":1,"tool":"build_rail","args":{"points":[{"x":110,"y":27},{"x":110,"y":47},{"x":72,"y":47}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":57,"cost":5310},"wallMs":51285}
+{"patch":28,"checkpoint":28}
+{"id":29,"turn":1,"day":0,"at":"2026-12-17T21:31:07.909Z","seat":1,"tool":"build_rail_depot","args":{"x":110,"y":21,"front_x":110,"front_y":22},"ok":true,"result":{"ok":true,"cost":540},"wallMs":51555}
+{"patch":29,"checkpoint":29}
+{"id":30,"turn":1,"day":0,"at":"2026-12-17T21:31:08.181Z","seat":1,"tool":"build_rail","args":{"points":[{"x":110,"y":21},{"x":110,"y":23}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":90},"wallMs":51827}
+{"patch":30,"checkpoint":30}
+{"id":31,"turn":1,"day":0,"at":"2026-12-17T21:31:08.883Z","seat":1,"tool":"buy_train","args":{"depot_x":110,"depot_y":21,"locomotive":8,"wagon":34,"wagons":8},"ok":true,"result":{"ok":true,"cargo":{"wood":{"capacity":240,"load":0}},"cost":23714,"vehicle":33,"wagons":8},"wallMs":52529}
+{"patch":31,"checkpoint":31}
+{"id":32,"turn":1,"day":0,"at":"2026-12-17T21:31:11.919Z","seat":1,"tool":"add_order","args":{"vehicle":33,"x":110,"y":23,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":55565}
+{"patch":32,"checkpoint":32}
+{"id":33,"turn":1,"day":0,"at":"2026-12-17T21:31:12.175Z","seat":1,"tool":"add_order","args":{"vehicle":33,"x":68,"y":47,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":55821}
+{"patch":33,"checkpoint":33}
+{"id":34,"turn":1,"day":0,"at":"2026-12-17T21:31:12.446Z","seat":1,"tool":"start_stop_vehicle","args":{"vehicle":33},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":56092}
+{"patch":34,"checkpoint":34}
+{"id":35,"turn":1,"day":0,"at":"2026-12-17T21:31:15.220Z","seat":1,"tool":"set_loan","args":{"amount":80000},"ok":true,"result":{"ok":true,"loan":80000},"wallMs":58866}
+{"patch":35,"checkpoint":35}
+{"id":36,"turn":1,"day":0,"at":"2026-12-17T21:31:15.445Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":59091}
+{"id":37,"turn":1,"day":15,"at":"2026-12-17T21:31:49.293Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-38417},{"company":"Ada Transport","net_worth":-39736}]},"wallMs":92939}
+{"id":38,"turn":2,"day":15,"at":"2026-12-17T21:31:54.511Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":98157}
+{"id":39,"turn":2,"day":15,"at":"2026-12-17T21:32:23.375Z","seat":0,"tool":"demolish","args":{"x":61,"y":22},"ok":true,"result":{"ok":true,"cost":60},"wallMs":127021}
+{"patch":39,"checkpoint":51}
+{"id":40,"turn":2,"day":15,"at":"2026-12-17T21:32:24.642Z","seat":0,"tool":"build_rail_station","args":{"x":28,"y":22,"axis":"y","platforms":1,"length":6,"say":"Second line: timber from my own forest to the sawmill. I'm routing it around the top of the mine so it never has to cross my coal tracks."},"ok":true,"result":{"ok":true,"cost":1980},"wallMs":128288}
+{"patch":40,"checkpoint":52}
+{"id":41,"turn":2,"day":15,"at":"2026-12-17T21:32:25.398Z","seat":0,"tool":"build_rail_station","args":{"x":61,"y":44,"axis":"y","platforms":1,"length":6},"ok":true,"result":{"ok":true,"cost":1995},"wallMs":129044}
+{"patch":41,"checkpoint":53}
+{"id":42,"turn":2,"day":15,"at":"2026-12-17T21:32:29.073Z","seat":0,"tool":"build_rail","args":{"points":[{"x":28,"y":21},{"x":28,"y":11},{"x":61,"y":11},{"x":61,"y":43}]},"ok":true,"result":{"ok":true,"already_there":0,"built_tiles":76,"cost":7125},"wallMs":132719}
+{"patch":42,"checkpoint":54}
+{"id":43,"turn":2,"day":15,"at":"2026-12-17T21:32:34.251Z","seat":0,"tool":"build_rail_depot","args":{"x":29,"y":15,"front_x":28,"front_y":15},"ok":true,"result":{"ok":true,"cost":540},"wallMs":137897}
+{"patch":43,"checkpoint":55}
+{"id":44,"turn":2,"day":15,"at":"2026-12-17T21:32:34.851Z","seat":0,"tool":"build_rail_depot","args":{"x":61,"y":70,"front_x":60,"front_y":70},"ok":true,"result":{"ok":true,"cost":540},"wallMs":138497}
+{"patch":44,"checkpoint":56}
+{"id":45,"turn":2,"day":15,"at":"2026-12-17T21:32:36.578Z","seat":0,"tool":"build_rail","args":{"points":[{"x":29,"y":15},{"x":28,"y":15},{"x":28,"y":16}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":140224}
+{"patch":45,"checkpoint":57}
+{"id":46,"turn":2,"day":15,"at":"2026-12-17T21:32:37.034Z","seat":0,"tool":"build_rail","args":{"points":[{"x":61,"y":70},{"x":60,"y":70},{"x":60,"y":69}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":140680}
+{"patch":46,"checkpoint":58}
+{"id":47,"turn":2,"day":15,"at":"2026-12-17T21:32:39.334Z","seat":0,"tool":"buy_train","args":{"depot_x":29,"depot_y":15,"locomotive":9,"wagon":34,"wagons":8},"ok":true,"result":{"ok":true,"cargo":{"wood":{"capacity":240,"load":0}},"cost":30745,"vehicle":42,"wagons":8},"wallMs":142980}
+{"patch":47,"checkpoint":59}
+{"id":48,"turn":2,"day":15,"at":"2026-12-17T21:32:41.277Z","seat":0,"tool":"add_order","args":{"vehicle":42,"x":28,"y":24,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":144923}
+{"patch":48,"checkpoint":60}
+{"id":49,"turn":2,"day":15,"at":"2026-12-17T21:32:41.738Z","seat":0,"tool":"add_order","args":{"vehicle":42,"x":61,"y":46,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":145384}
+{"patch":49,"checkpoint":61}
+{"id":50,"turn":2,"day":15,"at":"2026-12-17T21:32:43.602Z","seat":0,"tool":"start_stop_vehicle","args":{"vehicle":42,"say":"The timber train is rolling. Bram and I seem to have had the same idea, which is either flattering or worrying."},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":147248}
+{"patch":50,"checkpoint":62}
+{"id":51,"turn":2,"day":15,"at":"2026-12-17T21:32:44.818Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":148464}
+{"id":52,"turn":2,"day":30,"at":"2026-12-17T21:33:18.639Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-38815},{"company":"Ada Transport","net_worth":-61316}]},"wallMs":182285}
+{"id":53,"turn":3,"day":30,"at":"2026-12-17T21:33:23.214Z","seat":1,"tool":"end_turn","args":{"say":"Both crews are in position. Still waiting on the first ton."},"ok":true,"wallMs":186860}
+{"id":54,"turn":3,"day":30,"at":"2026-12-17T21:33:25.908Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":189554}
+{"id":55,"turn":3,"day":45,"at":"2026-12-17T21:33:59.710Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-39367},{"company":"Ada Transport","net_worth":-62469}]},"wallMs":223355}
+{"id":56,"turn":4,"day":45,"at":"2026-12-17T21:34:02.227Z","seat":1,"tool":"end_turn","args":{"say":"Both platforms loading. Green."},"ok":true,"wallMs":225873}
+{"id":57,"turn":4,"day":45,"at":"2026-12-17T21:34:26.259Z","seat":0,"tool":"build_rail_station","args":{"x":62,"y":49,"axis":"y","platforms":1,"length":6,"say":"The sawmill will turn my timber into goods, and goods are what the big city wants. So I'm closing the loop with a goods line down into Dondwood."},"ok":true,"result":{"ok":true,"cost":2025},"wallMs":249905}
+{"patch":57,"checkpoint":93}
+{"id":58,"turn":4,"day":45,"at":"2026-12-17T21:34:27.014Z","seat":0,"tool":"build_rail_station","args":{"x":61,"y":79,"axis":"y","platforms":1,"length":5},"ok":true,"result":{"ok":true,"cost":1620},"wallMs":250660}
+{"patch":58,"checkpoint":94}
+{"id":59,"turn":4,"day":45,"at":"2026-12-17T21:34:29.380Z","seat":0,"tool":"build_rail","args":{"points":[{"x":62,"y":55},{"x":62,"y":72},{"x":61,"y":72},{"x":61,"y":78}]},"ok":true,"result":{"ok":true,"already_there":0,"built_tiles":25,"cost":2565},"wallMs":253026}
+{"patch":59,"checkpoint":95}
+{"id":60,"turn":4,"day":45,"at":"2026-12-17T21:34:30.975Z","seat":0,"tool":"build_rail_depot","args":{"x":63,"y":56,"front_x":62,"front_y":56},"ok":true,"result":{"ok":true,"cost":570},"wallMs":254621}
+{"patch":60,"checkpoint":96}
+{"id":61,"turn":4,"day":45,"at":"2026-12-17T21:34:32.433Z","seat":0,"tool":"build_rail","args":{"points":[{"x":63,"y":56},{"x":62,"y":56},{"x":62,"y":55}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":256079}
+{"patch":61,"checkpoint":97}
+{"id":62,"turn":4,"day":45,"at":"2026-12-17T21:34:34.894Z","seat":0,"tool":"buy_train","args":{"depot_x":63,"depot_y":56,"locomotive":9,"wagon":32,"wagons":8},"ok":true,"result":{"ok":true,"cargo":{"goods":{"capacity":200,"load":0}},"cost":31169,"vehicle":53,"wagons":8},"wallMs":258540}
+{"patch":62,"checkpoint":98}
+{"id":63,"turn":4,"day":45,"at":"2026-12-17T21:34:36.599Z","seat":0,"tool":"add_order","args":{"vehicle":53,"x":62,"y":51,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":260245}
+{"patch":63,"checkpoint":99}
+{"id":64,"turn":4,"day":45,"at":"2026-12-17T21:34:37.051Z","seat":0,"tool":"add_order","args":{"vehicle":53,"x":61,"y":81,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":260697}
+{"patch":64,"checkpoint":100}
+{"id":65,"turn":4,"day":45,"at":"2026-12-17T21:34:38.592Z","seat":0,"tool":"start_stop_vehicle","args":{"vehicle":53},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":262238}
+{"patch":65,"checkpoint":101}
+{"id":66,"turn":4,"day":45,"at":"2026-12-17T21:34:40.056Z","seat":0,"tool":"end_turn","args":{"say":"Coal, timber and goods are all wired up now. My net worth looks dreadful on paper, but that is what building looks like before the first payday."},"ok":true,"wallMs":263702}
+{"id":67,"turn":4,"day":60,"at":"2026-12-17T21:35:13.834Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-39919},{"company":"Ada Transport","net_worth":-79557}]},"wallMs":297480}
+{"id":68,"turn":5,"day":60,"at":"2026-12-17T21:35:17.437Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":301083}
+{"id":69,"turn":5,"day":60,"at":"2026-12-17T21:35:19.174Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":302820}
+{"id":70,"turn":5,"day":75,"at":"2026-12-17T21:35:53.075Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-40309},{"company":"Ada Transport","net_worth":-80611}]},"wallMs":336721}
+{"id":71,"turn":6,"day":75,"at":"2026-12-17T21:35:55.468Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":339114}
+{"id":72,"turn":6,"day":75,"at":"2026-12-17T21:35:59.921Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":343567}
+{"id":73,"turn":6,"day":90,"at":"2026-12-17T21:36:33.629Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-18840},{"company":"Ada Transport","net_worth":-61600}]},"wallMs":377275}
+{"id":74,"turn":7,"day":90,"at":"2026-12-17T21:36:42.069Z","seat":1,"tool":"set_loan","args":{"amount":100000},"ok":true,"result":{"ok":true,"loan":100000},"wallMs":385715}
+{"patch":74,"checkpoint":147}
+{"id":75,"turn":7,"day":90,"at":"2026-12-17T21:36:43.227Z","seat":1,"tool":"build_rail_station","args":{"x":67,"y":14,"axis":"y","platforms":1,"length":6,"say":"First loads paid. I’m adding a second coal track to keep the mine clear."},"ok":true,"result":{"ok":true,"cost":1980},"wallMs":386873}
+{"patch":75,"checkpoint":148}
+{"id":76,"turn":7,"day":90,"at":"2026-12-17T21:36:43.495Z","seat":1,"tool":"build_rail_station","args":{"x":67,"y":76,"axis":"y","platforms":1,"length":6},"ok":true,"result":{"ok":true,"cost":2010},"wallMs":387141}
+{"patch":76,"checkpoint":149}
+{"id":77,"turn":7,"day":90,"at":"2026-12-17T21:36:45.221Z","seat":1,"tool":"build_rail","args":{"points":[{"x":67,"y":19},{"x":67,"y":76}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":56,"cost":5355},"wallMs":388867}
+{"patch":77,"checkpoint":150}
+{"id":78,"turn":7,"day":90,"at":"2026-12-17T21:36:45.490Z","seat":1,"tool":"build_rail_depot","args":{"x":67,"y":12,"front_x":67,"front_y":13},"ok":true,"result":{"ok":true,"cost":540},"wallMs":389136}
+{"patch":78,"checkpoint":151}
+{"id":79,"turn":7,"day":90,"at":"2026-12-17T21:36:45.732Z","seat":1,"tool":"build_rail","args":{"points":[{"x":67,"y":12},{"x":67,"y":14}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":90},"wallMs":389378}
+{"patch":79,"checkpoint":152}
+{"id":80,"turn":7,"day":90,"at":"2026-12-17T21:36:50.246Z","seat":1,"tool":"buy_train","args":{"depot_x":67,"depot_y":12,"locomotive":8,"wagon":29,"wagons":10},"ok":true,"result":{"ok":true,"cargo":{"coal":{"capacity":300,"load":0}},"cost":25544,"vehicle":81,"wagons":10},"wallMs":393892}
+{"patch":80,"checkpoint":153}
+{"id":81,"turn":7,"day":90,"at":"2026-12-17T21:36:50.571Z","seat":1,"tool":"add_order","args":{"vehicle":81,"x":67,"y":14,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":394217}
+{"patch":81,"checkpoint":154}
+{"id":82,"turn":7,"day":90,"at":"2026-12-17T21:36:50.810Z","seat":1,"tool":"add_order","args":{"vehicle":81,"x":67,"y":76,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":394455}
+{"patch":82,"checkpoint":155}
+{"id":83,"turn":7,"day":90,"at":"2026-12-17T21:36:51.079Z","seat":1,"tool":"start_stop_vehicle","args":{"vehicle":81},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":394725}
+{"patch":83,"checkpoint":156}
+{"id":84,"turn":7,"day":90,"at":"2026-12-17T21:36:51.409Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":395055}
+{"id":85,"turn":7,"day":90,"at":"2026-12-17T21:37:06.554Z","seat":0,"tool":"build_rail_station","args":{"x":27,"y":22,"axis":"y","platforms":1,"length":6,"say":"Timber is stacking up faster than one train can carry it, so I'm laying a second, completely separate timber line. Two trains, two tracks, no surprises."},"ok":true,"result":{"ok":true,"cost":1980},"wallMs":410200}
+{"patch":85,"checkpoint":157}
+{"id":86,"turn":7,"day":90,"at":"2026-12-17T21:37:07.308Z","seat":0,"tool":"build_rail_station","args":{"x":62,"y":40,"axis":"y","platforms":1,"length":6},"ok":true,"result":{"ok":true,"cost":1980},"wallMs":410954}
+{"patch":86,"checkpoint":158}
+{"id":87,"turn":7,"day":90,"at":"2026-12-17T21:37:11.390Z","seat":0,"tool":"build_rail","args":{"points":[{"x":27,"y":21},{"x":27,"y":10},{"x":65,"y":10},{"x":65,"y":38},{"x":62,"y":38},{"x":62,"y":39}]},"ok":true,"result":{"ok":true,"already_there":0,"built_tiles":82,"cost":7815},"wallMs":415036}
+{"patch":87,"checkpoint":159}
+{"id":88,"turn":7,"day":90,"at":"2026-12-17T21:37:13.385Z","seat":0,"tool":"build_rail_depot","args":{"x":26,"y":15,"front_x":27,"front_y":15},"ok":true,"result":{"ok":true,"cost":585},"wallMs":417031}
+{"patch":88,"checkpoint":160}
+{"id":89,"turn":7,"day":90,"at":"2026-12-17T21:37:14.895Z","seat":0,"tool":"build_rail","args":{"points":[{"x":26,"y":15},{"x":27,"y":15},{"x":27,"y":16}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":418541}
+{"patch":89,"checkpoint":161}
+{"id":90,"turn":7,"day":90,"at":"2026-12-17T21:37:17.163Z","seat":0,"tool":"buy_train","args":{"depot_x":26,"depot_y":15,"locomotive":9,"wagon":34,"wagons":8},"ok":true,"result":{"ok":true,"cargo":{"wood":{"capacity":240,"load":0}},"cost":30745,"vehicle":98,"wagons":8},"wallMs":420809}
+{"patch":90,"checkpoint":162}
+{"id":91,"turn":7,"day":90,"at":"2026-12-17T21:37:18.947Z","seat":0,"tool":"add_order","args":{"vehicle":98,"x":27,"y":24,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":422593}
+{"patch":91,"checkpoint":163}
+{"id":92,"turn":7,"day":90,"at":"2026-12-17T21:37:19.437Z","seat":0,"tool":"add_order","args":{"vehicle":98,"x":62,"y":43,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":423083}
+{"patch":92,"checkpoint":164}
+{"id":93,"turn":7,"day":90,"at":"2026-12-17T21:37:22.460Z","seat":0,"tool":"start_stop_vehicle","args":{"vehicle":98},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":426106}
+{"patch":93,"checkpoint":165}
+{"id":94,"turn":7,"day":90,"at":"2026-12-17T21:37:24.328Z","seat":0,"tool":"end_turn","args":{"say":"Bram's coal train has found the mine too, so now we're properly sharing it. I'd rather win on timber and goods than fight over every lump of coal."},"ok":true,"wallMs":427974}
+{"id":95,"turn":7,"day":105,"at":"2026-12-17T21:37:58.062Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-39647},{"company":"Ada Transport","net_worth":-79156}]},"wallMs":461708}
+{"id":96,"turn":8,"day":105,"at":"2026-12-17T21:38:02.558Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":466204}
+{"id":97,"turn":8,"day":105,"at":"2026-12-17T21:38:18.488Z","seat":1,"tool":"set_loan","args":{"amount":140000},"ok":true,"result":{"ok":true,"loan":140000},"wallMs":482134}
+{"patch":97,"checkpoint":181}
+{"id":98,"turn":8,"day":105,"at":"2026-12-17T21:38:18.759Z","seat":1,"tool":"build_rail_station","args":{"x":68,"y":49,"axis":"y","platforms":1,"length":6,"say":"Our timber’s making goods for Ada. Time to carry our own."},"ok":true,"result":{"ok":true,"cost":2055},"wallMs":482405}
+{"patch":98,"checkpoint":182}
+{"id":99,"turn":8,"day":105,"at":"2026-12-17T21:38:19.031Z","seat":1,"tool":"build_rail_station","args":{"x":112,"y":93,"axis":"y","platforms":1,"length":6},"ok":true,"result":{"ok":true,"cost":1980},"wallMs":482677}
+{"patch":99,"checkpoint":183}
+{"id":100,"turn":8,"day":105,"at":"2026-12-17T21:38:21.488Z","seat":1,"tool":"build_rail","args":{"points":[{"x":68,"y":54},{"x":68,"y":70},{"x":112,"y":70},{"x":112,"y":93}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":82,"cost":7785},"wallMs":485134}
+{"patch":100,"checkpoint":184}
+{"id":101,"turn":8,"day":105,"at":"2026-12-17T21:38:21.756Z","seat":1,"tool":"build_rail_depot","args":{"x":70,"y":57,"front_x":69,"front_y":57},"ok":true,"result":{"ok":true,"cost":570},"wallMs":485402}
+{"patch":101,"checkpoint":185}
+{"id":102,"turn":8,"day":105,"at":"2026-12-17T21:38:22.049Z","seat":1,"tool":"build_rail","args":{"points":[{"x":70,"y":57},{"x":68,"y":57},{"x":68,"y":54}]},"ok":true,"result":{"ok":true,"already_there":4,"built_tiles":2,"cost":195},"wallMs":485695}
+{"patch":102,"checkpoint":186}
+{"id":103,"turn":8,"day":105,"at":"2026-12-17T21:38:22.856Z","seat":1,"tool":"buy_train","args":{"depot_x":70,"depot_y":57,"locomotive":9,"wagon":32,"wagons":10},"ok":true,"result":{"ok":true,"cargo":{"goods":{"capacity":250,"load":0}},"cost":33395,"vehicle":124,"wagons":10},"wallMs":486502}
+{"patch":103,"checkpoint":187}
+{"id":104,"turn":8,"day":105,"at":"2026-12-17T21:38:25.504Z","seat":1,"tool":"add_order","args":{"vehicle":124,"x":68,"y":49,"full_load":true},"ok":true,"result":{"ok":true},"wallMs":489150}
+{"patch":104,"checkpoint":188}
+{"id":105,"turn":8,"day":105,"at":"2026-12-17T21:38:25.780Z","seat":1,"tool":"add_order","args":{"vehicle":124,"x":112,"y":93,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":489426}
+{"patch":105,"checkpoint":189}
+{"id":106,"turn":8,"day":105,"at":"2026-12-17T21:38:26.053Z","seat":1,"tool":"start_stop_vehicle","args":{"vehicle":124},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":489699}
+{"patch":106,"checkpoint":190}
+{"id":107,"turn":8,"day":105,"at":"2026-12-17T21:38:26.399Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":490045}
+{"id":108,"turn":8,"day":120,"at":"2026-12-17T21:39:00.189Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-64383},{"company":"Ada Transport","net_worth":-68670}]},"wallMs":523835}
+{"id":109,"turn":9,"day":120,"at":"2026-12-17T21:39:03.250Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":526896}
+{"id":110,"turn":9,"day":120,"at":"2026-12-17T21:39:04.003Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":527649}
+{"id":111,"turn":9,"day":135,"at":"2026-12-17T21:39:37.715Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-43000},{"company":"Ada Transport","net_worth":-69805}]},"wallMs":561361}
+{"id":112,"turn":10,"day":135,"at":"2026-12-17T21:39:38.110Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":561756}
+{"id":113,"turn":10,"day":135,"at":"2026-12-17T21:39:42.643Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":566289}
+{"id":114,"turn":10,"day":150,"at":"2026-12-17T21:40:16.460Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-43843},{"company":"Ada Transport","net_worth":-58509}]},"wallMs":600106}
+{"id":115,"turn":11,"day":150,"at":"2026-12-17T21:40:16.804Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":600450}
+{"id":116,"turn":11,"day":150,"at":"2026-12-17T21:40:41.999Z","seat":0,"tool":"build_rail_station","args":{"x":55,"y":86,"axis":"x","platforms":1,"length":4,"say":"Freight is paying its way, so now I'm adding a passenger service between little Westbury and the big city. Dondwood has people to spare."},"ok":true,"result":{"ok":true,"cost":1365},"wallMs":625645}
+{"patch":116,"checkpoint":236}
+{"id":117,"turn":11,"day":150,"at":"2026-12-17T21:40:42.758Z","seat":0,"tool":"build_rail_station","args":{"x":19,"y":96,"axis":"x","platforms":1,"length":4},"ok":true,"result":{"ok":true,"cost":1365},"wallMs":626404}
+{"patch":117,"checkpoint":237}
+{"id":118,"turn":11,"day":150,"at":"2026-12-17T21:40:46.512Z","seat":0,"tool":"build_rail","args":{"points":[{"x":23,"y":96},{"x":45,"y":96},{"x":45,"y":86},{"x":54,"y":86}]},"ok":true,"result":{"ok":true,"already_there":0,"built_tiles":42,"cost":3795},"wallMs":630158}
+{"patch":118,"checkpoint":238}
+{"id":119,"turn":11,"day":150,"at":"2026-12-17T21:40:49.128Z","seat":0,"tool":"build_rail_depot","args":{"x":46,"y":95,"front_x":45,"front_y":95},"ok":true,"result":{"ok":true,"cost":540},"wallMs":632774}
+{"patch":119,"checkpoint":239}
+{"id":120,"turn":11,"day":150,"at":"2026-12-17T21:40:50.780Z","seat":0,"tool":"build_rail","args":{"points":[{"x":46,"y":95},{"x":45,"y":95},{"x":45,"y":94}]},"ok":true,"result":{"ok":true,"already_there":2,"built_tiles":1,"cost":75},"wallMs":634426}
+{"patch":120,"checkpoint":240}
+{"id":121,"turn":11,"day":150,"at":"2026-12-17T21:40:53.035Z","seat":0,"tool":"buy_train","args":{"depot_x":46,"depot_y":95,"locomotive":8,"wagon":27,"wagons":5},"ok":true,"result":{"ok":true,"cargo":{"passengers":{"capacity":200,"load":0}},"cost":22469,"vehicle":117,"wagons":5},"wallMs":636681}
+{"patch":121,"checkpoint":241}
+{"id":122,"turn":11,"day":150,"at":"2026-12-17T21:40:54.805Z","seat":0,"tool":"add_order","args":{"vehicle":117,"x":56,"y":86,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":638451}
+{"patch":122,"checkpoint":242}
+{"id":123,"turn":11,"day":150,"at":"2026-12-17T21:40:55.178Z","seat":0,"tool":"add_order","args":{"vehicle":117,"x":20,"y":96,"full_load":false},"ok":true,"result":{"ok":true},"wallMs":638824}
+{"patch":123,"checkpoint":243}
+{"id":124,"turn":11,"day":150,"at":"2026-12-17T21:40:57.308Z","seat":0,"tool":"start_stop_vehicle","args":{"vehicle":117,"say":"All aboard for Westbury. I'll be honest: I'm not certain how many people want to make that trip, but I'm fairly sure the city will fill the carriages."},"ok":true,"result":{"ok":true,"state":"running"},"wallMs":640954}
+{"patch":124,"checkpoint":244}
+{"id":125,"turn":11,"day":150,"at":"2026-12-17T21:40:58.357Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":642003}
+{"id":126,"turn":11,"day":165,"at":"2026-12-17T21:41:32.175Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-44942},{"company":"Ada Transport","net_worth":-62513}]},"wallMs":675821}
+{"id":127,"turn":12,"day":165,"at":"2026-12-17T21:41:34.544Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":678190}
+{"id":128,"turn":12,"day":165,"at":"2026-12-17T21:41:38.759Z","seat":1,"tool":"set_loan","args":{"amount":120000},"ok":true,"result":{"ok":true,"loan":120000},"wallMs":682405}
+{"patch":128,"checkpoint":260}
+{"id":129,"turn":12,"day":165,"at":"2026-12-17T21:41:39.102Z","seat":1,"tool":"end_turn","args":{"say":"Two coal trains nearly full. I’m holding the fleet at four."},"ok":true,"wallMs":682748}
+{"id":130,"turn":12,"day":180,"at":"2026-12-17T21:42:12.917Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-36755},{"company":"Ada Transport","net_worth":-63913}]},"wallMs":716563}
+{"id":131,"turn":13,"day":180,"at":"2026-12-17T21:42:13.257Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":716903}
+{"id":132,"turn":13,"day":180,"at":"2026-12-17T21:42:20.611Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":724257}
+{"id":133,"turn":13,"day":195,"at":"2026-12-17T21:42:54.420Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-37812},{"company":"Ada Transport","net_worth":-61249}]},"wallMs":758066}
+{"id":134,"turn":14,"day":195,"at":"2026-12-17T21:42:54.810Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":758456}
+{"id":135,"turn":14,"day":195,"at":"2026-12-17T21:42:59.171Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":762817}
+{"id":136,"turn":14,"day":210,"at":"2026-12-17T21:43:32.976Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":-11124},{"company":"Ada Transport","net_worth":-43190}]},"wallMs":796622}
+{"id":137,"turn":15,"day":210,"at":"2026-12-17T21:43:41.372Z","seat":1,"tool":"set_loan","args":{"amount":80000},"ok":true,"result":{"ok":true,"loan":80000},"wallMs":805018}
+{"patch":137,"checkpoint":306}
+{"id":138,"turn":15,"day":210,"at":"2026-12-17T21:43:41.742Z","seat":1,"tool":"end_turn","args":{"say":"Goods accepted. That long run just beat coal on a single load."},"ok":true,"wallMs":805388}
+{"id":139,"turn":15,"day":210,"at":"2026-12-17T21:43:59.711Z","seat":0,"tool":"set_loan","args":{"amount":170000,"say":"There's no safe room for another timber line without crossing my own coal tracks, and I'm not gambling trains on that. So I'm paying down some of the loan to cut the interest."},"ok":true,"result":{"ok":true,"loan":170000},"wallMs":823357}
+{"patch":139,"checkpoint":307}
+{"id":140,"turn":15,"day":210,"at":"2026-12-17T21:44:00.788Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":824434}
+{"id":141,"turn":15,"day":225,"at":"2026-12-17T21:44:34.509Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":369},{"company":"Ada Transport","net_worth":-34763}]},"wallMs":858155}
+{"id":142,"turn":16,"day":225,"at":"2026-12-17T21:44:34.904Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":858550}
+{"id":143,"turn":16,"day":225,"at":"2026-12-17T21:44:39.464Z","seat":0,"tool":"message_rival","args":{"text":"Nicely done crossing into the black first, Bram. My timber trains take the scenic route, but they do get there eventually."},"ok":true,"wallMs":863110}
+{"id":144,"turn":16,"day":225,"at":"2026-12-17T21:44:39.514Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":863160}
+{"id":145,"turn":16,"day":240,"at":"2026-12-17T21:45:13.279Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":8652},{"company":"Ada Transport","net_worth":-18451}]},"wallMs":896925}
+{"id":146,"turn":17,"day":240,"at":"2026-12-17T21:45:15.508Z","seat":0,"tool":"set_loan","args":{"amount":150000},"ok":true,"result":{"ok":true,"loan":150000},"wallMs":899154}
+{"patch":146,"checkpoint":338}
+{"id":147,"turn":17,"day":240,"at":"2026-12-17T21:45:15.766Z","seat":1,"tool":"set_loan","args":{"amount":60000},"ok":true,"result":{"ok":true,"loan":60000},"wallMs":899412}
+{"patch":147,"checkpoint":339}
+{"id":148,"turn":17,"day":240,"at":"2026-12-17T21:45:16.080Z","seat":0,"tool":"end_turn","args":{"say":"The gap is closing. Coal, timber, goods and passengers are all paying at once now, which is a lovely sound."},"ok":true,"wallMs":899726}
+{"id":149,"turn":17,"day":240,"at":"2026-12-17T21:45:19.413Z","seat":1,"tool":"message_rival","args":{"text":"Thanks, Ada. Keep that timber coming. My goods train loves your scenic route."},"ok":true,"wallMs":903059}
+{"id":150,"turn":17,"day":240,"at":"2026-12-17T21:45:19.561Z","seat":1,"tool":"end_turn","args":{"say":"We’re in the black. Eight turns left."},"ok":true,"wallMs":903207}
+{"id":151,"turn":17,"day":255,"at":"2026-12-17T21:45:53.402Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":7814},{"company":"Ada Transport","net_worth":-17137}]},"wallMs":937048}
+{"id":152,"turn":18,"day":255,"at":"2026-12-17T21:45:53.746Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":937392}
+{"id":153,"turn":18,"day":255,"at":"2026-12-17T21:45:55.210Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":938856}
+{"id":154,"turn":18,"day":270,"at":"2026-12-17T21:46:29.148Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":22947},{"company":"Ada Transport","net_worth":-18501}]},"wallMs":972794}
+{"id":155,"turn":19,"day":270,"at":"2026-12-17T21:46:35.058Z","seat":1,"tool":"set_loan","args":{"amount":50000},"ok":true,"result":{"ok":true,"loan":50000},"wallMs":978704}
+{"patch":155,"checkpoint":370}
+{"id":156,"turn":19,"day":270,"at":"2026-12-17T21:46:35.404Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":979050}
+{"id":157,"turn":19,"day":270,"at":"2026-12-17T21:46:38.222Z","seat":0,"tool":"remove_order","args":{"vehicle":53,"index":0},"ok":true,"result":{"ok":true},"wallMs":981868}
+{"patch":157,"checkpoint":371}
+{"id":158,"turn":19,"day":270,"at":"2026-12-17T21:46:40.452Z","seat":0,"tool":"add_order","args":{"vehicle":53,"x":62,"y":51,"full_load":false,"say":"Goods go stale while they wait, so my goods train now leaves with whatever is ready. Fresher deliveries should pay better."},"ok":true,"result":{"ok":true},"wallMs":984098}
+{"patch":158,"checkpoint":372}
+{"id":159,"turn":19,"day":270,"at":"2026-12-17T21:46:41.632Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":985278}
+{"id":160,"turn":19,"day":285,"at":"2026-12-17T21:47:15.423Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":43613},{"company":"Ada Transport","net_worth":3246}]},"wallMs":1019069}
+{"id":161,"turn":20,"day":285,"at":"2026-12-17T21:47:19.438Z","seat":0,"tool":"set_loan","args":{"amount":120000},"ok":true,"result":{"ok":true,"loan":120000},"wallMs":1023084}
+{"patch":161,"checkpoint":388}
+{"id":162,"turn":20,"day":285,"at":"2026-12-17T21:47:19.683Z","seat":1,"tool":"send_to_depot","args":{"vehicle":81,"say":"Second coal train’s empty. I’m bringing it home while the wagons still fetch a price."},"ok":true,"result":{"ok":true},"wallMs":1023329}
+{"patch":162,"checkpoint":389}
+{"id":163,"turn":20,"day":285,"at":"2026-12-17T21:47:20.035Z","seat":0,"tool":"end_turn","args":{"say":"Back in the black at last. Bram is still well ahead, and I'll say plainly that his long goods run was the smarter call."},"ok":true,"wallMs":1023681}
+{"id":164,"turn":20,"day":285,"at":"2026-12-17T21:47:20.039Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":1023685}
+{"id":165,"turn":20,"day":300,"at":"2026-12-17T21:47:53.928Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":42806},{"company":"Ada Transport","net_worth":4868}]},"wallMs":1057574}
+{"id":166,"turn":21,"day":300,"at":"2026-12-17T21:47:55.075Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":1058721}
+{"id":167,"turn":21,"day":300,"at":"2026-12-17T21:47:56.331Z","seat":1,"tool":"set_loan","args":{"amount":30000},"ok":true,"result":{"ok":true,"loan":30000},"wallMs":1059977}
+{"patch":167,"checkpoint":405}
+{"id":168,"turn":21,"day":300,"at":"2026-12-17T21:47:56.757Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":1060403}
+{"id":169,"turn":21,"day":315,"at":"2026-12-17T21:48:30.702Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":54448},{"company":"Ada Transport","net_worth":16520}]},"wallMs":1094348}
+{"id":170,"turn":22,"day":315,"at":"2026-12-17T21:48:32.291Z","seat":0,"tool":"set_loan","args":{"amount":100000},"ok":true,"result":{"ok":true,"loan":100000},"wallMs":1095937}
+{"patch":170,"checkpoint":421}
+{"id":171,"turn":22,"day":315,"at":"2026-12-17T21:48:32.489Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":1096135}
+{"id":172,"turn":22,"day":315,"at":"2026-12-17T21:48:33.613Z","seat":1,"tool":"sell_vehicle","args":{"vehicle":81},"ok":true,"result":{"ok":true,"cost":-23115},"wallMs":1097259}
+{"patch":172,"checkpoint":422}
+{"id":173,"turn":22,"day":315,"at":"2026-12-17T21:48:33.853Z","seat":1,"tool":"send_to_depot","args":{"vehicle":0},"ok":true,"result":{"ok":true},"wallMs":1097499}
+{"patch":173,"checkpoint":423}
+{"id":174,"turn":22,"day":315,"at":"2026-12-17T21:48:34.178Z","seat":1,"tool":"set_loan","args":{"amount":0},"ok":true,"result":{"ok":true,"loan":0},"wallMs":1097824}
+{"patch":174,"checkpoint":424}
+{"id":175,"turn":22,"day":315,"at":"2026-12-17T21:48:39.254Z","seat":1,"tool":"end_turn","args":{"say":"Loan cleared. Two loads left to land."},"ok":true,"wallMs":1102900}
+{"id":176,"turn":22,"day":330,"at":"2026-12-17T21:49:13.196Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":63284},{"company":"Ada Transport","net_worth":27252}]},"wallMs":1136842}
+{"id":177,"turn":23,"day":330,"at":"2026-12-17T21:49:17.950Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":1141596}
+{"id":178,"turn":23,"day":330,"at":"2026-12-17T21:49:19.863Z","seat":0,"tool":"remove_order","args":{"vehicle":98,"index":0},"ok":true,"result":{"ok":true},"wallMs":1143509}
+{"patch":178,"checkpoint":440}
+{"id":179,"turn":23,"day":330,"at":"2026-12-17T21:49:22.032Z","seat":0,"tool":"add_order","args":{"vehicle":98,"x":27,"y":24,"full_load":false,"say":"Last orders on the timber line: leave with what you've got, there's no prize for waiting."},"ok":true,"result":{"ok":true},"wallMs":1145678}
+{"patch":179,"checkpoint":441}
+{"id":180,"turn":23,"day":330,"at":"2026-12-17T21:49:23.433Z","seat":0,"tool":"set_loan","args":{"amount":90000},"ok":true,"result":{"ok":true,"loan":90000},"wallMs":1147079}
+{"patch":180,"checkpoint":442}
+{"id":181,"turn":23,"day":330,"at":"2026-12-17T21:49:23.629Z","seat":0,"tool":"end_turn","args":{},"ok":true,"wallMs":1147275}
+{"id":182,"turn":23,"day":345,"at":"2026-12-17T21:49:57.804Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":87127},{"company":"Ada Transport","net_worth":31777}]},"wallMs":1181450}
+{"id":183,"turn":24,"day":345,"at":"2026-12-17T21:50:00.954Z","seat":0,"tool":"remove_order","args":{"vehicle":11,"index":0},"ok":true,"result":{"ok":true},"wallMs":1184600}
+{"patch":183,"checkpoint":458}
+{"id":184,"turn":24,"day":345,"at":"2026-12-17T21:50:01.409Z","seat":0,"tool":"message_rival","args":{"text":"Well played, Bram. That long goods haul was the move of the year, and I'll be stealing it next time."},"ok":true,"wallMs":1185055}
+{"id":185,"turn":24,"day":345,"at":"2026-12-17T21:50:02.499Z","seat":1,"tool":"sell_vehicle","args":{"vehicle":0,"say":"Last coal train home. I’m cashing in the wagons."},"ok":true,"result":{"ok":true,"cost":-21894},"wallMs":1186145}
+{"patch":185,"checkpoint":459}
+{"id":186,"turn":24,"day":345,"at":"2026-12-17T21:50:02.744Z","seat":1,"tool":"start_stop_vehicle","args":{"vehicle":33},"ok":true,"result":{"ok":true,"state":"stopped"},"wallMs":1186390}
+{"id":187,"turn":24,"day":345,"at":"2026-12-17T21:50:02.835Z","seat":0,"tool":"end_turn","args":{"say":"Last whistle of the year. Bram earned this one, and I've learned that freshness and distance matter more than tidy track."},"ok":true,"wallMs":1186481}
+{"patch":186,"checkpoint":460}
+{"id":188,"turn":24,"day":345,"at":"2026-12-17T21:50:03.008Z","seat":1,"tool":"start_stop_vehicle","args":{"vehicle":124},"ok":true,"result":{"ok":true,"state":"stopped"},"wallMs":1186654}
+{"patch":188,"checkpoint":461}
+{"id":189,"turn":24,"day":345,"at":"2026-12-17T21:50:03.391Z","seat":1,"tool":"end_turn","args":{},"ok":true,"wallMs":1187037}
+{"id":190,"turn":24,"day":360,"at":"2026-12-17T21:50:37.707Z","seat":-1,"tool":"turn","args":{"days":15},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":95941},{"company":"Ada Transport","net_worth":43547}]},"wallMs":1221353}
+{"id":191,"turn":24,"day":360,"at":"2026-12-17T21:50:40.978Z","seat":-1,"tool":"turn","args":{"days":0},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":95941},{"company":"Ada Transport","net_worth":43547}]},"wallMs":1224624}
+{"id":192,"turn":24,"day":360,"at":"2026-12-17T21:50:46.645Z","seat":-1,"tool":"turn","args":{"days":0},"ok":true,"result":{"standings":[{"company":"Bram Freight","net_worth":95941},{"company":"Ada Transport","net_worth":43547}]},"wallMs":1230291}
