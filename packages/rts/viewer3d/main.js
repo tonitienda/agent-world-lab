@@ -153,8 +153,8 @@ const TEAM_MATS = [0, 1].map((t) => ({
   dark: mat(TEAM_DARK[t], { roughness: 0.8 }),
   light: mat(TEAM_LIGHT[t], { roughness: 0.5 }),
   glow: new THREE.MeshStandardMaterial({ color: TEAM_LIGHT[t], emissive: TEAM[t], emissiveIntensity: 2.2, flatShading: true }),
-  bone: mat("#e8dcc6", { roughness: 0.6 }),
-  shell: mat("#2b2a30", { roughness: 0.45, metalness: 0.35 }),
+  metal: mat("#8d8a92", { roughness: 0.4, metalness: 0.6 }),
+  shell: mat("#34333a", { roughness: 0.4, metalness: 0.55 }),
 }));
 const EYE = new THREE.MeshStandardMaterial({ color: "#fff6d0", emissive: "#ffe38a", emissiveIntensity: 2.5 });
 const EMBER_MAT = new THREE.MeshStandardMaterial({ color: "#ffcf80", emissive: "#ff9a2e", emissiveIntensity: 1.8, roughness: 0.3, flatShading: true });
@@ -259,111 +259,193 @@ const relayParts = R.relays.map((r) => {
   return { g, mast, orb, ring, capture, light };
 });
 
-// ---------- Creatures ----------
+// ---------- Robots ----------
 // Each builder returns a group whose named parts the animator moves. Faces +x.
 function part(geo, material, x, y, z, parent, cast = true) { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); m.castShadow = cast; parent.add(m); return m; }
 const G = {
-  sphere: (r, w = 8, h = 6) => new THREE.SphereGeometry(r, w, h),
+  sphere: (r, w = 8, h = 6, ...rest) => new THREE.SphereGeometry(r, w, h, ...rest),
   box: (x, y, z) => new THREE.BoxGeometry(x, y, z),
   cone: (r, h, s = 6) => new THREE.ConeGeometry(r, h, s),
   cyl: (a, b, h, s = 6) => new THREE.CylinderGeometry(a, b, h, s),
 };
 const geoCache = new Map();
 const cg = (key, f) => { if (!geoCache.has(key)) geoCache.set(key, f()); return geoCache.get(key); };
+const ROTOR_MAT = new THREE.MeshBasicMaterial({ color: "#e8e6df", transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
 
-function leg(parent, M, x, z, len, thick, key) {
+// A two-segment mechanical leg: thigh from the hip, shin bent back to a flat foot. `knee` > 0 bends like a dog's hind leg.
+function leg(parent, M, x, z, len, thick, key, knee = 0.5) {
   const hip = new THREE.Group(); hip.position.set(x, len, z); parent.add(hip);
-  part(cg(`leg${key}`, () => { const g = G.cyl(thick, thick * 0.6, len, 5); g.translate(0, -len / 2, 0); return g; }), M.dark, 0, 0, 0, hip);
-  part(cg(`foot${key}`, () => G.sphere(thick * 0.9, 5, 4)), M.dark, 0, -len, 0, hip, false);
+  const up = len / (2 * Math.cos(knee)), low = up;
+  part(cg(`hipj${key}`, () => G.sphere(thick * 1.25, 6, 5)), M.shell, 0, 0, 0, hip);
+  const thigh = part(cg(`thigh${key}`, () => { const g = G.box(thick * 1.5, up, thick * 1.5); g.translate(0, -up / 2, 0); return g; }), M.skin, 0, 0, 0, hip);
+  thigh.rotation.z = knee;
+  const kj = new THREE.Group(); kj.position.set(Math.sin(knee) * up, -Math.cos(knee) * up, 0); hip.add(kj);
+  part(cg(`kneej${key}`, () => G.sphere(thick, 6, 5)), M.light, 0, 0, 0, kj);
+  const shin = part(cg(`shin${key}`, () => { const g = G.cyl(thick * 0.55, thick * 0.4, low, 5); g.translate(0, -low / 2, 0); return g; }), M.shell, 0, 0, 0, kj);
+  shin.rotation.z = -knee * 2;
+  part(cg(`foot${key}`, () => G.box(thick * 2.4, thick * 0.6, thick * 1.8)), M.dark, 0, -len + thick * 0.3, 0, hip, false);
   return hip;
+}
+function wheel(parent, M, x, y, z, r, w, key) {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  part(cg(`tyre${key}`, () => G.cyl(r, r, w, 10).rotateX(Math.PI / 2)), M.shell, 0, 0, 0, g);
+  part(cg(`hub${key}`, () => G.box(r * 1.2, r * 0.35, w * 1.08)), M.light, 0, 0, 0, g, false);
+  return g;
 }
 
 const BUILD = {
-  // A beetle-like harvester that scuttles on six legs and carries glowing Ember on its back.
+  // A six-wheeled hauler rover with a sensor mast; carries glowing Ember in its open bed.
   drone(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    const shell = part(cg("dshell", () => { const s = G.sphere(0.75, 8, 6); s.scale(1.25, 0.6, 1); return s; }), M.skin, 0, 0.7, 0, body);
-    part(cg("dhead", () => G.sphere(0.35, 6, 5)), M.dark, 0.85, 0.6, 0, body);
-    part(cg("deye", () => G.sphere(0.09, 4, 3)), EYE, 1.12, 0.7, 0.15, body, false); part(cg("deye", () => G.sphere(0.09, 4, 3)), EYE, 1.12, 0.7, -0.15, body, false);
-    const legs = [];
-    for (const side of [-1, 1]) for (const k of [-0.5, 0, 0.5]) { const l = leg(body, M, k, side * 0.55, 0.5, 0.07, "d"); l.rotation.x = side * 0.7; legs.push(l); }
-    const cargo = part(cg("dcargo", () => new THREE.OctahedronGeometry(0.35, 0)), EMBER_MAT, -0.1, 1.25, 0, body);
-    return { g, body, legs, cargo, shell, stride: 18, height: 0 };
+    part(cg("dchassis", () => G.box(1.9, 0.45, 1.0)), M.skin, 0, 0.6, 0, body);
+    part(cg("dcab", () => G.box(0.6, 0.45, 0.85)), M.dark, 0.6, 1.0, 0, body);
+    part(cg("dvisor", () => G.box(0.05, 0.14, 0.7)), EYE, 0.91, 1.05, 0, body, false);
+    part(cg("dbed", () => G.box(0.9, 0.18, 0.9)), M.shell, -0.35, 0.9, 0, body);
+    part(cg("dmast", () => G.cyl(0.04, 0.04, 0.7, 4)), M.shell, 0.45, 1.5, 0.3, body);
+    part(cg("dlamp", () => G.sphere(0.08, 4, 3)), M.glow, 0.45, 1.85, 0.3, body, false);
+    const wheels = [];
+    for (const side of [-1, 1]) for (const k of [-0.65, 0, 0.65]) wheels.push(wheel(body, M, k, 0.32, side * 0.6, 0.32, 0.22, "d"));
+    const cargo = part(cg("dcargo", () => new THREE.OctahedronGeometry(0.32, 0)), EMBER_MAT, -0.35, 1.3, 0, body);
+    return { g, body, wheels, cargo, wheelR: 0.32, stride: 12, height: 0 };
   },
-  // A lean two-legged hunter with a spined crest and a spitting gland on each forearm.
+  // A humanoid rifle robot: visor head, armoured torso, backpack power cell.
   trooper(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("ttorso", () => { const s = G.sphere(0.6, 7, 6); s.scale(1.3, 0.85, 0.8); return s; }), M.skin, 0, 1.7, 0, body);
-    const head = part(cg("thead", () => { const s = G.cone(0.32, 1.1, 6); s.rotateZ(-Math.PI / 2); return s; }), M.skin, 0.95, 2.05, 0, body);
-    part(cg("teye", () => G.sphere(0.08, 4, 3)), EYE, 1.05, 2.15, 0.17, body, false); part(cg("teye", () => G.sphere(0.08, 4, 3)), EYE, 1.05, 2.15, -0.17, body, false);
-    for (let k = 0; k < 3; k++) { const sp = part(cg("tspine", () => G.cone(0.1, 0.55, 4)), M.bone, 0.2 - k * 0.35, 2.3, 0, body); sp.rotation.z = 0.5; }
-    const tail = part(cg("ttail", () => { const s = G.cone(0.22, 1.4, 5); s.rotateZ(Math.PI / 2); return s; }), M.dark, -1.1, 1.6, 0, body);
-    const arms = [-1, 1].map((side) => { const a = part(cg("tarm", () => { const s = G.cyl(0.13, 0.09, 0.9, 5); s.rotateZ(Math.PI / 2); return s; }), M.light, 0.55, 1.4, side * 0.5, body); return a; });
-    const legs = [-1, 1].map((side) => leg(body, M, -0.1, side * 0.35, 1.25, 0.14, "t"));
-    return { g, body, legs, arms, tail, head, stride: 11, height: 0 };
+    part(cg("tpelvis", () => G.box(0.4, 0.3, 0.6)), M.shell, 0, 1.3, 0, body);
+    part(cg("ttorso", () => G.box(0.55, 0.75, 0.8)), M.skin, 0.02, 1.85, 0, body);
+    part(cg("tchest", () => G.box(0.1, 0.25, 0.4)), M.light, 0.3, 1.95, 0, body);
+    part(cg("tpack", () => G.box(0.3, 0.55, 0.55)), M.dark, -0.4, 1.9, 0, body);
+    part(cg("tcell", () => G.cyl(0.1, 0.1, 0.45, 6)), M.glow, -0.58, 1.9, 0, body, false);
+    const head = part(cg("thead", () => G.box(0.4, 0.34, 0.36)), M.dark, 0.05, 2.45, 0, body);
+    part(cg("tvisor", () => G.box(0.06, 0.1, 0.3)), EYE, 0.26, 2.48, 0, body, false);
+    const arms = [-1, 1].map((side) => {
+      const sh = new THREE.Group(); sh.position.set(0.05, 2.1, side * 0.52); body.add(sh);
+      part(cg("tshoulder", () => G.box(0.36, 0.3, 0.3)), M.skin, 0, 0, 0, sh);
+      part(cg("tupper", () => G.box(0.16, 0.5, 0.16).translate(0, -0.3, 0)), M.shell, 0, 0, 0, sh);
+      part(cg("tfore", () => G.box(0.5, 0.15, 0.15).translate(0.25, 0, 0)), M.shell, 0, -0.55, 0, sh);
+      if (side > 0) {
+        part(cg("trifle", () => G.box(1.0, 0.16, 0.12)), M.dark, 0.55, -0.48, -0.1, sh);
+        part(cg("tmuzzle", () => G.box(0.12, 0.08, 0.08)), M.glow, 1.08, -0.48, -0.1, sh, false);
+      }
+      return sh;
+    });
+    const legs = [-1, 1].map((side) => leg(body, M, -0.02, side * 0.22, 1.2, 0.12, "t", -0.25));
+    return { g, body, legs, arms, head, stride: 10, height: 0 };
   },
-  // A slow quadruped whose long neck ends in a bulb that lobs burning shells.
+  // A four-legged walker (dog-like gait) carrying a mortar on its back.
   lancer(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("lbody", () => { const s = G.sphere(0.9, 8, 6); s.scale(1.4, 0.8, 1); return s; }), M.skin, 0, 1.4, 0, body);
-    const sac = part(cg("lsac", () => G.sphere(0.6, 7, 5)), M.glow, -0.5, 2.05, 0, body);
-    const neck = new THREE.Group(); neck.position.set(0.9, 1.6, 0); body.add(neck);
-    part(cg("lneck", () => { const s = G.cyl(0.22, 0.32, 2.2, 6); s.translate(0, 1.1, 0); return s; }), M.dark, 0, 0, 0, neck);
-    part(cg("lbulb", () => { const s = G.sphere(0.45, 7, 5); s.scale(1.4, 1, 1); return s; }), M.light, 0.15, 2.3, 0, neck);
-    part(cg("lmouth", () => G.sphere(0.16, 5, 4)), EYE, 0.7, 2.3, 0, neck, false);
+    part(cg("lbody", () => G.box(2.1, 0.55, 0.95)), M.skin, 0, 1.75, 0, body);
+    part(cg("lbelly", () => G.box(1.6, 0.25, 0.7)), M.shell, 0, 1.38, 0, body);
+    part(cg("lhead", () => G.box(0.45, 0.35, 0.6)), M.dark, 1.2, 1.8, 0, body);
+    part(cg("leye", () => G.box(0.05, 0.08, 0.45)), EYE, 1.43, 1.85, 0, body, false);
+    const sac = part(cg("lcell", () => G.cyl(0.22, 0.22, 0.8, 8).rotateX(Math.PI / 2)), M.glow, -0.75, 2.2, 0, body);
+    const neck = new THREE.Group(); neck.position.set(0.15, 2.05, 0); body.add(neck);
+    part(cg("lmount", () => G.box(0.7, 0.35, 0.7)), M.dark, 0, 0.15, 0, neck);
+    part(cg("lbarrel", () => G.cyl(0.2, 0.26, 1.9, 8).translate(0, 1.0, 0)), M.shell, 0, 0.2, 0, neck);
+    part(cg("lmuzzle", () => G.cyl(0.27, 0.27, 0.2, 8)), M.light, 0, 2.1, 0, neck);
     neck.rotation.z = -0.55;
     const legs = [];
-    for (const side of [-1, 1]) for (const k of [-0.7, 0.7]) legs.push(leg(body, M, k, side * 0.6, 1.0, 0.17, "l"));
-    return { g, body, legs, neck, sac, stride: 8, height: 0 };
+    for (const k of [0.75, -0.75]) for (const side of [-1, 1]) legs.push(leg(body, M, k, side * 0.55, 1.5, 0.17, "l", k > 0 ? -0.45 : 0.45));
+    return { g, body, legs, neck, sac, stride: 9, height: 0 };
   },
-  // A huge armoured beast with bony plates and a battering horn.
+  // A heavy tracked tank-bot with a front shield and twin cannons.
   warden(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("wbody", () => { const s = G.sphere(1.5, 9, 7); s.scale(1.35, 0.85, 1); return s; }), M.skin, 0, 2.2, 0, body);
-    for (let k = 0; k < 4; k++) { const p = part(cg("wplate", () => { const s = G.sphere(0.75, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2); s.scale(0.8, 0.6, 1.5); return s; }), M.bone, 1.0 - k * 0.7, 3.0 - Math.abs(k - 1.5) * 0.15, 0, body); p.rotation.z = (k - 1.5) * 0.2; }
-    part(cg("whead", () => { const s = G.sphere(0.8, 7, 6); s.scale(1.1, 0.85, 1); return s; }), M.dark, 2.0, 1.9, 0, body);
-    const horn = part(cg("whorn", () => { const s = G.cone(0.32, 1.5, 6); s.rotateZ(-Math.PI / 2 + 0.35); return s; }), M.bone, 2.85, 2.3, 0, body);
-    part(cg("weye", () => G.sphere(0.12, 4, 3)), EYE, 2.55, 2.15, 0.45, body, false); part(cg("weye", () => G.sphere(0.12, 4, 3)), EYE, 2.55, 2.15, -0.45, body, false);
-    const legs = [];
-    for (const side of [-1, 1]) for (const k of [-1.0, 1.0]) legs.push(leg(body, M, k, side * 1.0, 1.5, 0.38, "w"));
-    return { g, body, legs, horn, stride: 6, height: 0 };
+    const wheels = [];
+    for (const side of [-1, 1]) {
+      part(cg("wtrack", () => G.box(3.6, 0.9, 0.7)), M.shell, 0, 0.55, side * 1.25, body);
+      part(cg("wguard", () => G.box(3.8, 0.12, 0.8)), M.skin, 0, 1.05, side * 1.25, body);
+      for (const k of [-1.2, -0.4, 0.4, 1.2]) wheels.push(wheel(body, M, k, 0.5, side * 1.62, 0.36, 0.08, "w"));
+    }
+    part(cg("whull", () => G.box(3.2, 0.9, 1.9)), M.skin, 0, 1.3, 0, body);
+    const turret = new THREE.Group(); turret.position.set(-0.2, 2.0, 0); body.add(turret);
+    part(cg("wturret", () => G.box(1.7, 0.7, 1.5)), M.dark, 0, 0.1, 0, turret);
+    for (const z of [-0.32, 0.32]) part(cg("wgun", () => G.cyl(0.13, 0.15, 1.8, 6).rotateZ(-Math.PI / 2)), M.shell, 1.6, 0.15, z, turret);
+    part(cg("weye", () => G.box(0.05, 0.12, 0.9)), EYE, 0.86, 0.3, 0, turret, false);
+    part(cg("wlight", () => G.box(0.4, 0.12, 0.4)), M.glow, -0.4, 0.5, 0, turret, false);
+    const horn = part(cg("wshield", () => G.box(0.25, 1.1, 2.3)), M.light, 1.75, 1.3, 0, body);
+    horn.rotation.z = -0.35;
+    return { g, body, wheels, horn, turret, wheelR: 0.36, stride: 6, height: 0 };
   },
-  // A gliding ray with wide flapping wings and a stinger tail.
+  // A quad-rotor gunship.
   wasp(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("abody", () => { const s = G.sphere(0.55, 7, 5); s.scale(1.8, 0.5, 0.8); return s; }), M.skin, 0, 0, 0, body);
-    part(cg("aeye", () => G.sphere(0.1, 4, 3)), EYE, 0.95, 0.1, 0.18, body, false); part(cg("aeye", () => G.sphere(0.1, 4, 3)), EYE, 0.95, 0.1, -0.18, body, false);
-    const wings = [-1, 1].map((side) => {
-      const pivot = new THREE.Group(); pivot.position.set(0, 0.05, side * 0.35); body.add(pivot);
-      const w = part(cg("awing", () => { const s = new THREE.BufferGeometry(); s.setAttribute("position", new THREE.Float32BufferAttribute([0.6, 0, 0, -0.6, 0, 0, -0.2, 0, 2.0, 0.6, 0, 0, -0.2, 0, 2.0, -0.6, 0, 0], 3)); s.computeVertexNormals(); return s; }), new THREE.MeshStandardMaterial({ color: TEAM_LIGHT[M === TEAM_MATS[0] ? 0 : 1], side: THREE.DoubleSide, transparent: true, opacity: 0.85, flatShading: true }), 0, 0, 0, pivot);
-      if (side < 0) w.scale.z = -1;
-      return pivot;
-    });
-    const tail = part(cg("atail", () => { const s = G.cone(0.12, 1.6, 4); s.rotateZ(Math.PI / 2); return s; }), M.dark, -1.5, 0, 0, body);
-    return { g, body, wings, tail, stride: 0, height: 6 };
+    part(cg("apod", () => { const s = G.sphere(0.6, 8, 6); s.scale(1.6, 0.55, 0.9); return s; }), M.skin, 0, 0, 0, body);
+    part(cg("aeye", () => G.box(0.08, 0.1, 0.5)), EYE, 0.92, 0.05, 0, body, false);
+    part(cg("agun", () => G.cyl(0.08, 0.1, 1.1, 5).rotateZ(-Math.PI / 2)), M.dark, 0.6, -0.35, 0, body);
+    const rotors = [];
+    for (const [x, z] of [[0.9, 0.9], [0.9, -0.9], [-0.9, 0.9], [-0.9, -0.9]]) {
+      const arm = part(cg("aarm", () => G.box(1.3, 0.1, 0.14)), M.shell, x / 2, 0.05, z / 2, body);
+      arm.rotation.y = -Math.atan2(z, x);
+      part(cg("amotor", () => G.cyl(0.14, 0.14, 0.25, 6)), M.dark, x, 0.12, z, body);
+      part(cg("aguard", () => new THREE.TorusGeometry(0.62, 0.05, 4, 16).rotateX(Math.PI / 2)), M.light, x, 0.22, z, body);
+      const r = new THREE.Group(); r.position.set(x, 0.26, z); body.add(r);
+      part(cg("ablur", () => new THREE.CircleGeometry(0.58, 16).rotateX(-Math.PI / 2)), ROTOR_MAT, 0, 0, 0, r, false);
+      part(cg("ablade", () => G.box(1.1, 0.02, 0.1)), M.dark, 0, 0.01, 0, r, false);
+      rotors.push(r);
+    }
+    return { g, body, rotors, stride: 0, height: 6 };
   },
 };
 
-// Buildings: grown, organic structures with a team-coloured glow.
+// Buildings: machined structures with a team-coloured glow.
 function buildingModel(type, team) {
   const M = TEAM_MATS[team], g = new THREE.Group(), r = REPLAY.buildings[type].radius;
   const add = (geo, m, x, y, z) => part(geo, m, x, y, z, g);
   switch (type) {
     case "spire": {
-      add(G.cyl(r * 1.1, r * 1.35, 1.4, 8), M.shell, 0, 0.7, 0);
-      for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; const s = add(G.cone(0.7, 7 + (k % 2) * 2, 5), M.dark, Math.cos(a) * r * 0.7, 3.8 + (k % 2), Math.sin(a) * r * 0.7); s.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25); }
-      add(G.cone(1.3, 11, 7), M.skin, 0, 6.5, 0);
+      add(G.cyl(r * 1.1, r * 1.3, 1.2, 8), M.shell, 0, 0.6, 0);
+      add(G.cyl(r * 0.8, r * 0.9, 1.6, 8), M.skin, 0, 2.0, 0);
+      for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; const s = add(G.box(0.4, 9, 0.4), M.dark, Math.cos(a) * 1.3, 6.5, Math.sin(a) * 1.3); s.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); }
+      for (const y of [4.5, 7.5]) add(G.cyl(1.4, 1.4, 0.3, 8), M.skin, 0, y, 0);
       const core = add(G.sphere(1.0, 10, 8), M.glow, 0, 8.5, 0);
+      const dish = add(G.sphere(1.3, 10, 6, 0, Math.PI * 2, 0, Math.PI / 3), M.light, 0, 10.6, 0); dish.rotation.x = Math.PI;
       const light = new THREE.PointLight(TEAM[team], 30, 30, 1.6); light.position.y = 9; g.add(light);
       g.userData.core = core;
       break;
     }
-    case "foundry": { add(G.sphere(r * 1.05, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), M.skin, 0, 0.2, 0); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; add(G.sphere(0.55, 6, 5), M.glow, Math.cos(a) * r * 0.75, 1.1, Math.sin(a) * r * 0.75); } add(G.cyl(0.5, 0.8, 1, 6), M.dark, 0, r + 0.6, 0); break; }
-    case "works": { add(G.sphere(r * 1.15, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), M.dark, 0, 0.2, 0); for (let k = 0; k < 4; k++) { const rib = add(new THREE.TorusGeometry(r * 1.05, 0.22, 5, 16, Math.PI), M.bone, 0, 0.2, (k - 1.5) * 0.8); rib.rotation.y = Math.PI / 2; } add(G.sphere(0.6, 6, 5), M.glow, 0, r + 0.6, 0); break; }
-    case "aerie": { for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2; add(G.cyl(0.25, 0.35, 3, 5), M.dark, Math.cos(a) * r * 0.6, 1.5, Math.sin(a) * r * 0.6); } const bowl = add(G.sphere(r, 10, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M.skin, 0, 3.6, 0); bowl.material = M.skin; add(G.sphere(0.5, 6, 5), M.glow, 0, 3.4, 0); break; }
-    case "depot": { for (let k = 0; k < 3; k++) add(G.sphere(0.8 + k * 0.1, 7, 6), k === 1 ? M.glow : M.skin, (k - 1) * 0.9, 0.8, (k % 2) * 0.5); break; }
-    case "turret": { add(G.cyl(0.6, 1.0, 2.2, 6), M.dark, 0, 1.1, 0); const head = new THREE.Group(); head.position.y = 2.5; g.add(head); part(G.sphere(0.8, 7, 6), M.skin, 0, 0, 0, head); part(G.cyl(0.18, 0.25, 1.8, 5).rotateZ(-Math.PI / 2), M.bone, 1.1, 0.1, 0, head); part(G.sphere(0.15, 4, 3), EYE, 0.6, 0.35, 0.35, head, false); g.userData.head = head; break; }
-    case "outpost": { add(G.cyl(r * 0.9, r * 1.1, 1, 7), M.shell, 0, 0.5, 0); add(G.cone(1.0, 6, 6), M.skin, 0, 3.8, 0); add(G.sphere(0.6, 8, 6), M.glow, 0, 6.2, 0); break; }
+    case "foundry": {
+      add(G.box(r * 1.7, 2.2, r * 1.5), M.skin, 0, 1.1, 0);
+      add(G.box(r * 1.75, 0.3, r * 1.55), M.metal, 0, 2.3, 0);
+      add(G.cyl(0.45, 0.55, 3.2, 8), M.dark, r * 0.45, 3.2, -r * 0.35);
+      add(G.cyl(0.5, 0.5, 0.2, 8), M.glow, r * 0.45, 4.85, -r * 0.35);
+      for (let k = 0; k < 3; k++) add(G.box(0.08, 0.3, 0.9), M.glow, r * 0.86, 0.8 + k * 0.45, 0);
+      break;
+    }
+    case "works": {
+      const hall = add(G.cyl(r * 0.9, r * 0.9, r * 2, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), M.skin, 0, 0.2, 0); hall.rotation.y = Math.PI / 2;
+      add(G.box(r * 2, 0.4, r * 1.9), M.shell, 0, 0.2, 0);
+      add(G.box(0.1, r * 0.8, r * 1.1), M.glow, r * 0.98, r * 0.45, 0);
+      for (let k = 0; k < 3; k++) add(G.box(0.25, r * 0.25, r * 2.05), M.dark, (k - 1) * r * 0.6, r * 0.95, 0);
+      break;
+    }
+    case "aerie": {
+      for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; add(G.box(0.35, 3.2, 0.35), M.shell, Math.cos(a) * r * 0.65, 1.6, Math.sin(a) * r * 0.65); }
+      add(G.cyl(r * 1.05, r * 1.05, 0.35, 8), M.skin, 0, 3.3, 0);
+      add(new THREE.TorusGeometry(r * 0.6, 0.12, 4, 24).rotateX(Math.PI / 2), M.glow, 0, 3.5, 0);
+      add(G.box(1.2, 1.4, 1.2), M.dark, 0, 0.7, 0);
+      break;
+    }
+    case "depot": {
+      add(G.box(2.4, 0.9, 1.1), M.skin, 0, 0.45, -0.6); add(G.box(2.4, 0.9, 1.1), M.dark, 0, 0.45, 0.6); add(G.box(2.2, 0.9, 1.1), M.skin, 0.1, 1.35, 0);
+      add(G.box(0.08, 0.15, 1.0), M.glow, 1.22, 1.5, 0);
+      break;
+    }
+    case "turret": {
+      add(G.cyl(0.8, 1.1, 1.6, 6), M.shell, 0, 0.8, 0);
+      const head = new THREE.Group(); head.position.y = 2.1; g.add(head);
+      part(G.box(1.3, 0.8, 1.1), M.skin, 0, 0, 0, head);
+      for (const z of [-0.25, 0.25]) part(G.cyl(0.12, 0.14, 1.6, 6).rotateZ(-Math.PI / 2), M.dark, 1.3, 0.05, z, head);
+      part(G.box(0.05, 0.12, 0.6), EYE, 0.67, 0.2, 0, head, false);
+      g.userData.head = head; break;
+    }
+    case "outpost": {
+      add(G.cyl(r * 0.9, r * 1.1, 1, 8), M.shell, 0, 0.5, 0);
+      add(G.box(0.5, 5, 0.5), M.skin, 0, 3.5, 0);
+      add(G.cyl(0.9, 0.9, 0.2, 8), M.dark, 0, 5.2, 0);
+      add(G.sphere(0.5, 8, 6), M.glow, 0, 6.2, 0); break;
+    }
   }
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
@@ -383,7 +465,7 @@ function ensure(e) {
     o = { kind: "building", obj, scaffold };
   } else {
     const parts = BUILD[e.type](TEAM_MATS[e.team]);
-    parts.g.scale.setScalar(e.type === "drone" ? 1.2 : e.type === "warden" ? 1.15 : 1.35);
+    parts.g.scale.setScalar(e.type === "drone" ? 1.2 : e.type === "warden" ? 1.05 : e.type === "trooper" ? 1.6 : 1.3);
     scene.add(parts.g);
     o = { kind: "unit", obj: parts.g, parts, yaw: e.team === 0 ? 0 : Math.PI };
   }
@@ -456,14 +538,16 @@ function updateScene(tick, time) {
     o.obj.rotation.y = -o.yaw;
     const phase = time * (P.stride || 1) + hash(e.id.length * 31 + e.x) * 6;
     const walk = e.moving ? 1 : 0;
-    if (P.legs) P.legs.forEach((l, i) => { l.rotation.z = Math.sin(phase + (i % 2) * Math.PI + (i > 1 ? Math.PI / 2 : 0)) * 0.6 * walk; });
-    if (P.body && e.type !== "wasp") P.body.position.y = Math.abs(Math.sin(phase)) * 0.12 * walk;
-    if (P.tail) P.tail.rotation.y = Math.sin(time * 3 + e.y) * 0.3;
-    if (P.wings) P.wings.forEach((w, i) => { w.rotation.x = (i ? 1 : -1) * Math.sin(time * 14 + e.x) * 0.55; });
-    if (P.cargo) P.cargo.visible = e.extra === 1;
+    if (P.legs) P.legs.forEach((l, i) => { l.rotation.z = Math.sin(phase + ((i + (i >> 1)) % 2) * Math.PI) * 0.45 * walk; });
+    if (P.legs) P.body.position.y = Math.abs(Math.sin(phase)) * 0.1 * walk;
+    if (P.wheels) P.wheels.forEach((w) => { w.rotation.z = -(walk ? time * 2.2 * P.stride / 3 : 0); });
+    if (P.wheels) P.body.position.y = walk ? Math.sin(time * 23 + e.x) * 0.03 : 0;
+    if (P.rotors) { P.rotors.forEach((r, i) => (r.rotation.y = time * 40 * (i % 3 ? 1 : -1))); P.body.rotation.z = e.moving ? -0.18 : Math.sin(time * 2 + e.y) * 0.04; }
+    if (P.cargo) { P.cargo.visible = e.extra === 1; P.cargo.rotation.y = time * 2; }
     if (P.neck) P.neck.rotation.z = -0.55 + (sh ? 0.25 : 0) + Math.sin(time * 1.3 + e.x) * 0.05;
-    if (P.sac) P.sac.scale.setScalar(1 + Math.sin(time * 4 + e.y) * 0.08);
-    if (P.arms && sh) P.arms.forEach((a) => (a.position.x = 0.45 + hash(tick + e.x) * 0.1));
+    if (P.sac) P.sac.material === TEAM_MATS[e.team].glow && (P.sac.scale.y = 1 + Math.sin(time * 4 + e.y) * 0.05);
+    if (P.arms) P.arms.forEach((a, i) => { a.rotation.z = sh ? 0.15 + (i ? hash(tick + e.x) * 0.08 : 0) : Math.sin(phase + i * Math.PI) * 0.35 * walk; });
+    if (P.turret) P.turret.position.x = -0.2 - (sh ? hash(tick + e.y) * 0.15 : 0);
   }
   for (const [id, o] of live) if (o.seen !== renderStamp) { o.obj.visible = false; if (o.scaffold) o.scaffold.visible = false; if (!state.out.length || deathTickOf(id) !== null) {} } else o.obj.visible = true;
   // Shots of the coming frame, spread over the interval.
