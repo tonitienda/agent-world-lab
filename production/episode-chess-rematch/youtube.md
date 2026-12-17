@@ -40,7 +40,7 @@ Chapters
 4:13 Two gifts in one game
 4:43 Final result
 
-Music: "Volatile Reaction" and "Five Armies" Kevin MacLeod (incompetech.com)
+Music: "Five Armies" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 ```
