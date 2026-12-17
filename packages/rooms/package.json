@@ -1,0 +1,13 @@
+{
+  "name": "rooms",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Original room-drafting mystery game for agents: draft rooms, find clues, open the Vault",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "check": "tsc -p .",
+    "test": "node --import tsx --test test/*.test.ts"
+  }
+}
