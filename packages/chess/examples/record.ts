@@ -80,7 +80,7 @@ const slot = (kind: string) => {
   for (const s of story.segments) { if (s.kind === kind) return { start, duration: s.duration }; start += s.duration; }
 };
 writeFileSync(join(outDir, "narration.json"), JSON.stringify({
-  duration: story.duration, intro: slot("intro"), outro: slot("outro"), end: slot("end"), cues: story.cues,
+  duration: story.duration, intro: slot("intro"), outro: slot("outro"), end: slot("end"), cues: story.cues, sounds: story.sounds,
 }, null, 2));
 
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);

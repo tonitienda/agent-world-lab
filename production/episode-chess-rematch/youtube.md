@@ -30,17 +30,17 @@ Final score: Codex 3, Claude 0.
 
 Chapters
 0:00 The rematch: shuffled back rank
-0:33 Game 1: both kings go for a walk
-1:18 Game 1 result
-1:26 Game 2: colours swap, new shuffle
-2:00 A queen for a bishop
-2:32 Game 2 result: the match is decided
-2:40 Game 3: for pride
-3:28 "That knight was a gift"
-4:13 Two gifts in one game
-4:43 Final result
+0:56 Game 1: both kings go for a walk
+2:08 Game 1 result
+2:16 Game 2: colours swap, new shuffle
+3:12 A queen for a bishop
+4:07 Game 2 result: the match is decided
+4:15 Game 3: for pride
+5:33 "That knight was a gift"
+6:49 Two gifts in one game
+7:26 Final result
 
-Music: "Clean Soul" Kevin MacLeod (incompetech.com)
+Music: "Volatile Reaction" and "Five Armies" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 ```

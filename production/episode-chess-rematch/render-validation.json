@@ -1,7 +1,7 @@
 {
-  "file": "/home/user/agent-world-lab/production/output/episode-chess-rematch.mp4",
-  "duration": 301.1,
-  "frames": 9033,
+  "file": "/Users/toni/Projects/agent-world-lab/data/worktrees/chess-rematch/production/output/episode-chess-rematch.mp4",
+  "duration": 464.333333,
+  "frames": 13930,
   "width": 1920,
   "height": 1080,
   "fps": 30,
@@ -11,11 +11,11 @@
   "narrationWindows": [
     {
       "line": 1,
-      "meanDb": -20.8
+      "meanDb": -20.7
     },
     {
       "line": 2,
-      "meanDb": -20.7
+      "meanDb": -21
     },
     {
       "line": 3,
@@ -23,83 +23,219 @@
     },
     {
       "line": 4,
-      "meanDb": -20.7
+      "meanDb": -20.5
     },
     {
       "line": 5,
-      "meanDb": -19.9
+      "meanDb": -20.8
     },
     {
       "line": 6,
-      "meanDb": -21.5
-    },
-    {
-      "line": 7,
-      "meanDb": -21.1
-    },
-    {
-      "line": 8,
-      "meanDb": -20.5
-    },
-    {
-      "line": 9,
-      "meanDb": -21
-    },
-    {
-      "line": 10,
-      "meanDb": -20.9
-    },
-    {
-      "line": 11,
-      "meanDb": -20.5
-    },
-    {
-      "line": 12,
-      "meanDb": -21.5
-    },
-    {
-      "line": 13,
-      "meanDb": -21.3
-    },
-    {
-      "line": 14,
-      "meanDb": -20.8
-    },
-    {
-      "line": 15,
-      "meanDb": -20.5
-    },
-    {
-      "line": 16,
       "meanDb": -20.6
     },
     {
-      "line": 17,
-      "meanDb": -20.8
-    },
-    {
-      "line": 18,
-      "meanDb": -21.3
-    },
-    {
-      "line": 19,
-      "meanDb": -20.7
-    },
-    {
-      "line": 20,
-      "meanDb": -20.3
-    },
-    {
-      "line": 21,
+      "line": 7,
       "meanDb": -20.4
     },
     {
-      "line": 22,
+      "line": 8,
+      "meanDb": -20
+    },
+    {
+      "line": 9,
+      "meanDb": -20.3
+    },
+    {
+      "line": 10,
+      "meanDb": -20.5
+    },
+    {
+      "line": 11,
+      "meanDb": -20.7
+    },
+    {
+      "line": 12,
+      "meanDb": -20.6
+    },
+    {
+      "line": 13,
+      "meanDb": -20.5
+    },
+    {
+      "line": 14,
+      "meanDb": -20
+    },
+    {
+      "line": 15,
+      "meanDb": -19.8
+    },
+    {
+      "line": 16,
       "meanDb": -20.9
     },
     {
+      "line": 17,
+      "meanDb": -19.8
+    },
+    {
+      "line": 18,
+      "meanDb": -20.5
+    },
+    {
+      "line": 19,
+      "meanDb": -20.5
+    },
+    {
+      "line": 20,
+      "meanDb": -20.8
+    },
+    {
+      "line": 21,
+      "meanDb": -21
+    },
+    {
+      "line": 22,
+      "meanDb": -20.5
+    },
+    {
       "line": 23,
+      "meanDb": -20.9
+    },
+    {
+      "line": 24,
+      "meanDb": -20.5
+    },
+    {
+      "line": 25,
+      "meanDb": -20.6
+    },
+    {
+      "line": 26,
+      "meanDb": -20.8
+    },
+    {
+      "line": 27,
       "meanDb": -20.7
+    },
+    {
+      "line": 28,
+      "meanDb": -20.7
+    },
+    {
+      "line": 29,
+      "meanDb": -20.5
+    },
+    {
+      "line": 30,
+      "meanDb": -20
+    },
+    {
+      "line": 31,
+      "meanDb": -20.4
+    },
+    {
+      "line": 32,
+      "meanDb": -21.4
+    },
+    {
+      "line": 33,
+      "meanDb": -21.3
+    },
+    {
+      "line": 34,
+      "meanDb": -20.8
+    },
+    {
+      "line": 35,
+      "meanDb": -20.7
+    },
+    {
+      "line": 36,
+      "meanDb": -20.8
+    },
+    {
+      "line": 37,
+      "meanDb": -21
+    },
+    {
+      "line": 38,
+      "meanDb": -20.7
+    },
+    {
+      "line": 39,
+      "meanDb": -20.4
+    },
+    {
+      "line": 40,
+      "meanDb": -20.4
+    },
+    {
+      "line": 41,
+      "meanDb": -20.1
+    },
+    {
+      "line": 42,
+      "meanDb": -20.5
+    },
+    {
+      "line": 43,
+      "meanDb": -20.7
+    },
+    {
+      "line": 44,
+      "meanDb": -21
+    },
+    {
+      "line": 45,
+      "meanDb": -20.1
+    },
+    {
+      "line": 46,
+      "meanDb": -20.5
+    },
+    {
+      "line": 47,
+      "meanDb": -20.9
+    },
+    {
+      "line": 48,
+      "meanDb": -20.2
+    },
+    {
+      "line": 49,
+      "meanDb": -20.7
+    },
+    {
+      "line": 50,
+      "meanDb": -20.5
+    },
+    {
+      "line": 51,
+      "meanDb": -20.5
+    },
+    {
+      "line": 52,
+      "meanDb": -20.2
+    },
+    {
+      "line": 53,
+      "meanDb": -19.8
+    },
+    {
+      "line": 54,
+      "meanDb": -20.4
+    },
+    {
+      "line": 55,
+      "meanDb": -20.6
+    },
+    {
+      "line": 56,
+      "meanDb": -20.7
+    },
+    {
+      "line": 57,
+      "meanDb": -20.3
     }
   ]
 }

@@ -14,10 +14,11 @@ const production = `production/${episode}`;
 const takes = ['game-001', 'game-002', 'game-003'].filter(t => existsSync(resolve(root, 'production/chess-rematch', t, 'replay.json')));
 const generateAudio = process.argv.includes('--generate-audio');
 const render = process.argv.includes('--render');
-// Tight cut: voice reasoning only at real turning points; lines to the opponent always land.
+// Tight cut: voice reasoning only at real turning points (captures and castling included); lines to the opponent always land.
+// Every "says" caption on screen is voiced (voicedCaptionsOnly). Music bed and synthesized move sounds (scripts/chess-sfx.ts).
 // Codex won games 1 and 2, so game 3 is no decider.
 const NEXT = ['Next: colours swap, new shuffle', 'Next: game three, for pride'];
-const PACING = {allRationales: false, quietInfo: true, maxRationaleWords: 32, quietSlide: 0.25, quietHold: 0.15};
+const PACING = {allRationales: false, quietInfo: false, voicedCaptionsOnly: true, maxRationaleWords: 32, quietSlide: 0.25, quietHold: 0.15};
 
 const run = (args, env = {}) => execFileSync(process.execPath, args, {cwd: root, env: {...process.env, ...env}, stdio: 'inherit'});
 const videoDirs = takes.map((_, i) => `data/chess-rematch-episode/game-${i + 1}`);
