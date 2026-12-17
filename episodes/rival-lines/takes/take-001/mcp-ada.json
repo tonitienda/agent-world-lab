@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "agent-world": {
+      "command": "/Users/toni/.nvm/versions/node/v22.21.1/bin/node",
+      "args": [
+        "--import",
+        "tsx",
+        "/Users/toni/Projects/agent-world-lab/data/worktrees/rivals/src/mcp/openttd-rivals.ts"
+      ],
+      "cwd": "/Users/toni/Projects/agent-world-lab/data/worktrees/rivals",
+      "env": {
+        "RIVALS_SESSION_URL": "http://127.0.0.1:50472",
+        "RIVALS_SESSION_TOKEN": "1541b588e8e96968820cb172158a5a0d3f83633dbb10a4fc"
+      }
+    }
+  }
+}

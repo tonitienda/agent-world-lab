@@ -1,0 +1,276 @@
+{"at":"2026-12-17T21:30:19.737Z","seat":"Ada","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:30:22.032Z","seat":"Ada","tool":"list_engines","args":{"kind":"rail","cargo":"coal"},"ok":true}
+{"at":"2026-12-17T21:30:22.765Z","seat":"Ada","tool":"find_station_sites","args":{"x":62,"y":18,"cargo":"coal","station":"rail","radius":6},"ok":true}
+{"at":"2026-12-17T21:30:23.353Z","seat":"Ada","tool":"map","args":{"x":58,"y":20,"radius":10},"ok":true}
+{"at":"2026-12-17T21:30:27.513Z","seat":"Ada","tool":"map","args":{"x":60,"y":70,"radius":10},"ok":true}
+{"at":"2026-12-17T21:30:27.807Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:30:28.134Z","seat":"Ada","tool":"find_station_sites","args":{"x":60,"y":74,"cargo":"coal","station":"rail","radius":4},"ok":true}
+{"at":"2026-12-17T21:30:31.054Z","seat":"Bram","tool":"map","args":{"x":67,"y":18,"radius":14},"ok":true}
+{"at":"2026-12-17T21:30:31.346Z","seat":"Bram","tool":"map","args":{"x":67,"y":46,"radius":14},"ok":true}
+{"at":"2026-12-17T21:30:31.646Z","seat":"Bram","tool":"map","args":{"x":67,"y":76,"radius":14},"ok":true}
+{"at":"2026-12-17T21:30:35.423Z","seat":"Bram","tool":"list_engines","args":{"kind":"rail","cargo":"coal"},"ok":true}
+{"at":"2026-12-17T21:30:35.451Z","seat":"Bram","tool":"find_station_sites","args":{"x":66,"y":18,"cargo":"coal","station":"rail","radius":4},"ok":true}
+{"at":"2026-12-17T21:30:35.480Z","seat":"Bram","tool":"find_station_sites","args":{"x":66,"y":76,"cargo":"coal","station":"rail","radius":4},"ok":true}
+{"at":"2026-12-17T21:30:41.171Z","seat":"Bram","tool":"build_rail_station","args":{"x":66,"y":14,"axis":"y","platforms":1,"length":6,"say":"Flat ground confirmed. I’m running coal straight through, no bends."},"ok":true}
+{"at":"2026-12-17T21:30:41.445Z","seat":"Bram","tool":"build_rail_station","args":{"x":66,"y":76,"axis":"y","platforms":1,"length":6},"ok":true}
+{"at":"2026-12-17T21:30:43.198Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":66,"y":19},{"x":66,"y":76}]},"ok":true}
+{"at":"2026-12-17T21:30:43.453Z","seat":"Ada","tool":"build_rail_station","args":{"x":59,"y":14,"axis":"y","platforms":2,"length":6,"say":"Good morning. I'm starting where the money is: a coal line straight down the middle from the mine to the power station."},"ok":true}
+{"at":"2026-12-17T21:30:43.710Z","seat":"Bram","tool":"build_rail_depot","args":{"x":66,"y":12,"front_x":66,"front_y":13},"ok":true}
+{"at":"2026-12-17T21:30:43.978Z","seat":"Ada","tool":"build_rail_station","args":{"x":59,"y":73,"axis":"y","platforms":2,"length":6},"ok":true}
+{"at":"2026-12-17T21:30:44.224Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":66,"y":12},{"x":66,"y":14}]},"ok":true}
+{"at":"2026-12-17T21:30:46.898Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":59,"y":20},{"x":59,"y":72}]},"ok":true}
+{"at":"2026-12-17T21:30:48.577Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":60,"y":20},{"x":60,"y":72}]},"ok":true}
+{"at":"2026-12-17T21:30:49.375Z","seat":"Bram","tool":"buy_train","args":{"depot_x":66,"depot_y":12,"locomotive":8,"wagon":29,"wagons":10},"ok":true}
+{"at":"2026-12-17T21:30:49.412Z","seat":"Bram","tool":"list_engines","args":{"kind":"rail","cargo":"wood"},"ok":true}
+{"at":"2026-12-17T21:30:50.732Z","seat":"Ada","tool":"build_rail_depot","args":{"x":61,"y":22,"front_x":60,"front_y":22},"ok":true}
+{"at":"2026-12-17T21:30:51.301Z","seat":"Ada","tool":"build_rail_depot","args":{"x":58,"y":22,"front_x":59,"front_y":22},"ok":true}
+{"at":"2026-12-17T21:30:53.109Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":61,"y":22},{"x":60,"y":22},{"x":60,"y":21}]},"ok":true}
+{"at":"2026-12-17T21:30:53.566Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":58,"y":22},{"x":59,"y":22},{"x":59,"y":21}]},"ok":true}
+{"at":"2026-12-17T21:30:53.861Z","seat":"Bram","tool":"add_order","args":{"vehicle":0,"x":66,"y":14,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:30:54.129Z","seat":"Bram","tool":"add_order","args":{"vehicle":0,"x":66,"y":76,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:30:54.370Z","seat":"Bram","tool":"start_stop_vehicle","args":{"vehicle":0,"say":"Ten wagons coupled. Roll."},"ok":true}
+{"at":"2026-12-17T21:30:54.679Z","seat":"Bram","tool":"map","args":{"x":80,"y":37,"radius":14},"ok":true}
+{"at":"2026-12-17T21:30:54.979Z","seat":"Bram","tool":"map","args":{"x":104,"y":37,"radius":14},"ok":true}
+{"at":"2026-12-17T21:30:56.022Z","seat":"Ada","tool":"buy_train","args":{"depot_x":61,"depot_y":22,"locomotive":9,"wagon":29,"wagons":10},"ok":true}
+{"at":"2026-12-17T21:30:56.885Z","seat":"Ada","tool":"buy_train","args":{"depot_x":58,"depot_y":22,"locomotive":9,"wagon":29,"wagons":10},"ok":true}
+{"at":"2026-12-17T21:30:58.645Z","seat":"Bram","tool":"find_station_sites","args":{"x":68,"y":47,"cargo":"wood","station":"rail","radius":3},"ok":true}
+{"at":"2026-12-17T21:30:58.673Z","seat":"Bram","tool":"find_station_sites","args":{"x":110,"y":26,"cargo":"wood","station":"rail","radius":3},"ok":true}
+{"at":"2026-12-17T21:30:58.768Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:30:59.810Z","seat":"Ada","tool":"add_order","args":{"vehicle":11,"x":60,"y":16,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:31:00.663Z","seat":"Ada","tool":"add_order","args":{"vehicle":11,"x":60,"y":75,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:31:01.207Z","seat":"Ada","tool":"add_order","args":{"vehicle":22,"x":59,"y":16,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:31:01.666Z","seat":"Ada","tool":"add_order","args":{"vehicle":22,"x":59,"y":75,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:31:03.908Z","seat":"Ada","tool":"start_stop_vehicle","args":{"vehicle":11,"say":"Two fast steam engines, each on its own track, so nobody meets anybody head-on. Coal goes south, money comes back north."},"ok":true}
+{"at":"2026-12-17T21:31:04.173Z","seat":"Ada","tool":"start_stop_vehicle","args":{"vehicle":22},"ok":true}
+{"at":"2026-12-17T21:31:05.794Z","seat":"Bram","tool":"build_rail_station","args":{"x":110,"y":23,"axis":"y","platforms":1,"length":5,"say":"Ada’s doubled up on coal. I’ll take the eastern timber."},"ok":true}
+{"at":"2026-12-17T21:31:06.066Z","seat":"Bram","tool":"build_rail_station","args":{"x":68,"y":47,"axis":"x","platforms":1,"length":5},"ok":true}
+{"at":"2026-12-17T21:31:07.850Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":110,"y":27},{"x":110,"y":47},{"x":72,"y":47}]},"ok":true}
+{"at":"2026-12-17T21:31:08.118Z","seat":"Bram","tool":"build_rail_depot","args":{"x":110,"y":21,"front_x":110,"front_y":22},"ok":true}
+{"at":"2026-12-17T21:31:08.390Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":110,"y":21},{"x":110,"y":23}]},"ok":true}
+{"at":"2026-12-17T21:31:09.086Z","seat":"Bram","tool":"buy_train","args":{"depot_x":110,"depot_y":21,"locomotive":8,"wagon":34,"wagons":8},"ok":true}
+{"at":"2026-12-17T21:31:12.119Z","seat":"Bram","tool":"add_order","args":{"vehicle":33,"x":110,"y":23,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:31:12.385Z","seat":"Bram","tool":"add_order","args":{"vehicle":33,"x":68,"y":47,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:31:12.658Z","seat":"Bram","tool":"start_stop_vehicle","args":{"vehicle":33},"ok":true}
+{"at":"2026-12-17T21:31:12.740Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:31:15.438Z","seat":"Bram","tool":"set_loan","args":{"amount":80000},"ok":true}
+{"at":"2026-12-17T21:31:49.294Z","seat":"Ada","tool":"end_turn","args":{"say":"The coal line is running. Let's see whether my trains actually find their platforms before I get too pleased with myself."},"ok":true}
+{"at":"2026-12-17T21:31:49.296Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:31:50.761Z","seat":"Ada","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:31:51.385Z","seat":"Ada","tool":"map","args":{"x":22,"y":26,"radius":8},"ok":true}
+{"at":"2026-12-17T21:31:51.620Z","seat":"Ada","tool":"list_engines","args":{"kind":"rail","cargo":"wood"},"ok":true}
+{"at":"2026-12-17T21:31:54.455Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:31:54.509Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:32:01.311Z","seat":"Ada","tool":"find_station_sites","args":{"x":58,"y":46,"cargo":"wood","station":"rail","radius":4},"ok":true}
+{"at":"2026-12-17T21:32:01.781Z","seat":"Ada","tool":"map","args":{"x":62,"y":47,"radius":6},"ok":true}
+{"at":"2026-12-17T21:32:20.891Z","seat":"Ada","tool":"find_station_sites","args":{"x":28,"y":24,"cargo":"wood","station":"rail","radius":4},"ok":true}
+{"at":"2026-12-17T21:32:23.594Z","seat":"Ada","tool":"demolish","args":{"x":61,"y":22},"ok":true}
+{"at":"2026-12-17T21:32:24.850Z","seat":"Ada","tool":"build_rail_station","args":{"x":28,"y":22,"axis":"y","platforms":1,"length":6,"say":"Second line: timber from my own forest to the sawmill. I'm routing it around the top of the mine so it never has to cross my coal tracks."},"ok":true}
+{"at":"2026-12-17T21:32:25.603Z","seat":"Ada","tool":"build_rail_station","args":{"x":61,"y":44,"axis":"y","platforms":1,"length":6},"ok":true}
+{"at":"2026-12-17T21:32:29.284Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":28,"y":21},{"x":28,"y":11},{"x":61,"y":11},{"x":61,"y":43}]},"ok":true}
+{"at":"2026-12-17T21:32:34.466Z","seat":"Ada","tool":"build_rail_depot","args":{"x":29,"y":15,"front_x":28,"front_y":15},"ok":true}
+{"at":"2026-12-17T21:32:35.058Z","seat":"Ada","tool":"build_rail_depot","args":{"x":61,"y":70,"front_x":60,"front_y":70},"ok":true}
+{"at":"2026-12-17T21:32:36.786Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":29,"y":15},{"x":28,"y":15},{"x":28,"y":16}]},"ok":true}
+{"at":"2026-12-17T21:32:37.251Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":61,"y":70},{"x":60,"y":70},{"x":60,"y":69}]},"ok":true}
+{"at":"2026-12-17T21:32:39.541Z","seat":"Ada","tool":"buy_train","args":{"depot_x":29,"depot_y":15,"locomotive":9,"wagon":34,"wagons":8},"ok":true}
+{"at":"2026-12-17T21:32:41.488Z","seat":"Ada","tool":"add_order","args":{"vehicle":42,"x":28,"y":24,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:32:41.941Z","seat":"Ada","tool":"add_order","args":{"vehicle":42,"x":61,"y":46,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:32:43.810Z","seat":"Ada","tool":"start_stop_vehicle","args":{"vehicle":42,"say":"The timber train is rolling. Bram and I seem to have had the same idea, which is either flattering or worrying."},"ok":true}
+{"at":"2026-12-17T21:33:18.640Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:33:18.641Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:33:21.100Z","seat":"Ada","tool":"vehicle_info","args":{"vehicle":11},"ok":true}
+{"at":"2026-12-17T21:33:21.177Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:33:23.155Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:33:23.210Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:33:59.710Z","seat":"Bram","tool":"end_turn","args":{"say":"Both crews are in position. Still waiting on the first ton."},"ok":true}
+{"at":"2026-12-17T21:33:59.711Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:34:02.117Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:34:02.197Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:34:04.598Z","seat":"Ada","tool":"map","args":{"x":62,"y":88,"radius":12},"ok":true}
+{"at":"2026-12-17T21:34:04.762Z","seat":"Ada","tool":"list_engines","args":{"kind":"rail","cargo":"goods"},"ok":true}
+{"at":"2026-12-17T21:34:14.700Z","seat":"Ada","tool":"find_station_sites","args":{"x":60,"y":86,"cargo":"goods","station":"rail","radius":7},"ok":true}
+{"at":"2026-12-17T21:34:15.422Z","seat":"Ada","tool":"find_station_sites","args":{"x":62,"y":51,"cargo":"goods","station":"rail","radius":4},"ok":true}
+{"at":"2026-12-17T21:34:26.461Z","seat":"Ada","tool":"build_rail_station","args":{"x":62,"y":49,"axis":"y","platforms":1,"length":6,"say":"The sawmill will turn my timber into goods, and goods are what the big city wants. So I'm closing the loop with a goods line down into Dondwood."},"ok":true}
+{"at":"2026-12-17T21:34:27.215Z","seat":"Ada","tool":"build_rail_station","args":{"x":61,"y":79,"axis":"y","platforms":1,"length":5},"ok":true}
+{"at":"2026-12-17T21:34:29.593Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":62,"y":55},{"x":62,"y":72},{"x":61,"y":72},{"x":61,"y":78}]},"ok":true}
+{"at":"2026-12-17T21:34:31.182Z","seat":"Ada","tool":"build_rail_depot","args":{"x":63,"y":56,"front_x":62,"front_y":56},"ok":true}
+{"at":"2026-12-17T21:34:32.664Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":63,"y":56},{"x":62,"y":56},{"x":62,"y":55}]},"ok":true}
+{"at":"2026-12-17T21:34:35.115Z","seat":"Ada","tool":"buy_train","args":{"depot_x":63,"depot_y":56,"locomotive":9,"wagon":32,"wagons":8},"ok":true}
+{"at":"2026-12-17T21:34:36.804Z","seat":"Ada","tool":"add_order","args":{"vehicle":53,"x":62,"y":51,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:34:37.266Z","seat":"Ada","tool":"add_order","args":{"vehicle":53,"x":61,"y":81,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:34:38.798Z","seat":"Ada","tool":"start_stop_vehicle","args":{"vehicle":53},"ok":true}
+{"at":"2026-12-17T21:35:13.834Z","seat":"Bram","tool":"end_turn","args":{"say":"Both platforms loading. Green."},"ok":true}
+{"at":"2026-12-17T21:35:13.835Z","seat":"Ada","tool":"end_turn","args":{"say":"Coal, timber and goods are all wired up now. My net worth looks dreadful on paper, but that is what building looks like before the first payday."},"ok":true}
+{"at":"2026-12-17T21:35:17.281Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:35:17.370Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:35:17.419Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:35:53.075Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:35:53.076Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:35:55.410Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:35:55.464Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:35:57.138Z","seat":"Ada","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:36:33.629Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:36:33.630Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:36:37.286Z","seat":"Bram","tool":"map","args":{"x":67,"y":76,"radius":7},"ok":true}
+{"at":"2026-12-17T21:36:42.271Z","seat":"Bram","tool":"set_loan","args":{"amount":100000},"ok":true}
+{"at":"2026-12-17T21:36:42.577Z","seat":"Bram","tool":"map","args":{"x":67,"y":14,"radius":14},"ok":true}
+{"at":"2026-12-17T21:36:42.874Z","seat":"Bram","tool":"map","args":{"x":67,"y":40,"radius":14},"ok":true}
+{"at":"2026-12-17T21:36:43.171Z","seat":"Bram","tool":"map","args":{"x":67,"y":67,"radius":14},"ok":true}
+{"at":"2026-12-17T21:36:43.431Z","seat":"Bram","tool":"build_rail_station","args":{"x":67,"y":14,"axis":"y","platforms":1,"length":6,"say":"First loads paid. I’m adding a second coal track to keep the mine clear."},"ok":true}
+{"at":"2026-12-17T21:36:43.702Z","seat":"Bram","tool":"build_rail_station","args":{"x":67,"y":76,"axis":"y","platforms":1,"length":6},"ok":true}
+{"at":"2026-12-17T21:36:45.430Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":67,"y":19},{"x":67,"y":76}]},"ok":true}
+{"at":"2026-12-17T21:36:45.697Z","seat":"Bram","tool":"build_rail_depot","args":{"x":67,"y":12,"front_x":67,"front_y":13},"ok":true}
+{"at":"2026-12-17T21:36:45.940Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":67,"y":12},{"x":67,"y":14}]},"ok":true}
+{"at":"2026-12-17T21:36:49.649Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:36:50.450Z","seat":"Bram","tool":"buy_train","args":{"depot_x":67,"depot_y":12,"locomotive":8,"wagon":29,"wagons":10},"ok":true}
+{"at":"2026-12-17T21:36:50.772Z","seat":"Bram","tool":"add_order","args":{"vehicle":81,"x":67,"y":14,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:36:51.019Z","seat":"Bram","tool":"add_order","args":{"vehicle":81,"x":67,"y":76,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:36:51.284Z","seat":"Bram","tool":"start_stop_vehicle","args":{"vehicle":81},"ok":true}
+{"at":"2026-12-17T21:36:51.353Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:36:51.407Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:36:54.783Z","seat":"Ada","tool":"map","args":{"x":62,"y":25,"radius":16},"ok":true}
+{"at":"2026-12-17T21:37:06.763Z","seat":"Ada","tool":"build_rail_station","args":{"x":27,"y":22,"axis":"y","platforms":1,"length":6,"say":"Timber is stacking up faster than one train can carry it, so I'm laying a second, completely separate timber line. Two trains, two tracks, no surprises."},"ok":true}
+{"at":"2026-12-17T21:37:07.516Z","seat":"Ada","tool":"build_rail_station","args":{"x":62,"y":40,"axis":"y","platforms":1,"length":6},"ok":true}
+{"at":"2026-12-17T21:37:11.593Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":27,"y":21},{"x":27,"y":10},{"x":65,"y":10},{"x":65,"y":38},{"x":62,"y":38},{"x":62,"y":39}]},"ok":true}
+{"at":"2026-12-17T21:37:13.592Z","seat":"Ada","tool":"build_rail_depot","args":{"x":26,"y":15,"front_x":27,"front_y":15},"ok":true}
+{"at":"2026-12-17T21:37:15.099Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":26,"y":15},{"x":27,"y":15},{"x":27,"y":16}]},"ok":true}
+{"at":"2026-12-17T21:37:17.368Z","seat":"Ada","tool":"buy_train","args":{"depot_x":26,"depot_y":15,"locomotive":9,"wagon":34,"wagons":8},"ok":true}
+{"at":"2026-12-17T21:37:19.169Z","seat":"Ada","tool":"add_order","args":{"vehicle":98,"x":27,"y":24,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:37:19.640Z","seat":"Ada","tool":"add_order","args":{"vehicle":98,"x":62,"y":43,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:37:22.665Z","seat":"Ada","tool":"start_stop_vehicle","args":{"vehicle":98},"ok":true}
+{"at":"2026-12-17T21:37:58.062Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:37:58.063Z","seat":"Ada","tool":"end_turn","args":{"say":"Bram's coal train has found the mine too, so now we're properly sharing it. I'd rather win on timber and goods than fight over every lump of coal."},"ok":true}
+{"at":"2026-12-17T21:38:03.098Z","seat":"Bram","tool":"list_engines","args":{"kind":"rail","cargo":"goods"},"ok":true}
+{"at":"2026-12-17T21:38:03.319Z","seat":"Bram","tool":"map","args":{"x":68,"y":50,"radius":12},"ok":true}
+{"at":"2026-12-17T21:38:03.425Z","seat":"Bram","tool":"find_station_sites","args":{"x":68,"y":50,"cargo":"goods","station":"rail","radius":10},"ok":true}
+{"at":"2026-12-17T21:38:03.644Z","seat":"Bram","tool":"map","args":{"x":106,"y":100,"radius":12},"ok":true}
+{"at":"2026-12-17T21:38:03.754Z","seat":"Bram","tool":"find_station_sites","args":{"x":106,"y":100,"cargo":"goods","station":"rail","radius":10},"ok":true}
+{"at":"2026-12-17T21:38:06.772Z","seat":"Bram","tool":"find_station_sites","args":{"x":109,"y":100,"cargo":"goods","station":"rail","radius":10},"ok":true}
+{"at":"2026-12-17T21:38:06.850Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:38:10.897Z","seat":"Bram","tool":"map","args":{"x":81,"y":70,"radius":14},"ok":true}
+{"at":"2026-12-17T21:38:11.195Z","seat":"Bram","tool":"map","args":{"x":107,"y":70,"radius":14},"ok":true}
+{"at":"2026-12-17T21:38:11.304Z","seat":"Bram","tool":"map","args":{"x":112,"y":86,"radius":8},"ok":true}
+{"at":"2026-12-17T21:38:18.689Z","seat":"Bram","tool":"set_loan","args":{"amount":140000},"ok":true}
+{"at":"2026-12-17T21:38:18.966Z","seat":"Bram","tool":"build_rail_station","args":{"x":68,"y":49,"axis":"y","platforms":1,"length":6,"say":"Our timber’s making goods for Ada. Time to carry our own."},"ok":true}
+{"at":"2026-12-17T21:38:19.231Z","seat":"Bram","tool":"build_rail_station","args":{"x":112,"y":93,"axis":"y","platforms":1,"length":6},"ok":true}
+{"at":"2026-12-17T21:38:21.683Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":68,"y":54},{"x":68,"y":70},{"x":112,"y":70},{"x":112,"y":93}]},"ok":true}
+{"at":"2026-12-17T21:38:21.956Z","seat":"Bram","tool":"build_rail_depot","args":{"x":70,"y":57,"front_x":69,"front_y":57},"ok":true}
+{"at":"2026-12-17T21:38:22.253Z","seat":"Bram","tool":"build_rail","args":{"points":[{"x":70,"y":57},{"x":68,"y":57},{"x":68,"y":54}]},"ok":true}
+{"at":"2026-12-17T21:38:23.066Z","seat":"Bram","tool":"buy_train","args":{"depot_x":70,"depot_y":57,"locomotive":9,"wagon":32,"wagons":10},"ok":true}
+{"at":"2026-12-17T21:38:25.709Z","seat":"Bram","tool":"add_order","args":{"vehicle":124,"x":68,"y":49,"full_load":true},"ok":true}
+{"at":"2026-12-17T21:38:25.977Z","seat":"Bram","tool":"add_order","args":{"vehicle":124,"x":112,"y":93,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:38:26.251Z","seat":"Bram","tool":"start_stop_vehicle","args":{"vehicle":124},"ok":true}
+{"at":"2026-12-17T21:38:26.341Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:38:26.396Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:39:00.189Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:39:00.190Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:39:03.199Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:39:03.248Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:39:37.715Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:39:37.716Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:39:38.054Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:39:38.108Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:39:40.564Z","seat":"Ada","tool":"vehicle_info","args":{"vehicle":42},"ok":true}
+{"at":"2026-12-17T21:40:16.461Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:40:16.461Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:40:16.531Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:40:16.802Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:40:23.482Z","seat":"Ada","tool":"map","args":{"x":22,"y":96,"radius":10},"ok":true}
+{"at":"2026-12-17T21:40:24.156Z","seat":"Ada","tool":"find_station_sites","args":{"x":55,"y":88,"cargo":"passengers","station":"rail","radius":5},"ok":true}
+{"at":"2026-12-17T21:40:30.367Z","seat":"Ada","tool":"find_station_sites","args":{"x":24,"y":99,"cargo":"passengers","station":"rail","radius":5},"ok":true}
+{"at":"2026-12-17T21:40:30.687Z","seat":"Ada","tool":"list_engines","args":{"kind":"rail","cargo":"passengers"},"ok":true}
+{"at":"2026-12-17T21:40:36.391Z","seat":"Ada","tool":"map","args":{"x":38,"y":91,"radius":14},"ok":true}
+{"at":"2026-12-17T21:40:42.196Z","seat":"Ada","tool":"build_rail_station","args":{"x":55,"y":86,"axis":"x","platforms":1,"length":4,"say":"Freight is paying its way, so now I'm adding a passenger service between little Westbury and the big city. Dondwood has people to spare."},"ok":true}
+{"at":"2026-12-17T21:40:42.952Z","seat":"Ada","tool":"build_rail_station","args":{"x":19,"y":96,"axis":"x","platforms":1,"length":4},"ok":true}
+{"at":"2026-12-17T21:40:46.705Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":23,"y":96},{"x":45,"y":96},{"x":45,"y":86},{"x":54,"y":86}]},"ok":true}
+{"at":"2026-12-17T21:40:49.325Z","seat":"Ada","tool":"build_rail_depot","args":{"x":46,"y":95,"front_x":45,"front_y":95},"ok":true}
+{"at":"2026-12-17T21:40:50.971Z","seat":"Ada","tool":"build_rail","args":{"points":[{"x":46,"y":95},{"x":45,"y":95},{"x":45,"y":94}]},"ok":true}
+{"at":"2026-12-17T21:40:53.236Z","seat":"Ada","tool":"buy_train","args":{"depot_x":46,"depot_y":95,"locomotive":8,"wagon":27,"wagons":5},"ok":true}
+{"at":"2026-12-17T21:40:54.994Z","seat":"Ada","tool":"add_order","args":{"vehicle":117,"x":56,"y":86,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:40:55.367Z","seat":"Ada","tool":"add_order","args":{"vehicle":117,"x":20,"y":96,"full_load":false},"ok":true}
+{"at":"2026-12-17T21:40:57.505Z","seat":"Ada","tool":"start_stop_vehicle","args":{"vehicle":117,"say":"All aboard for Westbury. I'll be honest: I'm not certain how many people want to make that trip, but I'm fairly sure the city will fill the carriages."},"ok":true}
+{"at":"2026-12-17T21:41:32.175Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:41:32.176Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:41:38.951Z","seat":"Bram","tool":"set_loan","args":{"amount":120000},"ok":true}
+{"at":"2026-12-17T21:41:39.047Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:41:39.100Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:42:12.917Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:42:12.919Z","seat":"Bram","tool":"end_turn","args":{"say":"Two coal trains nearly full. I’m holding the fleet at four."},"ok":true}
+{"at":"2026-12-17T21:42:13.011Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:42:13.254Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:42:15.009Z","seat":"Ada","tool":"vehicle_info","args":{"vehicle":117},"ok":true}
+{"at":"2026-12-17T21:42:54.420Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:42:54.420Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:42:54.507Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:42:54.808Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:43:32.976Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:43:32.977Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:43:41.561Z","seat":"Bram","tool":"set_loan","args":{"amount":80000},"ok":true}
+{"at":"2026-12-17T21:43:41.683Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:43:41.739Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:43:50.998Z","seat":"Ada","tool":"find_station_sites","args":{"x":65,"y":46,"cargo":"wood","station":"rail","radius":3},"ok":true}
+{"at":"2026-12-17T21:43:59.918Z","seat":"Ada","tool":"set_loan","args":{"amount":170000,"say":"There's no safe room for another timber line without crossing my own coal tracks, and I'm not gambling trains on that. So I'm paying down some of the loan to cut the interest."},"ok":true}
+{"at":"2026-12-17T21:44:34.509Z","seat":"Bram","tool":"end_turn","args":{"say":"Goods accepted. That long run just beat coal on a single load."},"ok":true}
+{"at":"2026-12-17T21:44:34.510Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:44:34.604Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:44:34.902Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:44:39.464Z","seat":"Ada","tool":"message_rival","args":{"text":"Nicely done crossing into the black first, Bram. My timber trains take the scenic route, but they do get there eventually."},"ok":true}
+{"at":"2026-12-17T21:45:13.279Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:45:13.279Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:45:15.707Z","seat":"Ada","tool":"set_loan","args":{"amount":150000},"ok":true}
+{"at":"2026-12-17T21:45:15.979Z","seat":"Bram","tool":"set_loan","args":{"amount":60000},"ok":true}
+{"at":"2026-12-17T21:45:16.078Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:45:19.413Z","seat":"Bram","tool":"message_rival","args":{"text":"Thanks, Ada. Keep that timber coming. My goods train loves your scenic route."},"ok":true}
+{"at":"2026-12-17T21:45:19.505Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:45:19.559Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:45:53.402Z","seat":"Ada","tool":"end_turn","args":{"say":"The gap is closing. Coal, timber, goods and passengers are all paying at once now, which is a lovely sound."},"ok":true}
+{"at":"2026-12-17T21:45:53.403Z","seat":"Bram","tool":"end_turn","args":{"say":"We’re in the black. Eight turns left."},"ok":true}
+{"at":"2026-12-17T21:45:53.499Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:45:53.744Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:46:29.148Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:46:29.149Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:46:35.248Z","seat":"Bram","tool":"set_loan","args":{"amount":50000},"ok":true}
+{"at":"2026-12-17T21:46:35.348Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:46:35.402Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:46:38.410Z","seat":"Ada","tool":"remove_order","args":{"vehicle":53,"index":0},"ok":true}
+{"at":"2026-12-17T21:46:40.651Z","seat":"Ada","tool":"add_order","args":{"vehicle":53,"x":62,"y":51,"full_load":false,"say":"Goods go stale while they wait, so my goods train now leaves with whatever is ready. Fresher deliveries should pay better."},"ok":true}
+{"at":"2026-12-17T21:47:15.423Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:47:15.424Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:47:19.386Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:47:19.637Z","seat":"Ada","tool":"set_loan","args":{"amount":120000},"ok":true}
+{"at":"2026-12-17T21:47:19.881Z","seat":"Bram","tool":"send_to_depot","args":{"vehicle":81,"say":"Second coal train’s empty. I’m bringing it home while the wagons still fetch a price."},"ok":true}
+{"at":"2026-12-17T21:47:19.978Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:47:20.037Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:47:53.928Z","seat":"Ada","tool":"end_turn","args":{"say":"Back in the black at last. Bram is still well ahead, and I'll say plainly that his long goods run was the smarter call."},"ok":true}
+{"at":"2026-12-17T21:47:53.929Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:47:56.519Z","seat":"Bram","tool":"set_loan","args":{"amount":30000},"ok":true}
+{"at":"2026-12-17T21:47:56.621Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:47:56.699Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:47:56.755Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:48:30.702Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:48:30.702Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:48:32.485Z","seat":"Ada","tool":"set_loan","args":{"amount":100000},"ok":true}
+{"at":"2026-12-17T21:48:33.804Z","seat":"Bram","tool":"sell_vehicle","args":{"vehicle":81},"ok":true}
+{"at":"2026-12-17T21:48:34.047Z","seat":"Bram","tool":"send_to_depot","args":{"vehicle":0},"ok":true}
+{"at":"2026-12-17T21:48:34.123Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:48:34.375Z","seat":"Bram","tool":"set_loan","args":{"amount":0},"ok":true}
+{"at":"2026-12-17T21:48:39.200Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:48:39.252Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:49:13.196Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:49:13.197Z","seat":"Bram","tool":"end_turn","args":{"say":"Loan cleared. Two loads left to land."},"ok":true}
+{"at":"2026-12-17T21:49:15.653Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:49:17.889Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:49:17.948Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:49:20.060Z","seat":"Ada","tool":"remove_order","args":{"vehicle":98,"index":0},"ok":true}
+{"at":"2026-12-17T21:49:22.219Z","seat":"Ada","tool":"add_order","args":{"vehicle":98,"x":27,"y":24,"full_load":false,"say":"Last orders on the timber line: leave with what you've got, there's no prize for waiting."},"ok":true}
+{"at":"2026-12-17T21:49:23.622Z","seat":"Ada","tool":"set_loan","args":{"amount":90000},"ok":true}
+{"at":"2026-12-17T21:49:57.804Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:49:57.805Z","seat":"Ada","tool":"end_turn","args":{},"ok":true}
+{"at":"2026-12-17T21:50:01.153Z","seat":"Ada","tool":"remove_order","args":{"vehicle":11,"index":0},"ok":true}
+{"at":"2026-12-17T21:50:01.409Z","seat":"Ada","tool":"message_rival","args":{"text":"Well played, Bram. That long goods haul was the move of the year, and I'll be stealing it next time."},"ok":true}
+{"at":"2026-12-17T21:50:02.689Z","seat":"Bram","tool":"sell_vehicle","args":{"vehicle":0,"say":"Last coal train home. I’m cashing in the wagons."},"ok":true}
+{"at":"2026-12-17T21:50:02.935Z","seat":"Bram","tool":"start_stop_vehicle","args":{"vehicle":33},"ok":true}
+{"at":"2026-12-17T21:50:03.205Z","seat":"Bram","tool":"start_stop_vehicle","args":{"vehicle":124},"ok":true}
+{"at":"2026-12-17T21:50:03.336Z","seat":"Bram","tool":"observe","args":{},"ok":true}
+{"at":"2026-12-17T21:50:03.389Z","seat":"Bram","tool":"map","args":{"x":66,"y":18,"radius":5},"ok":true}
+{"at":"2026-12-17T21:50:38.036Z","seat":"Ada","tool":"end_turn","args":{"say":"Last whistle of the year. Bram earned this one, and I've learned that freshness and distance matter more than tidy track."},"ok":true}
+{"at":"2026-12-17T21:50:38.037Z","seat":"Bram","tool":"end_turn","args":{},"ok":true}
