@@ -86,13 +86,14 @@ export function narrationScript(replay: ChessReplay, narration: Narration): Scri
 }
 
 /** The board video already carries its cards, so the edit is one shot with the voice script laid over it. */
-export function editPlan(script: ScriptLine[], frames: number, fps: number, previous: { title?: string; music?: unknown } = {}) {
+export function editPlan(script: ScriptLine[], frames: number, fps: number, previous: { title?: string; music?: unknown; effects?: unknown } = {}) {
   const duration = frames / fps;
   return {
     version: 2,
     ...(previous.title ? { title: previous.title } : {}),
     fps,
     ...(previous.music ? { music: previous.music } : {}),
+    ...(previous.effects ? { effects: previous.effects } : {}),
     cameras: [{ id: "board", file: "board.mp4" }],
     segments: [{
       id: "game", kind: "shot", duration,

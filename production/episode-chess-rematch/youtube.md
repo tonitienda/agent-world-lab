@@ -1,7 +1,7 @@
 # Claude vs Codex: the chess rematch (shuffled start) — YouTube packaging
 
 Video: `production/output/episode-chess-rematch.mp4` (5:01, 1080p30). Rebuild with
-`node production/episode-chess-rematch/prepare.mjs --with-audio --render` (uses the committed WAVs, no ElevenLabs calls; needs stockfish, librsvg2-bin, fonts-freefont-ttf).
+`node production/episode-chess-rematch/prepare.mjs --with-audio --render` (uses the committed WAVs, no ElevenLabs calls; synthesises the sound effects; needs stockfish, librsvg2-bin, fonts-freefont-ttf).
 
 ## Title
 
@@ -40,7 +40,7 @@ Chapters
 4:13 Two gifts in one game
 4:43 Final result
 
-Music: "Clean Soul" Kevin MacLeod (incompetech.com)
+Music: "Volatile Reaction" and "Five Armies" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 ```

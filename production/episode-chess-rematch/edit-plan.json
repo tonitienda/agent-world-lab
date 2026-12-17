@@ -1,6 +1,21 @@
 {
   "version": 2,
+  "title": "Claude vs Codex: the chess rematch",
   "fps": 30,
+  "music": {
+    "file": "bgm.mp3",
+    "volume": 0.08,
+    "fadeIn": 1,
+    "fadeOut": 4,
+    "attribution": {
+      "title": "Volatile Reaction; Five Armies",
+      "artist": "Kevin MacLeod",
+      "source": "https://incompetech.com",
+      "license": "Creative Commons: By Attribution 4.0 License",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "text": "\"Volatile Reaction\" and \"Five Armies\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttp://creativecommons.org/licenses/by/4.0/"
+    }
+  },
   "cameras": [
     {
       "id": "board",
@@ -138,5 +153,10 @@
         "duration": 301.1
       }
     }
-  ]
+  ],
+  "effects": {
+    "file": "chess-sfx.wav",
+    "volume": 0.7,
+    "duck": true
+  }
 }
