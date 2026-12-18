@@ -19,7 +19,9 @@ const INK = "#f1efe6", MUTED = "#9a978c", PANEL = "rgba(16,17,21,0.86)", EMBER =
 const FONT = "'Inter', 'Helvetica Neue', 'DejaVu Sans', Arial, sans-serif";
 const seats = REPLAY.seats, frames = REPLAY.frames, registry = REPLAY.registry;
 const lastTick = frames[frames.length - 1].t;
-const INTRO = 5, OUTRO = 8;
+const INTRO = Number(window.SG_INTRO ?? 16), OUTRO = 8;
+// Intro beats (seconds): title, then the three ways to win, one card each, then the dive into the match.
+const BEATS = { title: 0, rules: 4.5, cards: [5.6, 7.9, 10.2], dive: INTRO - 3 };
 const gameSeconds = lastTick / TPS / SPEED;
 const duration = CUT ? CUT.duration : INTRO + gameSeconds + OUTRO;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -714,8 +716,24 @@ function placeCamera(tick, t) {
   // Intro: a slow sweep in from the whole map.
   const wide = { x: 60, y: 40 };
   let dist = 58;
-  if (!CUT && t < INTRO + 3) { const k = ease(clamp((t - INTRO + 1) / 4, 0, 1)); c = { x: lerp(wide.x, c.x, k), y: lerp(wide.y, c.y, k) }; dist = lerp(130, dist, k); }
-  const v = aim(camera, c.x, c.y, dist, 0.82, Math.sin(t * 0.05) * 0.12);
+  let yawExtra = 0;
+  if (!CUT && t < INTRO + 3) {
+    // Intro flyover: the whole map, then each way to win where it happens, then down into the action.
+    const stops = INTRO >= 10 ? [
+      [0, 60, 40, 135, 0.35], [BEATS.cards[0] - 0.6, 60, 40, 135, 0], [BEATS.cards[0] + 0.4, R.relays[1].pos.x, R.relays[1].pos.y, 62, 0],
+      [BEATS.cards[1] - 0.2, R.relays[1].pos.x, R.relays[1].pos.y, 58, 0], [BEATS.cards[1] + 0.8, R.spires[0].x + 10, R.spires[0].y, 60, 0],
+      [BEATS.cards[2] - 0.2, R.spires[0].x + 10, R.spires[0].y, 56, 0], [BEATS.cards[2] + 0.8, R.spires[1].x - 4, R.spires[1].y, 58, 0],
+      [BEATS.dive, R.spires[1].x - 4, R.spires[1].y, 54, 0],
+    ] : [[0, 60, 40, 130, 0]];
+    let i = 0; while (i < stops.length - 1 && stops[i + 1][0] <= t) i++;
+    const [t0, x0, y0, d0] = stops[i], next = stops[Math.min(i + 1, stops.length - 1)];
+    const k = next === stops[i] ? 0 : ease(clamp((t - t0) / Math.max(0.01, next[0] - t0), 0, 1));
+    const fly = { x: lerp(x0, next[1], k), y: lerp(y0, next[2], k) }, fd = lerp(d0, next[3], k);
+    yawExtra = t < BEATS.cards[0] ? (BEATS.cards[0] - t) * 0.06 : 0;
+    const kd = ease(clamp((t - (INTRO >= 10 ? BEATS.dive : INTRO - 1)) / 4, 0, 1));
+    c = { x: lerp(fly.x, c.x, kd), y: lerp(fly.y, c.y, kd) }; dist = lerp(fd, dist, kd);
+  }
+  const v = aim(camera, c.x, c.y, dist, 0.82, Math.sin(t * 0.05) * 0.12 + yawExtra);
   sun.position.set(v.tx - 30, 60, v.tz - 20); sun.target.position.set(v.tx, 0, v.tz);
   return v;
 }
@@ -865,14 +883,53 @@ function subtitle(t) {
 }
 
 function intro(t) {
-  const a = t < INTRO - 1 ? 1 : clamp(INTRO - t, 0, 1);
-  ctx.fillStyle = `rgba(8,9,12,${0.6 * a})`; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = a;
-  text(REPLAY.title.toUpperCase(), W / 2, 420, 100, INK, 900, "center");
-  text("A real-time strategy duel between two AI agents", W / 2, 482, 28, "#d8d4c8", 600, "center");
-  text(seats[0].name, W / 2 - 60, 610, 58, TEAM[0], 800, "right");
-  text("vs", W / 2, 610, 32, "#d8d4c8", 700, "center");
-  text(seats[1].name, W / 2 + 60, 610, 58, TEAM[1], 800, "left");
+  const fadeOut = clamp(INTRO - t, 0, 1);
+  // Title and match-up.
+  const ta = clamp(t / 0.6, 0, 1) * clamp((BEATS.rules + 0.4 - t) / 0.6, 0, 1);
+  if (ta > 0) {
+    ctx.fillStyle = `rgba(8,9,12,${0.55 * ta})`; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = ta;
+    text(REPLAY.title.toUpperCase(), W / 2, 420, 110, INK, 900, "center");
+    text("A real-time strategy duel between two AI agents", W / 2, 484, 28, "#d8d4c8", 600, "center");
+    text(seats[0].name, W / 2 - 60, 612, 58, TEAM[0], 800, "right");
+    text("vs", W / 2, 612, 32, "#d8d4c8", 700, "center");
+    text(seats[1].name, W / 2 + 60, 612, 58, TEAM[1], 800, "left");
+    text(seats[0].team.toUpperCase(), W / 2 - 60, 648, 18, TEAM_LIGHT[0], 800, "right");
+    text(seats[1].team.toUpperCase(), W / 2 + 60, 648, 18, TEAM_LIGHT[1], 800, "left");
+    ctx.globalAlpha = 1;
+  }
+  if (INTRO < 10 || t < BEATS.rules) return;
+  // The rules in one line, then three cards: the ways to win.
+  const ra = clamp((t - BEATS.rules) / 0.5, 0, 1) * fadeOut;
+  ctx.globalAlpha = ra;
+  const g = ctx.createLinearGradient(0, H - 420, 0, H); g.addColorStop(0, "rgba(8,9,12,0)"); g.addColorStop(0.35, "rgba(8,9,12,0.82)"); g.addColorStop(1, "rgba(8,9,12,0.95)");
+  ctx.fillStyle = g; ctx.fillRect(0, H - 420, W, 420);
+  text("Each side builds a robot army around a hero Commander. Orders every 10 seconds; the clock stops while they think.", W / 2, H - 300, 24, "#e4e0d4", 600, "center");
+  text("THREE WAYS TO WIN", W / 2, H - 250, 20, EMBER, 900, "center");
+  const cards = [
+    ["HOLD THE RELAYS", "Hold more of the three relays to", "charge your Uplink. 100% wins.", "relay"],
+    ["SIGNAL ARRAY", "Build one from minute 4. If it", "survives 90 seconds, you win.", "array"],
+    ["DESTROY THE SPIRE", "Knock out the enemy", "headquarters.", "spire"],
+  ];
+  const cw = 500, gap = 40, x0 = W / 2 - (cw * 3 + gap * 2) / 2, y = H - 222;
+  cards.forEach(([title, l1, l2, icon], i) => {
+    const at = BEATS.cards[i], a = clamp((t - at) / 0.45, 0, 1);
+    if (a <= 0) return;
+    const active = t >= at && (i === 2 || t < BEATS.cards[i + 1]) && t < BEATS.dive;
+    const x = x0 + i * (cw + gap), yy = y + (1 - ease(a)) * 30;
+    ctx.globalAlpha = ra * a;
+    ctx.fillStyle = active ? "rgba(36,34,40,0.96)" : "rgba(22,22,27,0.9)"; roundRect(x, yy, cw, 150, 14); ctx.fill();
+    ctx.strokeStyle = active ? EMBER : "rgba(255,255,255,0.12)"; ctx.lineWidth = active ? 3 : 1.5; roundRect(x, yy, cw, 150, 14); ctx.stroke();
+    // Icon.
+    const ix = x + 70, iy = yy + 75;
+    ctx.fillStyle = EMBER; ctx.strokeStyle = EMBER; ctx.lineWidth = 4;
+    if (icon === "relay") { for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(ix - 30 + k * 30, iy + 22); ctx.lineTo(ix - 18 + k * 30, iy + 2); ctx.lineTo(ix - 42 + k * 30, iy + 2); ctx.closePath(); if (k < 2) ctx.fill(); else ctx.stroke(); } ctx.fillRect(ix - 40, iy - 26, 80 * 0.66, 12); ctx.strokeRect(ix - 40, iy - 26, 80, 12); }
+    else if (icon === "array") { ctx.beginPath(); ctx.moveTo(ix - 16, iy + 34); ctx.lineTo(ix, iy - 20); ctx.lineTo(ix + 16, iy + 34); ctx.stroke(); ctx.beginPath(); ctx.arc(ix, iy - 26, 20, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); ctx.beginPath(); ctx.arc(ix, iy + 6, 34, -0.5 * Math.PI, -0.5 * Math.PI + 2 * Math.PI * clamp((t - at) / 2, 0, 1)); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(ix, iy - 36); ctx.lineTo(ix + 22, iy + 30); ctx.lineTo(ix - 22, iy + 30); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ix - 30, iy - 30); ctx.lineTo(ix + 30, iy + 30); ctx.moveTo(ix + 30, iy - 30); ctx.lineTo(ix - 30, iy + 30); ctx.strokeStyle = DANGER; ctx.stroke(); }
+    text(title, x + 130, yy + 52, 26, INK, 900);
+    text(l1, x + 130, yy + 88, 19, "#d8d4c8", 600);
+    text(l2, x + 130, yy + 114, 19, "#d8d4c8", 600);
+  });
   ctx.globalAlpha = 1;
 }
 function outro(t) {
@@ -883,7 +940,7 @@ function outro(t) {
   ctx.globalAlpha = a;
   const win = res.winner;
   text(win === null ? "DRAW" : `${seats[win].name.toUpperCase()} WINS`, W / 2, 470, 100, win === null ? INK : TEAM[win], 900, "center");
-  const why = res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "time" ? "Time: higher Uplink" : "";
+  const why = res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "array" ? "Signal Array held for 90 s" : res.reason === "time" ? "Time: higher Uplink" : "";
   text(`${why} · ${clock(res.ticks)}`, W / 2, 540, 30, INK, 600, "center");
   ctx.globalAlpha = 1;
 }

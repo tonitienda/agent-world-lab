@@ -45,7 +45,7 @@ if (values.still) {
 
 /** Sound effects from the replay plus a looped, faded music bed, muxed onto the silent video. */
 function addSound(video: string, out: string) {
-  const speed = Number(values.speed), seconds = 5 + replay.result!.ticks / replay.rules.tps / speed + 8;
+  const speed = Number(values.speed), seconds = 16 + replay.result!.ticks / replay.rules.tps / speed + 8;
   const sfxFile = out.replace(/\.mp4$/, ".sfx.wav");
   writeFileSync(sfxFile, wav(mix(cuesFor(replay, { speed }), seconds)));
   const music = values.music ? resolve(values.music) : existsSync(DEFAULT_MUSIC) ? DEFAULT_MUSIC : null;
