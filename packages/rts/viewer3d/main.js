@@ -92,40 +92,106 @@ const feed = REPLAY.events.map((e) => ({ tick: e.tick, line: feedLine(e) })).fil
 const says = [0, 1].map((seat) => REPLAY.orders.filter((o) => o.seat === seat && o.say));
 
 // ---------- Camera path: follows where the action is, smoothed, deterministic ----------
-const interest = frames.map((f, i) => {
-  const next = frames[Math.min(i + 1, frames.length - 1)];
-  const pts = next.s.map((s) => [s[1], s[2]]);
-  for (const d of deaths) if (d.tick > f.t - 10 && d.tick <= next.t + 10) pts.push([d.x, d.y], [d.x, d.y]);
-  for (const h of lanceHits) if (Math.abs(h.tick - f.t) < 40) for (let k = 0; k < 8; k++) pts.push([h.pos.x, h.pos.y]);
-  if (pts.length >= 3) {
-    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
-    return { x: cx, y: cy, w: Math.min(1, pts.length / 12) * 3 + 0.5 };
-  }
-  // Quiet: the biggest army.
-  const army = f.e.filter((e) => ["trooper", "lancer", "warden", "wasp"].includes(typeOf(e[0])));
-  if (army.length) {
-    const cx = army.reduce((a, e) => a + e[1], 0) / army.length, cy = army.reduce((a, e) => a + e[2], 0) / army.length;
-    return { x: lerp(cx, 60, 0.35), y: lerp(cy, 36, 0.35), w: 0.25 };
-  }
-  return { x: 60, y: 36, w: 0.15 };
+// ---------- Director ----------
+// Activity of each frame (shots, deaths, strikes, captures, construction, armies) is binned into 10-unit cells.
+// A "spot" is a 3x3 block of cells, about what the main camera frames. The director holds a spot for at least
+// a few seconds and cuts to another only when it is clearly busier; a second director picks the busiest spot
+// away from the main one for the inset camera.
+const CELL = 10, CW = Math.ceil(R.width / CELL), CH = Math.ceil(R.height / CELL);
+const ARMY = new Set(["trooper", "lancer", "warden", "wasp"]);
+const activity = frames.map((f, i) => {
+  const next = frames[Math.min(i + 1, frames.length - 1)], pts = [];
+  for (const sh of next.s) pts.push([sh[1], sh[2], 1]);
+  for (const d of deaths) if (d.tick > f.t - 5 && d.tick <= next.t + 5) pts.push([d.x, d.y, d.building ? 8 : 4]);
+  for (const h of lanceHits) if (Math.abs(h.tick - f.t) < 30) pts.push([h.pos.x, h.pos.y, 12]);
+  for (const st of f.st) pts.push([st[0], st[1], 6]);
+  f.r.forEach((r, k) => { if (r[1] > 0 || r[2] > 0) pts.push([R.relays[k].pos.x, R.relays[k].pos.y, 1.5]); });
+  for (const e of f.e) { const ty = typeOf(e[0]); if (ARMY.has(ty)) pts.push([e[1], e[2], 0.12]); else if (REPLAY.buildings[ty] && e[4] < 0) pts.push([e[1], e[2], 0.8]); }
+  const cells = new Float32Array(CW * CH);
+  for (const [x, y, w] of pts) cells[clamp(Math.floor(y / CELL), 0, CH - 1) * CW + clamp(Math.floor(x / CELL), 0, CW - 1)] += w;
+  return { pts, cells };
 });
-const camCache = new Map();
-function cameraAt(tick) {
-  const fi = tick / 5;
-  const key = Math.round(fi * 4);
-  if (camCache.has(key)) return camCache.get(key);
-  const win = 36; // frames each side, about 18 game seconds
-  let sx = 0, sy = 0, sw = 0;
-  const c = Math.round(fi);
-  for (let i = Math.max(0, c - win); i <= Math.min(frames.length - 1, c + win); i++) {
-    const g = Math.exp(-(((i - fi) / (win / 2.2)) ** 2)) * interest[i].w;
-    sx += interest[i].x * g; sy += interest[i].y * g; sw += g;
+// Smooth over time, looking a little ahead so the camera arrives as a fight starts.
+const smoothCells = frames.map((_, i) => {
+  const out = new Float32Array(CW * CH);
+  for (let j = i - 6; j <= i + 10; j++) {
+    if (j < 0 || j >= frames.length) continue;
+    const w = Math.exp(-(((j - i - 2) / 6) ** 2)), c = activity[j].cells;
+    for (let k = 0; k < out.length; k++) out[k] += c[k] * w;
   }
-  const v = { x: sx / sw, y: sy / sw };
-  if (camCache.size > 4000) camCache.clear();
-  camCache.set(key, v);
-  return v;
+  return out;
+});
+function spotScore(i, cx, cy) {
+  const c = smoothCells[i]; let s = 0;
+  for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) if (x >= 0 && y >= 0 && x < CW && y < CH) s += c[y * CW + x];
+  return s;
 }
+const HOLD = Math.round((4 * SPEED * TPS) / 5); // frames in about 4 video seconds
+const cellOf = (p) => ({ cx: clamp(Math.floor(p.x / CELL), 1, CW - 2), cy: clamp(Math.floor(p.y / CELL), 1, CH - 2) });
+function direct(avoid, start) {
+  const shots = []; let cur = start, since = 0;
+  for (let i = 0; i < frames.length; i++) {
+    let best = null, bs = 0.25;
+    for (let cy = 1; cy < CH - 1; cy++) for (let cx = 1; cx < CW - 1; cx++) {
+      if (avoid && Math.max(Math.abs(cx - avoid[i].cx), Math.abs(cy - avoid[i].cy)) < 4) continue;
+      const v = spotScore(i, cx, cy); if (v > bs) { bs = v; best = { cx, cy }; }
+    }
+    const sc = cur ? spotScore(i, cur.cx, cur.cy) : 0;
+    if (best && !cur) { cur = best; since = i; }
+    else if (best && Math.max(Math.abs(best.cx - cur.cx), Math.abs(best.cy - cur.cy)) <= 1) { if (bs > sc) cur = best; }
+    else if (best && ((i - since >= HOLD && bs > sc * 1.4 + 0.4) || (i - since >= HOLD / 3 && bs > sc * 3 + 2))) { cur = best; since = i; } // a dying spot is left sooner
+    if (avoid && cur && Math.max(Math.abs(cur.cx - avoid[i].cx), Math.abs(cur.cy - avoid[i].cy)) < 4) { cur = best; since = i; }
+    shots.push(cur ? { cx: cur.cx, cy: cur.cy, score: spotScore(i, cur.cx, cur.cy), since } : null);
+  }
+  return shots;
+}
+// Where in the spot the action is: the weighted centre of nearby activity.
+function spotTarget(i, shot) {
+  if (!shot) return null;
+  const x0 = (shot.cx - 1) * CELL, x1 = (shot.cx + 2) * CELL, y0 = (shot.cy - 1) * CELL, y1 = (shot.cy + 2) * CELL;
+  let sx = 0, sy = 0, sw = 0;
+  for (let j = Math.max(0, i - 4); j <= Math.min(frames.length - 1, i + 6); j++) for (const [x, y, w] of activity[j].pts) if (x >= x0 && x < x1 && y >= y0 && y < y1) { sx += x * w; sy += y * w; sw += w; }
+  return sw > 0 ? { x: sx / sw, y: sy / sw } : { x: (shot.cx + 0.5) * CELL, y: (shot.cy + 0.5) * CELL };
+}
+const mainShots = direct(null, cellOf(R.spires[0]));
+const insetShots = direct(mainShots, null);
+const mainTargets = mainShots.map((sh, i) => spotTarget(i, sh));
+const insetTargets = insetShots.map((sh, i) => spotTarget(i, sh));
+// The inset shows only while something is happening there, and stays up for at least HOLD frames.
+window.sgDirector = () => ({ mainShots, insetShots, score: (i, cx, cy) => spotScore(i, cx, cy) });
+const insetOn = (() => {
+  const on = []; let state = false, since = -1e9;
+  insetShots.forEach((sh, i) => {
+    const v = sh?.score ?? 0;
+    if (!state && v >= 2.5) { state = true; since = i; }
+    else if (state && i - since >= HOLD && v < 1) state = false;
+    on.push(state);
+  });
+  return on;
+})();
+function smoothPath(targets, fi, sigma) {
+  let sx = 0, sy = 0, sw = 0;
+  const c = Math.round(fi), win = Math.ceil(sigma * 2.5);
+  for (let i = Math.max(0, c - win); i <= Math.min(frames.length - 1, c + win); i++) {
+    const p = targets[i]; if (!p) continue;
+    const g = Math.exp(-(((i - fi) / sigma) ** 2)); sx += p.x * g; sy += p.y * g; sw += g;
+  }
+  return sw > 0 ? { x: sx / sw, y: sy / sw } : { x: R.spires[0].x, y: R.spires[0].y };
+}
+function cameraAt(tick) { return smoothPath(mainTargets, tick / 5, 5); }
+function insetAt(tick) {
+  const fi = tick / 5, i = clamp(Math.round(fi), 0, frames.length - 1);
+  if (!insetOn[i]) return null;
+  // Snap at the inset's own cuts instead of panning across the map.
+  const since = insetShots[i].since, local = insetTargets.map((p, j) => (j >= since ? p : null));
+  return { ...smoothPath(local, fi, 4), age: (i - Math.max(since, insetOn.lastIndexOf(false, i) + 1)) };
+}
+const LANDMARKS = [
+  ...R.relays.map((r) => ({ name: `Relay ${r.id}`, ...r.pos })),
+  { name: "West base", ...R.spires[0] }, { name: "East base", ...R.spires[1] },
+  ...R.sites.map((st) => ({ name: `${st.id} site`, ...st.pos })),
+];
+const placeName = (p) => LANDMARKS.reduce((b, l) => (Math.hypot(l.x - p.x, l.y - p.y) < Math.hypot(b.x - p.x, b.y - p.y) ? l : b)).name.toUpperCase();
 
 // ---------- three.js scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -139,6 +205,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color("#141219");
 scene.fog = new THREE.Fog("#141219", 90, 180);
 const camera = new THREE.PerspectiveCamera(36, W / H, 1, 400);
+const insetCam = new THREE.PerspectiveCamera(36, 16 / 9, 1, 400);
+const INSET = { x: 24, y: 336, w: 512, h: 288 };
 scene.add(new THREE.HemisphereLight("#b8c4ff", "#3a2a22", 0.9));
 const sun = new THREE.DirectionalLight("#ffe7c4", 2.2);
 sun.castShadow = true;
@@ -586,20 +654,21 @@ function updateScene(tick, time) {
 function deathTickOf() { return null; }
 
 // ---------- Camera ----------
+function aim(cam, x, y, dist, pitch, yaw) {
+  const tx = clamp(x, 18, R.width - 18), tz = clamp(y + 4, 14, R.height - 4);
+  cam.position.set(tx + Math.sin(yaw) * dist * Math.cos(pitch), dist * Math.sin(pitch), tz + Math.cos(yaw) * dist * Math.cos(pitch));
+  cam.lookAt(tx, 0, tz);
+  return { tx, tz };
+}
 function placeCamera(tick, t) {
   let c = cameraAt(tick);
-  // Intro: a slow sweep over the whole map; outro: settle on the winner's view.
+  // Intro: a slow sweep in from the whole map.
   const wide = { x: 60, y: 40 };
-  let dist = 58, pitch = 0.82, yaw = 0;
-  const inMatch = !CUT && t >= INTRO && t <= INTRO + gameSeconds;
+  let dist = 58;
   if (!CUT && t < INTRO + 3) { const k = ease(clamp((t - INTRO + 1) / 4, 0, 1)); c = { x: lerp(wide.x, c.x, k), y: lerp(wide.y, c.y, k) }; dist = lerp(130, dist, k); }
-  void inMatch;
-  yaw = Math.sin(t * 0.05) * 0.12;
-  const tx = clamp(c.x, 18, R.width - 18), tz = clamp(c.y + 4, 14, R.height - 4);
-  camera.position.set(tx + Math.sin(yaw) * dist * Math.cos(pitch), dist * Math.sin(pitch), tz + Math.cos(yaw) * dist * Math.cos(pitch));
-  camera.lookAt(tx, 0, tz);
-  sun.position.set(tx - 30, 60, tz - 20); sun.target.position.set(tx, 0, tz);
-  return { tx, tz };
+  const v = aim(camera, c.x, c.y, dist, 0.82, Math.sin(t * 0.05) * 0.12);
+  sun.position.set(v.tx - 30, 60, v.tz - 20); sun.target.position.set(v.tx, 0, v.tz);
+  return v;
 }
 
 // ---------- HUD ----------
@@ -632,7 +701,17 @@ function healthBars(state) {
   R.relays.forEach((r) => { const p = project(r.pos.x, 11, r.pos.y); if (p) { ctx.globalAlpha = 0.9; text(`RELAY ${r.id.toUpperCase()}`, p[0], p[1], 16, INK, 800, "center"); ctx.globalAlpha = 1; } });
 }
 
-function minimap(frame, state, view) {
+function footprint(cam) {
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([cx, cy]) => { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(cx, cy), cam); const d = r.ray.direction, o = r.ray.origin; const k = -o.y / (d.y || -1e-6); return [o.x + d.x * k, o.z + d.z * k]; });
+}
+function insetFrame(ins) {
+  const { x, y, w, h } = INSET, pop = clamp(ins.age / 3, 0, 1);
+  ctx.strokeStyle = `rgba(255,255,255,${0.35 + 0.65 * (1 - pop)})`; ctx.lineWidth = 3; roundRect(x - 1.5, y - 1.5, w + 3, h + 3, 6); ctx.stroke();
+  ctx.fillStyle = "rgba(10,10,14,0.85)"; roundRect(x, y + h - 34, w, 34, 0); ctx.fill();
+  ctx.fillStyle = DANGER; ctx.beginPath(); ctx.arc(x + 18, y + h - 17, 5, 0, 7); ctx.fill();
+  text(`MEANWHILE · ${placeName(ins)}`, x + 32, y + h - 11, 17, INK, 700);
+}
+function minimap(frame, state, view, ins) {
   const s = 3.1, w = R.width * s, h = R.height * s, x0 = W - w - 24, y0 = H - h - 24;
   ctx.fillStyle = "rgba(10,10,14,0.88)"; roundRect(x0 - 8, y0 - 8, w + 16, h + 16, 10); ctx.fill();
   ctx.fillStyle = "#24222a"; ctx.fillRect(x0, y0, w, h);
@@ -646,10 +725,11 @@ function minimap(frame, state, view) {
     else ctx.fillRect(x0 + e.x * s - 1.5, y0 + e.y * s - 1.5, 3, 3);
   }
   // Camera footprint.
-  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([cx, cy]) => { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(cx, cy), camera); const d = r.ray.direction, o = r.ray.origin; const k = -o.y / (d.y || -1e-6); return [o.x + d.x * k, o.z + d.z * k]; });
-  ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 1.5; ctx.beginPath();
-  corners.forEach(([x, z], i) => { const px = x0 + clamp(x, -5, R.width + 5) * s, py = y0 + clamp(z, -5, R.height + 5) * s; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-  ctx.closePath(); ctx.stroke();
+  for (const [cam, style] of [[camera, "rgba(255,255,255,0.8)"], ...(ins ? [[insetCam, "rgba(255,255,255,0.45)"]] : [])]) {
+    ctx.strokeStyle = style; ctx.lineWidth = 1.5; ctx.beginPath();
+    footprint(cam).forEach(([x, z], i) => { const px = x0 + clamp(x, -5, R.width + 5) * s, py = y0 + clamp(z, -5, R.height + 5) * s; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.closePath(); ctx.stroke();
+  }
   void view;
 }
 
@@ -749,6 +829,14 @@ function renderAt(t) {
   const view = placeCamera(tick, t);
   const state = updateScene(tick, t);
   renderer.render(scene, camera);
+  const ins = t >= INTRO + 3 && (CUT || t <= INTRO + gameSeconds) ? insetAt(tick) : null;
+  if (ins) {
+    aim(insetCam, ins.x, ins.y, 44, 0.85, 0.1);
+    const g = [INSET.x * SCALE, (H - INSET.y - INSET.h) * SCALE, INSET.w * SCALE, INSET.h * SCALE];
+    renderer.autoClear = false; renderer.setScissorTest(true); renderer.setViewport(...g); renderer.setScissor(...g);
+    renderer.clear(); renderer.render(scene, insetCam);
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, W * SCALE, H * SCALE); renderer.autoClear = true;
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(renderer.domElement, 0, 0);
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
@@ -756,7 +844,8 @@ function renderAt(t) {
   topBar(state.a, tick);
   card(0, state.a, state, tick); card(1, state.a, state, tick);
   feedPanel(tick);
-  minimap(state.a, state, view);
+  if (ins) insetFrame(ins);
+  minimap(state.a, state, view, ins);
   subtitle(t);
   if (!CUT) {
     if (t < INTRO) intro(t);
