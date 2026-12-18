@@ -84,3 +84,15 @@ test("a Signal Array that stands for its countdown wins", () => {
   assert.equal(s.winner, 0);
   assert.equal(s.reason, "array");
 });
+
+test("two Signal Arrays finishing together: the higher Uplink wins", () => {
+  const s = createMatch();
+  s.ember = [2000, 2000];
+  applyOrders(s, 0, { build: [{ structure: "foundry" }] }); applyOrders(s, 1, { build: [{ structure: "foundry" }] });
+  run(s, 2400);
+  applyOrders(s, 0, { build: [{ structure: "array" }] }); applyOrders(s, 1, { build: [{ structure: "array" }] });
+  s.uplink = [10, 30];
+  run(s, 1300);
+  assert.equal(s.reason, "array");
+  assert.equal(s.winner, 1);
+});

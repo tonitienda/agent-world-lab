@@ -643,9 +643,12 @@ function stepStrikes(s: MatchState, events: MatchEvent[]) {
   s.strikes = s.strikes.filter((x) => x.at > s.tick);
 }
 
-function arrayWinner(s: MatchState): Team | null {
-  const done = s.entities.find((e) => e.alive && e.type === "array" && e.built && (e.progress ?? 0) >= R.array.holdSeconds * TPS);
-  return done ? done.team : null;
+/** The side whose Signal Array has stood long enough; undefined while none has. Both on the same tick: higher Uplink, else a draw. */
+function arrayWinner(s: MatchState): Team | null | undefined {
+  const done = [0, 1].map((t) => s.entities.some((e) => e.alive && e.team === t && e.type === "array" && e.built && (e.progress ?? 0) >= R.array.holdSeconds * TPS));
+  if (!done[0] && !done[1]) return undefined;
+  if (done[0] !== done[1]) return done[0] ? 0 : 1;
+  return s.uplink[0] === s.uplink[1] ? null : s.uplink[0] > s.uplink[1] ? 0 : 1;
 }
 
 /** One tick. Returns what happened. */
@@ -676,7 +679,7 @@ export function step(s: MatchState): MatchEvent[] {
   const spireDown = [0, 1].map((t) => !spireOf(s, t as Team).alive);
   let winner: Team | null | undefined, reason: MatchState["reason"] = null;
   if (spireDown[0] || spireDown[1]) { winner = spireDown[0] && spireDown[1] ? null : spireDown[0] ? 1 : 0; reason = winner === null ? "draw" : "spire"; }
-  else if (arrayWinner(s) !== null) { winner = arrayWinner(s)!; reason = "array"; }
+  else if (arrayWinner(s) !== undefined) { winner = arrayWinner(s)!; reason = winner === null ? "draw" : "array"; }
   else if (s.uplink[0] >= 100 || s.uplink[1] >= 100) { winner = s.uplink[0] >= 100 ? 0 : 1; reason = "uplink"; }
   else if (s.tick >= R.maxTicks) {
     const score = (t: Team) => s.uplink[t] * 100 + s.killedValue[t] / 10;
