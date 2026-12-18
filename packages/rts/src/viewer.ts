@@ -5,8 +5,11 @@ import type { Replay } from "./match.js";
 /** A cut maps video seconds to game seconds and carries the spoken lines (episode edits). */
 export type Cut = {
   duration: number;
+  /** Video seconds where the match starts (after the intro cards) and ends (before the result). */
+  gameStartV: number;
+  gameEndV: number;
   segments: { v0: number; v1: number; g0: number; g1: number }[];
-  lines: { v0: number; v1: number; who: string; text: string }[];
+  lines: { v0: number; v1: number; who: string; text: string; line?: number; kind?: string; card?: string; highlight?: string[]; context?: string }[];
 };
 
 /** A self-contained HTML page that plays a replay; nothing is loaded from outside. */

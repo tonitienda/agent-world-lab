@@ -100,14 +100,14 @@ export function synthesize(kind: SfxKind, variant = 0): Float32Array {
 }
 
 /** Cues from a replay, on the viewer's clock: video time = intro + tick / tps / speed. */
-export function cuesFor(replay: Replay, { speed = 4, intro = 16 }: { speed?: number; intro?: number } = {}): Cue[] {
-  const tps = replay.rules.tps, at = (tick: number) => intro + tick / tps / speed;
+export function cuesFor(replay: Replay, { speed = 4, intro = 16, timeOf, introCues }: { speed?: number; intro?: number; timeOf?: (tick: number) => number; introCues?: number[] } = {}): Cue[] {
+  const tps = replay.rules.tps, at = timeOf ?? ((tick: number) => intro + tick / tps / speed);
   const cues: Cue[] = [];
   const add = (kind: SfxKind, tick: number, gain = 1) => cues.push({ kind, time: at(tick), gain: GAIN[kind] * gain });
   // Intro: a swell under the title and a chime as each way-to-win card appears (times match the viewer's BEATS).
-  if (intro >= 10) {
+  if (introCues ?? intro >= 10) {
     cues.push({ kind: "arrayUp", time: 0.2, gain: GAIN.arrayUp * 0.8 });
-    for (const time of [5.6, 7.9, 10.2]) cues.push({ kind: "capture", time, gain: GAIN.capture * 0.9 });
+    for (const time of introCues ?? [5.6, 7.9, 10.2]) cues.push({ kind: "capture", time, gain: GAIN.capture * 0.9 });
   }
   // Shots: many per second in a big fight, so they are bucketed: one sound per kind per 60 ms, louder when busier.
   const buckets = new Map<string, { kind: SfxKind; tick: number; n: number }>();

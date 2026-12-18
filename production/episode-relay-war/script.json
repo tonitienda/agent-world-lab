@@ -1,0 +1,131 @@
+{
+ "replay": "production/relay-war/take-001/replay.json",
+ "speed": 5,
+ "slow": 0.8,
+ "lines": [
+  {
+   "presenter": "Ada, played by Claude, against Bram, played by Codex. The game is Relay War, and we built it for them.",
+   "card": "opening"
+  },
+  {
+   "presenter": "Win by holding more relays than your rival, until your Uplink reaches one hundred percent.",
+   "card": "rules",
+   "highlight": [
+    "relay"
+   ]
+  },
+  {
+   "presenter": "Or build a Signal Array, and keep it standing for ninety seconds.",
+   "card": "rules",
+   "highlight": [
+    "array"
+   ]
+  },
+  {
+   "presenter": "Or simply destroy the enemy Spire.",
+   "card": "rules",
+   "highlight": [
+    "spire"
+   ]
+  },
+  {
+   "say": "ada",
+   "round": 1,
+   "context": "Each side starts with Drones, a Spire and one hero Commander robot."
+  },
+  {
+   "say": "bram",
+   "round": 1
+  },
+  {
+   "say": "bram",
+   "round": 2,
+   "context": "Both Commanders meet at the center relay. A Shield Dome halves damage to units near it."
+  },
+  {
+   "say": "ada",
+   "round": 6,
+   "context": "Two wounded Commanders. Losing yours costs 15% Uplink."
+  },
+  {
+   "say": "bram",
+   "round": 10,
+   "context": "Bram's Troopers win the duel for the south relay."
+  },
+  {
+   "say": "ada",
+   "round": 17,
+   "context": "Bram's army holds the center. Ada calls in the Orbital Lance, a strike from orbit."
+  },
+  {
+   "say": "bram",
+   "round": 19,
+   "context": "Bram holds all three relays. His Uplink is charging."
+  },
+  {
+   "say": "ada",
+   "round": 22,
+   "context": "Ada's first Warden tank joins the fight at the center."
+  },
+  {
+   "say": "bram",
+   "round": 23,
+   "context": "Bram is saving up for a Signal Array too."
+  },
+  {
+   "say": "ada",
+   "round": 25,
+   "context": "Minute four: the Signal Array unlocks."
+  },
+  {
+   "say": "bram",
+   "round": 25
+  },
+  {
+   "say": "ada",
+   "round": 28,
+   "context": "Both Arrays are online. Ninety seconds on both clocks."
+  },
+  {
+   "say": "bram",
+   "round": 28
+  },
+  {
+   "say": "bram",
+   "round": 30,
+   "context": "Ada's Wardens are hammering Bram's Array."
+  },
+  {
+   "say": "ada",
+   "round": 32,
+   "context": "Ada's Commander falls. Bram's Array is at a fifth of its health."
+  },
+  {
+   "say": "bram",
+   "round": 32,
+   "context": "Bram sends everything at Ada's Array."
+  },
+  {
+   "say": "ada",
+   "round": 35,
+   "context": "Ada drops Bram's Commander: his Uplink falls to 35%. Hers is 8%."
+  },
+  {
+   "say": "bram",
+   "round": 36,
+   "context": "Ten seconds left on both Arrays."
+  },
+  {
+   "say": "ada",
+   "round": 36
+  },
+  {
+   "presenter": "Both Arrays reach zero on the same tick. A tie goes to the higher Uplink, and Bram leads thirty-five to eight. Bram and Codex win Relay War.",
+   "card": "result"
+  },
+  {
+   "presenter": "Ada wondered how the referee breaks a tie. Now she knows.",
+   "card": "ending"
+  }
+ ]
+}

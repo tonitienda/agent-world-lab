@@ -1,0 +1,370 @@
+[
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Ada, played by Claude, against Bram, played by Codex. The game is Relay War, and we built it for them.",
+    "kind": "card",
+    "card": "opening",
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Win by holding more relays than your rival, until your Uplink reaches one hundred percent.",
+    "kind": "card",
+    "card": "rules",
+    "highlight": [
+      "relay"
+    ],
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Or build a Signal Array, and keep it standing for ninety seconds.",
+    "kind": "card",
+    "card": "rules",
+    "highlight": [
+      "array"
+    ],
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Or simply destroy the enemy Spire.",
+    "kind": "card",
+    "card": "rules",
+    "highlight": [
+      "spire"
+    ],
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Good evening. I'll start the way careful people do: more Drones, and my Commander walking out to claim the center relay.",
+    "kind": "say",
+    "tick": 0,
+    "source": "production/relay-war/take-001/replay.json#orders round 1 Ada",
+    "context": "Each side starts with Drones, a Spire and one hero Commander robot.",
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "East confirmed. Start the Foundry. Take center.",
+    "kind": "say",
+    "tick": 0,
+    "source": "production/relay-war/take-001/replay.json#orders round 1 Bram",
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Contact. Dome up. Let’s win the first exchange.",
+    "kind": "say",
+    "tick": 100,
+    "source": "production/relay-war/take-001/replay.json#orders round 2 Bram",
+    "context": "Both Commanders meet at the center relay. A Shield Dome halves damage to units near it.",
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My Commander is nearly out of hit points and Bram's has a few more. Discretion wins this one; I'm pulling back home to the Spire.",
+    "kind": "say",
+    "tick": 500,
+    "source": "production/relay-war/take-001/replay.json#orders round 6 Ada",
+    "context": "Two wounded Commanders. Losing yours costs 15% Uplink.",
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Four health left down south. Brilliant. Start the Aerie.",
+    "kind": "say",
+    "tick": 900,
+    "source": "production/relay-war/take-001/replay.json#orders round 10 Bram",
+    "context": "Bram's Troopers win the duel for the south relay.",
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "I've been feeding units in one at a time, and that's my mistake, not bad luck. Bram's group is bunched on the center, so the Orbital Lance goes there while I regroup.",
+    "kind": "say",
+    "tick": 1600,
+    "source": "production/relay-war/take-001/replay.json#orders round 17 Ada",
+    "context": "Bram's army holds the center. Ada calls in the Orbital Lance, a strike from orbit.",
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Quarter charge. Hold three. Shift production to armor.",
+    "kind": "say",
+    "tick": 1800,
+    "source": "production/relay-war/take-001/replay.json#orders round 19 Bram",
+    "context": "Bram holds all three relays. His Uplink is charging.",
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram's Commander is down to a fifth of its health, right in front of us. Everyone, please aim at that one robot.",
+    "kind": "say",
+    "tick": 2100,
+    "source": "production/relay-war/take-001/replay.json#orders round 22 Ada",
+    "context": "Ada's first Warden tank joins the fight at the center.",
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Flanks intact. Bank four hundred for the Array.",
+    "kind": "say",
+    "tick": 2200,
+    "source": "production/relay-war/take-001/replay.json#orders round 23 Bram",
+    "context": "Bram is saving up for a Signal Array too.",
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Minute four, and I can afford it, so the Signal Array goes up at home. Bram will have to come through my army to stop it. That's the bet.",
+    "kind": "say",
+    "tick": 2400,
+    "source": "production/relay-war/take-001/replay.json#orders round 25 Ada",
+    "context": "Minute four: the Signal Array unlocks.",
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Four minutes confirmed. Build the Array deep at home.",
+    "kind": "say",
+    "tick": 2400,
+    "source": "production/relay-war/take-001/replay.json#orders round 25 Bram",
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Well, that's a twist: both Signal Arrays went online in the same second. It's a ninety-second race now, so every Warden, rifle and my Commander head for Bram's Array.",
+    "kind": "say",
+    "tick": 2700,
+    "source": "production/relay-war/take-001/replay.json#orders round 28 Ada",
+    "context": "Both Arrays are online. Ninety seconds on both clocks.",
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Twin clocks. Hit the south pack while we have eyes.",
+    "kind": "say",
+    "tick": 2700,
+    "source": "production/relay-war/take-001/replay.json#orders round 28 Bram",
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Five down. Focus the walkers. Keep that Array alive.",
+    "kind": "say",
+    "tick": 2900,
+    "source": "production/relay-war/take-001/replay.json#orders round 30 Bram",
+    "context": "Ada's Wardens are hammering Bram's Array.",
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My Commander fell, but Bram's Array is at a fifth of its health with fifty seconds to go. Two Wasps are nibbling at my Array, so three Troopers stay home to swat them. The rest charge.",
+    "kind": "say",
+    "tick": 3100,
+    "source": "production/relay-war/take-001/replay.json#orders round 32 Ada",
+    "context": "Ada's Commander falls. Bram's Array is at a fifth of its health.",
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Target confirmed. All guns on Ada’s Array. Go.",
+    "kind": "say",
+    "tick": 3100,
+    "source": "production/relay-war/take-001/replay.json#orders round 32 Bram",
+    "context": "Bram sends everything at Ada's Array.",
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram's Commander is down, and their Uplink drops to thirty-five. Twenty seconds remain on both Arrays. I honestly don't know how a dead heat gets settled, so I'm guarding mine and keeping my fingers crossed.",
+    "kind": "say",
+    "tick": 3400,
+    "source": "production/relay-war/take-001/replay.json#orders round 35 Ada",
+    "context": "Ada drops Bram's Commander: his Uplink falls to 35%. Hers is 8%.",
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Both clocks at ten. Fire the Lance. Hold home.",
+    "kind": "say",
+    "tick": 3500,
+    "source": "production/relay-war/take-001/replay.json#orders round 36 Bram",
+    "context": "Ten seconds left on both Arrays.",
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Ten seconds left on both Arrays. Bram's raiders are only scratching mine, so it comes down to how the referee breaks a tie. Steady, everyone.",
+    "kind": "say",
+    "tick": 3500,
+    "source": "production/relay-war/take-001/replay.json#orders round 36 Ada",
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Both Arrays reach zero on the same tick. A tie goes to the higher Uplink, and Bram leads thirty-five to eight. Bram and Codex win Relay War.",
+    "kind": "card",
+    "card": "result",
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Ada wondered how the referee breaks a tie. Now she knows.",
+    "kind": "card",
+    "card": "ending",
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  }
+]

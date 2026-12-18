@@ -19,11 +19,15 @@ const INK = "#f1efe6", MUTED = "#9a978c", PANEL = "rgba(16,17,21,0.86)", EMBER =
 const FONT = "'Inter', 'Helvetica Neue', 'DejaVu Sans', Arial, sans-serif";
 const seats = REPLAY.seats, frames = REPLAY.frames, registry = REPLAY.registry;
 const lastTick = frames[frames.length - 1].t;
-const INTRO = Number(window.SG_INTRO ?? 16), OUTRO = 8;
+const INTRO = CUT ? CUT.gameStartV : Number(window.SG_INTRO ?? 16), OUTRO = 8;
 // Intro beats (seconds): title, then the three ways to win, one card each, then the dive into the match.
-const BEATS = { title: 0, rules: 4.5, cards: [5.6, 7.9, 10.2], dive: INTRO - 3 };
+const cueOf = (pred, fallback) => (CUT ? CUT.lines.find(pred)?.v0 : undefined) ?? fallback;
+const BEATS = CUT
+  ? { title: 0, rules: cueOf((l) => l.card === "rules", INTRO * 0.3), cards: ["relay", "array", "spire"].map((h, i) => cueOf((l) => l.highlight?.includes(h), INTRO * (0.4 + 0.15 * i))), dive: INTRO - 3 }
+  : { title: 0, rules: 4.5, cards: [5.6, 7.9, 10.2], dive: INTRO - 3 };
 const gameSeconds = lastTick / TPS / SPEED;
 const duration = CUT ? CUT.duration : INTRO + gameSeconds + OUTRO;
+const MATCH_END = CUT ? CUT.gameEndV : INTRO + gameSeconds;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (t) => 1 - (1 - t) ** 3;
@@ -214,7 +218,7 @@ scene.background = new THREE.Color("#141219");
 scene.fog = new THREE.Fog("#141219", 90, 180);
 const camera = new THREE.PerspectiveCamera(36, W / H, 1, 400);
 const insetCam = new THREE.PerspectiveCamera(36, 16 / 9, 1, 400);
-const INSET = { x: 24, y: 336, w: 512, h: 288 };
+const INSET = { x: 24, y: 420, w: 512, h: 288 };
 scene.add(new THREE.HemisphereLight("#b8c4ff", "#3a2a22", 0.9));
 const sun = new THREE.DirectionalLight("#ffe7c4", 2.2);
 sun.castShadow = true;
@@ -717,7 +721,7 @@ function placeCamera(tick, t) {
   const wide = { x: 60, y: 40 };
   let dist = 58;
   let yawExtra = 0;
-  if (!CUT && t < INTRO + 3) {
+  if (t < INTRO + 3) {
     // Intro flyover: the whole map, then each way to win where it happens, then down into the action.
     const stops = INTRO >= 10 ? [
       [0, 60, 40, 135, 0.35], [BEATS.cards[0] - 0.6, 60, 40, 135, 0], [BEATS.cards[0] + 0.4, R.relays[1].pos.x, R.relays[1].pos.y, 62, 0],
@@ -822,7 +826,7 @@ function topBar(frame, tick) {
 function card(team, frame, state, tick) {
   const w = 300, x = team === 0 ? 22 : W - w - 22, y = 120;
   const said0 = says[team].filter((o) => o.tick <= tick).at(-1);
-  const sayLines = said0 ? wrap(`“${said0.say}”`, w - 32, 15, 500).slice(0, 4) : [];
+  const sayLines = said0 && !CUT ? wrap(`“${said0.say}”`, w - 32, 15, 500).slice(0, 4) : [];
   ctx.fillStyle = PANEL; roundRect(x, y, w, 190 + sayLines.length * 20 + (sayLines.length ? 10 : 0), 12); ctx.fill();
   ctx.fillStyle = TEAM[team]; ctx.fillRect(x, y, w, 5);
   text(seats[team].name, x + 16, y + 40, 28, INK, 800);
@@ -873,13 +877,18 @@ function feedPanel(tick) {
 function subtitle(t) {
   if (!CUT) return;
   const line = CUT.lines.find((l) => t >= l.v0 && t < l.v1);
-  if (!line) return;
+  if (!line || t < INTRO) return;
   const team = seats.findIndex((s) => s.name === line.who);
-  const lines = wrap(line.text, 1100, 28, 600);
-  const h = 26 + lines.length * 36, y = H - h - 40;
-  ctx.fillStyle = "rgba(10,11,14,0.86)"; roundRect(W / 2 - 600, y, 1200, h, 12); ctx.fill();
-  if (team >= 0) { ctx.fillStyle = TEAM[team]; ctx.fillRect(W / 2 - 600, y, 6, h); }
-  lines.forEach((l, i) => text(l, W / 2, y + 42 + i * 36, 28, INK, 600, "center"));
+  const lines = wrap(team >= 0 ? `“${line.text}”` : line.text, 1000, 28, 600);
+  const h = 26 + lines.length * 36 + (team >= 0 ? 30 : 0), y = H - h - 40;
+  if (line.context) {
+    const cl = wrap(line.context, 980, 20, 600), ch = 14 + cl.length * 26;
+    ctx.fillStyle = "rgba(255,179,71,0.92)"; roundRect(W / 2 - 520, y - ch - 10, 1040, ch, 10); ctx.fill();
+    cl.forEach((l, i) => text(l, W / 2, y - ch - 10 + 30 + i * 26, 20, "#1a1408", 700, "center"));
+  }
+  ctx.fillStyle = "rgba(10,11,14,0.88)"; roundRect(W / 2 - 550, y, 1100, h, 12); ctx.fill();
+  if (team >= 0) { ctx.fillStyle = TEAM[team]; ctx.fillRect(W / 2 - 550, y, 6, h); text(`${line.who.toUpperCase()} · ${seats[team].team.toUpperCase()}`, W / 2, y + 32, 16, TEAM_LIGHT[team], 800, "center"); }
+  lines.forEach((l, i) => text(l, W / 2, y + 42 + (team >= 0 ? 30 : 0) + i * 36, 28, INK, 600, "center"));
 }
 
 function intro(t) {
@@ -940,7 +949,8 @@ function outro(t) {
   ctx.globalAlpha = a;
   const win = res.winner;
   text(win === null ? "DRAW" : `${seats[win].name.toUpperCase()} WINS`, W / 2, 470, 100, win === null ? INK : TEAM[win], 900, "center");
-  const why = res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "array" ? "Signal Array held for 90 s" : res.reason === "time" ? "Time: higher Uplink" : "";
+  const last = frames[frames.length - 1].e.filter((e) => typeOf(e[0]) === "array" && e[4] >= 99.9).length;
+  const why = res.reason === "array" && last >= 2 ? `Both Arrays finished together: ${win === null ? "" : seats[win].name + " "}wins on Uplink` : res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "array" ? "Signal Array held for 90 s" : res.reason === "time" ? "Time: higher Uplink" : "";
   text(`${why} · ${clock(res.ticks)}`, W / 2, 540, 30, INK, 600, "center");
   ctx.globalAlpha = 1;
 }
@@ -950,7 +960,7 @@ function renderAt(t) {
   const view = placeCamera(tick, t);
   const state = updateScene(tick, t);
   renderer.render(scene, camera);
-  const ins = t >= INTRO + 3 && (CUT || t <= INTRO + gameSeconds) ? insetAt(tick) : null;
+  const ins = t >= INTRO + 3 && t <= MATCH_END ? insetAt(tick) : null;
   if (ins) {
     aim(insetCam, ins.x, ins.y, 44, 0.85, 0.1);
     const g = [INSET.x * SCALE, (H - INSET.y - INSET.h) * SCALE, INSET.w * SCALE, INSET.h * SCALE];
@@ -968,11 +978,9 @@ function renderAt(t) {
   feedPanel(tick);
   if (ins) insetFrame(ins);
   minimap(state.a, state, view, ins);
+  if (t < INTRO) intro(t);
+  if (t > MATCH_END) outro(t - MATCH_END);
   subtitle(t);
-  if (!CUT) {
-    if (t < INTRO) intro(t);
-    if (t > INTRO + gameSeconds) outro(t - INTRO - gameSeconds);
-  }
 }
 
 window.sg = { duration, renderAt, capture(t, quality = 0.92) { renderAt(t); return stage.toDataURL("image/jpeg", quality); } };
