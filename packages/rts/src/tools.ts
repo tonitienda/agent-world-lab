@@ -2,6 +2,7 @@ import { z } from "zod";
 import { BUILDINGS, UNITS } from "./rules.js";
 
 const units = Object.keys(UNITS) as [string, ...string[]];
+const trainable = units.filter((u) => u !== "commander") as [string, ...string[]];
 const buildings = (Object.keys(BUILDINGS) as string[]).filter((b) => b !== "spire") as [string, ...string[]];
 const actions = ["attack", "move", "hold", "capture", "retreat"] as const;
 const place = {
@@ -23,7 +24,7 @@ export const toolDefinitions = {
       "If you stay silent for two minutes the round goes ahead without you.",
     schema: z.object({
       build: z.array(z.object({ structure: z.enum(buildings), where: z.string().optional().describe("A pad id (B3, northwest-2) or a site name. Default: a free home pad; Outposts need a site.") })).max(4).optional(),
-      train: z.array(z.object({ unit: z.enum(units), count: z.number().int().min(1).max(10) })).max(5).optional().describe("Units to queue. Paid now; trained one after another."),
+      train: z.array(z.object({ unit: z.enum(trainable), count: z.number().int().min(1).max(10) })).max(5).optional().describe("Units to queue. Paid now; trained one after another."),
       drones: z.array(z.object({ site: z.string().describe("home or an expansion site"), count: z.union([z.number().int().min(1), z.literal("all")]).optional() })).max(3).optional()
         .describe("Send Drones to mine at a site. count all also makes it the site for new Drones."),
       army: z.array(z.object({
@@ -31,6 +32,7 @@ export const toolDefinitions = {
         action: z.enum(actions), ...place,
       })).max(6).optional(),
       rally: z.object({ action: z.enum(actions), ...place }).optional().describe("The order every newly trained fighting unit starts with."),
+      shield: z.boolean().optional().describe("Raise your Commander's Shield Dome now: your units near it take half damage for 8 s. Recharges in 45 s."),
       strike: z.object({ x: z.number().optional(), y: z.number().optional(), target: z.string().optional() }).optional().describe("Fire the Orbital Lance at a point or a visible unit. It lands 3 s later and hurts your own units too."),
       say: z.string().min(3).max(220).describe("One spoken line for the audience, in your character's voice: what you are doing and why, or a reaction. Plain language, no ids or coordinates. The enemy never hears it."),
     }),

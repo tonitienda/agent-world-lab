@@ -46,3 +46,41 @@ test("the Orbital Lance needs vision, lands after a delay and hurts both sides",
   run(s, 2);
   assert.equal(spire.hp, spire.maxHp - 200, "own Spire hit");
 });
+
+test("a fallen Commander costs Uplink and comes back after a minute", () => {
+  const s = createMatch();
+  const c = s.entities.find((e) => e.type === "commander" && e.team === 0)!;
+  s.uplink[0] = 40;
+  c.hp = 1;
+  s.strikes.push({ team: 1, pos: { ...c.pos }, at: s.tick + 1 });
+  run(s, 2);
+  assert.equal(c.alive, false);
+  assert.equal(s.uplink[0], 25);
+  run(s, 600);
+  assert.ok(s.entities.some((e) => e.alive && e.type === "commander" && e.team === 0), "rebuilt");
+});
+
+test("the Shield Dome halves damage near the Commander", () => {
+  const s = createMatch();
+  assert.equal(applyOrders(s, 0, { shield: true }).length, 0);
+  assert.ok(applyOrders(s, 0, { shield: true })[0].includes("recharging"));
+  const c = s.entities.find((e) => e.type === "commander" && e.team === 0)!;
+  run(s, 1);
+  s.strikes.push({ team: 1, pos: { ...c.pos }, at: s.tick + 1 });
+  run(s, 2);
+  assert.equal(c.hp, c.maxHp - 65);
+});
+
+test("a Signal Array that stands for its countdown wins", () => {
+  const s = createMatch();
+  s.ember[0] = 2000;
+  assert.ok(applyOrders(s, 0, { build: [{ structure: "array" }] }).some((p) => p.includes("needs a finished Foundry")));
+  applyOrders(s, 0, { build: [{ structure: "foundry" }] });
+  run(s, 260);
+  assert.ok(applyOrders(s, 0, { build: [{ structure: "array" }] })[0].includes("unlocks at minute 4"));
+  run(s, 2400 - s.tick);
+  assert.deepEqual(applyOrders(s, 0, { build: [{ structure: "array" }] }), []);
+  run(s, 300 + 900 + 5);
+  assert.equal(s.winner, 0);
+  assert.equal(s.reason, "array");
+});

@@ -6,8 +6,8 @@ export const TITLE = "Relay War";
 export type Vec = { x: number; y: number };
 const v = (x: number, y: number): Vec => ({ x, y });
 
-export type UnitType = "drone" | "trooper" | "lancer" | "warden" | "wasp";
-export type BuildingType = "spire" | "foundry" | "works" | "aerie" | "depot" | "turret" | "outpost";
+export type UnitType = "drone" | "trooper" | "lancer" | "warden" | "wasp" | "commander";
+export type BuildingType = "spire" | "foundry" | "works" | "aerie" | "depot" | "turret" | "outpost" | "array";
 export type Armor = "light" | "heavy" | "air" | "building";
 
 export type UnitSpec = {
@@ -56,7 +56,12 @@ export const UNITS: Record<UnitType, UnitSpec> = {
   },
   wasp: {
     title: "Wasp", cost: 100, supply: 2, buildSeconds: 14, from: "aerie", hp: 90, damage: 11, range: 4, period: 1, speed: 7.5, vision: 10, armor: "air",
-    hitsGround: true, hitsAir: false, bonus: { light: 1.4 }, does: "Fast flyer that crosses ridges. Hunts Drones and Lancers; only Troopers, Turrets and Spires shoot it down.",
+    hitsGround: true, hitsAir: false, bonus: { light: 1.4 }, does: "Fast flyer that crosses ridges. Hunts Drones and Lancers; only Troopers, Turrets, Spires and Commanders shoot it down.",
+  },
+  commander: {
+    title: "Commander", cost: 0, supply: 0, buildSeconds: 0, from: "spire", hp: 650, damage: 16, range: 7, period: 1, speed: 4.5, vision: 12, armor: "heavy",
+    hitsGround: true, hitsAir: true, bonus: { air: 1.3 },
+    does: "Your one hero robot, never trained. Tough, hits ground and air, captures relays, and can raise a Shield Dome. If it falls you lose Uplink and it is rebuilt at your Spire a minute later.",
   },
 };
 
@@ -90,6 +95,8 @@ export const BUILDINGS: Record<BuildingType, BuildingSpec> = {
     does: "Guns that hit ground and air." },
   outpost: { title: "Outpost", cost: 300, buildSeconds: 40, hp: 900, radius: 2.5, vision: 12, needs: [], supply: 4, site: "expansion",
     does: "A second drop point for Ember at an expansion site, so Drones there need not walk home." },
+  array: { title: "Signal Array", cost: 400, buildSeconds: 30, hp: 1600, radius: 2.2, vision: 10, needs: ["foundry"],
+    does: "Wins the match if it stays standing for 90 s after it is finished. Both sides see the countdown. One at a time; not before minute 4." },
 };
 
 /** Point symmetry: team 1's copy of a team 0 position. */
@@ -155,5 +162,9 @@ export const RULES = {
   /** Units stay out of each other's way. */
   separation: 0.9,
   queueLimit: 5,
+  /** The Commander: a single hero unit per side. */
+  commander: { respawnSeconds: 60, uplinkPenalty: 15, shield: { radius: 7, seconds: 8, cooldownSeconds: 45, damageTaken: 0.5 } },
+  /** The Signal Array: finished and standing this long wins. */
+  array: { unlockSeconds: 240, holdSeconds: 90 },
 };
 export type Rules = typeof RULES;

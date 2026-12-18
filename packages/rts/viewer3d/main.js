@@ -70,7 +70,7 @@ function sample(tick) {
 
 // ---------- Events ----------
 const deaths = REPLAY.events.filter((e) => e.type === "unit_lost" || e.type === "building_destroyed").map((e) => {
-  if (e.type === "unit_lost") return { tick: e.tick, x: e.pos.x, y: e.pos.y, big: e.unit === "warden", team: e.team, id: e.id, type: e.unit };
+  if (e.type === "unit_lost") return { tick: e.tick, x: e.pos.x, y: e.pos.y, big: e.unit === "warden" || e.unit === "commander", team: e.team, id: e.id, type: e.unit };
   for (let i = frameIndex(e.tick); i >= 0; i--) { const f = frameMap(i).get(e.id); if (f) return { tick: e.tick, x: f[1], y: f[2], big: true, building: true, team: e.team, id: e.id, type: e.building }; }
   return null;
 }).filter(Boolean);
@@ -84,7 +84,13 @@ function feedLine(e) {
     case "lance_hit": return e.killed.length ? { text: `Lance strike: ${e.killed.length} destroyed`, team: e.team } : null;
     case "uplink": return { text: `${n(e.team)} Uplink ${e.percent}%`, team: e.team };
     case "building_done": return e.building === "outpost" ? { text: `${n(e.team)} opens an Outpost`, team: e.team } : null;
-    case "match_over": return { text: e.winner === null ? "Draw" : e.reason === "spire" ? `${n(e.winner)} destroys the Spire` : e.reason === "uplink" ? `${n(e.winner)} completes the Uplink` : `${n(e.winner)} wins on time`, team: e.winner };
+    case "building_started": return e.building === "array" ? { text: `${n(e.team)} starts a SIGNAL ARRAY`, team: e.team } : null;
+    case "array_online": return { text: `${n(e.team)} SIGNAL ARRAY ONLINE: ${R.array.holdSeconds} s to win`, team: e.team };
+    case "array_countdown": return e.secondsLeft <= 30 ? { text: `${n(e.team)} Array: ${e.secondsLeft} s left`, team: e.team } : null;
+    case "commander_down": return { text: `${n(e.team)} COMMANDER DOWN (-${R.commander.uplinkPenalty}% Uplink)`, team: 1 - e.team };
+    case "commander_back": return { text: `${n(e.team)} Commander rebuilt`, team: e.team };
+    case "shield_up": return { text: `${n(e.team)} raises the Shield Dome`, team: e.team };
+    case "match_over": return { text: e.winner === null ? "Draw" : e.reason === "spire" ? `${n(e.winner)} destroys the Spire` : e.reason === "uplink" ? `${n(e.winner)} completes the Uplink` : e.reason === "array" ? `${n(e.winner)} holds the Signal Array` : `${n(e.winner)} wins on time`, team: e.winner };
     default: return null;
   }
 }
@@ -106,7 +112,7 @@ const activity = frames.map((f, i) => {
   for (const h of lanceHits) if (Math.abs(h.tick - f.t) < 30) pts.push([h.pos.x, h.pos.y, 12]);
   for (const st of f.st) pts.push([st[0], st[1], 6]);
   f.r.forEach((r, k) => { if (r[1] > 0 || r[2] > 0) pts.push([R.relays[k].pos.x, R.relays[k].pos.y, 1.5]); });
-  for (const e of f.e) { const ty = typeOf(e[0]); if (ARMY.has(ty)) pts.push([e[1], e[2], 0.12]); else if (REPLAY.buildings[ty] && e[4] < 0) pts.push([e[1], e[2], 0.8]); }
+  for (const e of f.e) { const ty = typeOf(e[0]); if (ARMY.has(ty)) pts.push([e[1], e[2], 0.12]); else if (REPLAY.buildings[ty] && e[4] < 0) pts.push([e[1], e[2], ty === "array" ? 2 : 0.8]); else if (ty === "array") pts.push([e[1], e[2], 3]); else if (ty === "commander") pts.push([e[1], e[2], 0.3]); }
   const cells = new Float32Array(CW * CH);
   for (const [x, y, w] of pts) cells[clamp(Math.floor(y / CELL), 0, CH - 1) * CW + clamp(Math.floor(x / CELL), 0, CW - 1)] += w;
   return { pts, cells };
@@ -436,6 +442,29 @@ const BUILD = {
     horn.rotation.z = -0.35;
     return { g, body, wheels, horn, turret, wheelR: 0.36, stride: 6, height: 0 };
   },
+  // The Commander: a tall battle mech with shoulder cannons, a glowing core and a command mast.
+  commander(M) {
+    const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+    part(cg("cpelvis", () => G.box(0.6, 0.45, 1.0)), M.shell, 0, 2.0, 0, body);
+    part(cg("ctorso", () => G.box(1.0, 1.1, 1.5)), M.skin, 0, 2.85, 0, body);
+    part(cg("ccore", () => G.sphere(0.25, 8, 6)), M.glow, 0.52, 2.95, 0, body, false);
+    part(cg("cplate", () => G.box(0.15, 0.6, 1.2)), M.light, 0.52, 2.55, 0, body);
+    const head = part(cg("chead", () => G.box(0.55, 0.42, 0.55)), M.dark, 0.1, 3.65, 0, body);
+    part(cg("cvisor", () => G.box(0.06, 0.12, 0.45)), EYE, 0.38, 3.68, 0, body, false);
+    part(cg("cmast", () => G.cyl(0.03, 0.03, 1.4, 4)), M.shell, -0.4, 4.2, 0.4, body);
+    part(cg("cbeacon", () => G.sphere(0.12, 6, 4)), M.glow, -0.4, 4.95, 0.4, body, false);
+    const arms = [-1, 1].map((side) => {
+      const sh = new THREE.Group(); sh.position.set(0, 3.15, side * 0.95); body.add(sh);
+      part(cg("cpad", () => G.box(0.7, 0.45, 0.5)), M.skin, 0, 0.1, 0, sh);
+      part(cg("cupper", () => G.box(0.25, 0.75, 0.25).translate(0, -0.45, 0)), M.shell, 0, 0, 0, sh);
+      part(cg("ccannon", () => G.cyl(0.14, 0.18, 1.3, 6).rotateZ(-Math.PI / 2)), M.dark, 0.55, -0.85, 0, sh);
+      part(cg("cmuzzle", () => G.cyl(0.1, 0.1, 0.12, 6).rotateZ(-Math.PI / 2)), M.glow, 1.22, -0.85, 0, sh, false);
+      return sh;
+    });
+    for (const side of [-1, 1]) part(cg("cpod", () => G.box(0.5, 0.35, 0.4)), M.dark, -0.2, 3.65, side * 0.75, body);
+    const legs = [-1, 1].map((side) => leg(body, M, 0, side * 0.42, 2.0, 0.2, "c", -0.3));
+    return { g, body, legs, arms, head, stride: 7, height: 0 };
+  },
   // A quad-rotor gunship.
   wasp(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
@@ -508,6 +537,19 @@ function buildingModel(type, team) {
       part(G.box(0.05, 0.12, 0.6), EYE, 0.67, 0.2, 0, head, false);
       g.userData.head = head; break;
     }
+    case "array": {
+      add(G.cyl(r * 1.1, r * 1.3, 0.8, 6), M.shell, 0, 0.4, 0);
+      for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; const l = add(G.box(0.3, 7, 0.3), M.dark, Math.cos(a) * 1.1, 4.2, Math.sin(a) * 1.1); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); }
+      const rings = [];
+      for (let k = 0; k < 3; k++) { const ring = add(new THREE.TorusGeometry(1.5 - k * 0.25, 0.1, 4, 24), M.glow, 0, 2.6 + k * 1.9, 0); ring.rotation.x = Math.PI / 2; rings.push(ring); }
+      const dish = add(G.sphere(1.9, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2.6), M.light, 0, 8.6, 0); dish.rotation.x = Math.PI;
+      add(G.sphere(0.35, 8, 6), M.glow, 0, 8.9, 0);
+      const beamGeo = new THREE.CylinderGeometry(0.5, 0.9, 60, 12, 1, true); beamGeo.translate(0, 38, 0);
+      const beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: TEAM_LIGHT[team], transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+      g.add(beam); beam.visible = false;
+      g.userData.rings = rings; g.userData.beam = beam;
+      break;
+    }
     case "outpost": {
       add(G.cyl(r * 0.9, r * 1.1, 1, 8), M.shell, 0, 0.5, 0);
       add(G.box(0.5, 5, 0.5), M.skin, 0, 3.5, 0);
@@ -533,7 +575,7 @@ function ensure(e) {
     o = { kind: "building", obj, scaffold };
   } else {
     const parts = BUILD[e.type](TEAM_MATS[e.team]);
-    parts.g.scale.setScalar(e.type === "drone" ? 1.2 : e.type === "warden" ? 1.05 : e.type === "trooper" ? 1.6 : 1.3);
+    parts.g.scale.setScalar(e.type === "drone" ? 1.2 : e.type === "warden" ? 1.05 : e.type === "trooper" ? 1.6 : e.type === "commander" ? 1.25 : 1.3);
     scene.add(parts.g);
     o = { kind: "unit", obj: parts.g, parts, yaw: e.team === 0 ? 0 : Math.PI };
   }
@@ -561,9 +603,15 @@ scene.add(beam);
 const beamLight = new THREE.PointLight("#ffe0b0", 0, 60, 1.2); scene.add(beamLight);
 
 // ---------- Update the scene for a tick ----------
+const domes = [0, 1].map((t) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R.commander.shield.radius, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: TEAM_LIGHT[t], transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.visible = false; scene.add(m); return m; });
 function updateScene(tick, time) {
   renderStamp++;
   const state = sample(tick), frame = state.a;
+  domes.forEach((d, t) => {
+    const up = frame.cm?.[t]?.[0] ?? 0, c = state.out.find((e) => e.type === "commander" && e.team === t);
+    d.visible = up > 0 && !!c;
+    if (d.visible) { d.position.set(c.x, 0, c.y); const k = clamp(up / 10, 0, 1); d.scale.setScalar(0.6 + 0.4 * Math.min(1, (R.commander.shield.seconds * TPS - up) / 5)); d.material.opacity = 0.12 + 0.1 * Math.sin(time * 6) * k + 0.08 * k; }
+  });
   // Nodes shrink.
   REPLAY.nodes.forEach((n, i) => { const f = frame.n[i] / n.ember; nodeMeshes[i].visible = f > 0; nodeMeshes[i].scale.setScalar(0.45 + 0.55 * f); });
   // Relays.
@@ -591,6 +639,7 @@ function updateScene(tick, time) {
       const k = building ? -e.extra / 100 : 1;
       o.obj.scale.set(1, Math.max(0.08, k), 1);
       o.scaffold.visible = building; o.scaffold.position.set(e.x, 3, e.y);
+      if (o.obj.userData.rings) { o.obj.userData.rings.forEach((rg, i) => (rg.rotation.z = time * (1 + i) * (building ? 0.2 : 1.2))); const on = !building; o.obj.userData.beam.visible = on; if (on) o.obj.userData.beam.material.opacity = 0.25 + 0.2 * Math.sin(time * (4 + e.extra / 10)); }
       if (o.obj.userData.core) o.obj.userData.core.position.y = 8.5 + Math.sin(time * 2) * 0.3;
       if (o.obj.userData.head) { const sh = shotsBy.get(e.id); if (sh) o.aim = Math.atan2(sh[2] - e.y, sh[1] - e.x); o.obj.userData.head.rotation.y = -(o.aim ?? (e.team === 0 ? 0 : Math.PI)); }
       void spec;
@@ -625,7 +674,7 @@ function updateScene(tick, time) {
   b.s.forEach(([from, tx, ty, kind], i) => {
     const at = a.t + ((i * 7919) % span) + 0.5, age = tick - at, src = pos.get(from);
     if (!src || age < 0) return;
-    const sy = src.type === "wasp" ? 6 : REPLAY.buildings[src.type] ? (src.type === "spire" ? 8 : 2.5) : src.type === "warden" ? 2.5 : src.type === "lancer" ? 3.5 : 1.8;
+    const sy = src.type === "wasp" ? 6 : REPLAY.buildings[src.type] ? (src.type === "spire" ? 8 : 2.5) : src.type === "warden" || src.type === "commander" ? 2.6 : src.type === "lancer" ? 3.5 : 1.8;
     if (kind === 1) { const k = age / 4; if (k < 1) shells.push([lerp(src.x, tx, k), sy + Math.sin(k * Math.PI) * 6, lerp(src.y, ty, k)]); else if (age < 9) bullets.push({ boom: true, x: tx, y: ty, k: (age - 4) / 5 }); }
     else if (age < 2.5) bullets.push({ from: [src.x, sy, src.y], to: [tx, 1.2, ty], team: src.team, a: 1 - age / 2.5, laser: kind === 2 });
   });
@@ -770,12 +819,27 @@ function card(team, frame, state, tick) {
     const cx = x + 16 + (i % 3) * 94, cy = y + 148 + Math.floor(i / 3) * 26;
     ctx.globalAlpha = counts[type] ? 1 : 0.4; text(`${TITLES[type]} ${counts[type] ?? 0}`, cx, cy, 15, INK, 600); ctx.globalAlpha = 1;
   });
+  const back = frame.cm?.[team]?.[1] ?? 0;
+  text(back > 0 ? `CMDR ${Math.ceil(back / TPS)} s` : (frame.cm?.[team]?.[0] ?? 0) > 0 ? "SHIELD UP" : "COMMANDER", x + 16 + 2 * 94, y + 174, 14, back > 0 ? DANGER : TEAM_LIGHT[team], 800);
   sayLines.forEach((l, i) => text(l, x + 16, y + 200 + i * 20, 15, TEAM_LIGHT[team], 500));
 }
 
+let feedTop = 112;
+function arrayBanner(state, time) {
+  const arrays = state.out.filter((e) => e.type === "array" && e.extra >= 0);
+  feedTop = 112 + arrays.length * 58;
+  arrays.forEach((a, i) => {
+    const left = Math.max(0, ((100 - a.extra) / 100) * R.array.holdSeconds), w = 560, x = W / 2 - w / 2, y = 100 + i * 58;
+    ctx.fillStyle = "rgba(12,13,16,0.92)"; roundRect(x, y, w, 50, 10); ctx.fill();
+    ctx.fillStyle = TEAM[a.team]; roundRect(x, y + 42, w * (a.extra / 100), 8, 4); ctx.fill();
+    ctx.globalAlpha = left < 30 ? 0.75 + 0.25 * Math.sin(time * 10) : 1;
+    text(`${seats[a.team].team.toUpperCase()} SIGNAL ARRAY  ·  WINS IN ${Math.floor(left / 60)}:${String(Math.ceil(left) % 60).padStart(2, "0")}`, W / 2, y + 30, 20, left < 30 ? DANGER : INK, 900, "center");
+    ctx.globalAlpha = 1;
+  });
+}
 function feedPanel(tick) {
   const recent = feed.filter((f) => f.tick <= tick && tick - f.tick < (6 * TPS * SPEED)).slice(-3);
-  let y = 112;
+  let y = feedTop;
   for (const f of recent) {
     const age = (tick - f.tick) / TPS / SPEED;
     ctx.globalAlpha = clamp(1.5 - age / 4, 0, 1) * clamp(age * 4, 0, 1);
@@ -843,6 +907,7 @@ function renderAt(t) {
   healthBars(state);
   topBar(state.a, tick);
   card(0, state.a, state, tick); card(1, state.a, state, tick);
+  arrayBanner(state, t);
   feedPanel(tick);
   if (ins) insetFrame(ins);
   minimap(state.a, state, view, ins);

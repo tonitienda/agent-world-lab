@@ -13,6 +13,11 @@ Slow players are never at a disadvantage: time is frozen while players think. Ea
 players hand in orders (build, train, send drones, army orders, rally, strike), then ten game
 seconds are simulated in which the units carry them out on their own.
 
+## Commander and Signal Array
+
+- Each side starts with one **Commander** robot (never trained). It fights like a heavy unit, hits air, captures relays, and raises a **Shield Dome** (`shield: true` in orders: half damage to nearby friends for 8 s, 45 s recharge). If it falls the side loses 15% Uplink and it is rebuilt at the Spire 60 s later.
+- From minute 4 a side may build one **Signal Array** (400 Ember, 30 s). Once finished, if it stands for 90 s that side wins. Both sides see the countdown, so every Array turns into a siege or a last stand.
+
 ## Layout
 
 - `src/rules.ts`: every number, the units, buildings and the map.

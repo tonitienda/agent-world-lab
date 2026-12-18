@@ -47,7 +47,12 @@ export type MatchEvent =
   | { tick: number; type: "lance_hit"; team: Team; pos: Vec; killed: string[]; damaged: number }
   | { tick: number; type: "uplink"; team: Team; percent: number }
   | { tick: number; type: "site_exhausted"; site: string }
-  | { tick: number; type: "match_over"; winner: Team | null; reason: "spire" | "uplink" | "time" | "draw" };
+  | { tick: number; type: "commander_down"; team: Team; by: string | null; pos: Vec }
+  | { tick: number; type: "commander_back"; team: Team; id: string }
+  | { tick: number; type: "shield_up"; team: Team; pos: Vec }
+  | { tick: number; type: "array_online"; team: Team; id: string; pos: Vec }
+  | { tick: number; type: "array_countdown"; team: Team; secondsLeft: number }
+  | { tick: number; type: "match_over"; winner: Team | null; reason: "spire" | "uplink" | "array" | "time" | "draw" };
 
 export type MatchState = {
   tick: number;
@@ -76,6 +81,11 @@ export type MatchState = {
   killedValue: [number, number];
   /** Events raised by commands between ticks; delivered with the next tick. */
   pending: MatchEvent[];
+  /** Ticks until a fallen Commander is rebuilt (0: it is alive). */
+  commanderBack: [number, number];
+  /** Ticks the Shield Dome stays up, and ticks until it can be raised again. */
+  shield: [number, number];
+  shieldCooldown: [number, number];
 };
 
 const TPS = R.tps;
@@ -84,7 +94,7 @@ export const isUnit = (e: Entity) => e.kind === "unit";
 export const isBuilding = (e: Entity) => e.kind === "building";
 export const unitSpec = (e: Entity) => UNITS[e.type as UnitType];
 export const buildingSpec = (e: Entity) => BUILDINGS[e.type as BuildingType];
-export const radius = (e: Entity) => (isBuilding(e) ? buildingSpec(e).radius : e.type === "warden" ? 1 : 0.6);
+export const radius = (e: Entity) => (isBuilding(e) ? buildingSpec(e).radius : e.type === "warden" ? 1 : e.type === "commander" ? 0.9 : 0.6);
 export const armor = (e: Entity): Armor => (isBuilding(e) ? "building" : unitSpec(e).armor);
 export const vision = (e: Entity) => (isBuilding(e) ? (e.built ? buildingSpec(e).vision : 4) : unitSpec(e).vision);
 export const isCombat = (e: Entity) => isUnit(e) && e.type !== "drone";
@@ -191,6 +201,7 @@ export function createMatch(): MatchState {
     ember: [R.start.ember, R.start.ember], uplink: [0, 0], lance: [R.lance.firstSeconds * TPS, R.lance.firstSeconds * TPS], strikes: [],
     rally: [{ action: "hold", dest: rallyPoint(0) }, { action: "hold", dest: rallyPoint(1) }], droneSite: ["home", "home"],
     nextId: 1, over: false, winner: null, reason: null, shots: [], registry: {}, mined: [0, 0], lost: [0, 0], killedValue: [0, 0], pending: [],
+    commanderBack: [0, 0], shield: [0, 0], shieldCooldown: [0, 0],
   };
   for (const team of [0, 1] as Team[]) {
     for (const p of R.homeNodes) s.nodes.push({ pos: team === 0 ? p : mirror(p), ember: R.homeNodeEmber, site: team === 0 ? "home0" : "home1" });
@@ -203,6 +214,7 @@ export function createMatch(): MatchState {
       const a = (i / R.start.drones) * Math.PI - Math.PI / 2;
       addUnit(s, team, "drone", { x: R.spires[team].x + (team === 0 ? -1 : 1) * 4 * Math.cos(a), y: R.spires[team].y + 4 * Math.sin(a) });
     }
+    addCommander(s, team);
   }
   return s;
 }
@@ -221,6 +233,13 @@ function addUnit(s: MatchState, team: Team, type: UnitType, pos: Vec): Entity {
   s.registry[id] = [type, team, s.tick];
   return e;
 }
+
+function addCommander(s: MatchState, team: Team): Entity {
+  const c = addUnit(s, team, "commander", { x: R.spires[team].x + (team === 0 ? 5 : -5), y: R.spires[team].y });
+  c.order = { action: "hold", dest: rallyPoint(team) };
+  return c;
+}
+export const commanderOf = (s: MatchState, team: Team) => s.entities.find((e) => e.alive && e.team === team && e.type === "commander");
 
 function addBuilding(s: MatchState, team: Team, type: BuildingType, pos: Vec, pad: string): Entity {
   const spec = BUILDINGS[type];
@@ -271,6 +290,10 @@ export function build(s: MatchState, team: Team, type: BuildingType, where?: str
   const spec = BUILDINGS[type];
   if (!spec || type === "spire") return `cannot build ${type}`;
   for (const need of spec.needs) if (!has(s, team, need)) return `${spec.title} needs a finished ${BUILDINGS[need].title} first`;
+  if (type === "array") {
+    if (s.tick < R.array.unlockSeconds * TPS) return `the Signal Array unlocks at minute ${R.array.unlockSeconds / 60}`;
+    if (s.entities.some((e) => e.alive && e.team === team && e.type === "array")) return "you already have a Signal Array";
+  }
   if (s.ember[team] < spec.cost) return `${spec.title} costs ${spec.cost} Ember; you have ${Math.floor(s.ember[team])}`;
   const free = freePads(s, team);
   let pad: Pad | undefined;
@@ -300,6 +323,7 @@ export function build(s: MatchState, team: Team, type: BuildingType, where?: str
 export function train(s: MatchState, team: Team, type: UnitType, count: number): string | null {
   const spec = UNITS[type];
   if (!spec) return `unknown unit ${type}`;
+  if (type === "commander") return "your Commander is never trained: it is rebuilt at your Spire a minute after it falls";
   const makers = s.entities.filter((e) => e.alive && e.team === team && e.built && e.type === spec.from);
   if (!makers.length) return `${spec.title}s come from a ${BUILDINGS[spec.from].title}; you have none finished`;
   let made = 0;
@@ -326,6 +350,17 @@ export function strike(s: MatchState, team: Team, pos: Vec): string | null {
   s.lance[team] = R.lance.cooldownSeconds * TPS;
   s.strikes.push({ team, pos: { ...pos }, at: s.tick + R.lance.delaySeconds * TPS });
   s.pending.push({ tick: s.tick, type: "lance_fired", team, pos: { ...pos } });
+  return null;
+}
+
+/** Raises the Commander's Shield Dome: friendly units near it take less damage for a few seconds. */
+export function shield(s: MatchState, team: Team): string | null {
+  const c = commanderOf(s, team);
+  if (!c) return `your Commander is down: back in ${Math.ceil(s.commanderBack[team] / TPS)} s`;
+  if (s.shieldCooldown[team] > 0) return `the Shield Dome is recharging: ready in ${Math.ceil(s.shieldCooldown[team] / TPS)} s`;
+  s.shield[team] = R.commander.shield.seconds * TPS;
+  s.shieldCooldown[team] = R.commander.shield.cooldownSeconds * TPS;
+  s.pending.push({ tick: s.tick, type: "shield_up", team, pos: { ...c.pos } });
   return null;
 }
 
@@ -375,6 +410,10 @@ function damageOf(attacker: Entity, target: Entity): number {
 
 function hurt(s: MatchState, target: Entity, amount: number, by: Entity | null, events: MatchEvent[]) {
   if (!target.alive) return;
+  if (s.shield[target.team] > 0 && isUnit(target)) {
+    const c = commanderOf(s, target.team);
+    if (c && dist(c.pos, target.pos) <= R.commander.shield.radius) amount *= R.commander.shield.damageTaken;
+  }
   target.hp -= amount;
   if (target.hp > 0) return;
   target.alive = false;
@@ -382,6 +421,12 @@ function hurt(s: MatchState, target: Entity, amount: number, by: Entity | null, 
   const value = isUnit(target) ? unitSpec(target).cost : buildingSpec(target).cost;
   s.lost[target.team] += value;
   s.killedValue[foe(target.team)] += value;
+  if (target.type === "commander") {
+    s.uplink[target.team] = Math.max(0, s.uplink[target.team] - R.commander.uplinkPenalty);
+    s.commanderBack[target.team] = R.commander.respawnSeconds * TPS;
+    s.shield[target.team] = 0;
+    events.push({ tick: s.tick, type: "commander_down", team: target.team, by: by?.id ?? null, pos: { ...target.pos } });
+  }
   if (isUnit(target)) events.push({ tick: s.tick, type: "unit_lost", team: target.team, unit: target.type as UnitType, id: target.id, by: by?.id ?? null, pos: { ...target.pos } });
   else events.push({ tick: s.tick, type: "building_destroyed", team: target.team, building: target.type as BuildingType, id: target.id, by: by?.id ?? null });
 }
@@ -414,7 +459,7 @@ function fire(s: MatchState, e: Entity, t: Entity, events: MatchEvent[]) {
     s.shots.push({ from: e.id, to: { ...t.pos }, kind: "shell" });
     for (const o of s.entities) if (o.alive && o.team !== e.team && o.type !== "wasp" && dist(o.pos, t.pos) <= splash + radius(o) - 0.3) hurt(s, o, damageOf(e, o) * (o === t ? 1 : 0.6), e, events);
   } else {
-    s.shots.push({ from: e.id, to: { ...t.pos }, kind: isBuilding(e) || e.type === "warden" ? "laser" : "bullet" });
+    s.shots.push({ from: e.id, to: { ...t.pos }, kind: isBuilding(e) || e.type === "warden" || e.type === "commander" ? "laser" : "bullet" });
     hurt(s, t, damageOf(e, t), e, events);
   }
 }
@@ -514,6 +559,13 @@ function stepBuilding(s: MatchState, e: Entity, enemies: Entity[], events: Match
     const t = pickTarget(s, e, enemies, 0);
     if (t) fire(s, e, t, events);
   }
+  if (e.type === "array") {
+    e.progress = (e.progress ?? 0) + 1;
+    const left = (R.array.holdSeconds * TPS - e.progress) / TPS;
+    if (e.progress === 1) events.push({ tick: s.tick, type: "array_online", team: e.team, id: e.id, pos: { ...e.pos } });
+    else if ([60, 30, 10].includes(left)) events.push({ tick: s.tick, type: "array_countdown", team: e.team, secondsLeft: left });
+    return;
+  }
   const queue = e.queue!;
   if (!queue.length) return;
   const type = queue[0], unit = UNITS[type];
@@ -591,6 +643,11 @@ function stepStrikes(s: MatchState, events: MatchEvent[]) {
   s.strikes = s.strikes.filter((x) => x.at > s.tick);
 }
 
+function arrayWinner(s: MatchState): Team | null {
+  const done = s.entities.find((e) => e.alive && e.type === "array" && e.built && (e.progress ?? 0) >= R.array.holdSeconds * TPS);
+  return done ? done.team : null;
+}
+
 /** One tick. Returns what happened. */
 export function step(s: MatchState): MatchEvent[] {
   if (s.over) return [];
@@ -598,7 +655,12 @@ export function step(s: MatchState): MatchEvent[] {
   s.pending = [];
   s.tick++;
   s.shots = [];
-  for (const t of [0, 1] as Team[]) if (s.lance[t] > 0) s.lance[t]--;
+  for (const t of [0, 1] as Team[]) {
+    if (s.lance[t] > 0) s.lance[t]--;
+    if (s.shield[t] > 0) s.shield[t]--;
+    if (s.shieldCooldown[t] > 0) s.shieldCooldown[t]--;
+    if (s.commanderBack[t] > 0 && --s.commanderBack[t] === 0) events.push({ tick: s.tick, type: "commander_back", team: t, id: addCommander(s, t).id });
+  }
   const live = alive(s);
   const enemiesOf = [live.filter((e) => e.team === 1), live.filter((e) => e.team === 0)];
   for (const e of live) {
@@ -614,6 +676,7 @@ export function step(s: MatchState): MatchEvent[] {
   const spireDown = [0, 1].map((t) => !spireOf(s, t as Team).alive);
   let winner: Team | null | undefined, reason: MatchState["reason"] = null;
   if (spireDown[0] || spireDown[1]) { winner = spireDown[0] && spireDown[1] ? null : spireDown[0] ? 1 : 0; reason = winner === null ? "draw" : "spire"; }
+  else if (arrayWinner(s) !== null) { winner = arrayWinner(s)!; reason = "array"; }
   else if (s.uplink[0] >= 100 || s.uplink[1] >= 100) { winner = s.uplink[0] >= 100 ? 0 : 1; reason = "uplink"; }
   else if (s.tick >= R.maxTicks) {
     const score = (t: Team) => s.uplink[t] * 100 + s.killedValue[t] / 10;
