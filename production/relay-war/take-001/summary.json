@@ -1,0 +1,28 @@
+{
+  "players": [
+    "claude",
+    "codex"
+  ],
+  "seats": [
+    {
+      "name": "Ada",
+      "team": "Claude",
+      "kind": "agent",
+      "label": "claude-opus-5-5"
+    },
+    {
+      "name": "Bram",
+      "team": "Codex",
+      "kind": "agent",
+      "label": "codex"
+    }
+  ],
+  "result": {
+    "winner": 0,
+    "reason": "array",
+    "ticks": 3600
+  },
+  "clock": "6:00",
+  "rounds": 36,
+  "wallSeconds": 152
+}

@@ -36,7 +36,7 @@ npm run rts:session -- --players balanced,rush               # bots only, writes
 npm run rts:session -- --self-test                           # bots through the real MCP adapters
 npm run rts:session                                          # Ada (Claude) vs Bram (Codex), on the Mac
 npm run rts:session -- --players claude,balanced             # a model against a bot
-npm run rts:record -- data/rts-sessions/<run>                # replay.html and match.mp4
+npm run rts:record -- data/rts-sessions/<run>                # replay.html and match.mp4 (intro cards, SFX, music)
 npm run rts:test
 ```
 

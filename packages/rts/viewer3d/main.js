@@ -19,7 +19,8 @@ const INK = "#f1efe6", MUTED = "#9a978c", PANEL = "rgba(16,17,21,0.86)", EMBER =
 const FONT = "'Inter', 'Helvetica Neue', 'DejaVu Sans', Arial, sans-serif";
 const seats = REPLAY.seats, frames = REPLAY.frames, registry = REPLAY.registry;
 const lastTick = frames[frames.length - 1].t;
-const INTRO = 5, OUTRO = 8;
+// The intro: a title card, then a short card on how a match is won (see INTRO_BEATS in src/viewer3d.ts).
+const INTRO = 13, OUTRO = 8, BRIEF = 4.2;
 const gameSeconds = lastTick / TPS / SPEED;
 const duration = CUT ? CUT.duration : INTRO + gameSeconds + OUTRO;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -747,7 +748,7 @@ function healthBars(state) {
     ctx.fillStyle = f > 0.5 ? TEAM_LIGHT[e.team] : f > 0.25 ? "#ffd166" : DANGER; ctx.fillRect(p[0] - w / 2, p[1], w * f, 4);
   }
   // Relay labels.
-  R.relays.forEach((r) => { const p = project(r.pos.x, 11, r.pos.y); if (p) { ctx.globalAlpha = 0.9; text(`RELAY ${r.id.toUpperCase()}`, p[0], p[1], 16, INK, 800, "center"); ctx.globalAlpha = 1; } });
+  if (!hideLabels) R.relays.forEach((r) => { const p = project(r.pos.x, 11, r.pos.y); if (p) { ctx.globalAlpha = 0.9; text(`RELAY ${r.id.toUpperCase()}`, p[0], p[1], 16, INK, 800, "center"); ctx.globalAlpha = 1; } });
 }
 
 function footprint(cam) {
@@ -865,14 +866,47 @@ function subtitle(t) {
 }
 
 function intro(t) {
-  const a = t < INTRO - 1 ? 1 : clamp(INTRO - t, 0, 1);
-  ctx.fillStyle = `rgba(8,9,12,${0.6 * a})`; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = a;
-  text(REPLAY.title.toUpperCase(), W / 2, 420, 100, INK, 900, "center");
-  text("A real-time strategy duel between two AI agents", W / 2, 482, 28, "#d8d4c8", 600, "center");
-  text(seats[0].name, W / 2 - 60, 610, 58, TEAM[0], 800, "right");
-  text("vs", W / 2, 610, 32, "#d8d4c8", 700, "center");
-  text(seats[1].name, W / 2 + 60, 610, 58, TEAM[1], 800, "left");
+  ctx.fillStyle = `rgba(8,9,12,${0.84 * clamp(INTRO - t, 0, 1)})`; ctx.fillRect(0, 0, W, H);
+  // Title card.
+  const a = t < BRIEF - 0.6 ? 1 : clamp((BRIEF - t) / 0.6, 0, 1);
+  if (a > 0) {
+    ctx.globalAlpha = a;
+    text(REPLAY.title.toUpperCase(), W / 2, 420, 100, INK, 900, "center");
+    text("A real-time strategy duel between two AI agents", W / 2, 482, 28, "#d8d4c8", 600, "center");
+    text(seats[0].name, W / 2 - 60, 610, 58, TEAM[0], 800, "right");
+    text("vs", W / 2, 610, 32, "#d8d4c8", 700, "center");
+    text(seats[1].name, W / 2 + 60, 610, 58, TEAM[1], 800, "left");
+    const who = (s) => s.team ?? s.label ?? "";
+    text(who(seats[0]), W / 2 - 60, 652, 24, "#d8d4c8", 600, "right");
+    text(who(seats[1]), W / 2 + 60, 652, 24, "#d8d4c8", 600, "left");
+  }
+  // How a match is won: three ways, one after another.
+  const b = t < BRIEF ? clamp((t - BRIEF + 0.4) / 0.4, 0, 1) : clamp((INTRO - 0.3 - t) / 0.7, 0, 1);
+  if (b <= 0) { ctx.globalAlpha = 1; return; }
+  const hold = REPLAY.rules.array?.holdSeconds ?? 90, unlock = Math.round((REPLAY.rules.array?.unlockSeconds ?? 240) / 60);
+  const goals = [
+    ["Hold the relays", "Own more of the three center relays to charge your Uplink. 100% wins."],
+    ["Raise a Signal Array", `From minute ${unlock}, build one and keep it standing for ${hold} seconds.`],
+    ["Destroy the enemy Spire", "Knock down the other side's base and the match is over."],
+  ];
+  const x = W / 2 - 520, w = 1040, y = 250;
+  ctx.globalAlpha = b;
+  ctx.fillStyle = PANEL; roundRect(x, y, w, 560, 18); ctx.fill();
+  text("HOW TO WIN", W / 2, y + 72, 26, EMBER, 800, "center");
+  text("First to do any one of these", W / 2, y + 112, 22, MUTED, 600, "center");
+  goals.forEach(([head, body], i) => {
+    const k = ease(clamp((t - BRIEF - 0.5 - i * 0.9) / 0.5, 0, 1));
+    if (k <= 0) return;
+    ctx.globalAlpha = b * k;
+    const gy = y + 170 + i * 120, ox = x + 60 + (1 - k) * 30;
+    ctx.fillStyle = EMBER; ctx.beginPath(); ctx.arc(ox + 24, gy + 22, 24, 0, Math.PI * 2); ctx.fill();
+    text(String(i + 1), ox + 24, gy + 32, 28, "#14110c", 900, "center");
+    text(head, ox + 76, gy + 18, 34, INK, 800);
+    wrap(body, w - 200, 23).forEach((l, j) => text(l, ox + 76, gy + 54 + j * 28, 23, "#d8d4c8", 500));
+  });
+  const f = clamp((t - BRIEF - 3.6) / 0.5, 0, 1);
+  ctx.globalAlpha = b * f;
+  text("Each round both agents give orders, then ten game seconds play out. The clock stops while they think.", W / 2, y + 528, 20, MUTED, 600, "center");
   ctx.globalAlpha = 1;
 }
 function outro(t) {
@@ -883,13 +917,15 @@ function outro(t) {
   ctx.globalAlpha = a;
   const win = res.winner;
   text(win === null ? "DRAW" : `${seats[win].name.toUpperCase()} WINS`, W / 2, 470, 100, win === null ? INK : TEAM[win], 900, "center");
-  const why = res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "time" ? "Time: higher Uplink" : "";
+  const why = res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "time" ? "Time: higher Uplink" : res.reason === "array" ? "Signal Array held to the end" : "";
   text(`${why} · ${clock(res.ticks)}`, W / 2, 540, 30, INK, 600, "center");
   ctx.globalAlpha = 1;
 }
 
+let hideLabels = false;
 function renderAt(t) {
   const tick = tickAt(t);
+  hideLabels = !CUT && t < INTRO - 0.5;
   const view = placeCamera(tick, t);
   const state = updateScene(tick, t);
   renderer.render(scene, camera);

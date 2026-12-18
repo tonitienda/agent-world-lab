@@ -3,6 +3,10 @@ import { resolve } from "node:path";
 import type { Replay } from "./match.js";
 import type { Cut } from "./viewer.js";
 
+/** Seconds before the match starts in the 3D view (title, then how to win), and when each goal appears. */
+export const VIEW_INTRO = 13;
+export const INTRO_BEATS = [0.2, 4.0, 4.7, 5.6, 6.5];
+
 let bundle: string | null = null;
 /** viewer3d/main.js and three.js as one script. */
 function script(): string {
