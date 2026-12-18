@@ -15,6 +15,7 @@
 // `slow` game seconds per video second (a line may set its own), between lines at `speed`.
 // Without voice files the render uses estimated clip lengths (a preview with effects and music only).
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -139,7 +140,7 @@ if (values.still) {
   process.exit(process.exitCode ?? 0);
 }
 const silent = join(outDir, `${episode}${final ? "" : "-preview"}.silent.mp4`);
-await renderVideo(htmlFile, silent, { fps: 30, ...(values.workers ? { workers: Number(values.workers) } : {}) });
+await renderVideo(htmlFile, silent, { fps: 30, resumeDir: join(outDir, `${episode}.chunks-${createHash("sha1").update(readFileSync(htmlFile)).digest("hex").slice(0, 10)}`), ...(values.workers ? { workers: Number(values.workers) } : {}) });
 
 // Sound: effects on the cut's clock, music under them, both ducked while someone speaks; voices on top.
 const timeOf = (tick: number) => {
