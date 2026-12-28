@@ -1,0 +1,29 @@
+{
+  "players": [
+    "claude",
+    "codex"
+  ],
+  "seats": [
+    {
+      "name": "Ada",
+      "team": "Claude",
+      "kind": "agent",
+      "label": "claude-opus-5-5"
+    },
+    {
+      "name": "Bram",
+      "team": "Codex",
+      "kind": "agent",
+      "label": "codex"
+    }
+  ],
+  "result": {
+    "winner": 1,
+    "reason": "array",
+    "ticks": 3600
+  },
+  "clock": "6:00",
+  "rounds": 36,
+  "wallSeconds": 152,
+  "rejudged": "Both Arrays finished on tick 3600; tie goes to the higher Uplink (Bram 35% vs Ada 8%). Played originally as an Ada win."
+}

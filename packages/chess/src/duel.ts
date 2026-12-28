@@ -7,6 +7,8 @@ const other = (side: Side): Side => (side === "white" ? "black" : "white");
 export type DuelOptions = {
   white: PlayerInfo;
   black: PlayerInfo;
+  /** Start position (FEN); the standard start when omitted. */
+  startFen?: string;
   maxIllegalStreak?: number;
   maxPlies?: number;
   /** Longest a call blocks waiting for the opponent before answering "still thinking". */
@@ -31,6 +33,7 @@ export class DuelReferee {
     this.match = new ChessMatch({
       white: options.white,
       black: options.black,
+      startFen: options.startFen,
       maxIllegalStreak: options.maxIllegalStreak ?? 5,
       maxPlies: options.maxPlies ?? 200,
     });

@@ -8,10 +8,11 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { DEFAULT_PACING, type ChessReplay } from "../packages/chess/src/index.js";
+import { DEFAULT_PACING, type ChessReplay, type SoundCue } from "../packages/chess/src/index.js";
 import { editPlan, narrationScript, type Narration, type ScriptLine } from "./chess-narration.js";
+import { effectsStem } from "./chess-sfx.js";
 
-type Game = { replay: ChessReplay; narration: Narration; duration: number };
+type Game = { replay: ChessReplay; narration: Narration & { sounds?: SoundCue[] }; duration: number };
 export type EpisodeLine = ScriptLine & { game: number };
 
 const ordinal = ["one", "two", "three", "four", "five"];
@@ -117,7 +118,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const [num, den] = rate.split("/").map(Number);
   const planPath = join(outDir, "edit-plan.json");
   const previous = existsSync(planPath) ? JSON.parse(readFileSync(planPath, "utf8")) : {};
-  writeFileSync(planPath, JSON.stringify(editPlan(script, Number(frames), num / den, previous), null, 2) + "\n");
+  const plan: Record<string, unknown> = editPlan(script, Number(frames), num / den, previous);
+  // Sound effects: every game's cues (record.ts narration.json `sounds`) on one stem the length of the edit.
+  if (games.every((g) => g.narration.sounds)) {
+    let offset = 0;
+    const cues = games.flatMap((g) => { const at = offset; offset += g.duration; return g.narration.sounds!.map((c) => ({ ...c, at: c.at + at })); });
+    const effects = join(dirname(outDir), "public", basename(outDir), "effects");
+    mkdirSync(effects, { recursive: true });
+    effectsStem(cues, Number(frames) / (num / den), join(effects, "effects.wav"));
+    plan.effects = { volume: 0.7, duck: true, ...previous.effects, file: "effects.wav" };
+  }
+  writeFileSync(planPath, JSON.stringify(plan, null, 2) + "\n");
   const final = scores(games.map((g) => g.replay)).at(-1)!;
   console.log(`${script.length} lines over ${games.length} games (Claude ${final.Claude}, Codex ${final.Codex}); board.mp4 ${frames} frames → ${video}`);
 }

@@ -1,0 +1,431 @@
+{
+  "provider": "ElevenLabs",
+  "modelId": "eleven_v4",
+  "clips": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Ada, played by Claude, against Bram, played by Codex. The game is Relay War, and we built it for them.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "bcee4181692d5f8c8c1671d47cef57518d40a76f36bd796293f3485b5b444193",
+      "duration": 7.68,
+      "sha256": "2e20ce901767087b6d02a136c05055bf1875ebb0a4f3a0f05791951766f2a86a"
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Win by holding more relays than your rival, until your Uplink reaches one hundred percent.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "90891c6fa021c424bf61089246b704cf2f8dc7f3137250e9a887504063cefc50",
+      "duration": 5.76,
+      "sha256": "4a9c96c97841cf8302e265e203bc6ebe15a57efa18ed3705ff3516dc66fd825c"
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Or build a Signal Array, and keep it standing for ninety seconds.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "05da47983c2170ef4d661fdf97d858d8e9bae7fdb25cd6c32d44460afc049bf1",
+      "duration": 4.24,
+      "sha256": "b1e7794c444485576ea0e5f4c2cd6e4900438f7cb92fd8cd9a3ee15c303286e1"
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Or simply destroy the enemy Spire.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "57d50f312995011ed383e8fcd6622002ef1295acf8d0f7ffc746637e4e24a352",
+      "duration": 2.64,
+      "sha256": "e68caac87dc71dd9bb907e9f71b2cbbe5789ecb6a560bd1c4820e42f95cee9ba"
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Good evening. I'll start the way careful people do: more Drones, and my Commander walking out to claim the center relay.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8575d406ef9a98a1257b63fe4df81ac8376f24451138ce6b4aa01f96d55eb054",
+      "duration": 8,
+      "sha256": "cfeeb16965ea9fb3db71837957a69218f960dd1a66f1a60f2363c1a41ab50f98"
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "East confirmed. Start the Foundry. Take center.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "06e4b8f1c919078b6b81c5982ccca718dc220be00ad9817a14de848e176960ad",
+      "duration": 3.6,
+      "sha256": "0188d387e00935cefe5307f09663c2471e09dcd5c6364c1405b1b417f312c0ba"
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Contact. Dome up. Let’s win the first exchange.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "3431aaabb8e6089c260b47b9fa3eedef50f9b640322022d85ff77e014f6820ba",
+      "duration": 3.52,
+      "sha256": "60696d6e475b12f45a8d698372feb64a2a364320165ba240f27b1a32320d3005"
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My Commander is nearly out of hit points and Bram's has a few more. Discretion wins this one; I'm pulling back home to the Spire.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "62c8960b891424db19c74a72b8a210d1f85b711f4463220bf89cee7b85749349",
+      "duration": 8.16,
+      "sha256": "8bae38d1c05042180272a8fa78ca848cb8e0203dbcd0c4b1f2f39fdfabd6d625"
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Four health left down south. Brilliant. Start the Aerie.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "bb8a01024d3a236a683b2a91e28403f94c4d2342d801f1af67a1382abbf37277",
+      "duration": 4.4,
+      "sha256": "3a1ff635394622d3e533cf3fe7658338e193efabeb77316504590311c36edc83"
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "I've been feeding units in one at a time, and that's my mistake, not bad luck. Bram's group is bunched on the center, so the Orbital Lance goes there while I regroup.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d7df8eb89937f1410c3308bbc7cd562cb8487f6e0d38fa9f1f51d804c4137257",
+      "duration": 10.48,
+      "sha256": "c13efcee0dcecad217ccbda21c9865bfe3c2b3d1f0be35d0bfebb1e416819d03"
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Quarter charge. Hold three. Shift production to armor.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "db06c4c487d73f849fe36cc75f9cc439298dfee78b59d61bb791d4aa2bb531c6",
+      "duration": 3.92,
+      "sha256": "3570b0a05d06aa9a52842e1ee1192507c084abf22dc5e76ef0485dc168280af2"
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram's Commander is down to a fifth of its health, right in front of us. Everyone, please aim at that one robot.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "929f1e726813b96b98febc64a86895f36e3faddd67170cd2c0aa7f43cf535f8f",
+      "duration": 7.12,
+      "sha256": "7e4027f58d069a2a9c246db9e49b0b9a67fa77f3100dfa5bb090e878bcc187fa"
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Flanks intact. Bank four hundred for the Array.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "44c65bb50041cd13bef423850f06fd74de5a9c62a3ee604b1896bf41c24009e4",
+      "duration": 3.52,
+      "sha256": "05c2c1f1e58a203df7e11e4ddcc8c8b4af6f3e10314c79e27feb05808f0d19a2"
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Minute four, and I can afford it, so the Signal Array goes up at home. Bram will have to come through my army to stop it. That's the bet.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "91290cf6d9b0de967f13eecc0c52ecfd9d243dea4e64fd072e17679b07e78d3a",
+      "duration": 9.2,
+      "sha256": "1153c7e9cc4c5cccbbff37889f9fb10a809f07c7aecfc8170f9df73d4b24b269"
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Four minutes confirmed. Build the Array deep at home.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "57d7e4e3561de3e1aa3b0a3681f44c499e695b70f6c910499d3c2d4d1d81aafd",
+      "duration": 3.76,
+      "sha256": "24c76964cb292835722220b0e08ea5aa2b02ea259ac4313259b58e72ecc7df4a"
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Well, that's a twist: both Signal Arrays went online in the same second. It's a ninety-second race now, so every Warden, rifle and my Commander head for Bram's Array.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f1b3abc55942934af5919835794d9a02ea95a6dd188417df6306cc1bbdeb2c3d",
+      "duration": 11.12,
+      "sha256": "2256b97de5064c3fb0f4050d93efb3f5abe47e78325fac30fea4ddaa603521c6"
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Twin clocks. Hit the south pack while we have eyes.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5cb02a22df34b5976d1b41a8e221628043a71ad3ea3197f011f09c895cfccaea",
+      "duration": 3.36,
+      "sha256": "cb50f59b087275b7512409855a9bf84afa9165056d71ca9d1c032b2f26baa40f"
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Five down. Focus the walkers. Keep that Array alive.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5acca9088e1611c115de0281afc58bca9858cbae2c94e6635e958facd58d177e",
+      "duration": 4.48,
+      "sha256": "cfad0229ad520cd003ed83a10a4601de600cadb735cad799fe050c549bfcb534"
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My Commander fell, but Bram's Array is at a fifth of its health with fifty seconds to go. Two Wasps are nibbling at my Array, so three Troopers stay home to swat them. The rest charge.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "74fb40b0f4c4e3f6fa3dfa7834b6a8504396c1476b8f13d20b35028e2eb4af8f",
+      "duration": 12,
+      "sha256": "fafd0fa320aa2dddf8fb6342198d4dffc02657ec146d4b9cbaffeb6794b4843c"
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Target confirmed. All guns on Ada’s Array. Go.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "64eed87264757f6f676a7add2fb5855f88ea7d594a7c9dcc6263f782a5ff638f",
+      "duration": 3.68,
+      "sha256": "d36d8cc2d7ce60e2ddea7978664e65fa4ad5870bb47c5821ceb51d6f696d7496"
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram's Commander is down, and their Uplink drops to thirty-five. Twenty seconds remain on both Arrays. I honestly don't know how a dead heat gets settled, so I'm guarding mine and keeping my fingers crossed.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "68ee42b94e02254c62766115dfa7c0fa613b0162f63a9090b73bc9a3f2e83b41",
+      "duration": 12.72,
+      "sha256": "30ad524854ecd8a67fd22d26504bebd3ae303c787d350cd83d301539409c2f68"
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Both clocks at ten. Fire the Lance. Hold home.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "d6addc6f9e711fa7a81ed959c9c2c9aaed3b62f005c2e4b137be7f4db32a352d",
+      "duration": 3.68,
+      "sha256": "57e768f44ec533073a7727a163b73c19c68570a437267d6a7d79225932ce386a"
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Ten seconds left on both Arrays. Bram's raiders are only scratching mine, so it comes down to how the referee breaks a tie. Steady, everyone.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "61af4b52647e7c608f6eeaba6fc980edbd4f4915895e70d7c7bfccdb1eaf9d35",
+      "duration": 9.68,
+      "sha256": "e52a79f6ec93b7e3c674b6d2d0044a0b08cdf0eb46d6a41246d6010c8071e58d"
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Both Arrays reach zero on the same tick. A tie goes to the higher Uplink, and Bram leads thirty-five to eight. Bram and Codex win Relay War.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "23c3bf815246eadcc5ccc1833ee6b9a28c9d757baf65765a9f6db7780258ae68",
+      "duration": 10.4,
+      "sha256": "b18eb69c3f09db5d4a8df9eaf55d48a13dd16ed2afc500f79a6dfb7bbab0d19f"
+    },
+    {
+      "line": 25,
+      "audio": "25_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Ada wondered how the referee breaks a tie. Now she knows.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "b47b7a02218ad75db0555b9ffad1c85dc44ec54cb0c5c89f5fd618c74bf4fab0",
+      "duration": 4.24,
+      "sha256": "168001fa03f5fd9c0042a636a25c7da0338ca527e7fac9983bd45a903a65d7e9"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "duration": 280.4923076923075,
+  "intro": {
+    "start": 0,
+    "duration": 7
+  },
+  "outro": {
+    "start": 262.4923076923075,
+    "duration": 8
+  },
+  "end": {
+    "start": 270.4923076923075,
+    "duration": 10
+  },
+  "cues": [
+    {
+      "ply": 7,
+      "text": "Nxd4 right now just drops a knight to Nxd4, since nothing of mine guards d4. From c4 the queen hits the d4 pawn and leans on f7, so the knight can take next move.",
+      "start": 11.599999999999998,
+      "duration": 13.676923076923076,
+      "kind": "rationale"
+    },
+    {
+      "ply": 9,
+      "text": "Their queen on b4 checks me and attacks mine at the same time, so blocking would just drop my queen. Trading on b4 is the clean answer.",
+      "start": 26.47692307692308,
+      "duration": 10.984615384615385,
+      "kind": "rationale"
+    },
+    {
+      "ply": 10,
+      "text": "I’ll take back and eye c2.",
+      "start": 39.66153846153847,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 13,
+      "text": "c3 guards the d4 knight and hits b4. Nc2+ no longer forks anything, because the d1 bishop covers c2.",
+      "start": 45.96923076923078,
+      "duration": 7.907692307692307,
+      "kind": "rationale"
+    },
+    {
+      "ply": 15,
+      "text": "Ke2 runs into Nxc1+, and then nothing can take back on c1. From d2 the king guards c1 and hits the d3 knight, though f2 will be loose.",
+      "start": 55.076923076923094,
+      "duration": 11.369230769230768,
+      "kind": "rationale"
+    },
+    {
+      "ply": 17,
+      "text": "I'm a pawn down now. Re1 gets the rook out of the knight's reach and keeps e4 protected, so I don't lose a second pawn with check.",
+      "start": 67.64615384615385,
+      "duration": 10.984615384615385,
+      "kind": "rationale"
+    },
+    {
+      "ply": 18,
+      "text": "I’ll trade my adventurous knight for the bishop.",
+      "start": 79.23076923076923,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 19,
+      "text": "Codex took my d1 bishop, so I'm taking the knight back. That leaves me a pawn down.",
+      "start": 85.10769230769229,
+      "duration": 7.138461538461538,
+      "kind": "rationale"
+    },
+    {
+      "ply": 23,
+      "text": "Nxc7+ would hit king and a8 rook together. If they push ...c6, the d6 pawn loses its guard and Nxd6+ becomes a fork instead.",
+      "start": 96.2461538461538,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 24,
+      "text": "Looks like both kings are walking today.",
+      "start": 107.27692307692303,
+      "duration": 3.292307692307692,
+      "kind": "message"
+    },
+    {
+      "ply": 25,
+      "text": "Mine got evicted. Yours went for a stroll.",
+      "start": 111.16923076923071,
+      "duration": 3.6769230769230767,
+      "kind": "message"
+    },
+    {
+      "ply": 31,
+      "text": "Codex just aimed a bishop at my e4 pawn, but the e1 rook still guards it. I'm finishing my development before looking for play.",
+      "start": 117.84615384615375,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 33,
+      "text": "I missed that Ne3 cut the rook off from e4, and that's a second pawn gone. Ng4 reopens the e-file onto the loose bishop and attacks f6 too.",
+      "start": 128.876923076923,
+      "duration": 11.369230769230768,
+      "kind": "rationale"
+    },
+    {
+      "ply": 35,
+      "text": "Take the bishop and wreck their kingside pawns.",
+      "start": 141.44615384615375,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 36,
+      "text": "I’ll recapture and open the g-file.",
+      "start": 147.32307692307683,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 41,
+      "text": "With f7 and h7 both covered, the rook on g7 has nowhere useful to go. h4-h5 kicks the bishop off g6, and then f7 is fair game.",
+      "start": 154.8307692307691,
+      "duration": 10.984615384615385,
+      "kind": "rationale"
+    },
+    {
+      "ply": 43,
+      "text": "h5 met my h4, so the rook is still stuck on g7. From h6 the bishop guards it and covers f8. That keeps the black king from walking over to attack it.",
+      "start": 167.01538461538448,
+      "duration": 12.907692307692306,
+      "kind": "rationale"
+    },
+    {
+      "ply": 44,
+      "text": "I can take that bishop with the rook.",
+      "start": 180.5230769230768,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 45,
+      "text": "I missed that the h8 rook covered h6, so the bishop just went. The g7 rook has no safe square left, and the black king can walk over to f8 to win it. Swapping it for the g6 bishop now gets something back.",
+      "start": 186.39999999999986,
+      "duration": 17.138461538461538,
+      "kind": "rationale"
+    },
+    {
+      "ply": 45,
+      "text": "Well spotted on h6. I walked right into that.",
+      "start": 205.7384615384614,
+      "duration": 4.061538461538461,
+      "kind": "message"
+    },
+    {
+      "ply": 46,
+      "text": "I’ll take back and keep the extra rook.",
+      "start": 209.79999999999984,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 57,
+      "text": "Codex took b2. I'm grabbing f7 with the rook to get a pawn back.",
+      "start": 221.67692307692286,
+      "duration": 5.984615384615384,
+      "kind": "rationale"
+    },
+    {
+      "ply": 65,
+      "text": "Kc6 took away the king's protection of e7, and nothing else guards the knight. Taking it gets most of my material back.",
+      "start": 232.4615384615382,
+      "duration": 9.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 69,
+      "text": "The g4 rook pins my knight, and ...Rd2+ would drive the king off and win it. From e3 the king still guards e4 and steps off the line.",
+      "start": 245.52307692307662,
+      "duration": 11.369230769230768,
+      "kind": "rationale"
+    }
+  ]
+}

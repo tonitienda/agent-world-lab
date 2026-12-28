@@ -1,0 +1,428 @@
+{
+  "voiced": true,
+  "speed": 5,
+  "slow": 0.8,
+  "duration": 230.16280000000003,
+  "gameStartV": 25.319999999999997,
+  "gameEndV": 209.42280000000002,
+  "segments": [
+    {
+      "v0": 25.319999999999997,
+      "v1": 33.669999999999995,
+      "g0": 0,
+      "g1": 6.68
+    },
+    {
+      "v0": 33.669999999999995,
+      "v1": 37.62,
+      "g0": 6.68,
+      "g1": 9.84
+    },
+    {
+      "v0": 37.62,
+      "v1": 37.652,
+      "g0": 9.84,
+      "g1": 10
+    },
+    {
+      "v0": 37.652,
+      "v1": 41.522000000000006,
+      "g0": 10,
+      "g1": 13.096
+    },
+    {
+      "v0": 41.522,
+      "v1": 48.9028,
+      "g0": 13.096,
+      "g1": 50
+    },
+    {
+      "v0": 48.9028,
+      "v1": 57.4128,
+      "g0": 50,
+      "g1": 56.808
+    },
+    {
+      "v0": 57.4128,
+      "v1": 64.0512,
+      "g0": 56.808,
+      "g1": 90
+    },
+    {
+      "v0": 64.0512,
+      "v1": 68.8012,
+      "g0": 90,
+      "g1": 93.8
+    },
+    {
+      "v0": 68.8012,
+      "v1": 82.04119999999999,
+      "g0": 93.8,
+      "g1": 160
+    },
+    {
+      "v0": 82.04119999999999,
+      "v1": 92.87119999999999,
+      "g0": 160,
+      "g1": 168.664
+    },
+    {
+      "v0": 92.87119999999999,
+      "v1": 95.13839999999999,
+      "g0": 168.664,
+      "g1": 180
+    },
+    {
+      "v0": 95.13839999999999,
+      "v1": 99.40839999999999,
+      "g0": 180,
+      "g1": 183.416
+    },
+    {
+      "v0": 99.40839999999999,
+      "v1": 104.72519999999999,
+      "g0": 183.416,
+      "g1": 210
+    },
+    {
+      "v0": 104.72519999999999,
+      "v1": 112.19519999999999,
+      "g0": 210,
+      "g1": 215.976
+    },
+    {
+      "v0": 112.19519999999999,
+      "v1": 112.99999999999999,
+      "g0": 215.976,
+      "g1": 220
+    },
+    {
+      "v0": 112.99999999999999,
+      "v1": 116.86999999999998,
+      "g0": 220,
+      "g1": 223.096
+    },
+    {
+      "v0": 116.86999999999999,
+      "v1": 120.25079999999998,
+      "g0": 223.096,
+      "g1": 240
+    },
+    {
+      "v0": 120.25079999999998,
+      "v1": 129.80079999999998,
+      "g0": 240,
+      "g1": 247.64
+    },
+    {
+      "v0": 129.80079999999998,
+      "v1": 133.91079999999997,
+      "g0": 247.64,
+      "g1": 250.928
+    },
+    {
+      "v0": 133.9108,
+      "v1": 137.7252,
+      "g0": 250.928,
+      "g1": 270
+    },
+    {
+      "v0": 137.7252,
+      "v1": 149.1952,
+      "g0": 270,
+      "g1": 279.176
+    },
+    {
+      "v0": 149.1952,
+      "v1": 152.9052,
+      "g0": 279.176,
+      "g1": 282.144
+    },
+    {
+      "v0": 152.9052,
+      "v1": 154.4764,
+      "g0": 282.144,
+      "g1": 290
+    },
+    {
+      "v0": 154.4764,
+      "v1": 159.3064,
+      "g0": 290,
+      "g1": 293.864
+    },
+    {
+      "v0": 159.30640000000002,
+      "v1": 162.53360000000004,
+      "g0": 293.864,
+      "g1": 310
+    },
+    {
+      "v0": 162.53360000000004,
+      "v1": 174.88360000000003,
+      "g0": 310,
+      "g1": 319.88
+    },
+    {
+      "v0": 174.88360000000003,
+      "v1": 178.91360000000003,
+      "g0": 319.88,
+      "g1": 323.104
+    },
+    {
+      "v0": 178.91360000000003,
+      "v1": 182.29280000000003,
+      "g0": 323.104,
+      "g1": 340
+    },
+    {
+      "v0": 182.29280000000003,
+      "v1": 195.36280000000002,
+      "g0": 340,
+      "g1": 350.456
+    },
+    {
+      "v0": 195.36280000000002,
+      "v1": 199.39280000000002,
+      "g0": 350.456,
+      "g1": 353.68
+    },
+    {
+      "v0": 199.39280000000002,
+      "v1": 209.42280000000002,
+      "g0": 353.68,
+      "g1": 360
+    }
+  ],
+  "lines": [
+    {
+      "v0": 0.8,
+      "v1": 8.48,
+      "who": "presenter",
+      "text": "Ada, played by Claude, against Bram, played by Codex. The game is Relay War, and we built it for them.",
+      "kind": "card",
+      "card": "opening",
+      "line": 1
+    },
+    {
+      "v0": 9.43,
+      "v1": 15.19,
+      "who": "presenter",
+      "text": "Win by holding more relays than your rival, until your Uplink reaches one hundred percent.",
+      "kind": "card",
+      "card": "rules",
+      "highlight": [
+        "relay"
+      ],
+      "line": 2
+    },
+    {
+      "v0": 15.54,
+      "v1": 19.78,
+      "who": "presenter",
+      "text": "Or build a Signal Array, and keep it standing for ninety seconds.",
+      "kind": "card",
+      "card": "rules",
+      "highlight": [
+        "array"
+      ],
+      "line": 3
+    },
+    {
+      "v0": 20.13,
+      "v1": 22.77,
+      "who": "presenter",
+      "text": "Or simply destroy the enemy Spire.",
+      "kind": "card",
+      "card": "rules",
+      "highlight": [
+        "spire"
+      ],
+      "line": 4
+    },
+    {
+      "v0": 25.319999999999997,
+      "v1": 33.31999999999999,
+      "who": "Ada",
+      "text": "Good evening. I'll start the way careful people do: more Drones, and my Commander walking out to claim the center relay.",
+      "kind": "say",
+      "context": "Each side starts with Drones, a Spire and one hero Commander robot.",
+      "line": 5
+    },
+    {
+      "v0": 33.669999999999995,
+      "v1": 37.269999999999996,
+      "who": "Bram",
+      "text": "East confirmed. Start the Foundry. Take center.",
+      "kind": "say",
+      "line": 6
+    },
+    {
+      "v0": 37.652,
+      "v1": 41.172000000000004,
+      "who": "Bram",
+      "text": "Contact. Dome up. Let’s win the first exchange.",
+      "kind": "say",
+      "context": "Both Commanders meet at the center relay. A Shield Dome halves damage to units near it.",
+      "line": 7
+    },
+    {
+      "v0": 48.9028,
+      "v1": 57.062799999999996,
+      "who": "Ada",
+      "text": "My Commander is nearly out of hit points and Bram's has a few more. Discretion wins this one; I'm pulling back home to the Spire.",
+      "kind": "say",
+      "context": "Two wounded Commanders. Losing yours costs 15% Uplink.",
+      "line": 8
+    },
+    {
+      "v0": 64.0512,
+      "v1": 68.4512,
+      "who": "Bram",
+      "text": "Four health left down south. Brilliant. Start the Aerie.",
+      "kind": "say",
+      "context": "Bram's Troopers win the duel for the south relay.",
+      "line": 9
+    },
+    {
+      "v0": 82.04119999999999,
+      "v1": 92.5212,
+      "who": "Ada",
+      "text": "I've been feeding units in one at a time, and that's my mistake, not bad luck. Bram's group is bunched on the center, so the Orbital Lance goes there while I regroup.",
+      "kind": "say",
+      "context": "Bram's army holds the center. Ada calls in the Orbital Lance, a strike from orbit.",
+      "line": 10
+    },
+    {
+      "v0": 95.13839999999999,
+      "v1": 99.05839999999999,
+      "who": "Bram",
+      "text": "Quarter charge. Hold three. Shift production to armor.",
+      "kind": "say",
+      "context": "Bram holds all three relays. His Uplink is charging.",
+      "line": 11
+    },
+    {
+      "v0": 104.72519999999999,
+      "v1": 111.84519999999999,
+      "who": "Ada",
+      "text": "Bram's Commander is down to a fifth of its health, right in front of us. Everyone, please aim at that one robot.",
+      "kind": "say",
+      "context": "Ada's first Warden tank joins the fight at the center.",
+      "line": 12
+    },
+    {
+      "v0": 112.99999999999999,
+      "v1": 116.51999999999998,
+      "who": "Bram",
+      "text": "Flanks intact. Bank four hundred for the Array.",
+      "kind": "say",
+      "context": "Bram is saving up for a Signal Array too.",
+      "line": 13
+    },
+    {
+      "v0": 120.25079999999998,
+      "v1": 129.4508,
+      "who": "Ada",
+      "text": "Minute four, and I can afford it, so the Signal Array goes up at home. Bram will have to come through my army to stop it. That's the bet.",
+      "kind": "say",
+      "context": "Minute four: the Signal Array unlocks.",
+      "line": 14
+    },
+    {
+      "v0": 129.80079999999998,
+      "v1": 133.56079999999997,
+      "who": "Bram",
+      "text": "Four minutes confirmed. Build the Array deep at home.",
+      "kind": "say",
+      "line": 15
+    },
+    {
+      "v0": 137.7252,
+      "v1": 148.8452,
+      "who": "Ada",
+      "text": "Well, that's a twist: both Signal Arrays went online in the same second. It's a ninety-second race now, so every Warden, rifle and my Commander head for Bram's Array.",
+      "kind": "say",
+      "context": "Both Arrays are online. Ninety seconds on both clocks.",
+      "line": 16
+    },
+    {
+      "v0": 149.1952,
+      "v1": 152.5552,
+      "who": "Bram",
+      "text": "Twin clocks. Hit the south pack while we have eyes.",
+      "kind": "say",
+      "line": 17
+    },
+    {
+      "v0": 154.4764,
+      "v1": 158.9564,
+      "who": "Bram",
+      "text": "Five down. Focus the walkers. Keep that Array alive.",
+      "kind": "say",
+      "context": "Ada's Wardens are hammering Bram's Array.",
+      "line": 18
+    },
+    {
+      "v0": 162.53360000000004,
+      "v1": 174.53360000000004,
+      "who": "Ada",
+      "text": "My Commander fell, but Bram's Array is at a fifth of its health with fifty seconds to go. Two Wasps are nibbling at my Array, so three Troopers stay home to swat them. The rest charge.",
+      "kind": "say",
+      "context": "Ada's Commander falls. Bram's Array is at a fifth of its health.",
+      "line": 19
+    },
+    {
+      "v0": 174.88360000000003,
+      "v1": 178.56360000000004,
+      "who": "Bram",
+      "text": "Target confirmed. All guns on Ada’s Array. Go.",
+      "kind": "say",
+      "context": "Bram sends everything at Ada's Array.",
+      "line": 20
+    },
+    {
+      "v0": 182.29280000000003,
+      "v1": 195.01280000000003,
+      "who": "Ada",
+      "text": "Bram's Commander is down, and their Uplink drops to thirty-five. Twenty seconds remain on both Arrays. I honestly don't know how a dead heat gets settled, so I'm guarding mine and keeping my fingers crossed.",
+      "kind": "say",
+      "context": "Ada drops Bram's Commander: his Uplink falls to 35%. Hers is 8%.",
+      "line": 21
+    },
+    {
+      "v0": 195.36280000000002,
+      "v1": 199.04280000000003,
+      "who": "Bram",
+      "text": "Both clocks at ten. Fire the Lance. Hold home.",
+      "kind": "say",
+      "context": "Ten seconds left on both Arrays.",
+      "line": 22
+    },
+    {
+      "v0": 199.39280000000002,
+      "v1": 209.07280000000003,
+      "who": "Ada",
+      "text": "Ten seconds left on both Arrays. Bram's raiders are only scratching mine, so it comes down to how the referee breaks a tie. Steady, everyone.",
+      "kind": "say",
+      "line": 23
+    },
+    {
+      "v0": 211.82280000000003,
+      "v1": 222.22280000000003,
+      "who": "presenter",
+      "text": "Both Arrays reach zero on the same tick. A tie goes to the higher Uplink, and Bram leads thirty-five to eight. Bram and Codex win Relay War.",
+      "kind": "card",
+      "card": "result",
+      "line": 24
+    },
+    {
+      "v0": 222.57280000000003,
+      "v1": 226.81280000000004,
+      "who": "presenter",
+      "text": "Ada wondered how the referee breaks a tie. Now she knows.",
+      "kind": "card",
+      "card": "ending",
+      "line": 25
+    }
+  ]
+}

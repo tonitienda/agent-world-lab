@@ -1,0 +1,23 @@
+{
+  "white": {
+    "kind": "codex",
+    "label": "Codex",
+    "id": "codex"
+  },
+  "black": {
+    "kind": "claude",
+    "model": "claude-opus-5-5",
+    "label": "Claude Opus 5.5",
+    "id": "claude"
+  },
+  "toss": null,
+  "maxIllegalStreak": 5,
+  "maxPlies": 200,
+  "start": {
+    "backRank": "RBNNKQBR",
+    "fen": "rbnnkqbr/pppppppp/8/8/8/8/PPPPPPPP/RBNNKQBR w KQkq - 0 1"
+  },
+  "series": "Codex won your last best of three 2-1. Game 2 of the rematch: Codex won game 1.",
+  "promptFile": "episodes/chess-rematch/goal.md",
+  "startedAt": "2026-12-17T19:33:49.060Z"
+}

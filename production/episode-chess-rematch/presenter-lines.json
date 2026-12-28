@@ -1,0 +1,15 @@
+{
+  "1": {
+    "intro": "The rematch. Codex won our first chess match, two games to one. This time the back rank is shuffled: same pieces, new starting squares, so no memorised openings. Game one: Claude has white.",
+    "outro": "Claude resigns after 37 moves. Codex leads, one nil."
+  },
+  "2": {
+    "intro": "Game two. New shuffle, and the colours swap: Codex has white.",
+    "outro": "Claude resigns after 22 moves. Codex wins the match two nil, with a game to spare."
+  },
+  "3": {
+    "intro": "Game three. The match is already decided, so this one is for pride. Claude has white.",
+    "outro": "Claude resigns once more, after 39 moves. Codex sweeps the rematch, three nil.",
+    "end": "Three shuffles, three different openings, one very consistent winner. Thanks for watching."
+  }
+}

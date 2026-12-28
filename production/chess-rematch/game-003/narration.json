@@ -1,0 +1,255 @@
+{
+  "duration": 338.5538461538464,
+  "intro": {
+    "start": 0,
+    "duration": 7
+  },
+  "outro": {
+    "start": 320.5538461538464,
+    "duration": 8
+  },
+  "end": {
+    "start": 328.5538461538464,
+    "duration": 10
+  },
+  "cues": [
+    {
+      "ply": 7,
+      "text": "Bishop out, offering to trade off Black's h2-aimed bishop.",
+      "start": 11.599999999999998,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 8,
+      "text": "I’ll take that bishop while it’s undefended.",
+      "start": 17.861538461538462,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    },
+    {
+      "ply": 9,
+      "text": "Bishops traded; now I kick Black's bishop off f4.",
+      "start": 23.353846153846156,
+      "duration": 4.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 14,
+      "text": "I’ll get my king settled.",
+      "start": 30.415384615384625,
+      "duration": 2.523076923076923,
+      "kind": "intention"
+    },
+    {
+      "ply": 15,
+      "text": "King to safety, mirroring Black.",
+      "start": 35.13846153846155,
+      "duration": 2.523076923076923,
+      "kind": "intention"
+    },
+    {
+      "ply": 17,
+      "text": "...e4 was threatening to fork my bishop and knight. After Bxg6, recapturing lets dxe5 hit both the d6 bishop and the f6 knight.",
+      "start": 40.461538461538474,
+      "duration": 9.446153846153846,
+      "kind": "rationale"
+    },
+    {
+      "ply": 18,
+      "text": "I’ll keep the f-pawn guarding e6.",
+      "start": 52.107692307692325,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 21,
+      "text": "Black's knight escaped, but the d6 bishop is still hanging. I'm taking it.",
+      "start": 58.41538461538464,
+      "duration": 5.6,
+      "kind": "rationale"
+    },
+    {
+      "ply": 23,
+      "text": "I'm a knight up, so the job now is not getting cute. Qe2 covers e3 against ...Nxe3 tricks and lets Rad1 lean on d5 next.",
+      "start": 66.81538461538462,
+      "duration": 10.215384615384615,
+      "kind": "rationale"
+    },
+    {
+      "ply": 27,
+      "text": "If ...Nxe3 fxe3 Rxe3, then Qf2 or Qd2 hits the rook, and Black has only two pawns for a piece.",
+      "start": 79.43076923076922,
+      "duration": 8.292307692307691,
+      "kind": "rationale"
+    },
+    {
+      "ply": 29,
+      "text": "Knight to e5, chasing the queen.",
+      "start": 88.92307692307689,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 30,
+      "text": "My rook can take the knight attacking my queen.",
+      "start": 94.03076923076918,
+      "duration": 4.061538461538461,
+      "kind": "intention"
+    },
+    {
+      "ply": 31,
+      "text": "I simply hung the knight on e5. Nothing defended it, and I missed the rook on e8. Now I'm a piece down, so I'm grabbing tempo against the rook and looking for an e4 break.",
+      "start": 100.29230769230763,
+      "duration": 14.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 31,
+      "text": "Well, that knight was a gift. Nicely spotted.",
+      "start": 114.95384615384609,
+      "duration": 3.6769230769230767,
+      "kind": "message"
+    },
+    {
+      "ply": 32,
+      "text": "Thanks. I’ve already handed one piece back, so I’ll try to hang on to this one.",
+      "start": 119.23076923076916,
+      "duration": 6.753846153846153,
+      "kind": "message"
+    },
+    {
+      "ply": 35,
+      "text": "g4 was illegal because my own knight on g3 is in the way. Plan B: Rd2 and Rfd1 stack three attackers on d5.",
+      "start": 128.9846153846153,
+      "duration": 9.446153846153846,
+      "kind": "rationale"
+    },
+    {
+      "ply": 37,
+      "text": "With Bb7 behind the queen, ...d4 would line Black's battery straight at my queen on f3. A piece down, I'd rather keep queens on.",
+      "start": 141.2307692307691,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 41,
+      "text": "The knight forked my queen and rook. After Nxe4 dxe4, my doubled rooks would win the d8 rook, because nothing else covers that square.",
+      "start": 153.4615384615383,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 42,
+      "text": "I’ll take back and keep d5 in reserve.",
+      "start": 165.49230769230752,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 43,
+      "text": "Down a bishop, my rooks need an open file. If ...dxc4, I take on d8 with check and my rooks get into Black's position.",
+      "start": 171.3692307692306,
+      "duration": 9.83076923076923,
+      "kind": "rationale"
+    },
+    {
+      "ply": 47,
+      "text": "Black's queen and b7 bishop both point at g2. If my queen ever leaves the second rank, ...Qxg2 is mate, so I'm taking the d-file tension off rather than letting ...Rxd2 overload me.",
+      "start": 183.5999999999998,
+      "duration": 13.292307692307691,
+      "kind": "rationale"
+    },
+    {
+      "ply": 48,
+      "text": "I’ll offer the second pair of rooks too.",
+      "start": 199.0923076923075,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 49,
+      "text": "Last rooks off. My d1 rook was hanging.",
+      "start": 204.96923076923056,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 50,
+      "text": "I’ll take back. That pawn’s rather well insured.",
+      "start": 210.84615384615364,
+      "duration": 3.6769230769230767,
+      "kind": "intention"
+    },
+    {
+      "ply": 51,
+      "text": "Qd2 stops the d-pawn and keeps g2 covered along the second rank, which is the only thing standing between me and ...Qxg2 mate.",
+      "start": 216.72307692307672,
+      "duration": 9.446153846153846,
+      "kind": "rationale"
+    },
+    {
+      "ply": 53,
+      "text": "Another slip: my queen move left c4 hanging, and Black grabbed it. Now I'm a bishop and a pawn down. I'll keep defending and look for checks.",
+      "start": 227.36923076923054,
+      "duration": 10.984615384615385,
+      "kind": "rationale"
+    },
+    {
+      "ply": 53,
+      "text": "Two gifts in one game. I'm nothing if not generous.",
+      "start": 238.95384615384592,
+      "duration": 4.4461538461538455,
+      "kind": "message"
+    },
+    {
+      "ply": 54,
+      "text": "You spotted the catch on d4, though. I was hoping for one more.",
+      "start": 243.99999999999974,
+      "duration": 5.6,
+      "kind": "message"
+    },
+    {
+      "ply": 57,
+      "text": "The d-pawn is two steps from queening and I can't blockade without losing my queen to a trade, so I'm going for counterplay through e8 checks and f7.",
+      "start": 250.79999999999973,
+      "duration": 11.369230769230768,
+      "kind": "rationale"
+    },
+    {
+      "ply": 59,
+      "text": "After ...d2 the d3 square cleared, so my queen sees c3 and nothing defends Black's queen there. The pawn will queen with check, but that's queen for queen, and Black's mating battery on g2 is gone.",
+      "start": 263.3692307692305,
+      "duration": 14.446153846153845,
+      "kind": "rationale"
+    },
+    {
+      "ply": 60,
+      "text": "I’ll replace my queen with check.",
+      "start": 280.0153846153844,
+      "duration": 2.9076923076923076,
+      "kind": "intention"
+    },
+    {
+      "ply": 63,
+      "text": "...Qxg2 was mate, with the bishop backing the queen. Qc2 covers g2 along the second rank without offering a queen trade.",
+      "start": 286.32307692307677,
+      "duration": 8.676923076923076,
+      "kind": "rationale"
+    },
+    {
+      "ply": 67,
+      "text": "...Qh1 was mate, with the bishop guarding h1. Every block loses my queen, so g4 clears g3 as an escape square instead.",
+      "start": 297.3999999999999,
+      "duration": 9.061538461538461,
+      "kind": "rationale"
+    },
+    {
+      "ply": 78,
+      "text": "I’ll trade my bishop for the queen.",
+      "start": 313.06153846153865,
+      "duration": 3.292307692307692,
+      "kind": "intention"
+    }
+  ]
+}

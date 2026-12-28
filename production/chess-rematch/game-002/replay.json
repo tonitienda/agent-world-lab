@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "startFen": "rbnnkqbr/pppppppp/8/8/8/8/PPPPPPPP/RBNNKQBR w KQkq - 0 1",
+  "players": {
+    "white": {
+      "id": "codex",
+      "kind": "agent",
+      "label": "Codex"
+    },
+    "black": {
+      "id": "claude",
+      "kind": "agent",
+      "label": "Claude Opus 5.5"
+    }
+  },
+  "moves": [
+    {
+      "ply": 1,
+      "side": "white",
+      "san": "e4",
+      "uci": "e2e4",
+      "fen": "rbnnkqbr/pppppppp/8/8/4P3/8/PPPP1PPP/RBNNKQBR b KQkq - 0 1",
+      "at": "2026-12-17T19:34:01.778Z",
+      "thinkMs": 12722,
+      "intention": "I’ll take the centre and free my queen."
+    },
+    {
+      "ply": 2,
+      "side": "black",
+      "san": "e5",
+      "uci": "e7e5",
+      "fen": "rbnnkqbr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RBNNKQBR w KQkq - 0 2",
+      "at": "2026-12-17T19:34:03.883Z",
+      "thinkMs": 2105,
+      "intention": "Matching in the centre. Symmetry feels safe today."
+    },
+    {
+      "ply": 3,
+      "side": "white",
+      "san": "f4",
+      "uci": "f2f4",
+      "fen": "rbnnkqbr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RBNNKQBR b KQkq - 0 2",
+      "at": "2026-12-17T19:34:07.741Z",
+      "thinkMs": 3858,
+      "intention": "I’ll open a diagonal for the g1 bishop."
+    },
+    {
+      "ply": 4,
+      "side": "black",
+      "san": "exf4",
+      "uci": "e5f4",
+      "fen": "rbnnkqbr/pppp1ppp/8/8/4Pp2/8/PPPP2PP/RBNNKQBR w KQkq - 0 3",
+      "at": "2026-12-17T19:34:11.372Z",
+      "thinkMs": 3631,
+      "intention": "Taking the gambit pawn. If the queen recaptures, Ne6 kicks it."
+    },
+    {
+      "ply": 5,
+      "side": "white",
+      "san": "Qxf4",
+      "uci": "f1f4",
+      "fen": "rbnnkqbr/pppp1ppp/8/8/4PQ2/8/PPPP2PP/RBNNK1BR b KQkq - 0 3",
+      "at": "2026-12-17T19:34:14.858Z",
+      "thinkMs": 3486,
+      "intention": "I’ll take that pawn straight back."
+    },
+    {
+      "ply": 6,
+      "side": "black",
+      "san": "Ne6",
+      "uci": "d8e6",
+      "fen": "rbn1kqbr/pppp1ppp/4n3/8/4PQ2/8/PPPP2PP/RBNNK1BR w KQkq - 1 4",
+      "at": "2026-12-17T19:34:17.387Z",
+      "thinkMs": 2529,
+      "intention": "Knight out with tempo on the queen."
+    },
+    {
+      "ply": 7,
+      "side": "white",
+      "san": "Qf3",
+      "uci": "f4f3",
+      "fen": "rbn1kqbr/pppp1ppp/4n3/8/4P3/5Q2/PPPP2PP/RBNNK1BR b KQkq - 2 4",
+      "at": "2026-12-17T19:34:20.159Z",
+      "thinkMs": 2772,
+      "intention": "I’ll keep pressure on the f-file."
+    },
+    {
+      "ply": 8,
+      "side": "black",
+      "san": "c6",
+      "uci": "c7c6",
+      "fen": "rbn1kqbr/pp1p1ppp/2p1n3/8/4P3/5Q2/PPPP2PP/RBNNK1BR w KQkq - 0 5",
+      "at": "2026-12-17T19:34:28.297Z",
+      "thinkMs": 8138,
+      "intention": "Opening the b8 bishop and preparing d5.",
+      "rationale": "With c7 moved, my bishop on b8 eyes h2 along the long diagonal, and d5 next can challenge White's centre."
+    },
+    {
+      "ply": 9,
+      "side": "white",
+      "san": "d4",
+      "uci": "d2d4",
+      "fen": "rbn1kqbr/pp1p1ppp/2p1n3/8/3PP3/5Q2/PPP3PP/RBNNK1BR b KQkq - 0 5",
+      "at": "2026-12-17T19:34:30.730Z",
+      "thinkMs": 2433,
+      "intention": "I’ll give those centre pawns some company."
+    },
+    {
+      "ply": 10,
+      "side": "black",
+      "san": "d5",
+      "uci": "d7d5",
+      "fen": "rbn1kqbr/pp3ppp/2p1n3/3p4/3PP3/5Q2/PPP3PP/RBNNK1BR w KQkq - 0 6",
+      "at": "2026-12-17T19:34:39.822Z",
+      "thinkMs": 9092,
+      "intention": "Hitting back in the centre with d5."
+    },
+    {
+      "ply": 11,
+      "side": "white",
+      "san": "e5",
+      "uci": "e4e5",
+      "fen": "rbn1kqbr/pp3ppp/2p1n3/3pP3/3P4/5Q2/PPP3PP/RBNNK1BR b KQkq - 0 6",
+      "at": "2026-12-17T19:34:42.112Z",
+      "thinkMs": 2290,
+      "intention": "I’ll close the centre and cramp Black’s kingside."
+    },
+    {
+      "ply": 12,
+      "side": "black",
+      "san": "Ne7",
+      "uci": "c8e7",
+      "fen": "rb2kqbr/pp2nppp/2p1n3/3pP3/3P4/5Q2/PPP3PP/RBNNK1BR w KQkq - 1 7",
+      "at": "2026-12-17T19:34:49.768Z",
+      "thinkMs": 7656,
+      "intention": "Developing toward f5 to pile up on d4."
+    },
+    {
+      "ply": 13,
+      "side": "white",
+      "san": "c3",
+      "uci": "c2c3",
+      "fen": "rb2kqbr/pp2nppp/2p1n3/3pP3/3P4/2P2Q2/PP4PP/RBNNK1BR b KQkq - 0 7",
+      "at": "2026-12-17T19:34:52.425Z",
+      "thinkMs": 2657,
+      "intention": "I’ll shore up d4 and free my bishop."
+    },
+    {
+      "ply": 14,
+      "side": "black",
+      "san": "g6",
+      "uci": "g7g6",
+      "fen": "rb2kqbr/pp2np1p/2p1n1p1/3pP3/3P4/2P2Q2/PP4PP/RBNNK1BR w KQkq - 0 8",
+      "at": "2026-12-17T19:35:04.954Z",
+      "thinkMs": 12529,
+      "intention": "Blunting the b1 bishop before Nf5 lands.",
+      "rationale": "White's b1 bishop eyes f5 and h7, so a knight on f5 needs a guard. g6 gives it one and keeps my kingside tidy."
+    },
+    {
+      "ply": 15,
+      "side": "white",
+      "san": "Nd3",
+      "uci": "c1d3",
+      "fen": "rb2kqbr/pp2np1p/2p1n1p1/3pP3/3P4/2PN1Q2/PP4PP/RB1NK1BR b KQkq - 1 8",
+      "at": "2026-12-17T19:35:07.197Z",
+      "thinkMs": 2243,
+      "intention": "I like this knight on its way to f4."
+    },
+    {
+      "ply": 16,
+      "side": "black",
+      "san": "Nf5",
+      "uci": "e7f5",
+      "fen": "rb2kqbr/pp3p1p/2p1n1p1/3pPn2/3P4/2PN1Q2/PP4PP/RB1NK1BR w KQkq - 2 9",
+      "at": "2026-12-17T19:35:10.875Z",
+      "thinkMs": 3678,
+      "intention": "Knight to f5, second attacker on d4."
+    },
+    {
+      "ply": 17,
+      "side": "white",
+      "san": "Bf2",
+      "uci": "g1f2",
+      "fen": "rb2kqbr/pp3p1p/2p1n1p1/3pPn2/3P4/2PN1Q2/PP3BPP/RB1NK2R b KQkq - 3 9",
+      "at": "2026-12-17T19:35:14.247Z",
+      "thinkMs": 3372,
+      "intention": "I’ll clear the last square for castling."
+    },
+    {
+      "ply": 18,
+      "side": "black",
+      "san": "h5",
+      "uci": "h7h5",
+      "fen": "rb2kqbr/pp3p2/2p1n1p1/3pPn1p/3P4/2PN1Q2/PP3BPP/RB1NK2R w KQkq - 0 10",
+      "at": "2026-12-17T19:35:25.910Z",
+      "thinkMs": 11663,
+      "intention": "Stopping g4 so my f5 knight stays put.",
+      "rationale": "d4 is defended twice (c3 and Bf2), so I can't grab it yet. h5 rules out g4 kicking my knight, and it might give my rook some air down the h-file later."
+    },
+    {
+      "ply": 19,
+      "side": "white",
+      "san": "Ne3",
+      "uci": "d1e3",
+      "fen": "rb2kqbr/pp3p2/2p1n1p1/3pPn1p/3P4/2PNNQ2/PP3BPP/RB2K2R b KQkq - 1 10",
+      "at": "2026-12-17T19:35:29.252Z",
+      "thinkMs": 3342,
+      "intention": "I’ll challenge the knight on f5."
+    },
+    {
+      "ply": 20,
+      "side": "black",
+      "san": "Nxe3",
+      "uci": "f5e3",
+      "fen": "rb2kqbr/pp3p2/2p1n1p1/3pP2p/3P4/2PNnQ2/PP3BPP/RB2K2R w KQkq - 0 11",
+      "at": "2026-12-17T19:35:40.213Z",
+      "thinkMs": 10961,
+      "intention": "Trading off the knight that eyes f5 and d5.",
+      "rationale": "Nxf5 gxf5 would leave my f5 pawn hanging to the queen, so I'll swap first."
+    },
+    {
+      "ply": 21,
+      "side": "white",
+      "san": "Bxe3",
+      "uci": "f2e3",
+      "fen": "rb2kqbr/pp3p2/2p1n1p1/3pP2p/3P4/2PNBQ2/PP4PP/RB2K2R b KQkq - 0 11",
+      "at": "2026-12-17T19:35:42.426Z",
+      "thinkMs": 2213,
+      "intention": "I’ll recapture and keep f4 covered."
+    },
+    {
+      "ply": 22,
+      "side": "black",
+      "san": "Bc7",
+      "uci": "b8c7",
+      "fen": "r3kqbr/ppb2p2/2p1n1p1/3pP2p/3P4/2PNBQ2/PP4PP/RB2K2R w KQkq - 1 12",
+      "at": "2026-12-17T19:35:48.886Z",
+      "thinkMs": 6460,
+      "intention": "Clearing the back rank so my king can go long."
+    },
+    {
+      "ply": 23,
+      "side": "white",
+      "san": "O-O",
+      "uci": "e1g1",
+      "fen": "r3kqbr/ppb2p2/2p1n1p1/3pP2p/3P4/2PNBQ2/PP4PP/RB3RK1 b kq - 2 12",
+      "at": "2026-12-17T19:35:51.675Z",
+      "thinkMs": 2789,
+      "intention": "I’ll bring the rook onto the open stretch of the f-file."
+    },
+    {
+      "ply": 24,
+      "side": "black",
+      "san": "O-O-O",
+      "uci": "e8c8",
+      "fen": "2kr1qbr/ppb2p2/2p1n1p1/3pP2p/3P4/2PNBQ2/PP4PP/RB3RK1 w - - 3 13",
+      "at": "2026-12-17T19:35:57.501Z",
+      "thinkMs": 5826,
+      "intention": "Castling long. My h-pawn has some ideas.",
+      "rationale": "Kings on opposite wings means a race, and I already have h5 rolling toward White's king."
+    },
+    {
+      "ply": 25,
+      "side": "white",
+      "san": "b4",
+      "uci": "b2b4",
+      "fen": "2kr1qbr/ppb2p2/2p1n1p1/3pP2p/1P1P4/2PNBQ2/P5PP/RB3RK1 b - - 0 13",
+      "at": "2026-12-17T19:36:01.776Z",
+      "thinkMs": 4275,
+      "intention": "We’ve castled opposite ways. I’ll get moving on the queenside.",
+      "message": "Looks like we’ve picked opposite ends of the house."
+    },
+    {
+      "ply": 26,
+      "side": "black",
+      "san": "g5",
+      "uci": "g6g5",
+      "fen": "2kr1qbr/ppb2p2/2p1n3/3pP1pp/1P1P4/2PNBQ2/P5PP/RB3RK1 w - - 0 14",
+      "at": "2026-12-17T19:36:09.199Z",
+      "thinkMs": 7423,
+      "intention": "Pawns forward on the kingside, g4 next to hit the queen.",
+      "rationale": "g5 threatens g4 against the queen, and it frees h7 so my buried g8 bishop can challenge the b1-h7 diagonal.",
+      "message": "Opposite ends, and apparently we're both sending the pawns first."
+    },
+    {
+      "ply": 27,
+      "side": "white",
+      "san": "a4",
+      "uci": "a2a4",
+      "fen": "2kr1qbr/ppb2p2/2p1n3/3pP1pp/PP1P4/2PNBQ2/6PP/RB3RK1 b - - 0 14",
+      "at": "2026-12-17T19:36:12.741Z",
+      "thinkMs": 3542,
+      "intention": "I want a second pawn in the race."
+    },
+    {
+      "ply": 28,
+      "side": "black",
+      "san": "g4",
+      "uci": "g5g4",
+      "fen": "2kr1qbr/ppb2p2/2p1n3/3pP2p/PP1P2p1/2PNBQ2/6PP/RB3RK1 w - - 0 15",
+      "at": "2026-12-17T19:36:17.796Z",
+      "thinkMs": 5055,
+      "intention": "Kicking the queen off f3."
+    },
+    {
+      "ply": 29,
+      "side": "white",
+      "san": "Qf5",
+      "uci": "f3f5",
+      "fen": "2kr1qbr/ppb2p2/2p1n3/3pPQ1p/PP1P2p1/2PNB3/6PP/RB3RK1 b - - 1 15",
+      "at": "2026-12-17T19:36:20.063Z",
+      "thinkMs": 2267,
+      "intention": "I’ll pin the knight to the king."
+    },
+    {
+      "ply": 30,
+      "side": "black",
+      "san": "Qh6",
+      "uci": "f8h6",
+      "fen": "2kr2br/ppb2p2/2p1n2q/3pPQ1p/PP1P2p1/2PNB3/6PP/RB3RK1 w - - 2 16",
+      "at": "2026-12-17T19:36:37.980Z",
+      "thinkMs": 17917,
+      "intention": "Queen to h6, eyeing the loose bishop on e3.",
+      "rationale": "Nothing defends the e3 bishop, and taking it would come with check down the g1 diagonal. f7 stays covered by my g8 bishop, so Qxf7 would just lose their queen for a bishop and pawn."
+    },
+    {
+      "ply": 31,
+      "side": "white",
+      "san": "Bxh6",
+      "uci": "e3h6",
+      "fen": "2kr2br/ppb2p2/2p1n2B/3pPQ1p/PP1P2p1/2PN4/6PP/RB3RK1 b - - 0 16",
+      "at": "2026-12-17T19:36:42.808Z",
+      "thinkMs": 4828,
+      "intention": "My bishop can take the queen on h6."
+    },
+    {
+      "ply": 32,
+      "side": "black",
+      "san": "Rxh6",
+      "uci": "h8h6",
+      "fen": "2kr2b1/ppb2p2/2p1n2r/3pPQ1p/PP1P2p1/2PN4/6PP/RB3RK1 w - - 0 17",
+      "at": "2026-12-17T19:36:48.090Z",
+      "thinkMs": 5282,
+      "intention": "Grabbing the bishop back. Small mercies.",
+      "rationale": "I attacked the bishop along the diagonal and forgot that the diagonal runs both ways. At least the rook takes it back, so I'm down a queen for a bishop instead of a whole queen.",
+      "message": "Well spotted. I aimed at your bishop and somehow gave it my queen."
+    },
+    {
+      "ply": 33,
+      "side": "white",
+      "san": "Nf4",
+      "uci": "d3f4",
+      "fen": "2kr2b1/ppb2p2/2p1n2r/3pPQ1p/PP1P1Np1/2P5/6PP/RB3RK1 b - - 1 17",
+      "at": "2026-12-17T19:36:51.151Z",
+      "thinkMs": 3061,
+      "intention": "I’ll pile up on that pinned knight."
+    },
+    {
+      "ply": 34,
+      "side": "black",
+      "san": "Kb8",
+      "uci": "c8b8",
+      "fen": "1k1r2b1/ppb2p2/2p1n2r/3pPQ1p/PP1P1Np1/2P5/6PP/RB3RK1 w - - 2 18",
+      "at": "2026-12-17T19:36:58.836Z",
+      "thinkMs": 7685,
+      "intention": "Unpinning the e6 knight and getting off the diagonal."
+    },
+    {
+      "ply": 35,
+      "side": "white",
+      "san": "Nxe6",
+      "uci": "f4e6",
+      "fen": "1k1r2b1/ppb2p2/2p1N2r/3pPQ1p/PP1P2p1/2P5/6PP/RB3RK1 b - - 0 18",
+      "at": "2026-12-17T19:37:01.540Z",
+      "thinkMs": 2704,
+      "intention": "I’ll trade knights while I’m ahead."
+    },
+    {
+      "ply": 36,
+      "side": "black",
+      "san": "fxe6",
+      "uci": "f7e6",
+      "fen": "1k1r2b1/ppb5/2p1p2r/3pPQ1p/PP1P2p1/2P5/6PP/RB3RK1 w - - 0 19",
+      "at": "2026-12-17T19:37:06.855Z",
+      "thinkMs": 5315,
+      "intention": "Recapturing with the pawn to free my g8 bishop."
+    },
+    {
+      "ply": 37,
+      "side": "white",
+      "san": "Qg5",
+      "uci": "f5g5",
+      "fen": "1k1r2b1/ppb5/2p1p2r/3pP1Qp/PP1P2p1/2P5/6PP/RB3RK1 b - - 1 19",
+      "at": "2026-12-17T19:37:09.439Z",
+      "thinkMs": 2584,
+      "intention": "I’ll fork the two rooks."
+    },
+    {
+      "ply": 38,
+      "side": "black",
+      "san": "Rh7",
+      "uci": "h6h7",
+      "fen": "1k1r2b1/ppb4r/2p1p3/3pP1Qp/PP1P2p1/2P5/6PP/RB3RK1 w - - 2 20",
+      "at": "2026-12-17T19:37:15.318Z",
+      "thinkMs": 5879,
+      "intention": "Pulling the hanging rook back to guard h5 and the seventh."
+    },
+    {
+      "ply": 39,
+      "side": "white",
+      "san": "Bxh7",
+      "uci": "b1h7",
+      "fen": "1k1r2b1/ppb4B/2p1p3/3pP1Qp/PP1P2p1/2P5/6PP/R4RK1 b - - 0 20",
+      "at": "2026-12-17T19:37:20.625Z",
+      "thinkMs": 5307,
+      "intention": "My b1 bishop finally gets a move."
+    },
+    {
+      "ply": 40,
+      "side": "black",
+      "san": "Bxh7",
+      "uci": "g8h7",
+      "fen": "1k1r4/ppb4b/2p1p3/3pP1Qp/PP1P2p1/2P5/6PP/R4RK1 w - - 0 21",
+      "at": "2026-12-17T19:37:23.937Z",
+      "thinkMs": 3312,
+      "intention": "Taking the bishop back. Twice burned on diagonals now.",
+      "rationale": "Second blunder in a row. Once the d3 knight left, the b1 bishop's diagonal to h7 was wide open, and I put my rook straight onto it. At least my g8 bishop can take back."
+    },
+    {
+      "ply": 41,
+      "side": "white",
+      "san": "Rf7",
+      "uci": "f1f7",
+      "fen": "1k1r4/ppb2R1b/2p1p3/3pP1Qp/PP1P2p1/2P5/6PP/R5K1 b - - 1 21",
+      "at": "2026-12-17T19:37:26.134Z",
+      "thinkMs": 2197,
+      "intention": "I’ll attack both bishops from the seventh rank."
+    },
+    {
+      "ply": 42,
+      "side": "black",
+      "san": "Bg8",
+      "uci": "h7g8",
+      "fen": "1k1r2b1/ppb2R2/2p1p3/3pP1Qp/PP1P2p1/2P5/6PP/R5K1 w - - 2 22",
+      "at": "2026-12-17T19:37:33.795Z",
+      "thinkMs": 7661,
+      "intention": "Saving the bishop and hitting the f7 rook."
+    },
+    {
+      "ply": 43,
+      "side": "white",
+      "san": "Rg7",
+      "uci": "f7g7",
+      "fen": "1k1r2b1/ppb3R1/2p1p3/3pP1Qp/PP1P2p1/2P5/6PP/R5K1 b - - 3 22",
+      "at": "2026-12-17T19:37:37.598Z",
+      "thinkMs": 3803,
+      "intention": "I’ll chase the bishop along the back rank."
+    }
+  ],
+  "illegal": [],
+  "result": {
+    "winner": "white",
+    "termination": "resignation"
+  }
+}
