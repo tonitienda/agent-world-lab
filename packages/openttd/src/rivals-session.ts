@@ -7,19 +7,44 @@ import {z} from 'zod';
 import type {OpenTTDRuntime} from './runtime.js';
 
 export type Position = {x: number; y: number};
+/** A market event the session applies on a set day. Players learn of it only when it happens. */
+export type Shock = {day: number; headline: string; news: string} & (
+  {kind: 'level'; key: string; level: number} |
+  {kind: 'open'; key: string; type: string; x: number; y: number; level: number});
 export type RivalsSpec = {
   days: number; turnDays: number; loan: number; maxVehicles: number; turnTimeoutMs: number;
-  maxActions: number; maxCalls: number;
+  maxActions: number; maxCalls: number; shocks: Shock[];
+  /** Game days between saved checkpoints while a turn runs (each save becomes a possible video frame). */
+  checkpointDays: number;
 };
-export const defaultRivalsSpec: RivalsSpec = {days: 360, turnDays: 15, loan: 200_000, maxVehicles: 14,
-  turnTimeoutMs: 5 * 60_000, maxActions: 260, maxCalls: 600};
+// Three game years in 36 turns of 30 days, with market shocks that force plans to change.
+export const defaultShocks: Shock[] = [
+  {day: 240, kind: 'level', key: 'mine', level: 20, headline: 'Strike at the coal mine',
+    news: 'Miners strike at the coal mine in the north: its output drops to about a third until further notice.'},
+  {day: 390, kind: 'open', key: 'mine2', type: 'coal mine', x: 127, y: 250, level: 64, headline: 'New coal mine in the far south',
+    news: 'A second coal mine opens on the centre line in the far south, next to the factory. It is busy from day one and nobody serves it yet.'},
+  {day: 600, kind: 'level', key: 'mine', level: 128, headline: 'Coal boom in the north',
+    news: 'The strike is over and the northern coal mine hits a rich seam: its output is now double what it was before the strike.'},
+  {day: 810, kind: 'level', key: 'iron_mines', level: 96, headline: 'Iron ore boom',
+    news: 'Both iron ore mines, one on each side, double their output.'},
+];
+export const defaultRivalsSpec: RivalsSpec = {days: 1080, turnDays: 30, loan: 300_000, maxVehicles: 30,
+  turnTimeoutMs: 6 * 60_000, maxActions: 700, maxCalls: 1600, shocks: defaultShocks, checkpointDays: 2};
 
-// World layout on a 128x128 map. West belongs to seat 0, east (mirrored) to seat 1; the coal mine,
-// the power station and the sawmill sit on the centre line and are contested.
+// World layout on a flat 256x256 map. West belongs to seat 0, east (mirrored) to seat 1; industries on the
+// centre column are contested. Three chains: coal to the power station, wood to the sawmill, and iron ore,
+// grain and livestock through the steel mill and the factory to goods that towns buy.
 export const rivalsLayout = {
-  mine: {x: 62, y: 18}, power: {x: 62, y: 76}, sawmill: {x: 62, y: 46},
-  forest: {x: 22, y: 26}, town: {x: 18, y: 100}, hq: {x: 12, y: 60},
+  mine: {x: 127, y: 24}, sawmill: {x: 127, y: 72}, power: {x: 127, y: 124},
+  forest: {x: 40, y: 40}, town: {x: 36, y: 110}, hq: {x: 24, y: 142},
+  city: {name: 'Midvale', x: 127, y: 150}, mirror_generated: true,
   levels: {mine: 64, forest: 32},
+  extras: [
+    {key: 'steel_mill', type: 'steel mill', x: 127, y: 176, level: 0, mirror: false},
+    {key: 'factory', type: 'factory', x: 127, y: 226, level: 0, mirror: false},
+    {key: 'iron_mines', type: 'iron ore mine', x: 46, y: 172, level: 48, mirror: true},
+    {key: 'farms', type: 'farm', x: 46, y: 228, level: 32, mirror: true},
+  ],
 };
 
 const coord = z.number().int().min(1).max(254);
@@ -27,11 +52,21 @@ const xy = {x: coord, y: coord};
 const point = z.object(xy);
 const front = {front_x: coord, front_y: coord};
 const vehicle = {vehicle: z.number().int().min(0).max(100_000)};
-const cargo = z.enum(['coal', 'wood', 'goods', 'passengers']);
-const say = {
-  say: z.string().max(220).optional().describe('Optional public line for the audience, first person, one or two short spoken sentences. Say plans, surprises and jabs at your rival here; keep numbers and coordinates out.'),
-  focus: point.optional().describe('Map tile the camera should show while your line plays.'),
-};
+const cargo = z.enum(['coal', 'wood', 'goods', 'passengers', 'iron_ore', 'steel', 'grain', 'livestock']);
+
+// Narration is its own lane: one broadcast per turn, written for viewers who have seen nothing else.
+// Build and vehicle tools carry no commentary.
+const sentence = (max: number) => z.string().min(1).max(max);
+export const broadcastSchema = z.object({
+  plan: sentence(320).describe('Your long-term plan for the rest of the match in one or two plain sentences: what you are building, why, and what comes next. Write it so a viewer who missed everything understands it.'),
+  expected_net_worth: z.number().int().describe('The net worth you expect to have by expected_by_day if the plan works.'),
+  expected_by_day: z.number().int().min(1).describe('The game day by which you expect that net worth.'),
+  review: sentence(320).optional().describe('How the last turn went against what you expected, and why. Required from your second broadcast on.'),
+  plan_change: sentence(320).optional().describe('Only when you change plan: what you are dropping or starting instead, and the reason.'),
+  speak: sentence(360).describe('What you say on air this turn: two or three spoken sentences to the viewers. Self-contained: name the things you mean (the coal mine, your rail line, the city) and never assume the listener heard your earlier lines or saw your tool calls. No coordinates or vehicle numbers.'),
+  focus: z.object(xy).optional().describe('Map tile the camera should show while you speak.'),
+});
+export type Broadcast = z.infer<typeof broadcastSchema>;
 
 export const rivalsTools = {
   observe: {description: 'Your company (cash, loan, net worth, vehicles, stations with waiting cargo and ratings), your rival\'s company and stations, industries, the turn clock and messages from your rival. Free: does not use an action.', schema: z.object({})},
@@ -39,34 +74,36 @@ export const rivalsTools = {
   find_station_sites: {description: 'Flat empty tiles near (x, y) where a station of the given type would accept (acceptance 8+) or collect the cargo. For a rail station check the tiles it will cover. Free.', schema: z.object({...xy, cargo, station: z.enum(['rail', 'road']), radius: z.number().int().min(1).max(10).default(6)})},
   list_engines: {description: 'Buyable road vehicles or rail locomotives and wagons for a cargo, with price, capacity and speed. Free.', schema: z.object({kind: z.enum(['road', 'rail']), cargo})},
   vehicle_info: {description: 'One of your vehicles: state, position, cargo and orders. Free.', schema: z.object(vehicle)},
-  build_road: {description: 'Build road along waypoints. Each pair of consecutive waypoints must share x or y (straight lines); corners join automatically. Existing road is reused.', schema: z.object({points: z.array(point).min(2).max(16), ...say})},
-  build_rail: {description: 'Lay rail track along waypoints. Consecutive waypoints must share x or y; each waypoint between two segments becomes a curve. Start and end on a station end tile or a depot tile to connect them (those tiles are not rebuilt). Existing track is reused. Reports the first tile that failed.', schema: z.object({points: z.array(point).min(2).max(16), ...say})},
-  build_road_stop: {description: 'Build a truck stop (freight) or bus stop (passengers) on a flat tile, its entrance facing the adjacent road tile front_x/front_y.', schema: z.object({...xy, ...front, kind: z.enum(['truck', 'bus']), ...say})},
-  build_road_depot: {description: 'Build a road vehicle depot facing an adjacent road tile.', schema: z.object({...xy, ...front, ...say})},
-  build_rail_station: {description: 'Build a rail station whose north corner is (x, y). axis "x" runs the platforms along x (tiles x..x+length-1), axis "y" along y. Trains enter at either end of a platform, so connect track to the tile just beyond an end along the axis.', schema: z.object({...xy, axis: z.enum(['x', 'y']), platforms: z.number().int().min(1).max(2), length: z.number().int().min(2).max(6), ...say})},
-  build_rail_depot: {description: 'Build a train depot whose door faces the adjacent tile front_x/front_y; lay track from that front tile to your line.', schema: z.object({...xy, ...front, ...say})},
-  buy_road_vehicle: {description: 'Buy a truck or bus in one of your road depots. It starts stopped: give it orders, then start it.', schema: z.object({depot_x: coord, depot_y: coord, engine: z.number().int().min(0), ...say})},
-  buy_train: {description: 'Buy a locomotive plus a number of wagons in one of your train depots, coupled into one train. It starts stopped: give it orders, then start it.', schema: z.object({depot_x: coord, depot_y: coord, locomotive: z.number().int().min(0), wagon: z.number().int().min(0), wagons: z.number().int().min(1).max(10), ...say})},
-  add_order: {description: 'Append a station to a vehicle\'s orders (any tile of your station). full_load makes it wait at that station until full.', schema: z.object({...vehicle, ...xy, full_load: z.boolean().default(false), ...say})},
-  remove_order: {description: 'Remove one order by zero-based index.', schema: z.object({...vehicle, index: z.number().int().min(0).max(15), ...say})},
-  start_stop_vehicle: {description: 'Start a stopped vehicle, or stop a running one.', schema: z.object({...vehicle, ...say})},
-  send_to_depot: {description: 'Send a vehicle to its depot (needed before selling it).', schema: z.object({...vehicle, ...say})},
-  sell_vehicle: {description: 'Sell a vehicle that is stopped in a depot.', schema: z.object({...vehicle, ...say})},
-  demolish: {description: 'Clear one tile you own (track, road, station or depot) or empty land. You cannot demolish your rival\'s property.', schema: z.object({...xy, ...say})},
-  set_loan: {description: 'Change your bank loan, in steps of 10,000. Loan counts against net worth.', schema: z.object({amount: z.number().int().min(0), ...say})},
-  message_rival: {description: 'Send a short message your rival will see in their next result. The audience sees it too.', schema: z.object({text: z.string().min(1).max(200)})},
-  end_turn: {description: 'Finish this turn. When both companies have ended the turn (or the slower one runs out of time), the game runs for the next turn\'s days and this returns what happened: deliveries, income, standings and messages.', schema: z.object({...say})},
+  build_road: {description: 'Build road along waypoints. Each pair of consecutive waypoints must share x or y (straight lines); corners join automatically. Existing road is reused.', schema: z.object({points: z.array(point).min(2).max(16)})},
+  build_rail: {description: 'Lay rail track along waypoints. Consecutive waypoints must share x or y; each waypoint between two segments becomes a curve. Start and end on a station end tile or a depot tile to connect them (those tiles are not rebuilt). Existing track is reused. Reports the first tile that failed.', schema: z.object({points: z.array(point).min(2).max(16)})},
+  build_road_stop: {description: 'Build a truck stop (freight) or bus stop (passengers) on a flat tile, its entrance facing the adjacent road tile front_x/front_y.', schema: z.object({...xy, ...front, kind: z.enum(['truck', 'bus'])})},
+  build_road_depot: {description: 'Build a road vehicle depot facing an adjacent road tile.', schema: z.object({...xy, ...front})},
+  build_rail_station: {description: 'Build a rail station whose north corner is (x, y). axis "x" runs the platforms along x (tiles x..x+length-1), axis "y" along y. Trains enter at either end of a platform, so connect track to the tile just beyond an end along the axis.', schema: z.object({...xy, axis: z.enum(['x', 'y']), platforms: z.number().int().min(1).max(2), length: z.number().int().min(2).max(6)})},
+  build_rail_depot: {description: 'Build a train depot whose door faces the adjacent tile front_x/front_y; lay track from that front tile to your line.', schema: z.object({...xy, ...front})},
+  buy_road_vehicle: {description: 'Buy a truck or bus in one of your road depots. It starts stopped: give it orders, then start it.', schema: z.object({depot_x: coord, depot_y: coord, engine: z.number().int().min(0)})},
+  buy_train: {description: 'Buy a locomotive plus a number of wagons in one of your train depots, coupled into one train. It starts stopped: give it orders, then start it.', schema: z.object({depot_x: coord, depot_y: coord, locomotive: z.number().int().min(0), wagon: z.number().int().min(0), wagons: z.number().int().min(1).max(10)})},
+  add_order: {description: 'Append a station to a vehicle\'s orders (any tile of your station). full_load makes it wait at that station until full.', schema: z.object({...vehicle, ...xy, full_load: z.boolean().default(false)})},
+  remove_order: {description: 'Remove one order by zero-based index.', schema: z.object({...vehicle, index: z.number().int().min(0).max(15)})},
+  start_stop_vehicle: {description: 'Start a stopped vehicle, or stop a running one.', schema: z.object({...vehicle})},
+  send_to_depot: {description: 'Send a vehicle to its depot (needed before selling it).', schema: z.object({...vehicle})},
+  sell_vehicle: {description: 'Sell a vehicle that is stopped in a depot.', schema: z.object({...vehicle})},
+  demolish: {description: 'Clear one tile you own (track, road, station or depot) or empty land. You cannot demolish your rival\'s property.', schema: z.object({...xy})},
+  set_loan: {description: 'Change your bank loan, in steps of 10,000. Loan counts against net worth.', schema: z.object({amount: z.number().int().min(0)})},
+  broadcast: {description: 'Your on-air commentary for this turn, a lane separate from your orders. Required once every turn before end_turn (you may call it again to replace it). Viewers see your plan and expected net worth on screen and hear "speak". Free.', schema: broadcastSchema},
+  message_rival: {description: 'Send a short message your rival will see in their next result. The audience sees it too, so make it make sense on its own: name what you are talking about.', schema: z.object({text: z.string().min(1).max(200)})},
+  end_turn: {description: 'Finish this turn. When both companies have ended the turn (or the slower one runs out of time), the game runs for the next turn\'s days and this returns what happened: deliveries, income, standings and messages.', schema: z.object({})},
 } as const;
 export type RivalsTool = keyof typeof rivalsTools;
-const freeTools = new Set<RivalsTool>(['observe', 'map', 'find_station_sites', 'list_engines', 'vehicle_info', 'message_rival']);
+const freeTools = new Set<RivalsTool>(['observe', 'map', 'find_station_sites', 'list_engines', 'vehicle_info', 'message_rival', 'broadcast']);
 
 export type Seat = {name: string; company: number; side: 'west' | 'east'; label: string; companyName: string; president: string};
-export type RivalsEvent = {id: number; seat: number; tool: RivalsTool | 'turn'; args: Record<string, any>; ok: boolean;
+export type RivalsEvent = {id: number; seat: number; tool: RivalsTool | 'turn' | 'news'; args: Record<string, any>; ok: boolean;
   error?: string; result?: any; turn: number; day: number; at: string; checkpoint?: number; wallMs: number};
 export type Checkpoint = {index: number; save: string; day: number; turn: number; phase: 'start' | 'build' | 'day' | 'end'; event?: number; overview: Overview};
 export type CompanySummary = {company: number; name: string; balance: number; loan: number; income: number; expenses: number;
   fleet_value: number; vehicles: number; crashed: number; fleet_profit: number; net_worth: number; stations: number;
-  delivered: {coal: number; wood: number; goods: number; passengers: number; mine_coal: number; mill_goods: number}};
+  delivered: {coal: number; wood: number; goods: number; passengers: number; mine_coal: number; mill_goods: number;
+    iron_ore: number; steel: number; farm: number}};
 export type Overview = {date: number; companies: CompanySummary[]; industries: any[]; vehicles: any[][]; stations: any[][]};
 
 class Mutex {
@@ -94,6 +131,8 @@ export class RivalsMatch {
   private turnDone?: {promise: Promise<void>; resolve: () => void};
   private timer?: NodeJS.Timeout;
   private lastReport: any[] = [undefined, undefined];
+  readonly news: (Shock & {result?: any})[] = [];
+  readonly broadcasts: (Broadcast & {turn: number; day: number; net_worth: number})[][] = [[], []];
   private started = Date.now();
 
   constructor(readonly world: OpenTTDRuntime, readonly seats: Seat[], readonly spec: RivalsSpec = defaultRivalsSpec) {}
@@ -150,11 +189,13 @@ export class RivalsMatch {
 
   private where(seat: number) {
     const f = this.fixture, me = this.seats[seat];
-    const side = (p: Position) => p.x < 64 ? 'west' : 'east';
     return {you: {company: me.companyName, side: me.side, headquarters: f.hq[me.company]},
-      contested: {coal_mine: f.mine, power_station: f.power, sawmill: f.sawmill},
-      forests: f.forests.map((x: any) => ({...x, side: side(x.position)})),
-      towns: f.towns.map((x: any) => ({...x, side: side(x.position)}))};
+      contested: {coal_mine: f.mine, ...(f.mine2 ? {south_coal_mine: f.mine2} : {}), sawmill: f.sawmill, power_station: f.power,
+        steel_mill: f.steel_mill, factory: f.factory, city: f.city},
+      other_towns: f.other_towns.filter((t: any) => t.id !== f.city?.id),
+      yours: {forest: f.forests[me.company], iron_ore_mine: f.iron_mines[me.company], farm: f.farms[me.company], town: f.towns[me.company]},
+      news_so_far: this.news.map(n => ({day: n.day, news: n.news})),
+      rivals_own: {forest: f.forests[1 - me.company], iron_ore_mine: f.iron_mines[1 - me.company], farm: f.farms[1 - me.company], town: f.towns[1 - me.company]}};
   }
 
   private clock() {
@@ -172,7 +213,8 @@ export class RivalsMatch {
     const messages = this.inbox[seat].splice(0);
     return {clock: this.clock(), world: this.where(seat),
       you: {...mine, vehicles_list: ov.vehicles[me.company], stations_list: ov.stations[me.company],
-        actions_left: this.spec.maxActions - this.actions[seat], vehicle_limit: this.spec.maxVehicles},
+        actions_left: this.spec.maxActions - this.actions[seat], vehicle_limit: this.spec.maxVehicles,
+        broadcast_this_turn: this.broadcasts[seat].some(b => b.turn === this.turn + 1), plan_check: this.planCheck(seat, mine.net_worth)},
       rival: {name: theirs.name, net_worth: theirs.net_worth, balance: theirs.balance, loan: theirs.loan, vehicles: theirs.vehicles,
         crashed: theirs.crashed, delivered: theirs.delivered,
         stations_list: ov.stations[rival.company].map((s: any) => ({name: s.name, position: s.position, kinds: s.kinds}))},
@@ -194,12 +236,19 @@ export class RivalsMatch {
     if (!parsed.success) return {ok: false, error: parsed.error.issues.map(i => `${i.path.join('.')}: ${i.message}`).join('; ')};
     const args = parsed.data as Record<string, any>;
     const name = tool as RivalsTool;
-    if (this.over) return {ok: false, status: 'over', error: 'The year is over.', result: this.result()};
+    if (this.over && name === 'broadcast' && !this.broadcasts[seat].some(b => b.turn > this.turns)) {
+      const net_worth = this.checkpoints.at(-1)!.overview.companies[this.seats[seat].company].net_worth;
+      this.broadcasts[seat].push({...(args as Broadcast), turn: this.turns + 1, day: this.day, net_worth});
+      this.record({seat, tool: 'broadcast', args: {...args, final: true}, ok: true, checkpoint: this.checkpoints.length - 1, wallMs: Date.now() - this.started});
+      return {ok: true, on_air: true, note: 'Closing broadcast recorded. The match is over: stop now.'};
+    }
+    if (this.over) return {ok: false, status: 'over', error: 'The match is over.', result: this.result()};
     if (++this.calls[seat] > this.spec.maxCalls) { this.leave(seat); return {ok: false, status: 'over', error: 'Call budget used up; your company runs on autopilot to the end of the year.'}; }
     if (name === 'end_turn') return this.endTurn(seat, args);
+    if (name === 'broadcast') return this.broadcast(seat, args as Broadcast);
     if (name === 'message_rival') {
       this.inbox[1 - seat].push(args.text);
-      this.record({seat, tool: name, args, ok: true, wallMs: Date.now() - this.started});
+      this.record({seat, tool: name, args, ok: true, checkpoint: this.checkpoints.length - 1, wallMs: Date.now() - this.started});
       return {ok: true, delivered: true};
     }
     if (!freeTools.has(name) && this.ready[seat]) return {ok: false, error: 'You already ended this turn; wait for the next one.'};
@@ -207,7 +256,7 @@ export class RivalsMatch {
     return this.lock.run(async () => {
       const company = this.seats[seat].company;
       if (name === 'observe') return this.view(seat);
-      const {say: line, focus, ...rest} = args;
+      const rest = args;
       let reply: any;
       try {
         reply = await this.gameCall(seat, company, name, rest);
@@ -279,8 +328,30 @@ export class RivalsMatch {
     return {ok: false, error: 'unsupported'};
   }
 
+  private broadcast(seat: number, b: Broadcast) {
+    if (this.ready[seat]) return {ok: false, error: 'You already ended this turn; broadcast again next turn.'};
+    const turn = this.turn + 1, list = this.broadcasts[seat];
+    const earlier = list.filter(x => x.turn < turn);
+    if (earlier.length && !b.review) return {ok: false, error: `Add a review: how did the last turn go against your expectation of ${earlier.at(-1)!.expected_net_worth} net worth by day ${earlier.at(-1)!.expected_by_day}, and why?`};
+    const net_worth = this.checkpoints.at(-1)!.overview.companies[this.seats[seat].company].net_worth;
+    const entry = {...b, turn, day: this.day, net_worth};
+    if (list.at(-1)?.turn === turn) list[list.length - 1] = entry; else list.push(entry);
+    this.record({seat, tool: 'broadcast', args: b, ok: true, checkpoint: this.checkpoints.length - 1, wallMs: Date.now() - this.started});
+    return {ok: true, on_air: true, note: 'Your plan and expectation are on screen. Now act, then end_turn.'};
+  }
+
+  private planCheck(seat: number, netWorth: number) {
+    const last = this.broadcasts[seat].at(-1);
+    if (!last) return undefined;
+    return {your_plan: last.plan, you_expected: {net_worth: last.expected_net_worth, by_day: last.expected_by_day},
+      net_worth_when_you_said_it: last.net_worth, said_on_day: last.day, net_worth_now: netWorth, day_now: this.day,
+      gap_to_expectation: netWorth - last.expected_net_worth, days_left_to_target: last.expected_by_day - this.day};
+  }
+
   private async endTurn(seat: number, args: Record<string, any>) {
     if (this.ready[seat]) return {ok: false, error: 'Already waiting for the next turn.'};
+    if (!this.broadcasts[seat].some(b => b.turn === this.turn + 1))
+      return {ok: false, error: 'Call broadcast first: every turn you tell the viewers your plan, what you expect it to earn by when, and how the last turn compared.'};
     this.record({seat, tool: 'end_turn', args, ok: true, wallMs: Date.now() - this.started});
     const turn = this.turnDone!;
     this.ready[seat] = true;
@@ -313,9 +384,21 @@ export class RivalsMatch {
   private async advanceTurn() {
     const before = this.checkpoints.at(-1)!.overview;
     const days = Math.min(this.spec.turnDays, this.spec.days - this.day);
-    for (let i = 0; i < days; i++) {
-      const {data} = await this.request('advance', {days: 1});
+    const fresh: Shock[] = [];
+    const end = this.day + days;
+    while (this.day < end) {
+      const step = Math.min(this.spec.checkpointDays ?? 1, end - this.day);
+      const {data} = await this.request('advance', {days: step});
       if (!data.paused) throw new Error('Time control failed');
+      // A shock lands at the end of the step that reaches its day, so the turn report that follows carries the news.
+      for (const shock of this.spec.shocks.filter(s => s.day <= this.day + step && !this.news.some(n => n.day === s.day && n.key === s.key))) {
+        const {day: _day, headline: _h, ...args} = shock;
+        const {data: result} = await this.request('shock', args);
+        if (shock.kind === 'open') this.fixture[shock.key] = result;
+        this.news.push({...shock, result});
+        fresh.push(shock);
+        this.record({seat: -1, tool: 'news', args: shock, ok: true, result, checkpoint: this.checkpoints.length, wallMs: Date.now() - this.started});
+      }
       await this.checkpoint('day');
     }
     const after = this.checkpoints.at(-1)!.overview;
@@ -336,6 +419,8 @@ export class RivalsMatch {
           crashed_vehicles: crashed.map((v: any) => v.vehicle)},
         you: {cash: b.balance, loan: b.loan, net_worth: b.net_worth, vehicles: after.vehicles[me].map((v: any) => ({vehicle: v.vehicle, kind: v.kind, state: v.state, cargo: v.cargo, profit: v.profit})),
           stations: after.stations[me].map((s: any) => ({name: s.name, position: s.position, waiting: s.waiting, rating: s.rating}))},
+        ...(fresh.length ? {breaking_news: fresh.map(n => ({day: n.day, news: n.news}))} : {}),
+        plan_check: this.planCheck(seat, b.net_worth),
         rival: {name: after.companies[them].name, net_worth: after.companies[them].net_worth, delivered: after.companies[them].delivered, vehicles: after.companies[them].vehicles},
         industries: after.industries, standings: this.standings(after),
         ...(this.over ? {result: this.result()} : {})};

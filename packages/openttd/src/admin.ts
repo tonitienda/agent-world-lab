@@ -23,7 +23,7 @@ export class PacketDecoder {
     const result = [];
     while (this.buffer.length >= 2) {
       const length = this.buffer.readUInt16LE();
-      if (length < 3 || length > 1460) throw new Error(`Invalid packet length ${length}`);
+      if (length < 3 || length > 32767) throw new Error(`Invalid packet length ${length}`);
       if (this.buffer.length < length) break;
       result.push({type: this.buffer[2]!, payload: this.buffer.subarray(3, length)});
       this.buffer = this.buffer.subarray(length);
