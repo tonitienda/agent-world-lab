@@ -192,7 +192,7 @@ function card(line, t, fr) {
   const k = line.card;
   if (k === 'opening') {
     text('RIVAL LINES', W / 2, 330, 96, '#faf9f5', 900, 'center');
-    text(D.days > 400 ? 'Two transport companies. ' + Math.round(D.days / 360) + ' years. Surprises on the way. Highest net worth wins.'
+    text(D.days > 400 ? 'Two transport companies. ' + (['', 'One', 'Two', 'Three', 'Four', 'Five'][Math.round(D.days / 360)] || Math.round(D.days / 360)) + ' years. Surprises on the way. Highest net worth wins.'
       : 'Two transport companies. One shared coal mine. One year.', W / 2, 400, 34, '#b0aea5', 500, 'center');
     D.seats.forEach((s, i) => {
       const x = W / 2 + (i === 0 ? 260 : -260);

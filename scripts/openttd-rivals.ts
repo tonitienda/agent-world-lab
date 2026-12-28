@@ -190,7 +190,7 @@ async function playScripted() {
   check((await ada.call('start_stop_vehicle', {vehicle: train.vehicle})).ok, 'Ada starts the train');
 
   // Bram: coal trucks on the east side.
-  const bx = mine.x + 6;
+  const bx = mine.x + 5;
   check((await bram.call('build_road', {points: [{x: bx, y: mine.y + 1}, {x: bx, y: power.y + 1}]})).ok, 'Bram builds a road');
   check((await bram.call('build_road_stop', {x: bx - 1, y: mine.y + 1, front_x: bx, front_y: mine.y + 1, kind: 'truck'})).ok, 'Bram builds a mine truck stop');
   check((await bram.call('build_road_stop', {x: bx - 1, y: power.y + 1, front_x: bx, front_y: power.y + 1, kind: 'truck'})).ok, 'Bram builds a power truck stop');

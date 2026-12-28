@@ -182,7 +182,7 @@ function focus(m: ManifestLine): Camera {
   const e = m.event !== undefined ? eventList.find((x: any) => x.id === m.event) : undefined;
   const a = e?.args ?? {};
   if (a.focus) return camAt(a.focus.x, a.focus.y, CLOSE);
-  if (e?.tool === 'news') { const at = e.result?.position ?? fixture[a.key]?.position ?? fixture[a.key]?.[0]?.position; if (at) return camAt(at.x, at.y, LINE); }
+  if (e?.tool === 'news') { const at = e.result?.position ?? fixture[a.key]?.position ?? fixture[a.key]?.[0]?.position; if (at) return camAt(at.x + (mid - at.x) * 0.3, at.y + (mid - at.y) * 0.3, LINE); }
   if (a.points) { const p = a.points; return camAt((p[0].x + p.at(-1).x) / 2, (p[0].y + p.at(-1).y) / 2, LINE); }
   if (typeof a.x === 'number') return camAt(a.x, a.y, CLOSE);
   if (typeof a.depot_x === 'number') return camAt(a.depot_x, a.depot_y, CLOSE);
@@ -204,7 +204,7 @@ const say = (m: ManifestLine, cam: Camera, from: number, to: number) => {
     ...(e && m.kind === 'say' ? {tool: ACTION[e.tool] ?? '', ...(e.result?.cost ? {cost: e.result.cost} : {})} : {}),
     ...(m.kind === 'message' ? {to: seats[1 - e.seat].name} : {}),
     ...(m.kind === 'broadcast' ? {changed: !!e.args.plan_change, final: !!e.args.final} : {}),
-    ...(m.kind === 'news' ? {headline: e.args.headline, day: e.day} : {})} as CutLine);
+    ...(m.kind === 'news' ? {headline: e.args.headline, day: e.args.day ?? e.day} : {})} as CutLine);
   shot(d + GAP, from, to, cam);
 };
 const before = manifest.filter(m => m.card === 'opening' || m.card === 'rules');
