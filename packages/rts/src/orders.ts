@@ -1,5 +1,5 @@
 // What a player hands in each round, and how it is applied. Agents and bots use the same format.
-import { build, byId, command, isCombat, rallyPoint, setDroneSite, strike, train, type Action, type MatchState, type Team, type UnitOrder } from "./engine.js";
+import { build, byId, command, isCombat, rallyPoint, setDroneSite, shield, strike, train, type Action, type MatchState, type Team, type UnitOrder } from "./engine.js";
 import { RULES as R, UNITS, type BuildingType, type UnitType, type Vec } from "./rules.js";
 
 export type Group = "army" | UnitType | string[];
@@ -11,6 +11,8 @@ export type Orders = {
   army?: ArmyOrder[];
   rally?: { action: Action; relay?: string; x?: number; y?: number };
   strike?: { x?: number; y?: number; target?: string };
+  /** Raise the Commander's Shield Dome. */
+  shield?: boolean;
 };
 
 function placeOf(s: MatchState, team: Team, o: { relay?: string; x?: number; y?: number; target?: string }): { dest?: Vec; relay?: string; targetId?: string } | string {
@@ -64,6 +66,7 @@ export function applyOrders(s: MatchState, team: Team, orders: Orders): string[]
     command(s, team, units, o);
     units.forEach((u) => taken.add(u.id));
   }
+  if (orders.shield) note(shield(s, team));
   if (orders.strike) {
     let pos: Vec | undefined;
     if (orders.strike.target) {

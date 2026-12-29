@@ -35,12 +35,13 @@ class TerrariumRivals extends GSController {
     }
     function FindCargos() {
         this.cargos = {};
-        local labels = {COAL = "coal", WOOD = "wood", GOOD = "goods", PASS = "passengers"};
+        local labels = {COAL = "coal", WOOD = "wood", GOOD = "goods", PASS = "passengers", IORE = "iron_ore", STEL = "steel",
+            GRAI = "grain", LVST = "livestock"};
         foreach (c, _ in GSCargoList()) {
             local label = GSCargo.GetCargoLabel(c);
             if (label in labels) this.cargos[labels[label]] <- c;
         }
-        foreach (name in ["coal", "wood", "goods", "passengers"]) if (!(name in this.cargos)) throw "temperate cargo missing: " + name;
+        foreach (name in ["coal", "wood", "goods", "passengers", "iron_ore", "steel", "grain", "livestock"]) if (!(name in this.cargos)) throw "temperate cargo missing: " + name;
     }
 
     // ---- World fixture (trusted, never a player tool) ----
@@ -68,11 +69,11 @@ class TerrariumRivals extends GSController {
         throw "could not place " + type_name + ": " + GSError.GetLastErrorString() + " buildable=" + GSIndustryType.CanBuildIndustry(type);
     }
 
-    function PlaceTown(name, x, y) {
+    function PlaceTown(name, x, y, size = GSTown.TOWN_SIZE_MEDIUM, city = false) {
         for (local r = 0; r <= 8; r += 2) {
             for (local dy = -r; dy <= r; dy += 2) for (local dx = -r; dx <= r; dx += 2) {
                 if (!this.Inside(x + dx, y + dy)) continue;
-                if (GSTown.FoundTown(GSMap.GetTileIndex(x + dx, y + dy), GSTown.TOWN_SIZE_MEDIUM, false, GSTown.ROAD_LAYOUT_2x2, name)) {
+                if (GSTown.FoundTown(GSMap.GetTileIndex(x + dx, y + dy), size, city, GSTown.ROAD_LAYOUT_2x2, name)) {
                     local best = null, d = 1000;
                     foreach (t, _ in GSTownList()) {
                         local p = this.Pos(GSTown.GetLocation(t));
@@ -92,11 +93,28 @@ class TerrariumRivals extends GSController {
         local size = GSMap.GetMapSizeX();
         local m = function(x) : (size) { return size - 1 - x; };
         local f = {};
+        // The world generator always founds one town at random; give it a mirror twin so neither side gains.
+        local generated = [];
+        foreach (t, _ in GSTownList()) generated.append(t);
         f.towns <- [this.PlaceTown(a.town_names[0], a.town.x, a.town.y), this.PlaceTown(a.town_names[1], m(a.town.x), a.town.y)];
+        local twins = [];
+        if ("mirror_generated" in a && a.mirror_generated) foreach (t in generated) {
+            local p = this.Pos(GSTown.GetLocation(t));
+            if (abs(m(p.x) - p.x) > 4) twins.append(this.PlaceTown(null, m(p.x), p.y, GSTown.TOWN_SIZE_LARGE, true));
+        }
+        if ("city" in a) f.city <- this.PlaceTown(a.city.name, a.city.x, a.city.y, GSTown.TOWN_SIZE_LARGE, true);
         f.mine <- this.PlaceIndustry("coal mine", a.mine.x, a.mine.y);
         f.power <- this.PlaceIndustry("power station", a.power.x, a.power.y);
         f.sawmill <- this.PlaceIndustry("sawmill", a.sawmill.x, a.sawmill.y);
         f.forests <- [this.PlaceIndustry("forest", a.forest.x, a.forest.y), this.PlaceIndustry("forest", m(a.forest.x), a.forest.y)];
+        // Further industries: {key, type, x, y, level, mirror}. A mirrored one is a pair [west, east].
+        f.extra_keys <- [];
+        if ("extras" in a) foreach (e in a.extras) {
+            local west = this.PlaceIndustry(e.type, e.x, e.y);
+            f[e.key] <- e.mirror ? [west, this.PlaceIndustry(e.type, m(e.x), e.y)] : west;
+            foreach (i in (e.mirror ? f[e.key] : [west])) if (e.level > 0) GSIndustry.SetProductionLevel(i.id, e.level, false, null);
+            f.extra_keys.append(e.key);
+        }
         // Busier primaries make a one-year race worth contesting (16 is the game's default level).
         GSIndustry.SetProductionLevel(f.mine.id, a.levels.mine, false, null);
         foreach (fo in f.forests) GSIndustry.SetProductionLevel(fo.id, a.levels.forest, false, null);
@@ -125,9 +143,33 @@ class TerrariumRivals extends GSController {
         f.hq <- hq;
         this.fixture = f;
         this.totals = [];
-        for (local c = 0; c < 2; c++) this.totals.append({coal = 0, wood = 0, goods = 0, passengers = 0, mine_coal = 0, mill_goods = 0});
+        for (local c = 0; c < 2; c++) this.totals.append({coal = 0, wood = 0, goods = 0, passengers = 0, mine_coal = 0, mill_goods = 0,
+            iron_ore = 0, steel = 0, farm = 0});
         this.Tally();
         return f;
+    }
+
+    // Market shocks during the match (trusted, sent by the session on schedule, never a player tool).
+    function Shock(a) {
+        local f = this.fixture;
+        if (f == null) throw "world not set up";
+        if (a.kind == "level") {
+            if (!(a.key in f)) throw "no industry " + a.key;
+            local first = true;
+            foreach (ind in (typeof f[a.key] == "array" ? f[a.key] : [f[a.key]])) {
+                GSIndustry.SetProductionLevel(ind.id, a.level, first, a.news);
+                first = false;
+            }
+            return {key = a.key, level = a.level};
+        }
+        if (a.kind == "open") {
+            if (a.key in f) throw "already open: " + a.key;
+            local placed = this.PlaceIndustry(a.type, a.x, a.y);
+            f[a.key] <- placed;
+            if ("level" in a) GSIndustry.SetProductionLevel(placed.id, a.level, true, a.news);
+            return placed;
+        }
+        throw "unknown shock";
     }
 
     // Cargo monitors report amounts since the previous read; keep running totals per company.
@@ -139,7 +181,16 @@ class TerrariumRivals extends GSController {
             t.coal += GSCargoMonitor.GetIndustryDeliveryAmount(c, this.cargos.coal, f.power.id, true);
             t.wood += GSCargoMonitor.GetIndustryDeliveryAmount(c, this.cargos.wood, f.sawmill.id, true);
             t.mine_coal += GSCargoMonitor.GetIndustryPickupAmount(c, this.cargos.coal, f.mine.id, true);
+            if ("mine2" in f) t.mine_coal += GSCargoMonitor.GetIndustryPickupAmount(c, this.cargos.coal, f.mine2.id, true);
             t.mill_goods += GSCargoMonitor.GetIndustryPickupAmount(c, this.cargos.goods, f.sawmill.id, true);
+            if ("steel_mill" in f) {
+                t.iron_ore += GSCargoMonitor.GetIndustryDeliveryAmount(c, this.cargos.iron_ore, f.steel_mill.id, true);
+            }
+            if ("factory" in f) {
+                t.steel += GSCargoMonitor.GetIndustryDeliveryAmount(c, this.cargos.steel, f.factory.id, true);
+                t.farm += GSCargoMonitor.GetIndustryDeliveryAmount(c, this.cargos.grain, f.factory.id, true);
+                t.farm += GSCargoMonitor.GetIndustryDeliveryAmount(c, this.cargos.livestock, f.factory.id, true);
+            }
             foreach (town, _ in GSTownList()) {
                 t.goods += GSCargoMonitor.GetTownDeliveryAmount(c, this.cargos.goods, town, true);
                 t.passengers += GSCargoMonitor.GetTownDeliveryAmount(c, this.cargos.passengers, town, true);
@@ -221,16 +272,24 @@ class TerrariumRivals extends GSController {
             net_worth = balance - loan + fleet.value, stations = this.Stations(c, null), delivered = this.totals[c]};
     }
 
+    function IndustryItem(key, ind) {
+        local item = {key = key, name = ind.name, position = ind.position, produced_last_month = {}, transported_pct = {}};
+        foreach (name, cargo in this.cargos) {
+            local p = GSIndustry.GetLastMonthProduction(ind.id, cargo);
+            if (p > 0) { item.produced_last_month[name] <- p; item.transported_pct[name] <- GSIndustry.GetLastMonthTransportedPercentage(ind.id, cargo); }
+        }
+        return item;
+    }
+
     function Industries() {
         local f = this.fixture, out = [];
-        foreach (key in ["mine", "power", "sawmill"]) {
-            local i = f[key].id, item = {key = key, name = f[key].name, position = f[key].position};
-            if (key == "mine") { item.produced_last_month <- GSIndustry.GetLastMonthProduction(i, this.cargos.coal); item.transported_pct <- GSIndustry.GetLastMonthTransportedPercentage(i, this.cargos.coal); }
-            if (key == "sawmill") { item.produced_last_month <- GSIndustry.GetLastMonthProduction(i, this.cargos.goods); item.transported_pct <- GSIndustry.GetLastMonthTransportedPercentage(i, this.cargos.goods); }
-            out.append(item);
+        local keys = ["mine", "mine2", "power", "sawmill", "forests"];
+        if ("extra_keys" in f) keys.extend(f.extra_keys);
+        foreach (key in keys) {
+            if (!(key in f)) continue;
+            if (typeof f[key] == "array") foreach (n, ind in f[key]) out.append(this.IndustryItem(key + n, ind));
+            else out.append(this.IndustryItem(key, f[key]));
         }
-        foreach (n, fo in f.forests) out.append({key = "forest" + n, name = fo.name, position = fo.position,
-            produced_last_month = GSIndustry.GetLastMonthProduction(fo.id, this.cargos.wood), transported_pct = GSIndustry.GetLastMonthTransportedPercentage(fo.id, this.cargos.wood)});
         foreach (n, t in f.towns) out.append({key = "town" + n, name = t.name, position = t.position, population = GSTown.GetPopulation(t.id),
             passengers_last_month = GSTown.GetLastMonthProduction(t.id, this.cargos.passengers)});
         return out;
@@ -471,6 +530,7 @@ class TerrariumRivals extends GSController {
                     if (typeof request != "table" || !("op" in request) || !("args" in request)) throw "invalid request";
                     local op = request.op, a = request.args;
                     if (op == "setup") this.Reply(id, true, this.Setup(a));
+                    else if (op == "shock") this.Reply(id, true, this.Shock(a));
                     else if (op == "geometry") this.Reply(id, true, {north_height = GSTile.GetMinHeight(GSMap.GetTileIndex(1, 1)),
                         south_height = GSTile.GetMinHeight(GSMap.GetTileIndex(GSMap.GetMapSizeX() - 2, GSMap.GetMapSizeY() - 2)),
                         size_x = GSMap.GetMapSizeX(), size_y = GSMap.GetMapSizeY()});

@@ -4,15 +4,17 @@
 
 export type Camera = {x: number; y: number; w: number};
 export type Shot = {v0: number; v1: number; c0: number; c1: number; cam: Camera; label?: string};
-export type CutLine = {v0: number; v1: number; who: string; text: string; kind: 'say' | 'message' | 'presenter'; card?: string; tool?: string; cost?: number; to?: string};
+export type CutLine = {v0: number; v1: number; who: string; text: string; kind: 'say' | 'broadcast' | 'message' | 'presenter' | 'news'; card?: string;
+  tool?: string; cost?: number; to?: string; changed?: boolean; final?: boolean; headline?: string; day?: number};
+export type Plan = {plan: string; expected: number; by: number; changed: boolean; turn: number} | null;
 export type Cut = {duration: number; shots: Shot[]; lines: CutLine[]; result?: any};
-export type Frame = {index: number; day: number; turn: number; phase: string;
+export type Frame = {index: number; day: number; turn: number; phase: string; plans?: Plan[];
   companies: {name: string; net_worth: number; balance: number; loan: number; vehicles: number; crashed: number; income: number;
     delivered: Record<string, number>}[];
   vehicles: {kind: string; x: number; y: number; moving: boolean}[][]};
-export type Labels = {name: string; x: number; y: number; kind: 'industry' | 'town' | 'hq'; side?: number}[];
+export type Labels = {name: string; x: number; y: number; kind: 'industry' | 'town' | 'hq'; side?: number; from?: number}[];
 
-export function viewerHtml(data: {frames: Frame[]; images: string[]; cut: Cut; labels: Labels; mapSize: number; northHeight: number;
+export function viewerHtml(data: {frames: Frame[]; images: string[]; cut: Cut; labels: Labels; mapSize: number; imageScale?: number; northHeight: number;
   imageSize: {w: number; h: number}; seats: {name: string; family: string; company: string; colour: string}[]; days: number; turns: number}, scale = 2): string {
   return `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="${1920 * scale}" height="${1080 * scale}"></canvas><script>
@@ -29,7 +31,8 @@ function image(i) {
   if (cache.size > 8) cache.delete(cache.keys().next().value);
   return p;
 }
-const project = (x, y) => ({x: 32 * (y - x + D.mapSize - 2), y: 16 * (x + y) + 16 - 8 * D.northHeight - (32 - 8 * D.northHeight - 150)});
+const K = D.imageScale || 1;
+const project = (x, y) => ({x: K * 32 * (y - x + D.mapSize - 2), y: K * (16 * (x + y) + 16 - 8 * D.northHeight - (32 - 8 * D.northHeight - 150))});
 const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 const money = n => (n < 0 ? '−' : '') + '£' + Math.abs(Math.round(n)).toLocaleString('en-GB');
 const COLOURS = D.seats.map(s => s.colour);
@@ -69,17 +72,18 @@ function world(img, cam, fr) {
   const sx = cam.x - sw / 2, sy = cam.y - sh / 2;
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-  const k = W / sw;
+  const k = W / sw, kt = k * K;
   const toScreen = (x, y) => { const p = project(x, y); return {x: (p.x - sx) * k, y: (p.y - sy) * k}; };
   // Vehicle markers in company colours, so viewers can tell whose train is whose.
   fr.vehicles.forEach((list, c) => list.forEach(v => {
     const p = toScreen(v.x + 0.5, v.y + 0.5);
-    const r = Math.max(5, Math.min(13, 7 * k));
-    ctx.beginPath(); ctx.arc(p.x, p.y - 14 * Math.min(k, 2), r, 0, Math.PI * 2);
+    const r = Math.max(5, Math.min(13, 7 * kt));
+    ctx.beginPath(); ctx.arc(p.x, p.y - 14 * Math.min(kt, 2), r, 0, Math.PI * 2);
     ctx.fillStyle = COLOURS[c]; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#faf9f5'; ctx.stroke();
   }));
   // Place labels.
   for (const l of D.labels) {
+    if (l.from !== undefined && fr.index < l.from) continue;
     const p = toScreen(l.x + 1.5, l.y + 1.5);
     if (p.x < -200 || p.x > W + 200 || p.y < -50 || p.y > H + 50) continue;
     const size = l.kind === 'town' ? 22 : 18;
@@ -101,9 +105,29 @@ function scoreboard(fr) {
     text(seat.company, x + 22, y + 74, 18, '#b0aea5', 500);
     text('NET WORTH', x + 22, y + 112, 15, '#b0aea5', 700);
     text(money(co.net_worth), x + 22, y + 152, 40, co.net_worth >= 0 ? '#faf9f5' : '#e8a598', 800);
-    text('COAL', x + 268, y + 112, 15, '#b0aea5', 700);
-    text((co.delivered.coal || 0).toLocaleString('en-GB') + ' t', x + 268, y + 140, 24, '#faf9f5', 700);
+    text('CASH', x + 268, y + 112, 15, '#b0aea5', 700);
+    text(money(co.balance), x + 268, y + 140, 24, '#faf9f5', 700);
     text(co.vehicles + ' vehicle' + (co.vehicles === 1 ? '' : 's') + (co.crashed ? ' · ' + co.crashed + ' wrecked' : ''), x + 268, y + 166, 16, '#b0aea5', 600);
+  });
+  // Each company's current plan and forecast, from its latest broadcast: the commentary lane, always on screen.
+  order.forEach((c, slot) => {
+    const plan = fr.plans && fr.plans[c];
+    if (!plan) return;
+    const x = slot === 0 ? 30 : W - 30 - 430, y = 214, co = fr.companies[c];
+    const lines = wrap(plan.plan, 386, 19).slice(0, 6);
+    const h = 108 + lines.length * 26;
+    panel(x, y, 430, h, COLOURS[c]);
+    text('THE PLAN', x + 22, y + 36, 15, '#b0aea5', 800);
+    if (plan.changed && plan.turn === fr.turn + 1 || plan.changed && plan.turn === fr.turn) {
+      ctx.fillStyle = '#e3b341'; roundRect(x + 120, y + 18, 118, 26, 6); ctx.fill();
+      text('NEW PLAN', x + 179, y + 37, 15, '#141413', 900, 'center');
+    }
+    lines.forEach((l, i) => text(l, x + 22, y + 66 + i * 26, 19, '#faf9f5', 500));
+    const fy = y + 66 + lines.length * 26 + 18;
+    text('Forecast ' + money(plan.expected) + ' by day ' + plan.by, x + 22, fy, 17, '#b0aea5', 700);
+    const due = fr.day >= plan.by, gap = co.net_worth - plan.expected;
+    const status = due ? (gap >= 0 ? 'beat it by ' + money(gap) : 'missed by ' + money(-gap)) : (plan.by - fr.day) + ' days to go';
+    text(status, x + 408, fy, 17, due ? (gap >= 0 ? '#8fd18a' : '#e8a598') : '#b0aea5', 800, 'right');
   });
   // Clock and the coal-mine split.
   const cx = W / 2;
@@ -114,7 +138,7 @@ function scoreboard(fr) {
   if (a + b > 0) {
     const bw = 340, bx = cx - bw / 2, by = 130;
     panel(bx, by, bw, 50, '#141413');
-    text('Shared coal mine', cx, by + 26, 14, '#b0aea5', 700, 'center');
+    text('Northern coal mine split', cx, by + 26, 14, '#b0aea5', 700, 'center');
     const share = b / (a + b);
     ctx.fillStyle = COLOURS[1]; ctx.fillRect(bx + 14, by + 33, (bw - 28) * share, 9);
     ctx.fillStyle = COLOURS[0]; ctx.fillRect(bx + 14 + (bw - 28) * share, by + 33, (bw - 28) * (1 - share), 9);
@@ -146,7 +170,17 @@ function caption(line, t) {
   const maxW = 1000, lines = wrap(line.text, maxW, 30);
   const h = 70 + lines.length * 40, w = maxW + 60, x = W / 2 - w / 2, y = H - 40 - h;
   panel(x, y, w, h, colour);
-  const tag = line.kind === 'message' ? name + '  →  message to ' + line.to : line.kind === 'say' && line.tool ? name + '  ·  ' + line.tool : name;
+  if (line.kind === 'news') {
+    const nl = wrap(line.text, maxW, 30), nh = 74 + nl.length * 40, ny = H - 40 - nh;
+    panel(x, ny, w, nh, '#c0392b');
+    text('BREAKING NEWS · DAY ' + line.day, x + 30, ny + 44, 20, '#ff8a7a', 900);
+    text(line.headline || '', x + w - 30, ny + 44, 20, '#faf9f5', 800, 'right');
+    nl.forEach((l, i) => text(l, x + 30, ny + 90 + i * 40, 30, '#faf9f5', 600));
+    ctx.globalAlpha = 1;
+    return;
+  }
+  const tag = line.kind === 'message' ? name + '  →  message to ' + line.to : line.kind === 'say' && line.tool ? name + '  ' + line.tool
+    : line.kind === 'broadcast' ? name + (line.final ? '  ·  final word' : line.changed ? '  ·  changes plan' : '  ·  on air') : name;
   text(tag, x + 30, y + 44, 20, colour, 800);
   lines.forEach((l, i) => text(l, x + 30, y + 88 + i * 40, 30, '#faf9f5', 500));
   if (line.cost) text('−' + money(line.cost).replace('−', ''), x + w - 30, y + 44, 20, '#e8a598', 800, 'right');
@@ -158,7 +192,8 @@ function card(line, t, fr) {
   const k = line.card;
   if (k === 'opening') {
     text('RIVAL LINES', W / 2, 330, 96, '#faf9f5', 900, 'center');
-    text('Two transport companies. One shared coal mine. One year.', W / 2, 400, 34, '#b0aea5', 500, 'center');
+    text(D.days > 400 ? 'Two transport companies. ' + (['', 'One', 'Two', 'Three', 'Four', 'Five'][Math.round(D.days / 360)] || Math.round(D.days / 360)) + ' years. Surprises on the way. Highest net worth wins.'
+      : 'Two transport companies. One shared coal mine. One year.', W / 2, 400, 34, '#b0aea5', 500, 'center');
     D.seats.forEach((s, i) => {
       const x = W / 2 + (i === 0 ? 260 : -260);
       panel(x - 220, 470, 440, 150, COLOURS[i]);
@@ -185,7 +220,9 @@ function card(line, t, fr) {
         ctx.fillStyle = COLOURS[i]; ctx.fillRect(Math.min(zero, zero + len), y + 50, Math.abs(len), 46);
         ctx.fillStyle = '#faf9f5'; ctx.fillRect(zero - 1.5, y + 44, 3, 58);
         text(money(c.net_worth), W / 2 + 520, y + 30, 34, '#faf9f5', 800, 'right');
-        text((c.delivered.coal || 0).toLocaleString('en-GB') + ' t coal · ' + (c.delivered.passengers || 0) + ' passengers · ' + (c.delivered.goods || 0) + ' crates of goods · income ' + money(c.income), W / 2 - 520, y + 130, 22, '#b0aea5', 600);
+        const parts = [[c.delivered.coal, ' t coal'], [c.delivered.wood, ' t wood'], [c.delivered.iron_ore, ' t iron ore'], [c.delivered.steel, ' t steel'],
+          [c.delivered.goods, ' crates of goods'], [c.delivered.passengers, ' passengers']].filter(p => p[0] > 0).map(p => p[0].toLocaleString('en-GB') + p[1]);
+        text(parts.join(' · ') || 'nothing delivered', W / 2 - 520, y + 130, 22, '#b0aea5', 600);
       });
       if (r.winner) text(r.winner + ' wins', W / 2, 760, 56, COLOURS[D.seats.findIndex(s => s.name === r.winner)], 900, 'center');
     }

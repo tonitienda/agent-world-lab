@@ -1,5 +1,7 @@
 // Rival Lines: Ada (Claude) and Bram (Codex) run rival transport companies in one OpenTTD world
-// for one game year, in simultaneous turns of 15 days. Highest net worth on day 360 wins.
+// for three game years, in simultaneous turns of 30 days, through market shocks. Highest net worth wins.
+// Every turn each player also broadcasts: its plan, what it expects to earn by when, and how the last
+// turn compared. That narration lane is separate from its orders and is what the episode voices.
 //
 //   npm run openttd:rivals -- --self-test          scripted players through the real MCP adapters
 //   npm run openttd:rivals                         Ada (claude) vs Bram (codex)
@@ -29,7 +31,7 @@ const {values: flags} = parseArgs({options: {
   'codex-model': {type: 'string'},
   budget: {type: 'string', default: '25'},
   days: {type: 'string', default: String(defaultRivalsSpec.days)},
-  seed: {type: 'string', default: '6'},
+  seed: {type: 'string', default: '9'},
   'turn-timeout': {type: 'string', default: String(defaultRivalsSpec.turnTimeoutMs / 1000)},
   out: {type: 'string'},
 }});
@@ -44,27 +46,37 @@ const seats: Seat[] = [
 const out = resolve(flags.out ?? join(root, 'data/openttd-rivals', new Date().toISOString().replace(/[:.]/g, '-')));
 mkdirSync(out, {recursive: true});
 const spec = {...defaultRivalsSpec, days: Number(flags.days), turnTimeoutMs: Number(flags['turn-timeout']) * 1000};
-const world = new OpenTTDRuntime(root, out, {mapSize: 128, seed: Number(flags.seed), gameScript: 'Terrarium Rivals', companies: 2, towns: 0,
+const world = new OpenTTDRuntime(root, out, {mapSize: 256, seed: Number(flags.seed), gameScript: 'Terrarium Rivals', companies: 2, towns: 0,
   goalFile: 'scripts/openttd-rivals.ts'});
 const match = new RivalsMatch(world, seats, spec);
 
 function goal(seat: number): string {
   const me = seats[seat], rival = seats[1 - seat], f = match.fixture;
   const p = (x: {position: {x: number; y: number}}) => `(${x.position.x}, ${x.position.y})`;
+  const years = Math.round(spec.days / 360);
+  const city = f.city;
+  const others = f.other_towns.filter((t: any) => t.id !== city?.id);
   return [
     `You are ${me.name}, president of ${me.companyName}, playing OpenTTD (a transport tycoon game) live for a recorded show. ` +
     `Your rival ${rival.name} runs ${rival.companyName} in the same world. Use only the agent-world tools; do not run commands or read files.`,
-    `## The race\n\nOne game year: ${spec.days} days in ${match.turns} turns of ${spec.turnDays} days. Both companies act at the same time while the game is paused, ` +
+    `## The race\n\n${years} game years: ${spec.days} days in ${match.turns} turns of ${spec.turnDays} days. Both companies act at the same time while the game is paused, ` +
     `then each calls end_turn and the game runs for ${spec.turnDays} days. The company with the higher **net worth** on day ${spec.days} wins. ` +
-    `Net worth = cash − loan + the current value of your vehicles. Track, roads and stations are spent money: they only pay back through cargo income. ` +
-    `You start with a ${spec.loan.toLocaleString('en-US')} loan, all of it as cash. At most ${spec.maxVehicles} vehicles and ${spec.maxActions} building/vehicle actions for the year.`,
-    `## The world (x grows to the ${seat === 0 ? 'east, away from your side' : 'east, toward your side'}; y grows to the south)\n\n` +
-    `- Your side is the ${me.side}; your headquarters is at (${f.hq[me.company].x}, ${f.hq[me.company].y}). ${rival.name}'s side is the ${rival.side}.\n` +
-    `- Contested, on the centre line: the coal mine at ${p(f.mine)} (busy: several hundred tonnes a month), the power station at ${p(f.power)} which accepts coal, ` +
-    `the sawmill at ${p(f.sawmill)} which turns delivered wood into goods, and the city of ${f.other_towns[0]?.name ?? 'the centre'} at (${f.other_towns[0]?.position.x}, ${f.other_towns[0]?.position.y}) which accepts goods and makes many passengers.\n` +
-    `- Your own: the forest at ${p(f.forests[me.company])} and the town of ${f.towns[me.company].name} at ${p(f.towns[me.company])}. ${rival.name} has the mirror-image forest and town.\n` +
+    `Net worth = cash − loan + the current value of your vehicles. Track, roads and stations are spent money: they only pay back through cargo income, ` +
+    `so a line built early has years to earn and a line built late may never pay back. ` +
+    `You start with a ${spec.loan.toLocaleString('en-US')} loan, all of it as cash. At most ${spec.maxVehicles} vehicles at a time and ${spec.maxActions} building/vehicle actions for the whole match.`,
+    `## The world (flat, ${256}×${256} tiles; x grows to the east, y grows to the south)\n\n` +
+    `- Your side is the ${me.side}; your headquarters is at (${f.hq[me.company].x}, ${f.hq[me.company].y}). ${rival.name}'s side is the ${rival.side}, a mirror image of yours.\n` +
+    `- Contested, on the centre line from north to south: the coal mine at ${p(f.mine)}, the sawmill at ${p(f.sawmill)}, the power station at ${p(f.power)}, ` +
+    `the steel mill at ${p(f.steel_mill)} and the factory at ${p(f.factory)}` +
+    `; between them the city of ${city.name} at ${p(city)} makes many passengers and buys goods.\n` +
+    (others.length ? `- Two more cities, one on each side: ${others.map((t: any) => `${t.name} at ${p(t)}`).join(' and ')}.\n` : '') +
+    `- Your own: the forest at ${p(f.forests[me.company])}, the iron ore mine at ${p(f.iron_mines[me.company])}, the farm at ${p(f.farms[me.company])} ` +
+    `and the town of ${f.towns[me.company].name} at ${p(f.towns[me.company])}.\n` +
+    `- What pays: coal to the power station; wood to the sawmill; iron ore to the steel mill; steel, grain and livestock to the factory; goods (made by the sawmill and the factory from what is delivered there) to towns; passengers between towns. ` +
+    `Cargo pays more the farther and faster it travels. The sawmill, steel mill and factory only make something to carry after someone delivers to them, and anyone can pick up what they make.\n` +
     `- When both companies serve the same industry, the game splits its cargo by station rating: frequent pickups, fast new vehicles and short waits win the bigger share. ` +
-    `You can see everything your rival builds, and you may build anywhere, but you can't use or demolish their track, stations or vehicles.`,
+    `You can see everything your rival builds, and you may build anywhere, but you can't use or demolish their track, stations or vehicles.\n` +
+    `- The market will change during the match: mines can strike or boom and new industries can open. You learn about it as breaking news in the turn it happens, never before.`,
     `## Building\n\n` +
     `- Trains carry far more than trucks over long distances. A rail station (axis x or y, up to 2 platforms × 6 tiles) must touch the industry's catchment ` +
     `(find_station_sites with station "rail"). Lay track with build_rail from the tile just beyond a platform end, through waypoints, to the other station's end tile. ` +
@@ -72,12 +84,20 @@ function goal(seat: number): string {
     `- One train on one single track is safe. Two trains on the same single track with no way to pass will collide and be destroyed; give each extra train its own track or a separate line.\n` +
     `- Road vehicles share roads safely. Truck and bus stops need an adjacent road tile to face; depots too.\n` +
     `- Use map to check the ground before building; failed builds cost an action. Check results: a vehicle that stays at its station or depot has a broken route.`,
-    `## How to play\n\nEach turn: look (observe, map), act, then call end_turn. end_turn returns what happened during the ${spec.turnDays} days. ` +
-    `Keep calling end_turn turn after turn until the result says status "over" — even when you have nothing to build, end the turn so time moves. ` +
+    `## How to play\n\nEach turn: look (observe, map), broadcast, act, then call end_turn. end_turn returns what happened during the ${spec.turnDays} days, ` +
+    `including plan_check: your stated plan and expectation against your actual net worth. ` +
+    `Keep calling end_turn turn after turn until the result says status "over"; even when you have nothing to build, end the turn so time moves. ` +
     `Keep your thinking short: if you take longer than ${Math.round(spec.turnTimeoutMs / 60000)} minutes after your rival ends a turn, the game moves on without you. ` +
-    `When the year is over, say one closing line and stop.`,
-    `## For the audience\n\nGive important actions a short "say" line: your plan, a first delivery, a setback, a reaction to ${rival.name}. ` +
-    `Two sentences at most, no coordinates or long numbers. You may trash-talk or negotiate with message_rival; the audience sees those messages too.`,
+    `Money that sits in the bank earns nothing: when income comes in, decide whether to reinvest it, repay the loan, or keep a reserve, and say why.`,
+    `## On air: your broadcast\n\nThe show has two lanes. Your tool calls are your orders; viewers never see your reasoning. ` +
+    `Your broadcast is the commentary lane, and the only way viewers learn what you are thinking. Call broadcast once every turn before end_turn:\n` +
+    `- plan: your long-term plan for the rest of the match, plainly, as if to someone who just tuned in.\n` +
+    `- expected_net_worth and expected_by_day: a concrete number you commit to. Pick a real forecast, not a slogan.\n` +
+    `- review (from your second turn on): how the last turn went against your expectation, and why. Look at plan_check.\n` +
+    `- plan_change: when you are behind your forecast or your rival, or the market changes, say what you drop or start instead and why. Changing plan is good television when it has a reason.\n` +
+    `- speak: two or three spoken sentences to the viewers. Each broadcast must make sense on its own: name the things you mean ("my coal railway", "the steel mill") and never refer to "it", "that" or "as I said". ` +
+    `You can mention ${rival.name} by name, but your rival does not hear broadcasts.\n` +
+    `To talk to ${rival.name} directly, use message_rival; viewers see those messages too, so they should also make sense on their own. When the match is over, make one closing broadcast (your verdict on how your plan went), then stop.`,
     characterBrief(CAST[seat]),
   ].join('\n\n');
 }
@@ -99,7 +119,7 @@ const http = createServer((request, response) => {
     } catch (error) { result = {ok: false, error: (error as Error).message}; }
     appendFileSync(join(out, 'calls.jsonl'), JSON.stringify({at: new Date().toISOString(), seat: seats[seat].name, tool, args,
       ok: result?.ok !== false, error: result?.error}) + '\n');
-    if (args?.say) console.log(`[${seats[seat].name}] ${tool}: ${args.say}`);
+    if (tool === 'broadcast' && result?.ok) console.log(`[${seats[seat].name} on air] ${args.speak}\n    plan: ${args.plan} | expects ${args.expected_net_worth} by day ${args.expected_by_day}${args.plan_change ? ' | CHANGE: ' + args.plan_change : ''}`);
     if (tool === 'message_rival') console.log(`[${seats[seat].name} → rival] ${args.text}`);
     if (tool === 'end_turn' && seat === 0) console.log(`  day ${match.day}: ${JSON.stringify(result?.standings ?? '')}`);
     response.writeHead(200, {'content-type': 'application/json'}).end(JSON.stringify(result));
@@ -153,7 +173,7 @@ async function playScripted() {
 
   // Ada: a coal railway on the west side of the mine.
   const ax = mine.x - 3;
-  const r1 = await ada.call('build_rail_station', {x: ax, y: mine.y - 3, axis: 'y', platforms: 1, length: 4, say: 'A coal railway. Go big or go home.'});
+  const r1 = await ada.call('build_rail_station', {x: ax, y: mine.y - 3, axis: 'y', platforms: 1, length: 4});
   check(r1.ok, 'Ada builds a pickup rail station', r1);
   check((await ada.call('build_rail_station', {x: ax, y: power.y - 3, axis: 'y', platforms: 1, length: 4})).ok, 'Ada builds a drop rail station');
   const line = await ada.call('build_rail', {points: [{x: ax, y: mine.y}, {x: ax, y: power.y - 3}]});
@@ -170,8 +190,8 @@ async function playScripted() {
   check((await ada.call('start_stop_vehicle', {vehicle: train.vehicle})).ok, 'Ada starts the train');
 
   // Bram: coal trucks on the east side.
-  const bx = mine.x + 6;
-  check((await bram.call('build_road', {points: [{x: bx, y: mine.y + 1}, {x: bx, y: power.y + 1}], say: 'Trucks. Cheap, quick, and already rolling.'})).ok, 'Bram builds a road');
+  const bx = mine.x + 5;
+  check((await bram.call('build_road', {points: [{x: bx, y: mine.y + 1}, {x: bx, y: power.y + 1}]})).ok, 'Bram builds a road');
   check((await bram.call('build_road_stop', {x: bx - 1, y: mine.y + 1, front_x: bx, front_y: mine.y + 1, kind: 'truck'})).ok, 'Bram builds a mine truck stop');
   check((await bram.call('build_road_stop', {x: bx - 1, y: power.y + 1, front_x: bx, front_y: power.y + 1, kind: 'truck'})).ok, 'Bram builds a power truck stop');
   check((await bram.call('build_road_depot', {x: bx + 1, y: mine.y + 20, front_x: bx, front_y: mine.y + 20})).ok, 'Bram builds a depot');
@@ -187,9 +207,27 @@ async function playScripted() {
   check(report.messages_from_rival?.[0] === 'Enjoy the trucks, Bram.', 'rival messages are delivered', report.messages_from_rival);
   check((await ada.call('vehicle_info', {vehicle: report.you.vehicles_list[0].vehicle})).ok === false, 'Ada cannot inspect Bram\'s trucks');
 
+  const refused = await ada.call('end_turn');
+  check(refused.ok === false && /broadcast/.test(refused.error), 'end_turn needs a broadcast first', refused);
+  const onAir = (who: string, turn: number, net: number) => ({plan: `${who} runs one coal line from the northern coal mine to the power station and adds more vehicles as income comes in.`,
+    expected_net_worth: Math.round(net + 20_000), expected_by_day: Math.min(spec.days, (turn + 1) * spec.turnDays),
+    ...(turn > 0 ? {review: `${who} expected more by now; coal takes a while to start paying.`} : {}),
+    speak: `${who} here. Our coal line from the northern mine to the power station is running, and we expect it to pay back within the year.`});
+  check((await ada.call('broadcast', {...onAir('Ada', 1, 0), review: undefined})).ok, 'first broadcast needs no review');
+  check((await ada.call('broadcast', onAir('Ada', 0, 0))).ok, 'a second broadcast in the same turn replaces the first');
+  check((await bram.call('broadcast', onAir('Bram', 0, 0))).ok, 'Bram broadcasts');
   let turns = 0;
   while (true) {
     const [a, b] = await Promise.all([ada.call('end_turn'), bram.call('end_turn')]);
+    if (turns === 0) check(a.plan_check?.you_expected?.net_worth === 20_000 && typeof a.plan_check.gap_to_expectation === 'number', 'turn report checks the stated plan', a.plan_check);
+    if (a.breaking_news) console.log('     news on day', a.clock.day, JSON.stringify(a.breaking_news));
+    if (a.status !== 'over') {
+      if (turns === 0) {
+        const missing = await ada.call('broadcast', {...onAir('Ada', 0, 0)});
+        check(missing.ok === false && /review/.test(missing.error), 'later broadcasts need a review', missing);
+      }
+      await Promise.all([ada.call('broadcast', onAir('Ada', turns + 1, a.you.net_worth)), bram.call('broadcast', onAir('Bram', turns + 1, b.you.net_worth))]);
+    }
     turns++;
     if (turns === 1) check(a.clock.day === spec.turnDays && b.clock.day === spec.turnDays, 'both players see the same clock after a turn', a.clock);
     if (a.status === 'over') {
@@ -197,6 +235,8 @@ async function playScripted() {
       break;
     }
   }
+  check((await ada.call('broadcast', {...onAir('Ada', 1, 0)})).ok, 'a closing broadcast is accepted once the match is over');
+  if (spec.days > spec.shocks[0]?.day) check(match.news.length > 0, 'market shocks happened', match.news.map(n => n.headline));
   const r = match.result();
   if (spec.days >= 90) check(r.companies.every(c => c.delivered.coal > 0), 'both companies delivered coal', r.companies.map(c => c.delivered));
   await Promise.all([ada.client.close(), bram.client.close()]);

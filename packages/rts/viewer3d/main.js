@@ -19,9 +19,15 @@ const INK = "#f1efe6", MUTED = "#9a978c", PANEL = "rgba(16,17,21,0.86)", EMBER =
 const FONT = "'Inter', 'Helvetica Neue', 'DejaVu Sans', Arial, sans-serif";
 const seats = REPLAY.seats, frames = REPLAY.frames, registry = REPLAY.registry;
 const lastTick = frames[frames.length - 1].t;
-const INTRO = 5, OUTRO = 8;
+const INTRO = CUT ? CUT.gameStartV : Number(window.SG_INTRO ?? 16), OUTRO = 8;
+// Intro beats (seconds): title, then the three ways to win, one card each, then the dive into the match.
+const cueOf = (pred, fallback) => (CUT ? CUT.lines.find(pred)?.v0 : undefined) ?? fallback;
+const BEATS = CUT
+  ? { title: 0, rules: cueOf((l) => l.card === "rules", INTRO * 0.3), cards: ["relay", "array", "spire"].map((h, i) => cueOf((l) => l.highlight?.includes(h), INTRO * (0.4 + 0.15 * i))), dive: INTRO - 3 }
+  : { title: 0, rules: 4.5, cards: [5.6, 7.9, 10.2], dive: INTRO - 3 };
 const gameSeconds = lastTick / TPS / SPEED;
 const duration = CUT ? CUT.duration : INTRO + gameSeconds + OUTRO;
+const MATCH_END = CUT ? CUT.gameEndV : INTRO + gameSeconds;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (t) => 1 - (1 - t) ** 3;
@@ -70,7 +76,7 @@ function sample(tick) {
 
 // ---------- Events ----------
 const deaths = REPLAY.events.filter((e) => e.type === "unit_lost" || e.type === "building_destroyed").map((e) => {
-  if (e.type === "unit_lost") return { tick: e.tick, x: e.pos.x, y: e.pos.y, big: e.unit === "warden", team: e.team, id: e.id, type: e.unit };
+  if (e.type === "unit_lost") return { tick: e.tick, x: e.pos.x, y: e.pos.y, big: e.unit === "warden" || e.unit === "commander", team: e.team, id: e.id, type: e.unit };
   for (let i = frameIndex(e.tick); i >= 0; i--) { const f = frameMap(i).get(e.id); if (f) return { tick: e.tick, x: f[1], y: f[2], big: true, building: true, team: e.team, id: e.id, type: e.building }; }
   return null;
 }).filter(Boolean);
@@ -84,7 +90,13 @@ function feedLine(e) {
     case "lance_hit": return e.killed.length ? { text: `Lance strike: ${e.killed.length} destroyed`, team: e.team } : null;
     case "uplink": return { text: `${n(e.team)} Uplink ${e.percent}%`, team: e.team };
     case "building_done": return e.building === "outpost" ? { text: `${n(e.team)} opens an Outpost`, team: e.team } : null;
-    case "match_over": return { text: e.winner === null ? "Draw" : e.reason === "spire" ? `${n(e.winner)} destroys the Spire` : e.reason === "uplink" ? `${n(e.winner)} completes the Uplink` : `${n(e.winner)} wins on time`, team: e.winner };
+    case "building_started": return e.building === "array" ? { text: `${n(e.team)} starts a SIGNAL ARRAY`, team: e.team } : null;
+    case "array_online": return { text: `${n(e.team)} SIGNAL ARRAY ONLINE: ${R.array.holdSeconds} s to win`, team: e.team };
+    case "array_countdown": return e.secondsLeft <= 30 ? { text: `${n(e.team)} Array: ${e.secondsLeft} s left`, team: e.team } : null;
+    case "commander_down": return { text: `${n(e.team)} COMMANDER DOWN (-${R.commander.uplinkPenalty}% Uplink)`, team: 1 - e.team };
+    case "commander_back": return { text: `${n(e.team)} Commander rebuilt`, team: e.team };
+    case "shield_up": return { text: `${n(e.team)} raises the Shield Dome`, team: e.team };
+    case "match_over": return { text: e.winner === null ? "Draw" : e.reason === "spire" ? `${n(e.winner)} destroys the Spire` : e.reason === "uplink" ? `${n(e.winner)} completes the Uplink` : e.reason === "array" ? `${n(e.winner)} holds the Signal Array` : `${n(e.winner)} wins on time`, team: e.winner };
     default: return null;
   }
 }
@@ -92,40 +104,106 @@ const feed = REPLAY.events.map((e) => ({ tick: e.tick, line: feedLine(e) })).fil
 const says = [0, 1].map((seat) => REPLAY.orders.filter((o) => o.seat === seat && o.say));
 
 // ---------- Camera path: follows where the action is, smoothed, deterministic ----------
-const interest = frames.map((f, i) => {
-  const next = frames[Math.min(i + 1, frames.length - 1)];
-  const pts = next.s.map((s) => [s[1], s[2]]);
-  for (const d of deaths) if (d.tick > f.t - 10 && d.tick <= next.t + 10) pts.push([d.x, d.y], [d.x, d.y]);
-  for (const h of lanceHits) if (Math.abs(h.tick - f.t) < 40) for (let k = 0; k < 8; k++) pts.push([h.pos.x, h.pos.y]);
-  if (pts.length >= 3) {
-    const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
-    return { x: cx, y: cy, w: Math.min(1, pts.length / 12) * 3 + 0.5 };
-  }
-  // Quiet: the biggest army.
-  const army = f.e.filter((e) => ["trooper", "lancer", "warden", "wasp"].includes(typeOf(e[0])));
-  if (army.length) {
-    const cx = army.reduce((a, e) => a + e[1], 0) / army.length, cy = army.reduce((a, e) => a + e[2], 0) / army.length;
-    return { x: lerp(cx, 60, 0.35), y: lerp(cy, 36, 0.35), w: 0.25 };
-  }
-  return { x: 60, y: 36, w: 0.15 };
+// ---------- Director ----------
+// Activity of each frame (shots, deaths, strikes, captures, construction, armies) is binned into 10-unit cells.
+// A "spot" is a 3x3 block of cells, about what the main camera frames. The director holds a spot for at least
+// a few seconds and cuts to another only when it is clearly busier; a second director picks the busiest spot
+// away from the main one for the inset camera.
+const CELL = 10, CW = Math.ceil(R.width / CELL), CH = Math.ceil(R.height / CELL);
+const ARMY = new Set(["trooper", "lancer", "warden", "wasp"]);
+const activity = frames.map((f, i) => {
+  const next = frames[Math.min(i + 1, frames.length - 1)], pts = [];
+  for (const sh of next.s) pts.push([sh[1], sh[2], 1]);
+  for (const d of deaths) if (d.tick > f.t - 5 && d.tick <= next.t + 5) pts.push([d.x, d.y, d.building ? 8 : 4]);
+  for (const h of lanceHits) if (Math.abs(h.tick - f.t) < 30) pts.push([h.pos.x, h.pos.y, 12]);
+  for (const st of f.st) pts.push([st[0], st[1], 6]);
+  f.r.forEach((r, k) => { if (r[1] > 0 || r[2] > 0) pts.push([R.relays[k].pos.x, R.relays[k].pos.y, 1.5]); });
+  for (const e of f.e) { const ty = typeOf(e[0]); if (ARMY.has(ty)) pts.push([e[1], e[2], 0.12]); else if (REPLAY.buildings[ty] && e[4] < 0) pts.push([e[1], e[2], ty === "array" ? 2 : 0.8]); else if (ty === "array") pts.push([e[1], e[2], 3]); else if (ty === "commander") pts.push([e[1], e[2], 0.3]); }
+  const cells = new Float32Array(CW * CH);
+  for (const [x, y, w] of pts) cells[clamp(Math.floor(y / CELL), 0, CH - 1) * CW + clamp(Math.floor(x / CELL), 0, CW - 1)] += w;
+  return { pts, cells };
 });
-const camCache = new Map();
-function cameraAt(tick) {
-  const fi = tick / 5;
-  const key = Math.round(fi * 4);
-  if (camCache.has(key)) return camCache.get(key);
-  const win = 36; // frames each side, about 18 game seconds
-  let sx = 0, sy = 0, sw = 0;
-  const c = Math.round(fi);
-  for (let i = Math.max(0, c - win); i <= Math.min(frames.length - 1, c + win); i++) {
-    const g = Math.exp(-(((i - fi) / (win / 2.2)) ** 2)) * interest[i].w;
-    sx += interest[i].x * g; sy += interest[i].y * g; sw += g;
+// Smooth over time, looking a little ahead so the camera arrives as a fight starts.
+const smoothCells = frames.map((_, i) => {
+  const out = new Float32Array(CW * CH);
+  for (let j = i - 6; j <= i + 10; j++) {
+    if (j < 0 || j >= frames.length) continue;
+    const w = Math.exp(-(((j - i - 2) / 6) ** 2)), c = activity[j].cells;
+    for (let k = 0; k < out.length; k++) out[k] += c[k] * w;
   }
-  const v = { x: sx / sw, y: sy / sw };
-  if (camCache.size > 4000) camCache.clear();
-  camCache.set(key, v);
-  return v;
+  return out;
+});
+function spotScore(i, cx, cy) {
+  const c = smoothCells[i]; let s = 0;
+  for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) if (x >= 0 && y >= 0 && x < CW && y < CH) s += c[y * CW + x];
+  return s;
 }
+const HOLD = Math.round((4 * SPEED * TPS) / 5); // frames in about 4 video seconds
+const cellOf = (p) => ({ cx: clamp(Math.floor(p.x / CELL), 1, CW - 2), cy: clamp(Math.floor(p.y / CELL), 1, CH - 2) });
+function direct(avoid, start) {
+  const shots = []; let cur = start, since = 0;
+  for (let i = 0; i < frames.length; i++) {
+    let best = null, bs = 0.25;
+    for (let cy = 1; cy < CH - 1; cy++) for (let cx = 1; cx < CW - 1; cx++) {
+      if (avoid && Math.max(Math.abs(cx - avoid[i].cx), Math.abs(cy - avoid[i].cy)) < 4) continue;
+      const v = spotScore(i, cx, cy); if (v > bs) { bs = v; best = { cx, cy }; }
+    }
+    const sc = cur ? spotScore(i, cur.cx, cur.cy) : 0;
+    if (best && !cur) { cur = best; since = i; }
+    else if (best && Math.max(Math.abs(best.cx - cur.cx), Math.abs(best.cy - cur.cy)) <= 1) { if (bs > sc) cur = best; }
+    else if (best && ((i - since >= HOLD && bs > sc * 1.4 + 0.4) || (i - since >= HOLD / 3 && bs > sc * 3 + 2))) { cur = best; since = i; } // a dying spot is left sooner
+    if (avoid && cur && Math.max(Math.abs(cur.cx - avoid[i].cx), Math.abs(cur.cy - avoid[i].cy)) < 4) { cur = best; since = i; }
+    shots.push(cur ? { cx: cur.cx, cy: cur.cy, score: spotScore(i, cur.cx, cur.cy), since } : null);
+  }
+  return shots;
+}
+// Where in the spot the action is: the weighted centre of nearby activity.
+function spotTarget(i, shot) {
+  if (!shot) return null;
+  const x0 = (shot.cx - 1) * CELL, x1 = (shot.cx + 2) * CELL, y0 = (shot.cy - 1) * CELL, y1 = (shot.cy + 2) * CELL;
+  let sx = 0, sy = 0, sw = 0;
+  for (let j = Math.max(0, i - 4); j <= Math.min(frames.length - 1, i + 6); j++) for (const [x, y, w] of activity[j].pts) if (x >= x0 && x < x1 && y >= y0 && y < y1) { sx += x * w; sy += y * w; sw += w; }
+  return sw > 0 ? { x: sx / sw, y: sy / sw } : { x: (shot.cx + 0.5) * CELL, y: (shot.cy + 0.5) * CELL };
+}
+const mainShots = direct(null, cellOf(R.spires[0]));
+const insetShots = direct(mainShots, null);
+const mainTargets = mainShots.map((sh, i) => spotTarget(i, sh));
+const insetTargets = insetShots.map((sh, i) => spotTarget(i, sh));
+// The inset shows only while something is happening there, and stays up for at least HOLD frames.
+window.sgDirector = () => ({ mainShots, insetShots, score: (i, cx, cy) => spotScore(i, cx, cy) });
+const insetOn = (() => {
+  const on = []; let state = false, since = -1e9;
+  insetShots.forEach((sh, i) => {
+    const v = sh?.score ?? 0;
+    if (!state && v >= 2.5) { state = true; since = i; }
+    else if (state && i - since >= HOLD && v < 1) state = false;
+    on.push(state);
+  });
+  return on;
+})();
+function smoothPath(targets, fi, sigma) {
+  let sx = 0, sy = 0, sw = 0;
+  const c = Math.round(fi), win = Math.ceil(sigma * 2.5);
+  for (let i = Math.max(0, c - win); i <= Math.min(frames.length - 1, c + win); i++) {
+    const p = targets[i]; if (!p) continue;
+    const g = Math.exp(-(((i - fi) / sigma) ** 2)); sx += p.x * g; sy += p.y * g; sw += g;
+  }
+  return sw > 0 ? { x: sx / sw, y: sy / sw } : { x: R.spires[0].x, y: R.spires[0].y };
+}
+function cameraAt(tick) { return smoothPath(mainTargets, tick / 5, 5); }
+function insetAt(tick) {
+  const fi = tick / 5, i = clamp(Math.round(fi), 0, frames.length - 1);
+  if (!insetOn[i]) return null;
+  // Snap at the inset's own cuts instead of panning across the map.
+  const since = insetShots[i].since, local = insetTargets.map((p, j) => (j >= since ? p : null));
+  return { ...smoothPath(local, fi, 4), age: (i - Math.max(since, insetOn.lastIndexOf(false, i) + 1)) };
+}
+const LANDMARKS = [
+  ...R.relays.map((r) => ({ name: `Relay ${r.id}`, ...r.pos })),
+  { name: "West base", ...R.spires[0] }, { name: "East base", ...R.spires[1] },
+  ...R.sites.map((st) => ({ name: `${st.id} site`, ...st.pos })),
+];
+const placeName = (p) => LANDMARKS.reduce((b, l) => (Math.hypot(l.x - p.x, l.y - p.y) < Math.hypot(b.x - p.x, b.y - p.y) ? l : b)).name.toUpperCase();
 
 // ---------- three.js scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -139,6 +217,8 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color("#141219");
 scene.fog = new THREE.Fog("#141219", 90, 180);
 const camera = new THREE.PerspectiveCamera(36, W / H, 1, 400);
+const insetCam = new THREE.PerspectiveCamera(36, 16 / 9, 1, 400);
+const INSET = { x: 24, y: 420, w: 512, h: 288 };
 scene.add(new THREE.HemisphereLight("#b8c4ff", "#3a2a22", 0.9));
 const sun = new THREE.DirectionalLight("#ffe7c4", 2.2);
 sun.castShadow = true;
@@ -153,8 +233,8 @@ const TEAM_MATS = [0, 1].map((t) => ({
   dark: mat(TEAM_DARK[t], { roughness: 0.8 }),
   light: mat(TEAM_LIGHT[t], { roughness: 0.5 }),
   glow: new THREE.MeshStandardMaterial({ color: TEAM_LIGHT[t], emissive: TEAM[t], emissiveIntensity: 2.2, flatShading: true }),
-  bone: mat("#e8dcc6", { roughness: 0.6 }),
-  shell: mat("#2b2a30", { roughness: 0.45, metalness: 0.35 }),
+  metal: mat("#8d8a92", { roughness: 0.4, metalness: 0.6 }),
+  shell: mat("#34333a", { roughness: 0.4, metalness: 0.55 }),
 }));
 const EYE = new THREE.MeshStandardMaterial({ color: "#fff6d0", emissive: "#ffe38a", emissiveIntensity: 2.5 });
 const EMBER_MAT = new THREE.MeshStandardMaterial({ color: "#ffcf80", emissive: "#ff9a2e", emissiveIntensity: 1.8, roughness: 0.3, flatShading: true });
@@ -259,111 +339,229 @@ const relayParts = R.relays.map((r) => {
   return { g, mast, orb, ring, capture, light };
 });
 
-// ---------- Creatures ----------
+// ---------- Robots ----------
 // Each builder returns a group whose named parts the animator moves. Faces +x.
 function part(geo, material, x, y, z, parent, cast = true) { const m = new THREE.Mesh(geo, material); m.position.set(x, y, z); m.castShadow = cast; parent.add(m); return m; }
 const G = {
-  sphere: (r, w = 8, h = 6) => new THREE.SphereGeometry(r, w, h),
+  sphere: (r, w = 8, h = 6, ...rest) => new THREE.SphereGeometry(r, w, h, ...rest),
   box: (x, y, z) => new THREE.BoxGeometry(x, y, z),
   cone: (r, h, s = 6) => new THREE.ConeGeometry(r, h, s),
   cyl: (a, b, h, s = 6) => new THREE.CylinderGeometry(a, b, h, s),
 };
 const geoCache = new Map();
 const cg = (key, f) => { if (!geoCache.has(key)) geoCache.set(key, f()); return geoCache.get(key); };
+const ROTOR_MAT = new THREE.MeshBasicMaterial({ color: "#e8e6df", transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
 
-function leg(parent, M, x, z, len, thick, key) {
+// A two-segment mechanical leg: thigh from the hip, shin bent back to a flat foot. `knee` > 0 bends like a dog's hind leg.
+function leg(parent, M, x, z, len, thick, key, knee = 0.5) {
   const hip = new THREE.Group(); hip.position.set(x, len, z); parent.add(hip);
-  part(cg(`leg${key}`, () => { const g = G.cyl(thick, thick * 0.6, len, 5); g.translate(0, -len / 2, 0); return g; }), M.dark, 0, 0, 0, hip);
-  part(cg(`foot${key}`, () => G.sphere(thick * 0.9, 5, 4)), M.dark, 0, -len, 0, hip, false);
+  const up = len / (2 * Math.cos(knee)), low = up;
+  part(cg(`hipj${key}`, () => G.sphere(thick * 1.25, 6, 5)), M.shell, 0, 0, 0, hip);
+  const thigh = part(cg(`thigh${key}`, () => { const g = G.box(thick * 1.5, up, thick * 1.5); g.translate(0, -up / 2, 0); return g; }), M.skin, 0, 0, 0, hip);
+  thigh.rotation.z = knee;
+  const kj = new THREE.Group(); kj.position.set(Math.sin(knee) * up, -Math.cos(knee) * up, 0); hip.add(kj);
+  part(cg(`kneej${key}`, () => G.sphere(thick, 6, 5)), M.light, 0, 0, 0, kj);
+  const shin = part(cg(`shin${key}`, () => { const g = G.cyl(thick * 0.55, thick * 0.4, low, 5); g.translate(0, -low / 2, 0); return g; }), M.shell, 0, 0, 0, kj);
+  shin.rotation.z = -knee * 2;
+  part(cg(`foot${key}`, () => G.box(thick * 2.4, thick * 0.6, thick * 1.8)), M.dark, 0, -len + thick * 0.3, 0, hip, false);
   return hip;
+}
+function wheel(parent, M, x, y, z, r, w, key) {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  part(cg(`tyre${key}`, () => G.cyl(r, r, w, 10).rotateX(Math.PI / 2)), M.shell, 0, 0, 0, g);
+  part(cg(`hub${key}`, () => G.box(r * 1.2, r * 0.35, w * 1.08)), M.light, 0, 0, 0, g, false);
+  return g;
 }
 
 const BUILD = {
-  // A beetle-like harvester that scuttles on six legs and carries glowing Ember on its back.
+  // A six-wheeled hauler rover with a sensor mast; carries glowing Ember in its open bed.
   drone(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    const shell = part(cg("dshell", () => { const s = G.sphere(0.75, 8, 6); s.scale(1.25, 0.6, 1); return s; }), M.skin, 0, 0.7, 0, body);
-    part(cg("dhead", () => G.sphere(0.35, 6, 5)), M.dark, 0.85, 0.6, 0, body);
-    part(cg("deye", () => G.sphere(0.09, 4, 3)), EYE, 1.12, 0.7, 0.15, body, false); part(cg("deye", () => G.sphere(0.09, 4, 3)), EYE, 1.12, 0.7, -0.15, body, false);
-    const legs = [];
-    for (const side of [-1, 1]) for (const k of [-0.5, 0, 0.5]) { const l = leg(body, M, k, side * 0.55, 0.5, 0.07, "d"); l.rotation.x = side * 0.7; legs.push(l); }
-    const cargo = part(cg("dcargo", () => new THREE.OctahedronGeometry(0.35, 0)), EMBER_MAT, -0.1, 1.25, 0, body);
-    return { g, body, legs, cargo, shell, stride: 18, height: 0 };
+    part(cg("dchassis", () => G.box(1.9, 0.45, 1.0)), M.skin, 0, 0.6, 0, body);
+    part(cg("dcab", () => G.box(0.6, 0.45, 0.85)), M.dark, 0.6, 1.0, 0, body);
+    part(cg("dvisor", () => G.box(0.05, 0.14, 0.7)), EYE, 0.91, 1.05, 0, body, false);
+    part(cg("dbed", () => G.box(0.9, 0.18, 0.9)), M.shell, -0.35, 0.9, 0, body);
+    part(cg("dmast", () => G.cyl(0.04, 0.04, 0.7, 4)), M.shell, 0.45, 1.5, 0.3, body);
+    part(cg("dlamp", () => G.sphere(0.08, 4, 3)), M.glow, 0.45, 1.85, 0.3, body, false);
+    const wheels = [];
+    for (const side of [-1, 1]) for (const k of [-0.65, 0, 0.65]) wheels.push(wheel(body, M, k, 0.32, side * 0.6, 0.32, 0.22, "d"));
+    const cargo = part(cg("dcargo", () => new THREE.OctahedronGeometry(0.32, 0)), EMBER_MAT, -0.35, 1.3, 0, body);
+    return { g, body, wheels, cargo, wheelR: 0.32, stride: 12, height: 0 };
   },
-  // A lean two-legged hunter with a spined crest and a spitting gland on each forearm.
+  // A humanoid rifle robot: visor head, armoured torso, backpack power cell.
   trooper(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("ttorso", () => { const s = G.sphere(0.6, 7, 6); s.scale(1.3, 0.85, 0.8); return s; }), M.skin, 0, 1.7, 0, body);
-    const head = part(cg("thead", () => { const s = G.cone(0.32, 1.1, 6); s.rotateZ(-Math.PI / 2); return s; }), M.skin, 0.95, 2.05, 0, body);
-    part(cg("teye", () => G.sphere(0.08, 4, 3)), EYE, 1.05, 2.15, 0.17, body, false); part(cg("teye", () => G.sphere(0.08, 4, 3)), EYE, 1.05, 2.15, -0.17, body, false);
-    for (let k = 0; k < 3; k++) { const sp = part(cg("tspine", () => G.cone(0.1, 0.55, 4)), M.bone, 0.2 - k * 0.35, 2.3, 0, body); sp.rotation.z = 0.5; }
-    const tail = part(cg("ttail", () => { const s = G.cone(0.22, 1.4, 5); s.rotateZ(Math.PI / 2); return s; }), M.dark, -1.1, 1.6, 0, body);
-    const arms = [-1, 1].map((side) => { const a = part(cg("tarm", () => { const s = G.cyl(0.13, 0.09, 0.9, 5); s.rotateZ(Math.PI / 2); return s; }), M.light, 0.55, 1.4, side * 0.5, body); return a; });
-    const legs = [-1, 1].map((side) => leg(body, M, -0.1, side * 0.35, 1.25, 0.14, "t"));
-    return { g, body, legs, arms, tail, head, stride: 11, height: 0 };
+    part(cg("tpelvis", () => G.box(0.4, 0.3, 0.6)), M.shell, 0, 1.3, 0, body);
+    part(cg("ttorso", () => G.box(0.55, 0.75, 0.8)), M.skin, 0.02, 1.85, 0, body);
+    part(cg("tchest", () => G.box(0.1, 0.25, 0.4)), M.light, 0.3, 1.95, 0, body);
+    part(cg("tpack", () => G.box(0.3, 0.55, 0.55)), M.dark, -0.4, 1.9, 0, body);
+    part(cg("tcell", () => G.cyl(0.1, 0.1, 0.45, 6)), M.glow, -0.58, 1.9, 0, body, false);
+    const head = part(cg("thead", () => G.box(0.4, 0.34, 0.36)), M.dark, 0.05, 2.45, 0, body);
+    part(cg("tvisor", () => G.box(0.06, 0.1, 0.3)), EYE, 0.26, 2.48, 0, body, false);
+    const arms = [-1, 1].map((side) => {
+      const sh = new THREE.Group(); sh.position.set(0.05, 2.1, side * 0.52); body.add(sh);
+      part(cg("tshoulder", () => G.box(0.36, 0.3, 0.3)), M.skin, 0, 0, 0, sh);
+      part(cg("tupper", () => G.box(0.16, 0.5, 0.16).translate(0, -0.3, 0)), M.shell, 0, 0, 0, sh);
+      part(cg("tfore", () => G.box(0.5, 0.15, 0.15).translate(0.25, 0, 0)), M.shell, 0, -0.55, 0, sh);
+      if (side > 0) {
+        part(cg("trifle", () => G.box(1.0, 0.16, 0.12)), M.dark, 0.55, -0.48, -0.1, sh);
+        part(cg("tmuzzle", () => G.box(0.12, 0.08, 0.08)), M.glow, 1.08, -0.48, -0.1, sh, false);
+      }
+      return sh;
+    });
+    const legs = [-1, 1].map((side) => leg(body, M, -0.02, side * 0.22, 1.2, 0.12, "t", -0.25));
+    return { g, body, legs, arms, head, stride: 10, height: 0 };
   },
-  // A slow quadruped whose long neck ends in a bulb that lobs burning shells.
+  // A four-legged walker (dog-like gait) carrying a mortar on its back.
   lancer(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("lbody", () => { const s = G.sphere(0.9, 8, 6); s.scale(1.4, 0.8, 1); return s; }), M.skin, 0, 1.4, 0, body);
-    const sac = part(cg("lsac", () => G.sphere(0.6, 7, 5)), M.glow, -0.5, 2.05, 0, body);
-    const neck = new THREE.Group(); neck.position.set(0.9, 1.6, 0); body.add(neck);
-    part(cg("lneck", () => { const s = G.cyl(0.22, 0.32, 2.2, 6); s.translate(0, 1.1, 0); return s; }), M.dark, 0, 0, 0, neck);
-    part(cg("lbulb", () => { const s = G.sphere(0.45, 7, 5); s.scale(1.4, 1, 1); return s; }), M.light, 0.15, 2.3, 0, neck);
-    part(cg("lmouth", () => G.sphere(0.16, 5, 4)), EYE, 0.7, 2.3, 0, neck, false);
+    part(cg("lbody", () => G.box(2.1, 0.55, 0.95)), M.skin, 0, 1.75, 0, body);
+    part(cg("lbelly", () => G.box(1.6, 0.25, 0.7)), M.shell, 0, 1.38, 0, body);
+    part(cg("lhead", () => G.box(0.45, 0.35, 0.6)), M.dark, 1.2, 1.8, 0, body);
+    part(cg("leye", () => G.box(0.05, 0.08, 0.45)), EYE, 1.43, 1.85, 0, body, false);
+    const sac = part(cg("lcell", () => G.cyl(0.22, 0.22, 0.8, 8).rotateX(Math.PI / 2)), M.glow, -0.75, 2.2, 0, body);
+    const neck = new THREE.Group(); neck.position.set(0.15, 2.05, 0); body.add(neck);
+    part(cg("lmount", () => G.box(0.7, 0.35, 0.7)), M.dark, 0, 0.15, 0, neck);
+    part(cg("lbarrel", () => G.cyl(0.2, 0.26, 1.9, 8).translate(0, 1.0, 0)), M.shell, 0, 0.2, 0, neck);
+    part(cg("lmuzzle", () => G.cyl(0.27, 0.27, 0.2, 8)), M.light, 0, 2.1, 0, neck);
     neck.rotation.z = -0.55;
     const legs = [];
-    for (const side of [-1, 1]) for (const k of [-0.7, 0.7]) legs.push(leg(body, M, k, side * 0.6, 1.0, 0.17, "l"));
-    return { g, body, legs, neck, sac, stride: 8, height: 0 };
+    for (const k of [0.75, -0.75]) for (const side of [-1, 1]) legs.push(leg(body, M, k, side * 0.55, 1.5, 0.17, "l", k > 0 ? -0.45 : 0.45));
+    return { g, body, legs, neck, sac, stride: 9, height: 0 };
   },
-  // A huge armoured beast with bony plates and a battering horn.
+  // A heavy tracked tank-bot with a front shield and twin cannons.
   warden(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("wbody", () => { const s = G.sphere(1.5, 9, 7); s.scale(1.35, 0.85, 1); return s; }), M.skin, 0, 2.2, 0, body);
-    for (let k = 0; k < 4; k++) { const p = part(cg("wplate", () => { const s = G.sphere(0.75, 6, 4, 0, Math.PI * 2, 0, Math.PI / 2); s.scale(0.8, 0.6, 1.5); return s; }), M.bone, 1.0 - k * 0.7, 3.0 - Math.abs(k - 1.5) * 0.15, 0, body); p.rotation.z = (k - 1.5) * 0.2; }
-    part(cg("whead", () => { const s = G.sphere(0.8, 7, 6); s.scale(1.1, 0.85, 1); return s; }), M.dark, 2.0, 1.9, 0, body);
-    const horn = part(cg("whorn", () => { const s = G.cone(0.32, 1.5, 6); s.rotateZ(-Math.PI / 2 + 0.35); return s; }), M.bone, 2.85, 2.3, 0, body);
-    part(cg("weye", () => G.sphere(0.12, 4, 3)), EYE, 2.55, 2.15, 0.45, body, false); part(cg("weye", () => G.sphere(0.12, 4, 3)), EYE, 2.55, 2.15, -0.45, body, false);
-    const legs = [];
-    for (const side of [-1, 1]) for (const k of [-1.0, 1.0]) legs.push(leg(body, M, k, side * 1.0, 1.5, 0.38, "w"));
-    return { g, body, legs, horn, stride: 6, height: 0 };
+    const wheels = [];
+    for (const side of [-1, 1]) {
+      part(cg("wtrack", () => G.box(3.6, 0.9, 0.7)), M.shell, 0, 0.55, side * 1.25, body);
+      part(cg("wguard", () => G.box(3.8, 0.12, 0.8)), M.skin, 0, 1.05, side * 1.25, body);
+      for (const k of [-1.2, -0.4, 0.4, 1.2]) wheels.push(wheel(body, M, k, 0.5, side * 1.62, 0.36, 0.08, "w"));
+    }
+    part(cg("whull", () => G.box(3.2, 0.9, 1.9)), M.skin, 0, 1.3, 0, body);
+    const turret = new THREE.Group(); turret.position.set(-0.2, 2.0, 0); body.add(turret);
+    part(cg("wturret", () => G.box(1.7, 0.7, 1.5)), M.dark, 0, 0.1, 0, turret);
+    for (const z of [-0.32, 0.32]) part(cg("wgun", () => G.cyl(0.13, 0.15, 1.8, 6).rotateZ(-Math.PI / 2)), M.shell, 1.6, 0.15, z, turret);
+    part(cg("weye", () => G.box(0.05, 0.12, 0.9)), EYE, 0.86, 0.3, 0, turret, false);
+    part(cg("wlight", () => G.box(0.4, 0.12, 0.4)), M.glow, -0.4, 0.5, 0, turret, false);
+    const horn = part(cg("wshield", () => G.box(0.25, 1.1, 2.3)), M.light, 1.75, 1.3, 0, body);
+    horn.rotation.z = -0.35;
+    return { g, body, wheels, horn, turret, wheelR: 0.36, stride: 6, height: 0 };
   },
-  // A gliding ray with wide flapping wings and a stinger tail.
+  // The Commander: a tall battle mech with shoulder cannons, a glowing core and a command mast.
+  commander(M) {
+    const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+    part(cg("cpelvis", () => G.box(0.6, 0.45, 1.0)), M.shell, 0, 2.0, 0, body);
+    part(cg("ctorso", () => G.box(1.0, 1.1, 1.5)), M.skin, 0, 2.85, 0, body);
+    part(cg("ccore", () => G.sphere(0.25, 8, 6)), M.glow, 0.52, 2.95, 0, body, false);
+    part(cg("cplate", () => G.box(0.15, 0.6, 1.2)), M.light, 0.52, 2.55, 0, body);
+    const head = part(cg("chead", () => G.box(0.55, 0.42, 0.55)), M.dark, 0.1, 3.65, 0, body);
+    part(cg("cvisor", () => G.box(0.06, 0.12, 0.45)), EYE, 0.38, 3.68, 0, body, false);
+    part(cg("cmast", () => G.cyl(0.03, 0.03, 1.4, 4)), M.shell, -0.4, 4.2, 0.4, body);
+    part(cg("cbeacon", () => G.sphere(0.12, 6, 4)), M.glow, -0.4, 4.95, 0.4, body, false);
+    const arms = [-1, 1].map((side) => {
+      const sh = new THREE.Group(); sh.position.set(0, 3.15, side * 0.95); body.add(sh);
+      part(cg("cpad", () => G.box(0.7, 0.45, 0.5)), M.skin, 0, 0.1, 0, sh);
+      part(cg("cupper", () => G.box(0.25, 0.75, 0.25).translate(0, -0.45, 0)), M.shell, 0, 0, 0, sh);
+      part(cg("ccannon", () => G.cyl(0.14, 0.18, 1.3, 6).rotateZ(-Math.PI / 2)), M.dark, 0.55, -0.85, 0, sh);
+      part(cg("cmuzzle", () => G.cyl(0.1, 0.1, 0.12, 6).rotateZ(-Math.PI / 2)), M.glow, 1.22, -0.85, 0, sh, false);
+      return sh;
+    });
+    for (const side of [-1, 1]) part(cg("cpod", () => G.box(0.5, 0.35, 0.4)), M.dark, -0.2, 3.65, side * 0.75, body);
+    const legs = [-1, 1].map((side) => leg(body, M, 0, side * 0.42, 2.0, 0.2, "c", -0.3));
+    return { g, body, legs, arms, head, stride: 7, height: 0 };
+  },
+  // A quad-rotor gunship.
   wasp(M) {
     const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-    part(cg("abody", () => { const s = G.sphere(0.55, 7, 5); s.scale(1.8, 0.5, 0.8); return s; }), M.skin, 0, 0, 0, body);
-    part(cg("aeye", () => G.sphere(0.1, 4, 3)), EYE, 0.95, 0.1, 0.18, body, false); part(cg("aeye", () => G.sphere(0.1, 4, 3)), EYE, 0.95, 0.1, -0.18, body, false);
-    const wings = [-1, 1].map((side) => {
-      const pivot = new THREE.Group(); pivot.position.set(0, 0.05, side * 0.35); body.add(pivot);
-      const w = part(cg("awing", () => { const s = new THREE.BufferGeometry(); s.setAttribute("position", new THREE.Float32BufferAttribute([0.6, 0, 0, -0.6, 0, 0, -0.2, 0, 2.0, 0.6, 0, 0, -0.2, 0, 2.0, -0.6, 0, 0], 3)); s.computeVertexNormals(); return s; }), new THREE.MeshStandardMaterial({ color: TEAM_LIGHT[M === TEAM_MATS[0] ? 0 : 1], side: THREE.DoubleSide, transparent: true, opacity: 0.85, flatShading: true }), 0, 0, 0, pivot);
-      if (side < 0) w.scale.z = -1;
-      return pivot;
-    });
-    const tail = part(cg("atail", () => { const s = G.cone(0.12, 1.6, 4); s.rotateZ(Math.PI / 2); return s; }), M.dark, -1.5, 0, 0, body);
-    return { g, body, wings, tail, stride: 0, height: 6 };
+    part(cg("apod", () => { const s = G.sphere(0.6, 8, 6); s.scale(1.6, 0.55, 0.9); return s; }), M.skin, 0, 0, 0, body);
+    part(cg("aeye", () => G.box(0.08, 0.1, 0.5)), EYE, 0.92, 0.05, 0, body, false);
+    part(cg("agun", () => G.cyl(0.08, 0.1, 1.1, 5).rotateZ(-Math.PI / 2)), M.dark, 0.6, -0.35, 0, body);
+    const rotors = [];
+    for (const [x, z] of [[0.9, 0.9], [0.9, -0.9], [-0.9, 0.9], [-0.9, -0.9]]) {
+      const arm = part(cg("aarm", () => G.box(1.3, 0.1, 0.14)), M.shell, x / 2, 0.05, z / 2, body);
+      arm.rotation.y = -Math.atan2(z, x);
+      part(cg("amotor", () => G.cyl(0.14, 0.14, 0.25, 6)), M.dark, x, 0.12, z, body);
+      part(cg("aguard", () => new THREE.TorusGeometry(0.62, 0.05, 4, 16).rotateX(Math.PI / 2)), M.light, x, 0.22, z, body);
+      const r = new THREE.Group(); r.position.set(x, 0.26, z); body.add(r);
+      part(cg("ablur", () => new THREE.CircleGeometry(0.58, 16).rotateX(-Math.PI / 2)), ROTOR_MAT, 0, 0, 0, r, false);
+      part(cg("ablade", () => G.box(1.1, 0.02, 0.1)), M.dark, 0, 0.01, 0, r, false);
+      rotors.push(r);
+    }
+    return { g, body, rotors, stride: 0, height: 6 };
   },
 };
 
-// Buildings: grown, organic structures with a team-coloured glow.
+// Buildings: machined structures with a team-coloured glow.
 function buildingModel(type, team) {
   const M = TEAM_MATS[team], g = new THREE.Group(), r = REPLAY.buildings[type].radius;
   const add = (geo, m, x, y, z) => part(geo, m, x, y, z, g);
   switch (type) {
     case "spire": {
-      add(G.cyl(r * 1.1, r * 1.35, 1.4, 8), M.shell, 0, 0.7, 0);
-      for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; const s = add(G.cone(0.7, 7 + (k % 2) * 2, 5), M.dark, Math.cos(a) * r * 0.7, 3.8 + (k % 2), Math.sin(a) * r * 0.7); s.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25); }
-      add(G.cone(1.3, 11, 7), M.skin, 0, 6.5, 0);
+      add(G.cyl(r * 1.1, r * 1.3, 1.2, 8), M.shell, 0, 0.6, 0);
+      add(G.cyl(r * 0.8, r * 0.9, 1.6, 8), M.skin, 0, 2.0, 0);
+      for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; const s = add(G.box(0.4, 9, 0.4), M.dark, Math.cos(a) * 1.3, 6.5, Math.sin(a) * 1.3); s.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); }
+      for (const y of [4.5, 7.5]) add(G.cyl(1.4, 1.4, 0.3, 8), M.skin, 0, y, 0);
       const core = add(G.sphere(1.0, 10, 8), M.glow, 0, 8.5, 0);
+      const dish = add(G.sphere(1.3, 10, 6, 0, Math.PI * 2, 0, Math.PI / 3), M.light, 0, 10.6, 0); dish.rotation.x = Math.PI;
       const light = new THREE.PointLight(TEAM[team], 30, 30, 1.6); light.position.y = 9; g.add(light);
       g.userData.core = core;
       break;
     }
-    case "foundry": { add(G.sphere(r * 1.05, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), M.skin, 0, 0.2, 0); for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; add(G.sphere(0.55, 6, 5), M.glow, Math.cos(a) * r * 0.75, 1.1, Math.sin(a) * r * 0.75); } add(G.cyl(0.5, 0.8, 1, 6), M.dark, 0, r + 0.6, 0); break; }
-    case "works": { add(G.sphere(r * 1.15, 10, 7, 0, Math.PI * 2, 0, Math.PI / 2), M.dark, 0, 0.2, 0); for (let k = 0; k < 4; k++) { const rib = add(new THREE.TorusGeometry(r * 1.05, 0.22, 5, 16, Math.PI), M.bone, 0, 0.2, (k - 1.5) * 0.8); rib.rotation.y = Math.PI / 2; } add(G.sphere(0.6, 6, 5), M.glow, 0, r + 0.6, 0); break; }
-    case "aerie": { for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2; add(G.cyl(0.25, 0.35, 3, 5), M.dark, Math.cos(a) * r * 0.6, 1.5, Math.sin(a) * r * 0.6); } const bowl = add(G.sphere(r, 10, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), M.skin, 0, 3.6, 0); bowl.material = M.skin; add(G.sphere(0.5, 6, 5), M.glow, 0, 3.4, 0); break; }
-    case "depot": { for (let k = 0; k < 3; k++) add(G.sphere(0.8 + k * 0.1, 7, 6), k === 1 ? M.glow : M.skin, (k - 1) * 0.9, 0.8, (k % 2) * 0.5); break; }
-    case "turret": { add(G.cyl(0.6, 1.0, 2.2, 6), M.dark, 0, 1.1, 0); const head = new THREE.Group(); head.position.y = 2.5; g.add(head); part(G.sphere(0.8, 7, 6), M.skin, 0, 0, 0, head); part(G.cyl(0.18, 0.25, 1.8, 5).rotateZ(-Math.PI / 2), M.bone, 1.1, 0.1, 0, head); part(G.sphere(0.15, 4, 3), EYE, 0.6, 0.35, 0.35, head, false); g.userData.head = head; break; }
-    case "outpost": { add(G.cyl(r * 0.9, r * 1.1, 1, 7), M.shell, 0, 0.5, 0); add(G.cone(1.0, 6, 6), M.skin, 0, 3.8, 0); add(G.sphere(0.6, 8, 6), M.glow, 0, 6.2, 0); break; }
+    case "foundry": {
+      add(G.box(r * 1.7, 2.2, r * 1.5), M.skin, 0, 1.1, 0);
+      add(G.box(r * 1.75, 0.3, r * 1.55), M.metal, 0, 2.3, 0);
+      add(G.cyl(0.45, 0.55, 3.2, 8), M.dark, r * 0.45, 3.2, -r * 0.35);
+      add(G.cyl(0.5, 0.5, 0.2, 8), M.glow, r * 0.45, 4.85, -r * 0.35);
+      for (let k = 0; k < 3; k++) add(G.box(0.08, 0.3, 0.9), M.glow, r * 0.86, 0.8 + k * 0.45, 0);
+      break;
+    }
+    case "works": {
+      const hall = add(G.cyl(r * 0.9, r * 0.9, r * 2, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), M.skin, 0, 0.2, 0); hall.rotation.y = Math.PI / 2;
+      add(G.box(r * 2, 0.4, r * 1.9), M.shell, 0, 0.2, 0);
+      add(G.box(0.1, r * 0.8, r * 1.1), M.glow, r * 0.98, r * 0.45, 0);
+      for (let k = 0; k < 3; k++) add(G.box(0.25, r * 0.25, r * 2.05), M.dark, (k - 1) * r * 0.6, r * 0.95, 0);
+      break;
+    }
+    case "aerie": {
+      for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; add(G.box(0.35, 3.2, 0.35), M.shell, Math.cos(a) * r * 0.65, 1.6, Math.sin(a) * r * 0.65); }
+      add(G.cyl(r * 1.05, r * 1.05, 0.35, 8), M.skin, 0, 3.3, 0);
+      add(new THREE.TorusGeometry(r * 0.6, 0.12, 4, 24).rotateX(Math.PI / 2), M.glow, 0, 3.5, 0);
+      add(G.box(1.2, 1.4, 1.2), M.dark, 0, 0.7, 0);
+      break;
+    }
+    case "depot": {
+      add(G.box(2.4, 0.9, 1.1), M.skin, 0, 0.45, -0.6); add(G.box(2.4, 0.9, 1.1), M.dark, 0, 0.45, 0.6); add(G.box(2.2, 0.9, 1.1), M.skin, 0.1, 1.35, 0);
+      add(G.box(0.08, 0.15, 1.0), M.glow, 1.22, 1.5, 0);
+      break;
+    }
+    case "turret": {
+      add(G.cyl(0.8, 1.1, 1.6, 6), M.shell, 0, 0.8, 0);
+      const head = new THREE.Group(); head.position.y = 2.1; g.add(head);
+      part(G.box(1.3, 0.8, 1.1), M.skin, 0, 0, 0, head);
+      for (const z of [-0.25, 0.25]) part(G.cyl(0.12, 0.14, 1.6, 6).rotateZ(-Math.PI / 2), M.dark, 1.3, 0.05, z, head);
+      part(G.box(0.05, 0.12, 0.6), EYE, 0.67, 0.2, 0, head, false);
+      g.userData.head = head; break;
+    }
+    case "array": {
+      add(G.cyl(r * 1.1, r * 1.3, 0.8, 6), M.shell, 0, 0.4, 0);
+      for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2 + Math.PI / 4; const l = add(G.box(0.3, 7, 0.3), M.dark, Math.cos(a) * 1.1, 4.2, Math.sin(a) * 1.1); l.rotation.set(Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12); }
+      const rings = [];
+      for (let k = 0; k < 3; k++) { const ring = add(new THREE.TorusGeometry(1.5 - k * 0.25, 0.1, 4, 24), M.glow, 0, 2.6 + k * 1.9, 0); ring.rotation.x = Math.PI / 2; rings.push(ring); }
+      const dish = add(G.sphere(1.9, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2.6), M.light, 0, 8.6, 0); dish.rotation.x = Math.PI;
+      add(G.sphere(0.35, 8, 6), M.glow, 0, 8.9, 0);
+      const beamGeo = new THREE.CylinderGeometry(0.5, 0.9, 60, 12, 1, true); beamGeo.translate(0, 38, 0);
+      const beam = new THREE.Mesh(beamGeo, new THREE.MeshBasicMaterial({ color: TEAM_LIGHT[team], transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+      g.add(beam); beam.visible = false;
+      g.userData.rings = rings; g.userData.beam = beam;
+      break;
+    }
+    case "outpost": {
+      add(G.cyl(r * 0.9, r * 1.1, 1, 8), M.shell, 0, 0.5, 0);
+      add(G.box(0.5, 5, 0.5), M.skin, 0, 3.5, 0);
+      add(G.cyl(0.9, 0.9, 0.2, 8), M.dark, 0, 5.2, 0);
+      add(G.sphere(0.5, 8, 6), M.glow, 0, 6.2, 0); break;
+    }
   }
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
@@ -383,7 +581,7 @@ function ensure(e) {
     o = { kind: "building", obj, scaffold };
   } else {
     const parts = BUILD[e.type](TEAM_MATS[e.team]);
-    parts.g.scale.setScalar(e.type === "drone" ? 1.2 : e.type === "warden" ? 1.15 : 1.35);
+    parts.g.scale.setScalar(e.type === "drone" ? 1.2 : e.type === "warden" ? 1.05 : e.type === "trooper" ? 1.6 : e.type === "commander" ? 1.25 : 1.3);
     scene.add(parts.g);
     o = { kind: "unit", obj: parts.g, parts, yaw: e.team === 0 ? 0 : Math.PI };
   }
@@ -411,9 +609,15 @@ scene.add(beam);
 const beamLight = new THREE.PointLight("#ffe0b0", 0, 60, 1.2); scene.add(beamLight);
 
 // ---------- Update the scene for a tick ----------
+const domes = [0, 1].map((t) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R.commander.shield.radius, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: TEAM_LIGHT[t], transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.visible = false; scene.add(m); return m; });
 function updateScene(tick, time) {
   renderStamp++;
   const state = sample(tick), frame = state.a;
+  domes.forEach((d, t) => {
+    const up = frame.cm?.[t]?.[0] ?? 0, c = state.out.find((e) => e.type === "commander" && e.team === t);
+    d.visible = up > 0 && !!c;
+    if (d.visible) { d.position.set(c.x, 0, c.y); const k = clamp(up / 10, 0, 1); d.scale.setScalar(0.6 + 0.4 * Math.min(1, (R.commander.shield.seconds * TPS - up) / 5)); d.material.opacity = 0.12 + 0.1 * Math.sin(time * 6) * k + 0.08 * k; }
+  });
   // Nodes shrink.
   REPLAY.nodes.forEach((n, i) => { const f = frame.n[i] / n.ember; nodeMeshes[i].visible = f > 0; nodeMeshes[i].scale.setScalar(0.45 + 0.55 * f); });
   // Relays.
@@ -441,6 +645,7 @@ function updateScene(tick, time) {
       const k = building ? -e.extra / 100 : 1;
       o.obj.scale.set(1, Math.max(0.08, k), 1);
       o.scaffold.visible = building; o.scaffold.position.set(e.x, 3, e.y);
+      if (o.obj.userData.rings) { o.obj.userData.rings.forEach((rg, i) => (rg.rotation.z = time * (1 + i) * (building ? 0.2 : 1.2))); const on = !building; o.obj.userData.beam.visible = on; if (on) o.obj.userData.beam.material.opacity = 0.25 + 0.2 * Math.sin(time * (4 + e.extra / 10)); }
       if (o.obj.userData.core) o.obj.userData.core.position.y = 8.5 + Math.sin(time * 2) * 0.3;
       if (o.obj.userData.head) { const sh = shotsBy.get(e.id); if (sh) o.aim = Math.atan2(sh[2] - e.y, sh[1] - e.x); o.obj.userData.head.rotation.y = -(o.aim ?? (e.team === 0 ? 0 : Math.PI)); }
       void spec;
@@ -456,14 +661,16 @@ function updateScene(tick, time) {
     o.obj.rotation.y = -o.yaw;
     const phase = time * (P.stride || 1) + hash(e.id.length * 31 + e.x) * 6;
     const walk = e.moving ? 1 : 0;
-    if (P.legs) P.legs.forEach((l, i) => { l.rotation.z = Math.sin(phase + (i % 2) * Math.PI + (i > 1 ? Math.PI / 2 : 0)) * 0.6 * walk; });
-    if (P.body && e.type !== "wasp") P.body.position.y = Math.abs(Math.sin(phase)) * 0.12 * walk;
-    if (P.tail) P.tail.rotation.y = Math.sin(time * 3 + e.y) * 0.3;
-    if (P.wings) P.wings.forEach((w, i) => { w.rotation.x = (i ? 1 : -1) * Math.sin(time * 14 + e.x) * 0.55; });
-    if (P.cargo) P.cargo.visible = e.extra === 1;
+    if (P.legs) P.legs.forEach((l, i) => { l.rotation.z = Math.sin(phase + ((i + (i >> 1)) % 2) * Math.PI) * 0.45 * walk; });
+    if (P.legs) P.body.position.y = Math.abs(Math.sin(phase)) * 0.1 * walk;
+    if (P.wheels) P.wheels.forEach((w) => { w.rotation.z = -(walk ? time * 2.2 * P.stride / 3 : 0); });
+    if (P.wheels) P.body.position.y = walk ? Math.sin(time * 23 + e.x) * 0.03 : 0;
+    if (P.rotors) { P.rotors.forEach((r, i) => (r.rotation.y = time * 40 * (i % 3 ? 1 : -1))); P.body.rotation.z = e.moving ? -0.18 : Math.sin(time * 2 + e.y) * 0.04; }
+    if (P.cargo) { P.cargo.visible = e.extra === 1; P.cargo.rotation.y = time * 2; }
     if (P.neck) P.neck.rotation.z = -0.55 + (sh ? 0.25 : 0) + Math.sin(time * 1.3 + e.x) * 0.05;
-    if (P.sac) P.sac.scale.setScalar(1 + Math.sin(time * 4 + e.y) * 0.08);
-    if (P.arms && sh) P.arms.forEach((a) => (a.position.x = 0.45 + hash(tick + e.x) * 0.1));
+    if (P.sac) P.sac.material === TEAM_MATS[e.team].glow && (P.sac.scale.y = 1 + Math.sin(time * 4 + e.y) * 0.05);
+    if (P.arms) P.arms.forEach((a, i) => { a.rotation.z = sh ? 0.15 + (i ? hash(tick + e.x) * 0.08 : 0) : Math.sin(phase + i * Math.PI) * 0.35 * walk; });
+    if (P.turret) P.turret.position.x = -0.2 - (sh ? hash(tick + e.y) * 0.15 : 0);
   }
   for (const [id, o] of live) if (o.seen !== renderStamp) { o.obj.visible = false; if (o.scaffold) o.scaffold.visible = false; if (!state.out.length || deathTickOf(id) !== null) {} } else o.obj.visible = true;
   // Shots of the coming frame, spread over the interval.
@@ -473,7 +680,7 @@ function updateScene(tick, time) {
   b.s.forEach(([from, tx, ty, kind], i) => {
     const at = a.t + ((i * 7919) % span) + 0.5, age = tick - at, src = pos.get(from);
     if (!src || age < 0) return;
-    const sy = src.type === "wasp" ? 6 : REPLAY.buildings[src.type] ? (src.type === "spire" ? 8 : 2.5) : src.type === "warden" ? 2.5 : src.type === "lancer" ? 3.5 : 1.8;
+    const sy = src.type === "wasp" ? 6 : REPLAY.buildings[src.type] ? (src.type === "spire" ? 8 : 2.5) : src.type === "warden" || src.type === "commander" ? 2.6 : src.type === "lancer" ? 3.5 : 1.8;
     if (kind === 1) { const k = age / 4; if (k < 1) shells.push([lerp(src.x, tx, k), sy + Math.sin(k * Math.PI) * 6, lerp(src.y, ty, k)]); else if (age < 9) bullets.push({ boom: true, x: tx, y: ty, k: (age - 4) / 5 }); }
     else if (age < 2.5) bullets.push({ from: [src.x, sy, src.y], to: [tx, 1.2, ty], team: src.team, a: 1 - age / 2.5, laser: kind === 2 });
   });
@@ -502,20 +709,37 @@ function updateScene(tick, time) {
 function deathTickOf() { return null; }
 
 // ---------- Camera ----------
+function aim(cam, x, y, dist, pitch, yaw) {
+  const tx = clamp(x, 18, R.width - 18), tz = clamp(y + 4, 14, R.height - 4);
+  cam.position.set(tx + Math.sin(yaw) * dist * Math.cos(pitch), dist * Math.sin(pitch), tz + Math.cos(yaw) * dist * Math.cos(pitch));
+  cam.lookAt(tx, 0, tz);
+  return { tx, tz };
+}
 function placeCamera(tick, t) {
   let c = cameraAt(tick);
-  // Intro: a slow sweep over the whole map; outro: settle on the winner's view.
+  // Intro: a slow sweep in from the whole map.
   const wide = { x: 60, y: 40 };
-  let dist = 58, pitch = 0.82, yaw = 0;
-  const inMatch = !CUT && t >= INTRO && t <= INTRO + gameSeconds;
-  if (!CUT && t < INTRO + 3) { const k = ease(clamp((t - INTRO + 1) / 4, 0, 1)); c = { x: lerp(wide.x, c.x, k), y: lerp(wide.y, c.y, k) }; dist = lerp(130, dist, k); }
-  void inMatch;
-  yaw = Math.sin(t * 0.05) * 0.12;
-  const tx = clamp(c.x, 18, R.width - 18), tz = clamp(c.y + 4, 14, R.height - 4);
-  camera.position.set(tx + Math.sin(yaw) * dist * Math.cos(pitch), dist * Math.sin(pitch), tz + Math.cos(yaw) * dist * Math.cos(pitch));
-  camera.lookAt(tx, 0, tz);
-  sun.position.set(tx - 30, 60, tz - 20); sun.target.position.set(tx, 0, tz);
-  return { tx, tz };
+  let dist = 58;
+  let yawExtra = 0;
+  if (t < INTRO + 3) {
+    // Intro flyover: the whole map, then each way to win where it happens, then down into the action.
+    const stops = INTRO >= 10 ? [
+      [0, 60, 40, 135, 0.35], [BEATS.cards[0] - 0.6, 60, 40, 135, 0], [BEATS.cards[0] + 0.4, R.relays[1].pos.x, R.relays[1].pos.y, 62, 0],
+      [BEATS.cards[1] - 0.2, R.relays[1].pos.x, R.relays[1].pos.y, 58, 0], [BEATS.cards[1] + 0.8, R.spires[0].x + 10, R.spires[0].y, 60, 0],
+      [BEATS.cards[2] - 0.2, R.spires[0].x + 10, R.spires[0].y, 56, 0], [BEATS.cards[2] + 0.8, R.spires[1].x - 4, R.spires[1].y, 58, 0],
+      [BEATS.dive, R.spires[1].x - 4, R.spires[1].y, 54, 0],
+    ] : [[0, 60, 40, 130, 0]];
+    let i = 0; while (i < stops.length - 1 && stops[i + 1][0] <= t) i++;
+    const [t0, x0, y0, d0] = stops[i], next = stops[Math.min(i + 1, stops.length - 1)];
+    const k = next === stops[i] ? 0 : ease(clamp((t - t0) / Math.max(0.01, next[0] - t0), 0, 1));
+    const fly = { x: lerp(x0, next[1], k), y: lerp(y0, next[2], k) }, fd = lerp(d0, next[3], k);
+    yawExtra = t < BEATS.cards[0] ? (BEATS.cards[0] - t) * 0.06 : 0;
+    const kd = ease(clamp((t - (INTRO >= 10 ? BEATS.dive : INTRO - 1)) / 4, 0, 1));
+    c = { x: lerp(fly.x, c.x, kd), y: lerp(fly.y, c.y, kd) }; dist = lerp(fd, dist, kd);
+  }
+  const v = aim(camera, c.x, c.y, dist, 0.82, Math.sin(t * 0.05) * 0.12 + yawExtra);
+  sun.position.set(v.tx - 30, 60, v.tz - 20); sun.target.position.set(v.tx, 0, v.tz);
+  return v;
 }
 
 // ---------- HUD ----------
@@ -548,7 +772,17 @@ function healthBars(state) {
   R.relays.forEach((r) => { const p = project(r.pos.x, 11, r.pos.y); if (p) { ctx.globalAlpha = 0.9; text(`RELAY ${r.id.toUpperCase()}`, p[0], p[1], 16, INK, 800, "center"); ctx.globalAlpha = 1; } });
 }
 
-function minimap(frame, state, view) {
+function footprint(cam) {
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([cx, cy]) => { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(cx, cy), cam); const d = r.ray.direction, o = r.ray.origin; const k = -o.y / (d.y || -1e-6); return [o.x + d.x * k, o.z + d.z * k]; });
+}
+function insetFrame(ins) {
+  const { x, y, w, h } = INSET, pop = clamp(ins.age / 3, 0, 1);
+  ctx.strokeStyle = `rgba(255,255,255,${0.35 + 0.65 * (1 - pop)})`; ctx.lineWidth = 3; roundRect(x - 1.5, y - 1.5, w + 3, h + 3, 6); ctx.stroke();
+  ctx.fillStyle = "rgba(10,10,14,0.85)"; roundRect(x, y + h - 34, w, 34, 0); ctx.fill();
+  ctx.fillStyle = DANGER; ctx.beginPath(); ctx.arc(x + 18, y + h - 17, 5, 0, 7); ctx.fill();
+  text(`MEANWHILE · ${placeName(ins)}`, x + 32, y + h - 11, 17, INK, 700);
+}
+function minimap(frame, state, view, ins) {
   const s = 3.1, w = R.width * s, h = R.height * s, x0 = W - w - 24, y0 = H - h - 24;
   ctx.fillStyle = "rgba(10,10,14,0.88)"; roundRect(x0 - 8, y0 - 8, w + 16, h + 16, 10); ctx.fill();
   ctx.fillStyle = "#24222a"; ctx.fillRect(x0, y0, w, h);
@@ -562,10 +796,11 @@ function minimap(frame, state, view) {
     else ctx.fillRect(x0 + e.x * s - 1.5, y0 + e.y * s - 1.5, 3, 3);
   }
   // Camera footprint.
-  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([cx, cy]) => { const r = new THREE.Raycaster(); r.setFromCamera(new THREE.Vector2(cx, cy), camera); const d = r.ray.direction, o = r.ray.origin; const k = -o.y / (d.y || -1e-6); return [o.x + d.x * k, o.z + d.z * k]; });
-  ctx.strokeStyle = "rgba(255,255,255,0.8)"; ctx.lineWidth = 1.5; ctx.beginPath();
-  corners.forEach(([x, z], i) => { const px = x0 + clamp(x, -5, R.width + 5) * s, py = y0 + clamp(z, -5, R.height + 5) * s; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-  ctx.closePath(); ctx.stroke();
+  for (const [cam, style] of [[camera, "rgba(255,255,255,0.8)"], ...(ins ? [[insetCam, "rgba(255,255,255,0.45)"]] : [])]) {
+    ctx.strokeStyle = style; ctx.lineWidth = 1.5; ctx.beginPath();
+    footprint(cam).forEach(([x, z], i) => { const px = x0 + clamp(x, -5, R.width + 5) * s, py = y0 + clamp(z, -5, R.height + 5) * s; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+    ctx.closePath(); ctx.stroke();
+  }
   void view;
 }
 
@@ -591,7 +826,7 @@ function topBar(frame, tick) {
 function card(team, frame, state, tick) {
   const w = 300, x = team === 0 ? 22 : W - w - 22, y = 120;
   const said0 = says[team].filter((o) => o.tick <= tick).at(-1);
-  const sayLines = said0 ? wrap(`“${said0.say}”`, w - 32, 15, 500).slice(0, 4) : [];
+  const sayLines = said0 && !CUT ? wrap(`“${said0.say}”`, w - 32, 15, 500).slice(0, 4) : [];
   ctx.fillStyle = PANEL; roundRect(x, y, w, 190 + sayLines.length * 20 + (sayLines.length ? 10 : 0), 12); ctx.fill();
   ctx.fillStyle = TEAM[team]; ctx.fillRect(x, y, w, 5);
   text(seats[team].name, x + 16, y + 40, 28, INK, 800);
@@ -606,12 +841,27 @@ function card(team, frame, state, tick) {
     const cx = x + 16 + (i % 3) * 94, cy = y + 148 + Math.floor(i / 3) * 26;
     ctx.globalAlpha = counts[type] ? 1 : 0.4; text(`${TITLES[type]} ${counts[type] ?? 0}`, cx, cy, 15, INK, 600); ctx.globalAlpha = 1;
   });
+  const back = frame.cm?.[team]?.[1] ?? 0;
+  text(back > 0 ? `CMDR ${Math.ceil(back / TPS)} s` : (frame.cm?.[team]?.[0] ?? 0) > 0 ? "SHIELD UP" : "COMMANDER", x + 16 + 2 * 94, y + 174, 14, back > 0 ? DANGER : TEAM_LIGHT[team], 800);
   sayLines.forEach((l, i) => text(l, x + 16, y + 200 + i * 20, 15, TEAM_LIGHT[team], 500));
 }
 
+let feedTop = 112;
+function arrayBanner(state, time) {
+  const arrays = state.out.filter((e) => e.type === "array" && e.extra >= 0);
+  feedTop = 112 + arrays.length * 58;
+  arrays.forEach((a, i) => {
+    const left = Math.max(0, ((100 - a.extra) / 100) * R.array.holdSeconds), w = 560, x = W / 2 - w / 2, y = 100 + i * 58;
+    ctx.fillStyle = "rgba(12,13,16,0.92)"; roundRect(x, y, w, 50, 10); ctx.fill();
+    ctx.fillStyle = TEAM[a.team]; roundRect(x, y + 42, w * (a.extra / 100), 8, 4); ctx.fill();
+    ctx.globalAlpha = left < 30 ? 0.75 + 0.25 * Math.sin(time * 10) : 1;
+    text(`${seats[a.team].team.toUpperCase()} SIGNAL ARRAY  ·  WINS IN ${Math.floor(left / 60)}:${String(Math.ceil(left) % 60).padStart(2, "0")}`, W / 2, y + 30, 20, left < 30 ? DANGER : INK, 900, "center");
+    ctx.globalAlpha = 1;
+  });
+}
 function feedPanel(tick) {
   const recent = feed.filter((f) => f.tick <= tick && tick - f.tick < (6 * TPS * SPEED)).slice(-3);
-  let y = 112;
+  let y = feedTop;
   for (const f of recent) {
     const age = (tick - f.tick) / TPS / SPEED;
     ctx.globalAlpha = clamp(1.5 - age / 4, 0, 1) * clamp(age * 4, 0, 1);
@@ -627,24 +877,68 @@ function feedPanel(tick) {
 function subtitle(t) {
   if (!CUT) return;
   const line = CUT.lines.find((l) => t >= l.v0 && t < l.v1);
-  if (!line) return;
+  if (!line || t < INTRO) return;
   const team = seats.findIndex((s) => s.name === line.who);
-  const lines = wrap(line.text, 1100, 28, 600);
-  const h = 26 + lines.length * 36, y = H - h - 40;
-  ctx.fillStyle = "rgba(10,11,14,0.86)"; roundRect(W / 2 - 600, y, 1200, h, 12); ctx.fill();
-  if (team >= 0) { ctx.fillStyle = TEAM[team]; ctx.fillRect(W / 2 - 600, y, 6, h); }
-  lines.forEach((l, i) => text(l, W / 2, y + 42 + i * 36, 28, INK, 600, "center"));
+  const lines = wrap(team >= 0 ? `“${line.text}”` : line.text, 1000, 28, 600);
+  const h = 26 + lines.length * 36 + (team >= 0 ? 30 : 0), y = H - h - 40;
+  if (line.context) {
+    const cl = wrap(line.context, 980, 20, 600), ch = 14 + cl.length * 26;
+    ctx.fillStyle = "rgba(255,179,71,0.92)"; roundRect(W / 2 - 520, y - ch - 10, 1040, ch, 10); ctx.fill();
+    cl.forEach((l, i) => text(l, W / 2, y - ch - 10 + 30 + i * 26, 20, "#1a1408", 700, "center"));
+  }
+  ctx.fillStyle = "rgba(10,11,14,0.88)"; roundRect(W / 2 - 550, y, 1100, h, 12); ctx.fill();
+  if (team >= 0) { ctx.fillStyle = TEAM[team]; ctx.fillRect(W / 2 - 550, y, 6, h); text(`${line.who.toUpperCase()} · ${seats[team].team.toUpperCase()}`, W / 2, y + 32, 16, TEAM_LIGHT[team], 800, "center"); }
+  lines.forEach((l, i) => text(l, W / 2, y + 42 + (team >= 0 ? 30 : 0) + i * 36, 28, INK, 600, "center"));
 }
 
 function intro(t) {
-  const a = t < INTRO - 1 ? 1 : clamp(INTRO - t, 0, 1);
-  ctx.fillStyle = `rgba(8,9,12,${0.6 * a})`; ctx.fillRect(0, 0, W, H);
-  ctx.globalAlpha = a;
-  text(REPLAY.title.toUpperCase(), W / 2, 420, 100, INK, 900, "center");
-  text("A real-time strategy duel between two AI agents", W / 2, 482, 28, "#d8d4c8", 600, "center");
-  text(seats[0].name, W / 2 - 60, 610, 58, TEAM[0], 800, "right");
-  text("vs", W / 2, 610, 32, "#d8d4c8", 700, "center");
-  text(seats[1].name, W / 2 + 60, 610, 58, TEAM[1], 800, "left");
+  const fadeOut = clamp(INTRO - t, 0, 1);
+  // Title and match-up.
+  const ta = clamp(t / 0.6, 0, 1) * clamp((BEATS.rules + 0.4 - t) / 0.6, 0, 1);
+  if (ta > 0) {
+    ctx.fillStyle = `rgba(8,9,12,${0.55 * ta})`; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = ta;
+    text(REPLAY.title.toUpperCase(), W / 2, 420, 110, INK, 900, "center");
+    text("A real-time strategy duel between two AI agents", W / 2, 484, 28, "#d8d4c8", 600, "center");
+    text(seats[0].name, W / 2 - 60, 612, 58, TEAM[0], 800, "right");
+    text("vs", W / 2, 612, 32, "#d8d4c8", 700, "center");
+    text(seats[1].name, W / 2 + 60, 612, 58, TEAM[1], 800, "left");
+    text(seats[0].team.toUpperCase(), W / 2 - 60, 648, 18, TEAM_LIGHT[0], 800, "right");
+    text(seats[1].team.toUpperCase(), W / 2 + 60, 648, 18, TEAM_LIGHT[1], 800, "left");
+    ctx.globalAlpha = 1;
+  }
+  if (INTRO < 10 || t < BEATS.rules) return;
+  // The rules in one line, then three cards: the ways to win.
+  const ra = clamp((t - BEATS.rules) / 0.5, 0, 1) * fadeOut;
+  ctx.globalAlpha = ra;
+  const g = ctx.createLinearGradient(0, H - 420, 0, H); g.addColorStop(0, "rgba(8,9,12,0)"); g.addColorStop(0.35, "rgba(8,9,12,0.82)"); g.addColorStop(1, "rgba(8,9,12,0.95)");
+  ctx.fillStyle = g; ctx.fillRect(0, H - 420, W, 420);
+  text("Each side builds a robot army around a hero Commander. Orders every 10 seconds; the clock stops while they think.", W / 2, H - 300, 24, "#e4e0d4", 600, "center");
+  text("THREE WAYS TO WIN", W / 2, H - 250, 20, EMBER, 900, "center");
+  const cards = [
+    ["HOLD THE RELAYS", "Hold more of the three relays to", "charge your Uplink. 100% wins.", "relay"],
+    ["SIGNAL ARRAY", "Build one from minute 4. If it", "survives 90 seconds, you win.", "array"],
+    ["DESTROY THE SPIRE", "Knock out the enemy", "headquarters.", "spire"],
+  ];
+  const cw = 500, gap = 40, x0 = W / 2 - (cw * 3 + gap * 2) / 2, y = H - 222;
+  cards.forEach(([title, l1, l2, icon], i) => {
+    const at = BEATS.cards[i], a = clamp((t - at) / 0.45, 0, 1);
+    if (a <= 0) return;
+    const active = t >= at && (i === 2 || t < BEATS.cards[i + 1]) && t < BEATS.dive;
+    const x = x0 + i * (cw + gap), yy = y + (1 - ease(a)) * 30;
+    ctx.globalAlpha = ra * a;
+    ctx.fillStyle = active ? "rgba(36,34,40,0.96)" : "rgba(22,22,27,0.9)"; roundRect(x, yy, cw, 150, 14); ctx.fill();
+    ctx.strokeStyle = active ? EMBER : "rgba(255,255,255,0.12)"; ctx.lineWidth = active ? 3 : 1.5; roundRect(x, yy, cw, 150, 14); ctx.stroke();
+    // Icon.
+    const ix = x + 70, iy = yy + 75;
+    ctx.fillStyle = EMBER; ctx.strokeStyle = EMBER; ctx.lineWidth = 4;
+    if (icon === "relay") { for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(ix - 30 + k * 30, iy + 22); ctx.lineTo(ix - 18 + k * 30, iy + 2); ctx.lineTo(ix - 42 + k * 30, iy + 2); ctx.closePath(); if (k < 2) ctx.fill(); else ctx.stroke(); } ctx.fillRect(ix - 40, iy - 26, 80 * 0.66, 12); ctx.strokeRect(ix - 40, iy - 26, 80, 12); }
+    else if (icon === "array") { ctx.beginPath(); ctx.moveTo(ix - 16, iy + 34); ctx.lineTo(ix, iy - 20); ctx.lineTo(ix + 16, iy + 34); ctx.stroke(); ctx.beginPath(); ctx.arc(ix, iy - 26, 20, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); ctx.beginPath(); ctx.arc(ix, iy + 6, 34, -0.5 * Math.PI, -0.5 * Math.PI + 2 * Math.PI * clamp((t - at) / 2, 0, 1)); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(ix, iy - 36); ctx.lineTo(ix + 22, iy + 30); ctx.lineTo(ix - 22, iy + 30); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ix - 30, iy - 30); ctx.lineTo(ix + 30, iy + 30); ctx.moveTo(ix + 30, iy - 30); ctx.lineTo(ix - 30, iy + 30); ctx.strokeStyle = DANGER; ctx.stroke(); }
+    text(title, x + 130, yy + 52, 26, INK, 900);
+    text(l1, x + 130, yy + 88, 19, "#d8d4c8", 600);
+    text(l2, x + 130, yy + 114, 19, "#d8d4c8", 600);
+  });
   ctx.globalAlpha = 1;
 }
 function outro(t) {
@@ -655,7 +949,8 @@ function outro(t) {
   ctx.globalAlpha = a;
   const win = res.winner;
   text(win === null ? "DRAW" : `${seats[win].name.toUpperCase()} WINS`, W / 2, 470, 100, win === null ? INK : TEAM[win], 900, "center");
-  const why = res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "time" ? "Time: higher Uplink" : "";
+  const last = frames[frames.length - 1].e.filter((e) => typeOf(e[0]) === "array" && e[4] >= 99.9).length;
+  const why = res.reason === "array" && last >= 2 ? `Both Arrays finished together: ${win === null ? "" : seats[win].name + " "}wins on Uplink` : res.reason === "spire" ? "Enemy Spire destroyed" : res.reason === "uplink" ? "Uplink complete" : res.reason === "array" ? "Signal Array held for 90 s" : res.reason === "time" ? "Time: higher Uplink" : "";
   text(`${why} · ${clock(res.ticks)}`, W / 2, 540, 30, INK, 600, "center");
   ctx.globalAlpha = 1;
 }
@@ -665,19 +960,27 @@ function renderAt(t) {
   const view = placeCamera(tick, t);
   const state = updateScene(tick, t);
   renderer.render(scene, camera);
+  const ins = t >= INTRO + 3 && t <= MATCH_END ? insetAt(tick) : null;
+  if (ins) {
+    aim(insetCam, ins.x, ins.y, 44, 0.85, 0.1);
+    const g = [INSET.x * SCALE, (H - INSET.y - INSET.h) * SCALE, INSET.w * SCALE, INSET.h * SCALE];
+    renderer.autoClear = false; renderer.setScissorTest(true); renderer.setViewport(...g); renderer.setScissor(...g);
+    renderer.clear(); renderer.render(scene, insetCam);
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, W * SCALE, H * SCALE); renderer.autoClear = true;
+  }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(renderer.domElement, 0, 0);
   ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
   healthBars(state);
   topBar(state.a, tick);
   card(0, state.a, state, tick); card(1, state.a, state, tick);
+  arrayBanner(state, t);
   feedPanel(tick);
-  minimap(state.a, state, view);
+  if (ins) insetFrame(ins);
+  minimap(state.a, state, view, ins);
+  if (t < INTRO) intro(t);
+  if (t > MATCH_END) outro(t - MATCH_END);
   subtitle(t);
-  if (!CUT) {
-    if (t < INTRO) intro(t);
-    if (t > INTRO + gameSeconds) outro(t - INTRO - gameSeconds);
-  }
 }
 
 window.sg = { duration, renderAt, capture(t, quality = 0.92) { renderAt(t); return stage.toDataURL("image/jpeg", quality); } };

@@ -3,7 +3,7 @@
 // Also keeps the replay.
 import { createBot, type BotKind } from "./bots.js";
 import { clock, eventCaption } from "./captions.js";
-import { createMatch, dist, foe, freePads, isBuilding, isCombat, isUnit, PADS, step, supply, visibleTo, type Entity, type MatchEvent, type MatchState, type Team } from "./engine.js";
+import { commanderOf, createMatch, dist, foe, freePads, isBuilding, isCombat, isUnit, PADS, step, supply, visibleTo, type Entity, type MatchEvent, type MatchState, type Team } from "./engine.js";
 import { applyOrders, type Orders } from "./orders.js";
 import { BUILDINGS, RULES as R, TITLE, UNITS, type Vec } from "./rules.js";
 
@@ -27,6 +27,8 @@ export type Frame = {
   s: [string, number, number, number][];
   /** Ember left per node. */
   n: number[];
+  /** Per team: Shield Dome ticks left, ticks until a fallen Commander is back. */
+  cm?: [[number, number], [number, number]];
 };
 export type OrderRecord = { tick: number; round: number; seat: number; orders: Orders | null; say?: string; problems: string[]; late?: boolean; thinkMs?: number };
 export type Replay = {
@@ -169,6 +171,8 @@ export class RtsMatch {
       }
       if ((e.type === "building_started" || e.type === "building_done") && e.team !== team) continue;
       if (e.type === "building_destroyed" && e.team !== team && !e.by) continue;
+      if (e.type === "shield_up" && e.team !== team && !visibleTo(s, team, e.pos, 2)) continue;
+      if (e.type === "commander_back" && e.team !== team) continue;
       if (e.type === "lance_fired" && e.team !== team) { lines.push(`[${clock(e.tick)}] Warning: an enemy Orbital Lance is targeting (${Math.round(e.pos.x)}, ${Math.round(e.pos.y)})`); continue; }
       const line = eventCaption(e, (t) => (t === team ? "You" : "The enemy"), team);
       if (line) lines.push(`[${clock(e.tick)}] ${line}`);
@@ -185,6 +189,7 @@ export class RtsMatch {
       if (isBuilding(e)) {
         const spec = BUILDINGS[e.type as keyof typeof BUILDINGS];
         if (!e.built) return -Math.round((100 * (e.progress ?? 0)) / (spec.buildSeconds * R.tps));
+        if (e.type === "array") return Math.round((1000 * (e.progress ?? 0)) / (R.array.holdSeconds * R.tps)) / 10;
         if (e.queue!.length) return Math.round((100 * (e.progress ?? 0)) / (UNITS[e.queue![0]].buildSeconds * R.tps));
         return 0;
       }
@@ -201,6 +206,7 @@ export class RtsMatch {
       st: s.strikes.map((x) => [r1(x.pos.x), r1(x.pos.y), x.at - s.tick, x.team]),
       s: this.shotBuffer,
       n: s.nodes.map((n) => n.ember),
+      cm: [[s.shield[0], s.commanderBack[0]], [s.shield[1], s.commanderBack[1]]],
     });
     this.shotBuffer = [];
     // The registry grows as units are made; the replay shares the object.
@@ -251,6 +257,16 @@ export class RtsMatch {
       supply: `${sup.used}/${sup.cap}`,
       uplink: { you: `${Math.floor(s.uplink[team])}%`, enemy: `${Math.floor(s.uplink[enemy])}%` },
       orbitalLance: s.lance[team] > 0 ? `charging, ready in ${secs(s.lance[team])} s` : "READY",
+      commander: (() => {
+        const c = commanderOf(s, team);
+        if (!c) return `down, rebuilt in ${secs(s.commanderBack[team])} s`;
+        return { id: c.id, at: this.placeName(c.pos, team), hp: `${Math.round(c.hp)}/${c.maxHp}`, shieldDome: s.shield[team] > 0 ? `UP for ${secs(s.shield[team])} s` : s.shieldCooldown[team] > 0 ? `recharging, ready in ${secs(s.shieldCooldown[team])} s` : "READY" };
+      })(),
+      signalArrays: [team, enemy].flatMap((t) => s.entities.filter((e) => e.alive && e.type === "array" && e.team === t && (t === team || e.built || this.memory[team][e.id])).map((e) => ({
+        owner: owner(t), id: e.id, at: this.placeName(e.pos, team), hp: `${Math.round(e.hp)}/${e.maxHp}`,
+        status: e.built ? `ONLINE: wins in ${secs(R.array.holdSeconds * R.tps - (e.progress ?? 0))} s unless destroyed` : `under construction`,
+      }))),
+      ...(s.tick < R.array.unlockSeconds * R.tps ? { signalArrayUnlocksIn: `${secs(R.array.unlockSeconds * R.tps - s.tick)} s` } : {}),
       buildings: mine.filter(isBuilding).map((b) => ({
         id: b.id, type: BUILDINGS[b.type as keyof typeof BUILDINGS].title, pad: b.pad, hp: `${Math.round(b.hp)}/${b.maxHp}`,
         ...(b.built ? (b.queue!.length ? { training: b.queue!.map((q) => UNITS[q].title).join(", ") } : {}) : { underConstruction: `${Math.round((100 * (b.progress ?? 0)) / (BUILDINGS[b.type as keyof typeof BUILDINGS].buildSeconds * R.tps))}%` }),
