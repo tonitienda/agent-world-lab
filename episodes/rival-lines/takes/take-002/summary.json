@@ -1,0 +1,91 @@
+{
+  "players": [
+    "claude",
+    "codex"
+  ],
+  "seats": [
+    {
+      "name": "Ada",
+      "company": 0,
+      "side": "west",
+      "label": "claude-opus-5-5",
+      "companyName": "Ada Transport",
+      "president": "Ada"
+    },
+    {
+      "name": "Bram",
+      "company": 1,
+      "side": "east",
+      "label": "codex",
+      "companyName": "Bram Freight",
+      "president": "Bram"
+    }
+  ],
+  "result": {
+    "days": 1080,
+    "winner": "Bram",
+    "companies": [
+      {
+        "seat": "Ada",
+        "balance": 535366,
+        "company": 0,
+        "crashed": 0,
+        "delivered": {
+          "coal": 5340,
+          "farm": 6549,
+          "goods": 6200,
+          "iron_ore": 7040,
+          "mill_goods": 719,
+          "mine_coal": 5340,
+          "passengers": 0,
+          "steel": 6790,
+          "wood": 1260
+        },
+        "expenses": -56556,
+        "fleet_profit": 1154199,
+        "fleet_value": 252121,
+        "income": 1044701,
+        "loan": 0,
+        "name": "Ada Transport",
+        "net_worth": 787487,
+        "stations": 46,
+        "vehicles": 19
+      },
+      {
+        "seat": "Bram",
+        "balance": 1070429,
+        "company": 1,
+        "crashed": 0,
+        "delivered": {
+          "coal": 5520,
+          "farm": 5950,
+          "goods": 3250,
+          "iron_ore": 7560,
+          "mill_goods": 0,
+          "mine_coal": 5520,
+          "passengers": 1748,
+          "steel": 0,
+          "wood": 3900
+        },
+        "expenses": -39890,
+        "fleet_profit": 1584916,
+        "fleet_value": 214732,
+        "income": 1154789,
+        "loan": 0,
+        "name": "Bram Freight",
+        "net_worth": 1285161,
+        "stations": 31,
+        "vehicles": 15
+      }
+    ],
+    "actions": [
+      352,
+      148
+    ],
+    "calls": [
+      528,
+      382
+    ]
+  },
+  "wallSeconds": 5226
+}
