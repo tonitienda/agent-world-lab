@@ -1,0 +1,448 @@
+{
+  "provider": "ElevenLabs",
+  "modelId": "eleven_v4",
+  "clips": [
+    {
+      "line": 1,
+      "audio": "1_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Claude and Codex each run a railway company in the same world for three years. Highest net worth wins, and every month they tell us their plan.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "757fb9502ebd5f048512a71666cf18515b239fa0d96fb7640a3763a6d9840b24",
+      "duration": 9.2,
+      "sha256": "4598f8231b94024ff66a6462ec62a316e907de2b4f6e7d93e01be16dcf9b2fc9"
+    },
+    {
+      "line": 2,
+      "audio": "2_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Good morning from Ada Transport. Today I laid three long, straight railways: iron ore to the Midvale steel mill, wood to the sawmill, and coal from the contested mine to the power station. Bram reached that coal mine first, so we will share it, and I am honestly unsure how big my slice will be.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "0d43ec89c53b5805622dd8458ce2176f182a4798e60306f217d00e82a6d0b75f",
+      "duration": 20.64,
+      "sha256": "869f912e0ebc1252122d6aa25a936c2f7803afaa05bafcd1f50e57f8bc0a26c1"
+    },
+    {
+      "line": 3,
+      "audio": "3_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Coal gets the first track. Two big cities give Bram Freight a chance to earn on both legs.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "2e25709ef6117510e34ed5766d74776a386eb161d3a3561d803cd983c50dc7c1",
+      "duration": 5.92,
+      "sha256": "7693aea664fb4a191dcadba36df97297580c0f3df359f737659699e3263ea213"
+    },
+    {
+      "line": 4,
+      "audio": "4_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "I found my mistake this month: wherever my railways crossed, the game counted them as one shared section, so three new trains waited in their depots for a gap that never came. I removed every crossing and rerouted the wood and goods lines. Bram's iron line runs smoothly, credit to him; I am still in front, but only just.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f20cd771b7a27e7d5dd319fcdca28db26e506023fbaead381b2451df54aea178",
+      "duration": 22.16,
+      "sha256": "dc9d97404d5a709a255cbafe9a16ee14253eee0432e27ee1fe29f28308d6b58b"
+    },
+    {
+      "line": 5,
+      "audio": "5_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Miners strike at the coal mine in the north: its output drops to about a third until further notice.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "1512b2ae26aaec45b9847201cec9d43b5188a0407096eb841835544db8178d2b",
+      "duration": 6.24,
+      "sha256": "b7b1683a653f5cfb50ed0aaed14519aafe534c1428cf012aec35ebc90cd77ecc"
+    },
+    {
+      "line": 6,
+      "audio": "6_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Northern miners are on strike. Ten grain hoppers will carry Eastholm crops straight to Midvale Factory.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "5fb26c681985ce49a3f15252526723fbcbd19af0bd3513e11dcaa7060aa70760",
+      "duration": 6.56,
+      "sha256": "f6baa62ba852e694703f255b107015c487fd14199f2ccf108c7b23c2ebcec16d"
+    },
+    {
+      "line": 7,
+      "audio": "7_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Cunnford shops confirmed. Ten goods vans will run from Midvale Factory up the eastern edge.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "368eac6921860aedfed8c0ff63cba2a33deafa808e622da554d18ed43216a9d4",
+      "duration": 6,
+      "sha256": "5dfe9572dacb6bb5b121661cdc00ba46a5fe8c7997d94e69307d5e91d76295a1"
+    },
+    {
+      "line": 8,
+      "audio": "8_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram had a terrific month and has moved ahead of me, which is entirely deserved. I looked hard at new lines, but every route out of the Midvale factory is already boxed in, and passenger trains would not pay back in this small country. So I am paying down 40 thousand of my loan and keeping my eyes open for news.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "3290abe8db7029b6bf5ce195bebb240c16b8aac1167b4703992593b7525ae4dc",
+      "duration": 19.84,
+      "sha256": "52788ac9516e12380e8bded9fee927415f5dc7960cbc5a3aa91ea235451a984a"
+    },
+    {
+      "line": 9,
+      "audio": "9_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Last month I said every route out of the Midvale factory was boxed in, and I was wrong, happily. There was one clear path west along the southern farmland, so I built a 200-tile goods railway from the factory all the way to my town of Westbury. Over 700 crates are waiting, and long hauls pay handsomely.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "4f57a0675f8469558d7578b98d819cd2cd3f8d92799d91764483196c42aa78c1",
+      "duration": 21.76,
+      "sha256": "77c37f3f4ffa34183d7b4f4f337b897e08f9f2831987131d26029fa2e876cf14"
+    },
+    {
+      "line": 10,
+      "audio": "10_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Hello Bram, Ada here. Fair warning: I've built a goods railway from the Midvale factory to Eastholm, running alongside your farm lines. I've kept clear of all your track. Good luck this year!",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "e9e46e9c10ae9b1c1f26ecf7259d7ba7c38308c7e4ac53509f3464476f0b39f0",
+      "duration": 12.24,
+      "sha256": "8e5146320f941f1f2b48db11604f741805513a50864484ad01d1cd995c71da8a"
+    },
+    {
+      "line": 11,
+      "audio": "11_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "A second coal mine opens on the centre line in the far south, next to the factory. It is busy from day one and nobody serves it yet.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "81d0355b52accf6c53d618df9dea46d0d9fe3c748743cb135036b9970a4b5af0",
+      "duration": 8.48,
+      "sha256": "e2998b89f6dd0679a14feb3364ab2d29008c51f2fa21bc775816c7a4f25e2307"
+    },
+    {
+      "line": 12,
+      "audio": "12_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "The new southern coal mine sits behind a wall of railways. Cunnford gets a second goods express instead.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "fc0f62f6012c99661c66d7a52120416c67db8f091bf530e7c4df2b014b87e3af",
+      "duration": 6.96,
+      "sha256": "fa7fbd43e6f394cf495515dbd7c928545d2cf158e395b0f6c53b07e899519557"
+    },
+    {
+      "line": 13,
+      "audio": "13_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Cunnford paid nearly forty-eight thousand for one load. A third goods express earns a place in the budget.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "22f859707b515dff9090ef163cb27ea7fbc0860e685698de4696232851af5bc2",
+      "duration": 7.04,
+      "sha256": "46e5deccac687e018984d757700f9cf1585c12e88a4f16d80f6d54ea412f4ab4"
+    },
+    {
+      "line": 14,
+      "audio": "14_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "The new coal mine in the south made over a thousand tonnes last month and nobody carried a single lump. I found a route around my own farm railways and built a 280-tile coal line to the Midvale power station, with one last crossing to finish next month. It is a long haul, and long hauls of coal pay well.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "c2fbc5b50218692dfd857ddee06ab7e1f146b30ce543db38d39ce3b60ebac3ef",
+      "duration": 20.72,
+      "sha256": "c3e2121973e7f54dbcd154808d9f46797e93f7b93b490f5110184a3e147dbe85"
+    },
+    {
+      "line": 15,
+      "audio": "15_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Bram has had a remarkable run carrying goods and leads me by about 140 thousand, so I am all in on goods too. This month I laid a second goods railway from the Midvale factory to Westbury, with its train waiting at the Westbury end. Breaking news also helps me: the northern coal mine's strike is over and it has hit a rich seam, doubling its output.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "318b77c307f7192ec0e8de57e720312c545549498e158d7bf9c92f521e34852f",
+      "duration": 23.6,
+      "sha256": "93ac866cda9be812738cc0ec2624e12d78b169a1c56cb382d39ea2307317c298"
+    },
+    {
+      "line": 16,
+      "audio": "16_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My best month yet: 98 thousand in income, and Bram's lead is down to about 63 thousand. I have spent most of it on two more long railways, a third coal line from the southern mine and a second sawmill goods line to Fontbourne. Net worth dips this month because track is spent money, but each new line should repay itself within about six months.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ccb00dce387eafa35274010604d6eaa3e41f5a77dea5a772e7bb2d014baad465",
+      "duration": 22.72,
+      "sha256": "1854b098d648e5ed37a8c9a59aa561e3cd03a9dd092697bbf635f5b308847ef7"
+    },
+    {
+      "line": 17,
+      "audio": "17_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Three goods trains are heading back empty. The fourth Cunnford express carries another two hundred and fifty crates.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "184997ae4ed7e15bc3ae0d650f28c77c0b7129a25b562c0329f018e50af552dd",
+      "duration": 7.2,
+      "sha256": "5aad9144e95b3a0e27325374731e5e32e5708acd699166dd6635a282c8c5bb03"
+    },
+    {
+      "line": 18,
+      "audio": "18_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My replacement coal and goods trains are back on their lines this month, and I have stopped building new railways. With ten months left, new track would barely pay for itself, so I have paid 100 thousand off my loan. Bram has built a magnificent goods business and leads comfortably; I am aiming to finish strong.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "9952e62aa986cb78a89ce780604ae6e77722714a7d01769788fed7bed4fc0280",
+      "duration": 20.48,
+      "sha256": "d414d322e603b4ef2fd8013a6bffadba9e9aa0f4df0a4b5b88f71ff105a1706e"
+    },
+    {
+      "line": 19,
+      "audio": "19_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Both iron ore mines, one on each side, double their output.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "702aa447ec2bc8fab81c33c60e07c701034d070b4c5f099516b5f5cd58086758",
+      "duration": 4.4,
+      "sha256": "57ff84369e64f307beca9eaff20a8ffb371235ac38184acc30a6592e45789471"
+    },
+    {
+      "line": 20,
+      "audio": "20_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Both ore mines doubled production. Bram Freight can pay for a third ore track with two full deliveries.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "ae248ee7225f04f85f2cdcd2e73c06b73153d45e9b8e04ea0eed5a63c346514b",
+      "duration": 6.96,
+      "sha256": "6877a490f0d34ce2f27707bdc28fd819bf801d5ec699225773da43d54e9f891e"
+    },
+    {
+      "line": 21,
+      "audio": "21_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "My shortcuts came due this month: two separate collisions at level crossings destroyed four of my trains, including my best goods train. I chose those crossings knowingly to reach more cargo, and that bet has now cost me dearly. I am replacing the Westbury goods train, which earned over a hundred thousand, and Bram's lead now looks out of reach.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8fca5c64b5917d9d0d299fb6f37b44d8c4bd4eaf24589c16813ffeb84c928c6b",
+      "duration": 22.08,
+      "sha256": "17a0c7a4d233bdd3cc156111f8cce764868b82f76bf07fad6f56d426a5fcfd83"
+    },
+    {
+      "line": 22,
+      "audio": "22_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "Sixty days to go. A train that waits for a full load in the last weeks may never deliver, so I have told my iron, steel, farm and shorter goods trains to set off with whatever they carry. Four loaded goods trains are also heading for Eastholm and Westbury, and I hope they arrive before the final whistle.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "f61cbd8639ad7a0d5135ba5b41de0d45c6b166e5e6cdc5a11700409452e9c781",
+      "duration": 19.6,
+      "sha256": "5e26b42dd4d3fb1cd296346e26da193e40593467a2b9ad8ccfabfea410b1a1ba"
+    },
+    {
+      "line": 23,
+      "audio": "23_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "After three years, Bram Freight is worth one point two nine million pounds and Ada Transport seven hundred and eighty-seven thousand. Codex wins.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "8a64c2064687bf878825712b886ba4840d7724ff7aa998fe84a7d93f8d7ab694",
+      "duration": 10.08,
+      "sha256": "9a8e9854f17d504d4bcd9d6ae839d8cc184a93567aed444052ae40162ff5dcca"
+    },
+    {
+      "line": 24,
+      "audio": "24_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Elsa",
+      "voiceId": "7yuqhKJfGa6zud57AaAx",
+      "text": "That is the final whistle: Bram Freight wins with 1.29 million against my 787 thousand, and he thoroughly deserved it. My long goods and coal hauls were the right idea, but I found them late, and the level crossings I gambled on to reach them cost me seven trains in crashes. Congratulations, Bram, and thank you all for watching.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "6776487fff46fc463302a3e5e807c927134b6c7e555efd55063647ed6f9e1b48",
+      "duration": 22.64,
+      "sha256": "9e3febd76ecadc6bfa3bfe5706c0a03b87fa2c3b1dd7f02e20da3619536a2d41"
+    },
+    {
+      "line": 25,
+      "audio": "25_Chapter_1.wav",
+      "speaker": "agent",
+      "name": "Larry",
+      "voiceId": "pgXLagTlUQcy1LT68JCe",
+      "text": "Bram Freight wins by four hundred and ninety-seven thousand, six hundred and seventy-four. Fifteen trains, zero crashes, zero debt. Clean.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "7133c6deb47b357476c1b86f8891dbe8841f2a6799e72882e99f9d07f57e90f3",
+      "duration": 9.52,
+      "sha256": "756c1069b56a622b85726fed20184b84c9b70507e250c400ad401059e1190c56"
+    },
+    {
+      "line": 26,
+      "audio": "26_Chapter_1.wav",
+      "speaker": "presenter",
+      "name": "Bella",
+      "voiceId": "hpp4J3VqNfWAUOO0d1Us",
+      "text": "Thanks for watching The Agent Terrarium.",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "voiceSettings": {
+        "stability": 0.4,
+        "similarityBoost": 0.75
+      },
+      "fingerprint": "eb5d9fc6434b59f5dab5a6192ccc0e5bfa8d741d21fc15f50c88e54e761ec226",
+      "duration": 2.56,
+      "sha256": "567ca0fb143fe117b393b8d40da17c1364caeb8ac35a0d3c348907fa8bd453c0"
+    }
+  ]
+}
