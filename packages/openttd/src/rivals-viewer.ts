@@ -114,20 +114,21 @@ function scoreboard(fr) {
     const plan = fr.plans && fr.plans[c];
     if (!plan) return;
     const x = slot === 0 ? 30 : W - 30 - 430, y = 214, co = fr.companies[c];
-    const lines = wrap(plan.plan, 386, 19).slice(0, 6);
-    const h = 108 + lines.length * 26;
+    let lines = wrap(plan.plan, 386, 18);
+    if (lines.length > 8) { lines = lines.slice(0, 8); lines[7] = lines[7].replace(/\s*\S*$/, '') + ' …'; }
+    const h = 132 + lines.length * 24;
     panel(x, y, 430, h, COLOURS[c]);
     text('THE PLAN', x + 22, y + 36, 15, '#b0aea5', 800);
     if (plan.changed && plan.turn === fr.turn + 1 || plan.changed && plan.turn === fr.turn) {
       ctx.fillStyle = '#e3b341'; roundRect(x + 120, y + 18, 118, 26, 6); ctx.fill();
       text('NEW PLAN', x + 179, y + 37, 15, '#141413', 900, 'center');
     }
-    lines.forEach((l, i) => text(l, x + 22, y + 66 + i * 26, 19, '#faf9f5', 500));
-    const fy = y + 66 + lines.length * 26 + 18;
+    lines.forEach((l, i) => text(l, x + 22, y + 64 + i * 24, 18, '#faf9f5', 500));
+    const fy = y + 64 + lines.length * 24 + 20;
     text('Forecast ' + money(plan.expected) + ' by day ' + plan.by, x + 22, fy, 17, '#b0aea5', 700);
     const due = fr.day >= plan.by, gap = co.net_worth - plan.expected;
     const status = due ? (gap >= 0 ? 'beat it by ' + money(gap) : 'missed by ' + money(-gap)) : (plan.by - fr.day) + ' days to go';
-    text(status, x + 408, fy, 17, due ? (gap >= 0 ? '#8fd18a' : '#e8a598') : '#b0aea5', 800, 'right');
+    text(status, x + 22, fy + 24, 17, due ? (gap >= 0 ? '#8fd18a' : '#e8a598') : '#b0aea5', 800);
   });
   // Clock and the coal-mine split.
   const cx = W / 2;
@@ -188,7 +189,7 @@ function caption(line, t) {
 }
 
 function card(line, t, fr) {
-  ctx.fillStyle = 'rgba(20,20,19,0.72)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = line.card === 'result' || line.card === 'ending' ? 'rgba(20,20,19,0.88)' : 'rgba(20,20,19,0.72)'; ctx.fillRect(0, 0, W, H);
   const k = line.card;
   if (k === 'opening') {
     text('RIVAL LINES', W / 2, 330, 96, '#faf9f5', 900, 'center');
