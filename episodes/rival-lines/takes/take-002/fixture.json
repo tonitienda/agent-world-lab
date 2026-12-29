@@ -1,0 +1,233 @@
+{
+  "city": {
+    "id": 4,
+    "name": "Midvale",
+    "position": {
+      "x": 127,
+      "y": 150
+    }
+  },
+  "extra_keys": [
+    "steel_mill",
+    "factory",
+    "iron_mines",
+    "farms"
+  ],
+  "factory": {
+    "id": 6,
+    "name": "Midvale Factory",
+    "position": {
+      "x": 127,
+      "y": 226
+    }
+  },
+  "farms": [
+    {
+      "id": 9,
+      "name": "Westbury Farm",
+      "position": {
+        "x": 46,
+        "y": 228
+      }
+    },
+    {
+      "id": 10,
+      "name": "Eastholm Farm",
+      "position": {
+        "x": 209,
+        "y": 228
+      }
+    }
+  ],
+  "forests": [
+    {
+      "id": 3,
+      "name": "Fontbourne Forest",
+      "position": {
+        "x": 40,
+        "y": 40
+      }
+    },
+    {
+      "id": 4,
+      "name": "Cunnford Forest",
+      "position": {
+        "x": 215,
+        "y": 40
+      }
+    }
+  ],
+  "hq": [
+    {
+      "x": 24,
+      "y": 142
+    },
+    {
+      "x": 230,
+      "y": 142
+    }
+  ],
+  "iron_mines": [
+    {
+      "id": 7,
+      "name": "Westbury Iron Ore Mine",
+      "position": {
+        "x": 46,
+        "y": 172
+      }
+    },
+    {
+      "id": 8,
+      "name": "Eastholm Iron Ore Mine",
+      "position": {
+        "x": 209,
+        "y": 172
+      }
+    }
+  ],
+  "mine": {
+    "id": 0,
+    "name": "Fontbourne Coal Mine",
+    "position": {
+      "x": 127,
+      "y": 24
+    }
+  },
+  "other_towns": [
+    {
+      "id": 4,
+      "name": "Midvale",
+      "population": 2412,
+      "position": {
+        "x": 127,
+        "y": 150
+      }
+    },
+    {
+      "id": 3,
+      "name": "Cunnford",
+      "population": 2687,
+      "position": {
+        "x": 243,
+        "y": 24
+      }
+    },
+    {
+      "id": 0,
+      "name": "Fontbourne",
+      "population": 3103,
+      "position": {
+        "x": 12,
+        "y": 24
+      }
+    }
+  ],
+  "power": {
+    "id": 1,
+    "name": "Midvale Power Station",
+    "position": {
+      "x": 127,
+      "y": 124
+    }
+  },
+  "sawmill": {
+    "id": 2,
+    "name": "Midvale Sawmill",
+    "position": {
+      "x": 127,
+      "y": 72
+    }
+  },
+  "steel_mill": {
+    "id": 5,
+    "name": "Midvale Steel Mill",
+    "position": {
+      "x": 127,
+      "y": 176
+    }
+  },
+  "towns": [
+    {
+      "id": 1,
+      "name": "Westbury",
+      "position": {
+        "x": 36,
+        "y": 110
+      }
+    },
+    {
+      "id": 2,
+      "name": "Eastholm",
+      "position": {
+        "x": 219,
+        "y": 110
+      }
+    }
+  ],
+  "seats": [
+    {
+      "name": "Ada",
+      "company": 0,
+      "side": "west",
+      "label": "claude-opus-5-5",
+      "companyName": "Ada Transport",
+      "president": "Ada"
+    },
+    {
+      "name": "Bram",
+      "company": 1,
+      "side": "east",
+      "label": "codex",
+      "companyName": "Bram Freight",
+      "president": "Bram"
+    }
+  ],
+  "spec": {
+    "days": 1080,
+    "turnDays": 30,
+    "loan": 300000,
+    "maxVehicles": 30,
+    "turnTimeoutMs": 360000,
+    "maxActions": 700,
+    "maxCalls": 1600,
+    "shocks": [
+      {
+        "day": 240,
+        "kind": "level",
+        "key": "mine",
+        "level": 20,
+        "headline": "Strike at the coal mine",
+        "news": "Miners strike at the coal mine in the north: its output drops to about a third until further notice."
+      },
+      {
+        "day": 390,
+        "kind": "open",
+        "key": "mine2",
+        "type": "coal mine",
+        "x": 127,
+        "y": 250,
+        "level": 64,
+        "headline": "New coal mine in the far south",
+        "news": "A second coal mine opens on the centre line in the far south, next to the factory. It is busy from day one and nobody serves it yet."
+      },
+      {
+        "day": 600,
+        "kind": "level",
+        "key": "mine",
+        "level": 128,
+        "headline": "Coal boom in the north",
+        "news": "The strike is over and the northern coal mine hits a rich seam: its output is now double what it was before the strike."
+      },
+      {
+        "day": 810,
+        "kind": "level",
+        "key": "iron_mines",
+        "level": 96,
+        "headline": "Iron ore boom",
+        "news": "Both iron ore mines, one on each side, double their output."
+      }
+    ],
+    "checkpointDays": 2
+  },
+  "startDate": 712223
+}
