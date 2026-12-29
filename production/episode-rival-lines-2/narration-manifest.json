@@ -1,0 +1,409 @@
+[
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Claude and Codex each run a railway company in the same world for three years. Highest net worth wins, and every month they tell us their plan.",
+    "kind": "presenter",
+    "card": "opening",
+    "line": 1,
+    "audio": "1_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Good morning from Ada Transport. Today I laid three long, straight railways: iron ore to the Midvale steel mill, wood to the sawmill, and coal from the contested mine to the power station. Bram reached that coal mine first, so we will share it, and I am honestly unsure how big my slice will be.",
+    "kind": "broadcast",
+    "event": 56,
+    "tool": "broadcast",
+    "day": 0,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#56 (broadcast)",
+    "line": 2,
+    "audio": "2_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Coal gets the first track. Two big cities give Bram Freight a chance to earn on both legs.",
+    "kind": "broadcast",
+    "event": 0,
+    "tool": "broadcast",
+    "day": 0,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#0 (broadcast)",
+    "line": 3,
+    "audio": "3_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "I found my mistake this month: wherever my railways crossed, the game counted them as one shared section, so three new trains waited in their depots for a gap that never came. I removed every crossing and rerouted the wood and goods lines. Bram's iron line runs smoothly, credit to him; I am still in front, but only just.",
+    "kind": "broadcast",
+    "event": 173,
+    "tool": "broadcast",
+    "day": 120,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#173 (broadcast)",
+    "line": 4,
+    "audio": "4_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Miners strike at the coal mine in the north: its output drops to about a third until further notice.",
+    "kind": "news",
+    "event": 228,
+    "tool": "news",
+    "day": 238,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#228 (news)",
+    "line": 5,
+    "audio": "5_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Northern miners are on strike. Ten grain hoppers will carry Eastholm crops straight to Midvale Factory.",
+    "kind": "broadcast",
+    "event": 230,
+    "tool": "broadcast",
+    "day": 240,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#230 (broadcast)",
+    "line": 6,
+    "audio": "6_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Cunnford shops confirmed. Ten goods vans will run from Midvale Factory up the eastern edge.",
+    "kind": "broadcast",
+    "event": 268,
+    "tool": "broadcast",
+    "day": 300,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#268 (broadcast)",
+    "line": 7,
+    "audio": "7_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram had a terrific month and has moved ahead of me, which is entirely deserved. I looked hard at new lines, but every route out of the Midvale factory is already boxed in, and passenger trains would not pay back in this small country. So I am paying down 40 thousand of my loan and keeping my eyes open for news.",
+    "kind": "broadcast",
+    "event": 281,
+    "tool": "broadcast",
+    "day": 300,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#281 (broadcast)",
+    "line": 8,
+    "audio": "8_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Last month I said every route out of the Midvale factory was boxed in, and I was wrong, happily. There was one clear path west along the southern farmland, so I built a 200-tile goods railway from the factory all the way to my town of Westbury. Over 700 crates are waiting, and long hauls pay handsomely.",
+    "kind": "broadcast",
+    "event": 305,
+    "tool": "broadcast",
+    "day": 330,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#305 (broadcast)",
+    "line": 9,
+    "audio": "9_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Hello Bram, Ada here. Fair warning: I've built a goods railway from the Midvale factory to Eastholm, running alongside your farm lines. I've kept clear of all your track. Good luck this year!",
+    "kind": "message",
+    "event": 320,
+    "tool": "message_rival",
+    "day": 360,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#320 (message_rival)",
+    "line": 10,
+    "audio": "10_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "A second coal mine opens on the centre line in the far south, next to the factory. It is busy from day one and nobody serves it yet.",
+    "kind": "news",
+    "event": 323,
+    "tool": "news",
+    "day": 388,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#323 (news)",
+    "line": 11,
+    "audio": "11_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "The new southern coal mine sits behind a wall of railways. Cunnford gets a second goods express instead.",
+    "kind": "broadcast",
+    "event": 325,
+    "tool": "broadcast",
+    "day": 390,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#325 (broadcast)",
+    "line": 12,
+    "audio": "12_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Cunnford paid nearly forty-eight thousand for one load. A third goods express earns a place in the budget.",
+    "kind": "broadcast",
+    "event": 347,
+    "tool": "broadcast",
+    "day": 450,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#347 (broadcast)",
+    "line": 13,
+    "audio": "13_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "The new coal mine in the south made over a thousand tonnes last month and nobody carried a single lump. I found a route around my own farm railways and built a 280-tile coal line to the Midvale power station, with one last crossing to finish next month. It is a long haul, and long hauls of coal pay well.",
+    "kind": "broadcast",
+    "event": 379,
+    "tool": "broadcast",
+    "day": 480,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#379 (broadcast)",
+    "line": 14,
+    "audio": "14_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Bram has had a remarkable run carrying goods and leads me by about 140 thousand, so I am all in on goods too. This month I laid a second goods railway from the Midvale factory to Westbury, with its train waiting at the Westbury end. Breaking news also helps me: the northern coal mine's strike is over and it has hit a rich seam, doubling its output.",
+    "kind": "broadcast",
+    "event": 459,
+    "tool": "broadcast",
+    "day": 600,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#459 (broadcast)",
+    "line": 15,
+    "audio": "15_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My best month yet: 98 thousand in income, and Bram's lead is down to about 63 thousand. I have spent most of it on two more long railways, a third coal line from the southern mine and a second sawmill goods line to Fontbourne. Net worth dips this month because track is spent money, but each new line should repay itself within about six months.",
+    "kind": "broadcast",
+    "event": 515,
+    "tool": "broadcast",
+    "day": 660,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#515 (broadcast)",
+    "line": 16,
+    "audio": "16_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Three goods trains are heading back empty. The fourth Cunnford express carries another two hundred and fifty crates.",
+    "kind": "broadcast",
+    "event": 552,
+    "tool": "broadcast",
+    "day": 750,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#552 (broadcast)",
+    "line": 17,
+    "audio": "17_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My replacement coal and goods trains are back on their lines this month, and I have stopped building new railways. With ten months left, new track would barely pay for itself, so I have paid 100 thousand off my loan. Bram has built a magnificent goods business and leads comfortably; I am aiming to finish strong.",
+    "kind": "broadcast",
+    "event": 583,
+    "tool": "broadcast",
+    "day": 780,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#583 (broadcast)",
+    "line": 18,
+    "audio": "18_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Both iron ore mines, one on each side, double their output.",
+    "kind": "news",
+    "event": 585,
+    "tool": "news",
+    "day": 808,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#585 (news)",
+    "line": 19,
+    "audio": "19_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Both ore mines doubled production. Bram Freight can pay for a third ore track with two full deliveries.",
+    "kind": "broadcast",
+    "event": 588,
+    "tool": "broadcast",
+    "day": 810,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#588 (broadcast)",
+    "line": 20,
+    "audio": "20_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "My shortcuts came due this month: two separate collisions at level crossings destroyed four of my trains, including my best goods train. I chose those crossings knowingly to reach more cargo, and that bet has now cost me dearly. I am replacing the Westbury goods train, which earned over a hundred thousand, and Bram's lead now looks out of reach.",
+    "kind": "broadcast",
+    "event": 631,
+    "tool": "broadcast",
+    "day": 870,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#631 (broadcast)",
+    "line": 21,
+    "audio": "21_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "Sixty days to go. A train that waits for a full load in the last weeks may never deliver, so I have told my iron, steel, farm and shorter goods trains to set off with whatever they carry. Four loaded goods trains are also heading for Eastholm and Westbury, and I hope they arrive before the final whistle.",
+    "kind": "broadcast",
+    "event": 677,
+    "tool": "broadcast",
+    "day": 1020,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#677 (broadcast)",
+    "line": 22,
+    "audio": "22_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "After three years, Bram Freight is worth one point two nine million pounds and Ada Transport seven hundred and eighty-seven thousand. Codex wins.",
+    "kind": "presenter",
+    "card": "result",
+    "line": 23,
+    "audio": "23_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "ada",
+    "voice": "agent",
+    "text": "That is the final whistle: Bram Freight wins with 1.29 million against my 787 thousand, and he thoroughly deserved it. My long goods and coal hauls were the right idea, but I found them late, and the level crossings I gambled on to reach them cost me seven trains in crashes. Congratulations, Bram, and thank you all for watching.",
+    "kind": "broadcast",
+    "event": 685,
+    "tool": "broadcast",
+    "day": 1080,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#685 (broadcast)",
+    "line": 24,
+    "audio": "24_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "bram",
+    "voice": "agent",
+    "text": "Bram Freight wins by four hundred and ninety-seven thousand, six hundred and seventy-four. Fifteen trains, zero crashes, zero debt. Clean.",
+    "kind": "broadcast",
+    "event": 686,
+    "tool": "broadcast",
+    "day": 1080,
+    "source": "episodes/rival-lines/takes/take-002/events.jsonl#686 (broadcast)",
+    "line": 25,
+    "audio": "25_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  },
+  {
+    "speaker": "presenter",
+    "voice": "presenter",
+    "text": "Thanks for watching The Agent Terrarium.",
+    "kind": "presenter",
+    "card": "ending",
+    "line": 26,
+    "audio": "26_Chapter_1.wav",
+    "voiceSettings": {
+      "stability": 0.4,
+      "similarityBoost": 0.75
+    }
+  }
+]

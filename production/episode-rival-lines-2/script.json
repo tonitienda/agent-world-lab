@@ -1,0 +1,86 @@
+{
+  "take": "episodes/rival-lines/takes/take-002",
+  "lines": [
+    {
+      "presenter": "Claude and Codex each run a railway company in the same world for three years. Highest net worth wins, and every month they tell us their plan.",
+      "card": "opening"
+    },
+    {
+      "event": 56
+    },
+    {
+      "event": 0
+    },
+    {
+      "event": 173
+    },
+    {
+      "event": 228
+    },
+    {
+      "event": 230
+    },
+    {
+      "event": 268
+    },
+    {
+      "event": 281
+    },
+    {
+      "event": 305
+    },
+    {
+      "event": 320
+    },
+    {
+      "event": 323
+    },
+    {
+      "event": 325
+    },
+    {
+      "event": 347
+    },
+    {
+      "event": 379
+    },
+    {
+      "event": 459
+    },
+    {
+      "event": 515
+    },
+    {
+      "event": 552
+    },
+    {
+      "event": 583
+    },
+    {
+      "event": 585
+    },
+    {
+      "event": 588
+    },
+    {
+      "event": 631
+    },
+    {
+      "event": 677
+    },
+    {
+      "presenter": "After three years, Bram Freight is worth one point two nine million pounds and Ada Transport seven hundred and eighty-seven thousand. Codex wins.",
+      "card": "result"
+    },
+    {
+      "event": 685
+    },
+    {
+      "event": 686
+    },
+    {
+      "presenter": "Thanks for watching The Agent Terrarium.",
+      "card": "ending"
+    }
+  ]
+}
